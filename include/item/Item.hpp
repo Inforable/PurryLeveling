@@ -1,4 +1,5 @@
-#pragma once
+#ifndef _ITEM_HPP
+#define _ITEM_HPP
 
 #include <string>
 #include <vector>
@@ -26,3 +27,5 @@ public:
 
   virtual void applyEffect() = 0;
 };
+
+#endif

@@ -1,4 +1,5 @@
-#pragma once
+#ifndef _INVENTORY_HPP
+#define _INVENTORY_HPP
 
 #include "item/Item.hpp"
 #include <map>
@@ -27,3 +28,5 @@ public:
   // Overload operator == untuk membandingkan item (by ID)
   bool operator==(const Item& other) const;
 };
+
+#endif

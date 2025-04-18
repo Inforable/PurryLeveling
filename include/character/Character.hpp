@@ -1,4 +1,5 @@
-#pragma once
+#ifndef _CHARACTER_HPP
+#define _CHARACTER_HPP
 
 #include "unit/Unit.hpp"
 #include "inventory/Inventory.hpp"
@@ -36,3 +37,5 @@ public:
   virtual void levelUp() = 0;
   virtual void printStatus() const;
 };
+
+#endif

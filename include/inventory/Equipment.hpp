@@ -1,4 +1,5 @@
-#pragma once
+#ifndef _EQUIPMENT_HPP
+#define _EQUIPMENT_HPP
 
 #include "item/Item.hpp"
 #include <iostream>
@@ -25,3 +26,5 @@ public:
   Item* getArmorFoot() const;
   Item* getPendant() const;
 };
+
+#endif
