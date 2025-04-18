@@ -1,0 +1,28 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include "skill/Effect.hpp"
+
+class Item {
+protected:
+  std::string id;
+  std::string name;
+  std::string type; // Weapon, Armor, Potion, Pendant
+  char rarity; // E, D, C, B, A, S
+  int baseValue;
+  std::vector<Effect*> effects;
+
+public:
+  Item(std::string id, std::string name, std::string type, char rarity, int baseValue);
+  virtual ~Item();
+
+  std::string getId() const;
+  std::string getName() const;
+  std::string getType() const;
+  char getRarity() const;
+  int getBaseValue() const;
+  std::vector<Effect*> getEffects() const;
+
+  virtual void applyEffect() = 0;
+};
