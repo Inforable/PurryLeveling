@@ -3,6 +3,8 @@
 
 #include <string>
 #include <vector>
+#include <map>
+#include <utility>
 #include "skill/Skill.hpp"
 #include "skill/Effect.hpp"
 
@@ -12,6 +14,7 @@ protected:
   std::string name;
 
   // Level unit, memengaruhi scaling stat & damage
+  // Mob juga punya level (Konvensi aja)
   int level;
 
   // Health Points (HP): status hidup unit
@@ -31,6 +34,8 @@ protected:
 
   // Daftar efek aktif (buff/debuff) pada unit
   std::vector<Effect*> activeEffects;
+
+  std::map<std::string, int> stats;
 
 public:
   Unit(std::string name, int level);

@@ -6,7 +6,9 @@ using namespace std;
 Unit::Unit(string name, int level)
   : name(name), level(level), currentHP(100), maxHP(100),
     currentMana(50), maxMana(50), healthRegen(5), manaRegen(5),
-    attackDamage(10) {}
+    attackDamage(10) {
+      stats = {{"str", 0}, {"agi", 0}, {"int", 0}, {"dex", 0}, {"vit", 0}, {"lck", 0}};
+    }
 
 Unit::~Unit() {}
 
