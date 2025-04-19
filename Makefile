@@ -11,12 +11,25 @@ BIN_DIR = bin
 DATA_DIR = data
 INCLUDE_DIR = include
 
+IMGUI_DIR = include/imgui
+IMGUI_BACKEND = $(IMGUI_DIR)/backends
+CXXFLAGS += -I$(IMGUI_DIR) -I$(IMGUI_BACKEND)
+
 # Target executable
 TARGET = $(BIN_DIR)/game
 
 # Source files
 SRCS = $(wildcard $(SRC_DIR)/*.cpp)
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
+
+IMGUI_SRCS = $(IMGUI_DIR)/imgui.cpp \
+             $(IMGUI_DIR)/imgui_draw.cpp \
+             $(IMGUI_DIR)/imgui_widgets.cpp \
+             $(IMGUI_DIR)/imgui_tables.cpp \
+             $(IMGUI_BACKEND)/imgui_impl_glfw.cpp \
+             $(IMGUI_BACKEND)/imgui_impl_opengl3.cpp
+
+LDFLAGS += -lglfw -lGL -lGLEW
 
 # Main targets
 all: directories $(TARGET)
@@ -26,8 +39,8 @@ directories:
 	mkdir -p $(OBJ_DIR) $(BIN_DIR)
 
 # Link object files to create executable
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+$(TARGET): $(OBJS) $(IMGUI_SRCS)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS)
 
 # Compile source files into object files
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
