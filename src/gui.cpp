@@ -1,105 +1,93 @@
 #include "../include/imgui/imgui.h"
 #include "../include/imgui/backends/imgui_impl_glfw.h"
 #include "../include/imgui/backends/imgui_impl_opengl3.h"
+
+#include <GL/glew.h>
 #include <GLFW/glfw3.h>
+#include <cmath>
+#include "../include/gui/texture_loader.h"
+#include <string>
 
 int main()
 {
     // Initialize GLFW
     if (!glfwInit())
         return -1;
-    GLFWwindow *window = glfwCreateWindow(800, 600, "ZZZ", NULL, NULL);
+    GLFWwindow *window = glfwCreateWindow(800, 600, "ZZZ - Soldier Idle", NULL, NULL);
     if (!window)
         return -1;
     glfwMakeContextCurrent(window);
 
-    // Initialize ImGui
+    // Initialize GLEW
+    glewExperimental = GL_TRUE;
+    if (glewInit() != GLEW_OK)
+        return -1;
+
+    // Setup ImGui context
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO &io = ImGui::GetIO();
     (void)io;
-    // Setup style overrides for a colorful vibe
-    ImGui::StyleColorsDark();
-
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 130");
 
-    // Main loop - Main Menu similar to Stardew Valley style but simple and colorful.
+    // Load the sprite sheet texture.
+    // Sprite sheet: assets/images/character/Soldier.Idle.png (dimensions: 500x100 pixels)
+    GLuint texSoldierIdle = LoadTextureFromFile("assets/images/character/Soldier-Idle.png");
+
+    // Animation parameters
+    const int numFrames = 6;
+    const float frameWidth = 100.0f;    // Width of one frame
+    const float frameHeight = 100.0f;   // Height of one frame
+    const float textureWidth = 600.0f;  // Full sheet width
+    const float textureHeight = 100.0f; // Full sheet height
+    const float fps = 6.0f;             // Animation speed
+
+    // Main loop
     while (!glfwWindowShouldClose(window))
     {
         glfwPollEvents();
 
-        // Start the new frame
+        // Start a new ImGui frame
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        // Draw colorful background as gradient
-        ImDrawList *bgDrawList = ImGui::GetBackgroundDrawList();
-        ImVec2 displaySize = ImGui::GetIO().DisplaySize;
-        bgDrawList->AddRectFilledMultiColor(
-            ImVec2(0, 0), displaySize,
-            IM_COL32(255, 150, 50, 255),  // Top-left (warm orange)
-            IM_COL32(255, 100, 50, 255),  // Top-right
-            IM_COL32(50, 100, 255, 255),  // Bottom-right (cool blue)
-            IM_COL32(50, 150, 255, 255)); // Bottom-left
+        // Compute UV coordinates as before
+        int currentFrame = static_cast<int>(ImGui::GetTime() * fps) % numFrames;
+        float uv_x0 = (currentFrame * frameWidth) / textureWidth;
+        float uv_x1 = ((currentFrame + 1) * frameWidth) / textureWidth;
+        ImVec2 uv0(uv_x0, 0.0f);
+        ImVec2 uv1(uv_x1, 1.0f);
 
-        // Create a full-screen window for the main menu without background and borders.
-        ImGui::SetNextWindowPos(ImVec2(0, 0));
-        ImGui::SetNextWindowSize(displaySize);
-        ImGui::Begin("MainMenu", nullptr,
-                     ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove |
-                         ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+        // Force window size to match the scaled image size
+        ImGui::SetNextWindowSize(ImVec2(frameWidth * 4, frameHeight * 4));
+        ImGui::SetNextWindowBgAlpha(0.0f);
+        ImGui::Begin("##SoldierIdleAnimation", NULL, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
 
-        // Add some vertical spacing
-        ImGui::Dummy(ImVec2(0, 80));
+        // 1) get & floor the draw position
+        ImVec2 pos = ImGui::GetCursorScreenPos();
+        pos.x = floorf(pos.x);
+        pos.y = floorf(pos.y);
 
-        // Draw the game title "ZZZ" with a shadow for depth
-        {
-            const char *title = "ZZZ";
-            ImVec2 titleSize = ImGui::CalcTextSize(title);
-            float titleX = (displaySize.x - titleSize.x) * 0.5f;
-            // Draw shadow
-            ImGui::GetWindowDrawList()->AddText(ImVec2(titleX + 2, 80 + 2),
-                                                IM_COL32(0, 0, 0, 150), title);
-            // Draw title
-            ImGui::GetWindowDrawList()->AddText(ImVec2(titleX, 80),
-                                                IM_COL32(255, 255, 255, 255), title);
-        }
-        ImGui::Dummy(ImVec2(0, 120)); // Space between title and buttons
+        // 2) compute the target size
+        ImVec2 size = ImVec2(frameWidth * 4.0f, frameHeight * 4.0f);
 
-        // Button dimensions
-        float buttonWidth = 220.0f;
-        float buttonHeight = 60.0f;
-        float buttonX = (displaySize.x - buttonWidth) * 0.5f;
+        // 3) issue the draw call with UVs
+        ImGui::GetWindowDrawList()->AddImage(
+            (ImTextureID)(intptr_t)texSoldierIdle,
+            pos,
+            ImVec2(pos.x + size.x, pos.y + size.y),
+            uv0, uv1);
 
-        // Start Game Button with custom styling
-        ImGui::SetCursorPosX(buttonX);
-        if (ImGui::Button("Start Game", ImVec2(buttonWidth, buttonHeight)))
-        {
-            // TODO: Transition to the actual game scene.
-        }
-        ImGui::Dummy(ImVec2(0, 30));
-
-        // Options Button with custom styling
-        ImGui::SetCursorPosX(buttonX);
-        if (ImGui::Button("Options", ImVec2(buttonWidth, buttonHeight)))
-        {
-            // TODO: Transition to options menu.
-        }
-        ImGui::Dummy(ImVec2(0, 30));
-
-        // Exit Button with custom styling
-        ImGui::SetCursorPosX(buttonX);
-        if (ImGui::Button("Exit", ImVec2(buttonWidth, buttonHeight)))
-        {
-            glfwSetWindowShouldClose(window, true);
-        }
+        // 4) advance ImGui’s layout cursor by the same amount
+        ImGui::Dummy(size);
 
         ImGui::End();
 
-        // Render everything
+        // Rendering
         ImGui::Render();
+        glViewport(0, 0, 800, 600);
         glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         glfwSwapBuffers(window);
@@ -111,5 +99,6 @@ int main()
     ImGui::DestroyContext();
     glfwDestroyWindow(window);
     glfwTerminate();
+
     return 0;
 }

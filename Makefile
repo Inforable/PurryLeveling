@@ -19,7 +19,7 @@ CXXFLAGS += -I$(IMGUI_DIR) -I$(IMGUI_BACKEND)
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+SRCS = $(wildcard $(SRC_DIR)/*.cpp) include/gui/texture_loader.cpp
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
 IMGUI_SRCS = $(IMGUI_DIR)/imgui.cpp \
