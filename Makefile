@@ -1,60 +1,61 @@
-# Makefile for C++ CLI Game
-
 # Compiler settings
-CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I include
+CXX        := g++
+CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude
+
+# SFML flags
+SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system)
+SFML_LIBS  := $(shell pkg-config --libs sfml-graphics sfml-window sfml-system)
 
 # Directories
-SRC_DIR = src
-OBJ_DIR = obj
-BIN_DIR = bin
-DATA_DIR = data
-INCLUDE_DIR = include
+SRC_DIR    := src
+OBJ_DIR    := obj
+BIN_DIR    := bin
 
-IMGUI_DIR = include/imgui
-IMGUI_BACKEND = $(IMGUI_DIR)/backends
-CXXFLAGS += -I$(IMGUI_DIR) -I$(IMGUI_BACKEND)
+# Sources
+CLI_SRC    := $(SRC_DIR)/main.cpp
+SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
 
-# Target executable
-TARGET = $(BIN_DIR)/game
+# Objects
+CLI_OBJ    := $(OBJ_DIR)/main.o
+SFML_OBJ   := $(OBJ_DIR)/main_sfml.o
 
-# Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp) include/gui/texture_loader.cpp
-OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
+# Binaries
+CLI_BIN    := $(BIN_DIR)/game
+SFML_BIN   := $(BIN_DIR)/game-sfml
 
-IMGUI_SRCS = $(IMGUI_DIR)/imgui.cpp \
-             $(IMGUI_DIR)/imgui_draw.cpp \
-             $(IMGUI_DIR)/imgui_widgets.cpp \
-             $(IMGUI_DIR)/imgui_tables.cpp \
-             $(IMGUI_BACKEND)/imgui_impl_glfw.cpp \
-             $(IMGUI_BACKEND)/imgui_impl_opengl3.cpp
+.PHONY: all cli sfml run run_sfml clean directories
 
-LDFLAGS += -lglfw -lGL -lGLEW
+# Default: build both
+all: directories cli sfml
 
-# Main targets
-all: directories $(TARGET)
+# Build CLI version
+cli: $(CLI_BIN)
+$(CLI_BIN): $(CLI_OBJ)
+	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Create necessary directories
+# Build SFML version
+sfml: $(SFML_BIN)
+$(SFML_BIN): $(SFML_OBJ)
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS)
+
+# Compile rules
+$(OBJ_DIR)/main.o: $(CLI_SRC) | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/main_sfml.o: $(SFML_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+# Create directories
 directories:
 	mkdir -p $(OBJ_DIR) $(BIN_DIR)
 
-# Link object files to create executable
-$(TARGET): $(OBJS) $(IMGUI_SRCS)
-	$(CXX) $(CXXFLAGS) $^ -o $@ $(LDFLAGS)
+# Run targets
+run: cli
+	./$(CLI_BIN)
 
-# Compile source files into object files
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+run_sfml: sfml
+	./$(SFML_BIN)
 
-# Run the game
-run: all
-	$(TARGET)
-
-# Clean up generated files
+# Clean up
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
-
-# Rebuild everything from scratch
-rebuild: clean all
-
-.PHONY: all clean rebuild run directories
