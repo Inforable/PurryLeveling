@@ -1,0 +1,4 @@
+EXC Excalibur Weapon S 500 Critical_Strike -
+DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
+MNP Mana_Potion Potion C 0 Mana_Regeneration -
+PHP Phoenix_Pendant Pendant B 0 Health_Regeneration - 
