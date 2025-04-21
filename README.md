@@ -1,33 +1,31 @@
 # template-if2010-pbo-tubes-1
 
 ## Dependencies
-    ```bash
     sudo apt-get install libglfw3-dev libglew-dev
-    ```
 
 ## Compile
 CLI ver.
-    ```bash
+    ```sh
     make cli
     ```
 
 GUI ver.
-    ```bash
+    ```sh
     make sfml
     ```
 
 Both CLI & GUI
-    ```bash
+    ```sh
     make
     ```
 
 ## Run
 CLI ver.
-    ```bash
+    ```sh
     make run
     ```
 
 GUI ver.
-    ```bash
+    ```sh
     make run_sfml
     ```
