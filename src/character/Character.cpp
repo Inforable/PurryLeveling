@@ -101,16 +101,3 @@ void Character::useSkill(Skill *skill, Unit *target)
 void Character::reset()
 {
 }
-
-void Character::initIdleFromSheet(
-    const std::string &sheet,
-    int frameW, int frameH, int count, int subW, int subH, float fps, float displaySize)
-{
-    sf::Texture tex;
-    tex.loadFromFile(sheet);
-    tex.setSmooth(false);
-    idleAnim.fps = fps;
-    idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
-    float scale = displaySize / float(subH);
-    idleAnim.setScale(scale);
-}

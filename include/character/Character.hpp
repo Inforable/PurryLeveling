@@ -17,7 +17,6 @@ protected:
     std::map<std::string, Skill *> skillTree;
     Inventory *backpack;
     Equipment *equipped;
-    Animation idleAnim;
 
 public:
     Character(std::string name);
@@ -44,19 +43,6 @@ public:
     void attack(Unit *target) override;
     void useSkill(Skill *skill, Unit *target) override;
     void reset() override;
-
-    // call once after ctor, to load its idle frames
-    void initIdleFromSheet(const std::string &sheet, int frameW, int frameH, int count, int subW, int subH, float fps, float displaySize);
-    // per‐frame update + draw
-
-    // Idle animation control
-    void setIdlePosition(float x, float y)
-    {
-        idleAnim.setPosition(x, y);
-    }
-    void setIdleScale(float s) { idleAnim.setScale(s); }
-    void updateIdle(float dt) { idleAnim.update(dt); }
-    void drawIdle(sf::RenderWindow &w) { idleAnim.draw(w); }
 };
 
 #endif
