@@ -4,28 +4,18 @@
     sudo apt-get install libglfw3-dev libglew-dev
 
 ## Compile
-CLI ver.
-    ```sh
+### CLI ver.
     make cli
-    ```
 
-GUI ver.
-    ```sh
+### GUI ver.
     make sfml
-    ```
 
-Both CLI & GUI
-    ```sh
+### Both CLI & GUI
     make
-    ```
 
 ## Run
-CLI ver.
-    ```sh
+### CLI ver.
     make run
-    ```
 
-GUI ver.
-    ```sh
+### GUI ver.
     make run_sfml
-    ```
