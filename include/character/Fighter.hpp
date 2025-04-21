@@ -1,7 +1,8 @@
 #pragma once
 #include "Character.hpp"
 
-class Fighter : Character {
+class Fighter : public Character {
+public:
   Fighter(const std::string& name);
   void levelUp() override;
 };

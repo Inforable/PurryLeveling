@@ -38,7 +38,8 @@ public:
     Equipment *getEquipment() const;
 
     virtual void levelUp() = 0;
-    virtual void printStatus() const;
+    // virtual void printStatus() const;
+    void printStatus() const;
 
     void attack(Unit *target) override;
     void useSkill(Skill *skill, Unit *target) override;

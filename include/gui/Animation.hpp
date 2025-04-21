@@ -5,6 +5,7 @@
 
 class Animation
 {
+public:
     std::vector<sf::Texture> frames;
     sf::Sprite sprite;
     float fps = 6.f;
