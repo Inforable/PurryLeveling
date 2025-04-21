@@ -29,11 +29,6 @@ public:
     std::vector<Item *> getLoot() const;
     void triggerRage();
     bool isRageActive() const;
-
-    // buat animation
-    void initIdle(const std::string &folder, const std::string &base, int count, float fps, float displaySize);
-    void updateIdle(float dt) { idleAnim.update(dt); }
-    void drawIdle(sf::RenderWindow &w) { idleAnim.draw(w); }
 };
 
 #endif

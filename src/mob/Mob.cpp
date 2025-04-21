@@ -70,15 +70,3 @@ bool Mob::isRageActive() const
 {
     return rageActive;
 }
-
-void Mob::initIdle(const std::string &folder,
-                   const std::string &base,
-                   int count,
-                   float fps,
-                   float displaySize)
-{
-    idleAnim.fps = fps;
-    idleAnim.loadFromFiles(folder, base, count);
-    float h = idleAnim.frames[0].getSize().y;
-    idleAnim.setScale(displaySize / h);
-}
