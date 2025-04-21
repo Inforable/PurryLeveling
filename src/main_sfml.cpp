@@ -1,10 +1,18 @@
 #include <SFML/Graphics.hpp>
+#include "textbox/Textbox.hpp"
 #include <vector>
 #include <string>
 #include <algorithm>
 
 int main()
 {
+    // 0) Try Textbox
+    Font silver;
+    silver.loadFromFile("assets/fonts/Silver.ttf");
+    Textbox tb(30, Color::White, false);
+    tb.setFont(silver);
+    tb.setPosition({100.f, 100.f});
+
     // 1) Load background and set window size
     sf::Texture bgTex;
     bgTex.loadFromFile("assets/images/tiles/main-menu-bg.png");
@@ -79,13 +87,24 @@ int main()
     while (window.isOpen())
     {
         sf::Event ev;
-        while (window.pollEvent(ev))
-            if (ev.type == sf::Event::Closed)
-                window.close();
 
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) tb.setSelected(false);
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter)) tb.setSelected(true);
+
+        while (window.pollEvent(ev)){
+            switch (ev.type){
+                case sf::Event::Closed:
+                    window.close();
+                case sf::Event::TextEntered:
+                    tb.typedOn(ev);
+            }
+        }
         float t = clock.getElapsedTime().asSeconds();
         window.clear();
         window.draw(bgSprite); // draw background
+
+        // Draw textbox
+        tb.drawTo(window);
 
         // Soldier
         int si = int(t * fpsS) % sFrames;
