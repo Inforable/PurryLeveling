@@ -14,10 +14,12 @@ BIN_DIR    := bin
 # Sources
 CLI_SRC    := $(SRC_DIR)/main.cpp
 SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
+TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
 
 # Objects
 CLI_OBJ    := $(OBJ_DIR)/main.o
-SFML_OBJ   := $(OBJ_DIR)/main_sfml.o
+TEXTBOX_OBJ := $(OBJ_DIR)/Textbox.o
+SFML_OBJ   := $(OBJ_DIR)/main_sfml.o $(TEXTBOX_OBJ)
 
 # Binaries
 CLI_BIN    := $(BIN_DIR)/game
@@ -43,6 +45,9 @@ $(OBJ_DIR)/main.o: $(CLI_SRC) | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/main_sfml.o: $(SFML_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/Textbox.o: $(TEXTBOX_SRC) | directories
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
 # Create directories
