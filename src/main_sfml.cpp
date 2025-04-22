@@ -1,5 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include "textbox/Textbox.hpp"
+#include "util/DialogueManager.hpp"
 #include <vector>
 #include <string>
 #include <algorithm>
@@ -22,6 +23,15 @@ int main()
 
     sf::RenderWindow window({bgW, bgH}, "SFML Sprite Animation");
     window.setFramerateLimit(60);
+
+    // 1.5) Try Dialogue
+    window.setView(window.getDefaultView());
+    DialogueManager dm;
+    dm.layout(window);
+    
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName("Ash");
+    dm.startDialogue("mission1_intro");
 
     // 2) Soldier setup (24×24 sub-region from 600×100 sheet)
     sf::Texture soldierTex;
@@ -95,8 +105,13 @@ int main()
             switch (ev.type){
                 case sf::Event::Closed:
                     window.close();
-                case sf::Event::TextEntered:
-                    tb.typedOn(ev);
+                    break;
+                case sf::Event::Resized:
+                    dm.layout(window);
+                    break;
+                default:
+                    dm.handleInput(ev);
+                    break;
             }
         }
         float t = clock.getElapsedTime().asSeconds();
@@ -104,39 +119,42 @@ int main()
         window.draw(bgSprite); // draw background
 
         // Draw textbox
-        tb.drawTo(window);
+        //tb.drawTo(window);
 
-        // Soldier
-        int si = int(t * fpsS) % sFrames;
-        int sx0 = si * frameW + (frameW - subW) / 2;
-        int sy0 = (frameH - subH) / 2;
-        soldier.setTextureRect({sx0, sy0, subW, subH});
-        soldier.setPosition(startX, startY);
-        window.draw(soldier);
+        // Draw dialogue
+        dm.draw(window);
 
-        // Assassin
-        int ai = int(t * fpsA) % aFrames;
-        assassin.setTextureRect({ai * aW, 0, aW, aH});
-        assassin.setPosition(startX + dispSize + gapX, startY);
-        window.draw(assassin);
+        // // Soldier
+        // int si = int(t * fpsS) % sFrames;
+        // int sx0 = si * frameW + (frameW - subW) / 2;
+        // int sy0 = (frameH - subH) / 2;
+        // soldier.setTextureRect({sx0, sy0, subW, subH});
+        // soldier.setPosition(startX, startY);
+        // window.draw(soldier);
 
-        // Mage
-        int mi = int(t * fpsM) % mFrames;
-        mage.setTextureRect({mi * mW, 0, mW, mH});
-        mage.setPosition(startX + dispSize + gapX + aW * aScale + gapX, startY);
-        window.draw(mage);
+        // // Assassin
+        // int ai = int(t * fpsA) % aFrames;
+        // assassin.setTextureRect({ai * aW, 0, aW, aH});
+        // assassin.setPosition(startX + dispSize + gapX, startY);
+        // window.draw(assassin);
 
-        // Mobs (second row)
-        float mx = startX;
-        float my = startY + dispSize + gapY;
-        for (size_t i = 0; i < mbSpr.size(); i++)
-        {
-            int mbi = int(t * fpsMb) % mbFrames;
-            mbSpr[i].setTexture(mbTex[i][mbi]);
-            mbSpr[i].setPosition(mx, my);
-            window.draw(mbSpr[i]);
-            mx += mbW * mbScale + gapX;
-        }
+        // // Mage
+        // int mi = int(t * fpsM) % mFrames;
+        // mage.setTextureRect({mi * mW, 0, mW, mH});
+        // mage.setPosition(startX + dispSize + gapX + aW * aScale + gapX, startY);
+        // window.draw(mage);
+
+        // // Mobs (second row)
+        // float mx = startX;
+        // float my = startY + dispSize + gapY;
+        // for (size_t i = 0; i < mbSpr.size(); i++)
+        // {
+        //     int mbi = int(t * fpsMb) % mbFrames;
+        //     mbSpr[i].setTexture(mbTex[i][mbi]);
+        //     mbSpr[i].setPosition(mx, my);
+        //     window.draw(mbSpr[i]);
+        //     mx += mbW * mbScale + gapX;
+        // }
 
         window.display();
     }
