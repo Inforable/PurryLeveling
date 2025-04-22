@@ -15,6 +15,10 @@ int main()
         "Tiled 3‑Layer Demo");
     window.setFramerateLimit(60);
 
+    // 1b) View
+    sf::View view = window.getDefaultView();
+    view.zoom(.2f);
+
     // 2) Load the TMX map
     tmx::Map map;
     if (!map.load("assets/map/template/level1.tmx"))
@@ -91,7 +95,7 @@ int main()
     Fighter fighter("Hero");
     fighter.initIdleFromSheet(
         "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 24.f);
+        100, 100, 6, 24, 24, 6.f, 22.f);
     // fighter.setIdlePosition(500 * tileSize.x, 16 * tileSize.y);
 
     std::cout << tileSize.x << std::endl;
@@ -101,7 +105,7 @@ int main()
     const int COLS = 3, ROWS = 3;
     sf::Vector2f stepH{tileSize.x * 8.f, 0.f};
     sf::Vector2f stepV{0.f, tileSize.y * 6.f};
-    sf::Vector2f base{16*tileSize.x, 11*tileSize.y};
+    sf::Vector2f base{15.8 * tileSize.x, 10.8 * tileSize.y};
     auto updatePos = [&]()
     {
         int idx = room - 1;
@@ -117,12 +121,12 @@ int main()
     updatePos();
 
     // 7) Fit the map into the window
-    tmx::Vector2u mc = map.getTileCount();
-    sf::Vector2f mapPx{
-        mc.x * tileSize.x,
-        mc.y * tileSize.y};
-    sf::View view(sf::FloatRect(0, 0, mapPx.x, mapPx.y));
-    window.setView(view);
+    // tmx::Vector2u mc = map.getTileCount();
+    // sf::Vector2f mapPx{
+    //     mc.x * tileSize.x,
+    //     mc.y * tileSize.y};
+    // sf::View view(sf::FloatRect(0, 0, mapPx.x, mapPx.y));
+    // window.setView(view);
 
     // 8) Main loop
     sf::Clock clock;
@@ -177,6 +181,10 @@ int main()
 
         float dt = clock.restart().asSeconds();
         fighter.updateIdle(dt);
+
+        sf::Vector2f fp = fighter.getIdlePosition();
+        view.setCenter(fp);
+        window.setView(view);
 
         window.clear(sf::Color::Black);
 
