@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-#include "skill/Effect.hpp"
+#include "effect/Effect.hpp"
 
 class Item {
 protected:

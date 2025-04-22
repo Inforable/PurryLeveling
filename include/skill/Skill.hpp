@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-#include "skill/Effect.hpp"
+#include "effect/Effect.hpp"
 
 class Skill {
 protected:
@@ -13,7 +13,6 @@ protected:
   int baseDamage;
   float effectChance; // 0.0 to 1.0
   std::vector<Effect*> effects;
-  std::vector<std::string> childSkillNames;
 
 public:
   Skill(std::string name, int manaCost, int masteryCost, int baseDamage, float effectChance);
@@ -28,7 +27,6 @@ public:
   std::vector<std::string> getChildSkillNames() const;
 
   void addEffect(Effect* effect);
-  void addChildSkill(const std::string& skillName);
 };
 
 #endif

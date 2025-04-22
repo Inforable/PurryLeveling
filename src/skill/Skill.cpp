@@ -30,14 +30,6 @@ std::vector<Effect*> Skill::getEffects() const {
   return effects;
 }
 
-std::vector<std::string> Skill::getChildSkillNames() const {
-  return childSkillNames;
-}
-
 void Skill::addEffect(Effect* effect) {
   effects.push_back(effect);
-}
-
-void Skill::addChildSkill(const std::string& skillName) {
-  childSkillNames.push_back(skillName);
 }
