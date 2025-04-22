@@ -7,7 +7,7 @@
 #include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
-#include "skill/Effect.hpp"
+#include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
 
 class Unit
