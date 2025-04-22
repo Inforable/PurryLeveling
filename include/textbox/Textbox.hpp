@@ -27,6 +27,13 @@ class Textbox {
     public:
         Textbox();
         Textbox(int size, Color color, bool sel);
+
+        Textbox(const Textbox&)            = delete;
+        Textbox& operator=(const Textbox&) = delete;
+
+        Textbox(Textbox&&)            noexcept = default;
+        Textbox& operator=(Textbox&&) noexcept = default;
+        
         void setFont(Font &font);
         void setPosition(Vector2f pos);
         void setLimit(bool ToF);
@@ -35,6 +42,10 @@ class Textbox {
         string getText();
         void drawTo(RenderWindow &window);
         void typedOn(Event input);
+        void clear();
+        void setText(const string& str);
+        void setWrappedText(const string& str, float maxWidth);
+        Vector2f getPosition() const { return textbox.getPosition(); }
 };
 
 #endif

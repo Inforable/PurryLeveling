@@ -1,0 +1,257 @@
+#include "util/DialogueManager.hpp"
+#include <fstream>
+#include <iostream>
+
+DialogueManager::DialogueManager()
+    :   currentLineIndex(0),
+        isDialogueActive(false),
+        showingChoices(false),
+        selectedChoiceIndex(0),
+        playerName("Player") {
+
+        if(!font.loadFromFile("assets/fonts/Silver.ttf")) {
+            cerr << "Error loading font" << endl;
+        }
+        
+        setupTextboxes();
+}
+
+void DialogueManager::setupTextboxes() {
+    speakerBox = Textbox(32, Color::Yellow, false);
+    speakerBox.setFont(font);
+    //speakerBox.setPosition({100.f, 470.f});
+
+    dialogueBox = Textbox(30, Color::White, false);
+    dialogueBox.setFont(font);
+    //dialogueBox.setPosition({100.f, 510.f});
+
+    //dialogueBackground.setSize({800.f, 200.f});
+    dialogueBackground.setFillColor(Color(0, 0, 0, 200));
+    //dialogueBackground.setPosition({50.f, 450.f});
+}
+
+void DialogueManager::setupChoiceBoxes(const vector<DialogueChoice>& choices) {
+    choiceBoxes.clear();
+    choiceBackgrounds.clear();
+
+    float panelW    = dialogueBackground.getSize().x;
+    float padX      = 20.f;
+    float choiceH   = 48.f;
+    float wrapWidth = panelW - 2*padX; 
+
+    for (size_t i = 0; i < choices.size(); ++i) {
+        Textbox box(28, Color::White, false);
+        box.setFont(font);
+        box.setWrappedText(choices[i].text, wrapWidth);
+        choiceBoxes.emplace_back(move(box));
+
+        RectangleShape bg;
+        bg.setSize({panelW, choiceH});
+        bg.setFillColor(Color(40, 40, 40, 200));
+        choiceBackgrounds.emplace_back(bg);
+    }
+}
+
+bool DialogueManager::loadDialogueFromFile(const string& filePath) {
+    ifstream file(filePath);
+    if (!file.is_open()) {
+        cerr << "Error opening dialogue file: " << filePath << endl;
+        return false;
+    }
+
+    try {
+        file >> dialogueData;
+        return true;
+    } catch (const json::parse_error& e) {
+        cerr << "Error parsing JSON: " << e.what() << endl;
+        return false;
+    }
+}
+
+string DialogueManager::processText(const string& text) const {
+    string result = text;
+    size_t pos = result.find("{player}");
+    while (pos != string::npos) {
+        result.replace(pos, 8, playerName);
+        pos = result.find("{player}", pos + playerName.length());
+    }
+    return result;
+}
+
+void DialogueManager::startDialogue(const string& dialogueKey) {
+    if (!dialogueData.contains(dialogueKey)) {
+        cerr << "Dialogue key not found: " << dialogueKey << endl;
+        return;
+    }
+
+    currentDialogueKey = dialogueKey;
+    currentSection = dialogueData[dialogueKey];
+    currentLineIndex = 0;
+    isDialogueActive = true;
+    showingChoices = false;
+
+    advanceDialogue();
+}
+
+bool DialogueManager::advanceDialogue() {
+    if (!isDialogueActive || currentLineIndex >= currentSection.size()) {
+        return false;
+    }
+
+    const json& currentEntry = currentSection[currentLineIndex];
+
+    float padX      = 20.f;
+    float panelW    = dialogueBackground.getSize().x;
+    float wrapWidth = panelW - padX*2;
+
+    if (currentEntry.contains("type")) {
+        const string& type = currentEntry["type"];
+
+        if (type == "choice") {
+            vector<DialogueChoice> choices;
+            for (const auto& choice : currentEntry["choices"]) {
+                DialogueChoice c;
+                c.text = choice["text"];
+                c.next = choice.value("next", "");
+                choices.push_back(c);
+            }
+
+            setupChoiceBoxes(choices);
+            showingChoices = true;
+            selectedChoiceIndex = 0;
+
+            if (!choiceBackgrounds.empty()) {
+                choiceBackgrounds[0].setFillColor(Color(80, 80, 180, 200));
+            }
+
+            ++currentLineIndex;
+            return true;
+        }
+        else if (type == "goto" && currentEntry.contains("next")) {
+            const string& nextKey = currentEntry["next"];
+            startDialogue(nextKey);
+            return true;
+        }
+    }
+    else if (currentEntry.contains("speaker") && currentEntry.contains("line")) {
+        string speaker = processText(currentEntry["speaker"]);
+        string line = processText(currentEntry["line"]);
+
+        speakerBox.setWrappedText(speaker, wrapWidth);
+
+        dialogueBox.setWrappedText(line, wrapWidth);
+
+        ++currentLineIndex;
+        return true;
+    }
+
+    ++currentLineIndex;
+    return advanceDialogue();
+}
+
+void DialogueManager::selectChoice(int choiceIndex) {
+    if (!showingChoices || choiceBoxes.empty()) {
+        return;
+    }
+
+    if (selectedChoiceIndex >= 0 && selectedChoiceIndex < choiceBackgrounds.size()) {
+        choiceBackgrounds[selectedChoiceIndex].setFillColor(Color(40, 40, 40, 200));
+    }
+
+    selectedChoiceIndex = choiceIndex;
+    if (selectedChoiceIndex < 0) selectedChoiceIndex = choiceBoxes.size() - 1;
+    if (selectedChoiceIndex >= choiceBoxes.size()) selectedChoiceIndex = 0;
+
+    choiceBackgrounds[selectedChoiceIndex].setFillColor(Color(80, 80, 180, 200));
+}
+
+void DialogueManager::handleInput(const Event& event) {
+    if (!isDialogueActive) {
+        return;
+    }
+
+    if (event.type == Event::KeyPressed) {
+        if (showingChoices) {
+            if (event.key.code == Keyboard::Up) {
+                selectChoice(selectedChoiceIndex - 1);
+            }
+            else if (event.key.code == Keyboard::Down) {
+                selectChoice(selectedChoiceIndex + 1);
+            }
+            else if (event.key.code == Keyboard::Enter) {
+                showingChoices = false;
+
+                const json& choicesEntry = currentSection[currentLineIndex - 1];
+                const json& selectedOption = choicesEntry["choices"][selectedChoiceIndex];
+
+                if (selectedOption.contains("next") && !selectedOption["next"].empty()) {
+                    startDialogue(selectedOption["next"]);
+                }
+                else {
+                    advanceDialogue();
+                }
+            }
+        }
+        else {
+            if (event.key.code == Keyboard::Enter || event.key.code == Keyboard::Space) {
+                advanceDialogue();
+            }
+        }
+
+        if (event.key.code == Keyboard::Escape) {
+            isDialogueActive = false;
+        }
+    }
+}
+
+void DialogueManager::draw(RenderWindow& window) {
+    if (!isDialogueActive) {
+        return;
+    }
+
+    View old = window.getView();
+    window.setView(window.getDefaultView());
+
+    window.draw(dialogueBackground);
+    speakerBox.drawTo(window);
+    dialogueBox.drawTo(window);
+
+    if (showingChoices) {
+        for (size_t i = 0; i < choiceBackgrounds.size(); ++i) {
+            window.draw(choiceBackgrounds[i]);
+            choiceBoxes[i].drawTo(window);
+        }
+    }
+    window.setView(old);
+}
+
+void DialogueManager::setPlayerName(const string& name) {
+    playerName = name;
+}
+
+void DialogueManager::layout(const RenderWindow& win) {
+    Vector2f size = win.getDefaultView().getSize();
+
+    const float margin = 36.f;
+    const float padX   = 20.f;
+    const float padY   = 12.f;
+    const float panelH = 180.f;
+    const float panelW = size.x - 2 * margin;
+
+    dialogueBackground.setSize({panelW, panelH});
+    dialogueBackground.setPosition({margin, size.y - panelH - margin});
+
+    speakerBox.setPosition({dialogueBackground.getPosition().x + padX,
+                            dialogueBackground.getPosition().y + padY});
+
+    dialogueBox.setPosition({speakerBox.getPosition().x,
+                             speakerBox.getPosition().y + 32.f});
+
+    float yChoices = dialogueBackground.getPosition().y - 60.f;
+    for (size_t i = 0; i < choiceBoxes.size(); ++i) {
+        choiceBoxes[i].setPosition({speakerBox.getPosition().x, yChoices});
+        choiceBackgrounds[i].setPosition({dialogueBackground.getPosition().x, yChoices - 4.f});
+        yChoices -= 50.f;
+    }
+}
+

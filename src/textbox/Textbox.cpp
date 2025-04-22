@@ -80,3 +80,35 @@ void Textbox::typedOn(Event input) {
         } 
     }
 }
+
+void Textbox::clear() {
+    text.str("");
+    text.clear();
+    textbox.setString(isSelected ? "_" : "");
+}
+
+void Textbox::setText(const string& str) {
+    text.str("");
+    text << str;
+    textbox.setString(isSelected ? text.str() + "_" : text.str());
+}
+
+void Textbox::setWrappedText(const string& str, float maxWidth) {
+    clear();
+    string current, out;
+    istringstream in(str);
+    while (in >> current)
+    {
+        string test = out + current + ' ';
+        textbox.setString(test);
+        if (textbox.getLocalBounds().width > maxWidth && !out.empty())
+        {
+            out.pop_back();
+            out += '\n';
+        }
+        out += current + ' ';
+    }
+    if (!out.empty() && out.back() == ' ') out.pop_back();
+    textbox.setString(out + (isSelected ? "_" : ""));
+    text.str(out);
+}
