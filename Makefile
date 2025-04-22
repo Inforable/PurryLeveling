@@ -1,70 +1,61 @@
+TMX_INCLUDE := -Ithird_party/tmxlite/tmxlite/include
+TMX_LIBDIR  := $(shell pwd)/third_party/tmxlite/build
+TMX_LDFLAGS := -L$(TMX_LIBDIR) -ltmxlite -Wl,-rpath=$(TMX_LIBDIR)
+
 # Compiler settings
 CXX        := g++
-CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude
+CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE)
 
 # SFML flags
 SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system)
-SFML_LIBS  := $(shell pkg-config --libs sfml-graphics sfml-window sfml-system)
+SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system)
 
 # Directories
 SRC_DIR    := src
 OBJ_DIR    := obj
 BIN_DIR    := bin
-DATA_DIR   := data
-INCLUDE_DIR:= include
 
-# Target executable
+# Targets
 CLI_BIN    := $(BIN_DIR)/game
 SFML_BIN   := $(BIN_DIR)/game-sfml
 
 # Source files
 CLI_SRC := \
-   $(SRC_DIR)/main.cpp \
-   src/character/Character.cpp \
-   src/character/Fighter.cpp \
-   src/character/Assassin.cpp \
-   src/character/Mage.cpp \
-   src/character/Berserker.cpp \
-   src/character/Necromancer.cpp \
-   src/unit/Unit.cpp \
-   src/inventory/Inventory.cpp \
-   src/inventory/Equipment.cpp \
-   src/skill/Skill.cpp \
-   src/skill/Effect.cpp \
-   src/item/Item.cpp \
-   src/mob/Mob.cpp
+    $(SRC_DIR)/main.cpp \
+    $(wildcard $(SRC_DIR)/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/*.cpp)      \
+    $(wildcard $(SRC_DIR)/inventory/*.cpp) \
+    $(wildcard $(SRC_DIR)/effect/*.cpp)     \
+    $(wildcard $(SRC_DIR)/skill/*.cpp)     \
+    $(wildcard $(SRC_DIR)/item/*.cpp)      \
+    $(wildcard $(SRC_DIR)/mob/*.cpp)
+
 SFML_SRC := \
     src/main_sfml.cpp \
-    src/character/Character.cpp \
-    src/character/Fighter.cpp \
-    src/character/Assassin.cpp \
-    src/character/Mage.cpp \
-    src/character/Berserker.cpp \
-    src/character/Necromancer.cpp \
-    src/unit/Unit.cpp \
-    src/inventory/Inventory.cpp \
-    src/inventory/Equipment.cpp \
-    src/skill/Skill.cpp \
-    src/skill/Effect.cpp \
-    src/item/Item.cpp \
-  	src/mob/Mob.cpp
+    $(wildcard $(SRC_DIR)/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/*.cpp)      \
+    $(wildcard $(SRC_DIR)/inventory/*.cpp) \
+    $(wildcard $(SRC_DIR)/effect/*.cpp)     \
+    $(wildcard $(SRC_DIR)/skill/*.cpp)     \
+    $(wildcard $(SRC_DIR)/item/*.cpp)      \
+    $(wildcard $(SRC_DIR)/mob/*.cpp)       \
+    $(wildcard $(SRC_DIR)/state/*.cpp)
 
 # Object files
-CLI_OBJ := $(patsubst src/%.cpp,obj/%.o,$(CLI_SRC))
-SFML_OBJ := $(patsubst src/%.cpp,obj/%.o,$(SFML_SRC))
+CLI_OBJ  := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(CLI_SRC))
+SFML_OBJ := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(SFML_SRC))
 
-# Default: build both
+.PHONY: all cli sfml run run_sfml clean directories
+
 all: directories cli sfml
 
-# Build CLI version
 cli: $(CLI_BIN)
 $(CLI_BIN): $(CLI_OBJ)
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Build SFML version
 sfml: directories $(SFML_BIN)
 $(SFML_BIN): $(SFML_OBJ)
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS)
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
 
 # Compile rules
 $(OBJ_DIR)/%.o: src/%.cpp | directories
@@ -79,35 +70,38 @@ $(OBJ_DIR)/unit/%.o: src/unit/%.cpp | directories
 $(OBJ_DIR)/inventory/%.o: src/inventory/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/skill/%.o: src/effect/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/item/%.o: src/mob/%.cpp | directories
+$(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Create directories
+$(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 directories:
 	mkdir -p $(OBJ_DIR) \
              $(OBJ_DIR)/character \
              $(OBJ_DIR)/unit \
              $(OBJ_DIR)/inventory \
+             $(OBJ_DIR)/effect \
              $(OBJ_DIR)/skill \
-			 $(OBJ_DIR)/item \
-			 $(OBJ_DIR)/mob \
+             $(OBJ_DIR)/item \
+             $(OBJ_DIR)/mob \
+             $(OBJ_DIR)/state \
              $(BIN_DIR)
 
-# Run targets
 run: cli
 	./$(CLI_BIN)
 
 run_sfml: sfml
 	./$(SFML_BIN)
 
-# Clean up
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
-
-.PHONY: all cli sfml run run_sfml clean directories
