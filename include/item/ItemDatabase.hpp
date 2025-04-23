@@ -15,6 +15,8 @@ public:
 
     static const map<string, Item*>& getAllItems(); // Return all items order by ID
     static const vector<string>& getItemOrderbyLine(); // Return all items order by line
+
+    void printItem() const;
 };
 
 #endif

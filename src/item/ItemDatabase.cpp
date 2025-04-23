@@ -68,3 +68,24 @@ const map<string, Item*>& ItemDatabase::getAllItems() {
 const vector<string>& ItemDatabase::getItemOrderbyLine() {
     return itemOrderbyLine;
 }
+
+void ItemDatabase::printItem() const {
+    for (const auto& id : itemOrderbyLine) {
+        Item* item = getItem(id);
+        if (item) {
+            cout << "ID: " << item->getId() << endl;
+            cout << "Name: " << item->getName() << endl;
+            cout << "Type: " << item->getType() << endl;
+            cout << "Rarity: " << item->getRarity() << endl;
+            cout << "Base Value: " << item->getBaseValue() << endl;
+            cout << "Effects: ";
+            const auto& effects = item->getEffects();
+            for (size_t i = 0; i < effects.size(); ++i) {
+                cout << effects[i];
+                if (i < effects.size() - 1) cout << ", ";
+            }
+            cout << endl;
+        }
+        cout << "=============================================================" << endl;
+    }
+}
