@@ -3,29 +3,34 @@
 
 #include <string>
 #include <vector>
-#include "../effect/Effect.hpp"
+// #include "../effect/Effect.hpp"
+using namespace std;
 
 class Item {
 protected:
-  std::string id;
-  std::string name;
-  std::string type; // Weapon, Armor, Potion, Pendant
-  char rarity; // E, D, C, B, A, S
-  int baseValue;
-  std::vector<Effect*> effects;
+    string id;
+    string name;
+    string rarity; // E, D, C, B, A, S
+    int baseValue; // Base value of the item
+    vector<string> effects;
+    // vector<Effect*> effects;
 
 public:
-  Item(std::string id, std::string name, std::string type, char rarity, int baseValue);
-  virtual ~Item();
+    // ctor
+    Item(string id, string name, string rarity, int baseValue, vector<string> effects);
 
-  std::string getId() const;
-  std::string getName() const;
-  std::string getType() const;
-  char getRarity() const;
-  int getBaseValue() const;
-  std::vector<Effect*> getEffects() const;
+    // dtor
+    virtual ~Item();
 
-  virtual void applyEffect() = 0;
+    // Getter
+    string getId() const;
+    string getName() const;
+    string getRarity() const;
+    int getBaseValue() const;
+    vector<string> getEffects() const;
+
+    virtual string getType() const = 0; 
+    // virtual void applyEffect() = 0;
 };
 
 #endif
