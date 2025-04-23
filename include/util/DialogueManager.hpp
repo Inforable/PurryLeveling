@@ -73,6 +73,7 @@ class DialogueManager {
         bool isActive() const { return isDialogueActive; }
         bool hasChoices() const { return showingChoices; }
         void layout(const RenderWindow& win);
+        void layoutChoiceBoxes();
 };
 
 #endif
