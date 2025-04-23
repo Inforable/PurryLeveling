@@ -34,15 +34,15 @@ void DialogueManager::setupChoiceBoxes(const vector<DialogueChoice>& choices) {
     choiceBoxes.clear();
     choiceBackgrounds.clear();
 
-    float panelW    = dialogueBackground.getSize().x;
+    float panelW    = 400.f;
     float padX      = 20.f;
     float choiceH   = 48.f;
     float wrapWidth = panelW - 2*padX; 
 
-    for (size_t i = 0; i < choices.size(); ++i) {
+    for (auto it = choices.begin(); it != choices.end(); ++it) {
         Textbox box(28, Color::White, false);
         box.setFont(font);
-        box.setWrappedText(choices[i].text, wrapWidth);
+        box.setWrappedText(it->text, wrapWidth);
         choiceBoxes.emplace_back(move(box));
 
         RectangleShape bg;
@@ -50,6 +50,8 @@ void DialogueManager::setupChoiceBoxes(const vector<DialogueChoice>& choices) {
         bg.setFillColor(Color(40, 40, 40, 200));
         choiceBackgrounds.emplace_back(bg);
     }
+
+    layoutChoiceBoxes();
 }
 
 bool DialogueManager::loadDialogueFromFile(const string& filePath) {
@@ -85,7 +87,7 @@ void DialogueManager::startDialogue(const string& dialogueKey) {
     }
 
     currentDialogueKey = dialogueKey;
-    currentSection = dialogueData[dialogueKey];
+    currentSection = dialogueData[dialogueKey].get<std::vector<json>>();
     currentLineIndex = 0;
     isDialogueActive = true;
     showingChoices = false;
@@ -123,6 +125,8 @@ bool DialogueManager::advanceDialogue() {
             if (!choiceBackgrounds.empty()) {
                 choiceBackgrounds[0].setFillColor(Color(80, 80, 180, 200));
             }
+
+            layoutChoiceBoxes();
 
             ++currentLineIndex;
             return true;
@@ -173,10 +177,10 @@ void DialogueManager::handleInput(const Event& event) {
     if (event.type == Event::KeyPressed) {
         if (showingChoices) {
             if (event.key.code == Keyboard::Up) {
-                selectChoice(selectedChoiceIndex - 1);
+                selectChoice(selectedChoiceIndex + 1);
             }
             else if (event.key.code == Keyboard::Down) {
-                selectChoice(selectedChoiceIndex + 1);
+                selectChoice(selectedChoiceIndex - 1);
             }
             else if (event.key.code == Keyboard::Enter) {
                 showingChoices = false;
@@ -246,12 +250,17 @@ void DialogueManager::layout(const RenderWindow& win) {
 
     dialogueBox.setPosition({speakerBox.getPosition().x,
                              speakerBox.getPosition().y + 32.f});
-
-    float yChoices = dialogueBackground.getPosition().y - 60.f;
-    for (size_t i = 0; i < choiceBoxes.size(); ++i) {
-        choiceBoxes[i].setPosition({speakerBox.getPosition().x, yChoices});
-        choiceBackgrounds[i].setPosition({dialogueBackground.getPosition().x, yChoices - 4.f});
-        yChoices -= 50.f;
-    }
 }
 
+void DialogueManager::layoutChoiceBoxes() {
+    // Get the position of the dialogue box
+    float yChoices = dialogueBackground.getPosition().y - 60.f;  // Adjust this padding
+    float xChoices = dialogueBackground.getPosition().x + dialogueBackground.getSize().x - 400.f; // Right-aligned
+
+    // Set position for each choice box
+    for (size_t i = 0; i < choiceBoxes.size(); ++i) {
+        choiceBoxes[i].setPosition({xChoices, yChoices});
+        choiceBackgrounds[i].setPosition({xChoices, yChoices - 4.f});
+        yChoices -= 50.f; // Increase vertical spacing between choices
+    }
+}
