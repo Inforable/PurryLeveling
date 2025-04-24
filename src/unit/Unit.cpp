@@ -1,4 +1,5 @@
 #include "unit/Unit.hpp"
+#include "effect/Effect.hpp"
 #include <iostream>
 
 using namespace std;
