@@ -4,10 +4,12 @@
 #include <vector>
 #include <string>
 
-// forward declarations for your dungeon runners
+// forward declarations
 void runRuins(sf::RenderWindow &win);
 // void runForest(sf::RenderWindow &win);
 // void runTundra(sf::RenderWindow &win);
+void runShop(sf::RenderWindow &window);
+void runTavern(sf::RenderWindow &window);
 
 // display a vertical menu, return selected index or ‑1 if window closed
 int showMenu(sf::RenderWindow &window,
@@ -108,10 +110,10 @@ int main()
             runRuins(window);
             break;
         case 1:
-            // runForest(window);
+            runShop(window);
             break;
         case 2:
-            // runTundra(window);
+            runTavern(window);
             break;
         default:
             break;
