@@ -16,6 +16,18 @@ SRC_DIR    := src
 OBJ_DIR    := obj
 BIN_DIR    := bin
 
+# Sources
+CLI_SRC    := $(SRC_DIR)/main.cpp
+SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
+TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
+DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
+
+# Objects
+CLI_OBJ    := $(OBJ_DIR)/main.o
+TEXTBOX_OBJ := $(OBJ_DIR)/Textbox.o
+DIALOGUE_OBJ := $(OBJ_DIR)/DialogueManager.o
+SFML_OBJ   := $(OBJ_DIR)/main_sfml.o $(TEXTBOX_OBJ) $(DIALOGUE_OBJ)
+
 # Binaries
 CLI_BIN    := $(BIN_DIR)/game
 SFML_BIN   := $(BIN_DIR)/game-sfml
@@ -42,6 +54,8 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
     $(wildcard $(SRC_DIR)/mob/*.cpp)       \
     $(wildcard $(SRC_DIR)/state/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/util/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/textbox/*.cpp)	   \
     $(wildcard $(SRC_DIR)/gui/*.cpp)
 
 # Objects
@@ -93,6 +107,13 @@ $(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
 $(OBJ_DIR)/gui/%.o: src/gui/%.cpp | directories
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/Textbox.o: $(TEXTBOX_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/DialogueManager.o: $(DIALOGUE_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+# Create directories
 # Create dirs
 directories:
 	mkdir -p $(OBJ_DIR) \
@@ -102,6 +123,8 @@ directories:
              $(OBJ_DIR)/effect \
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/item \
+             $(OBJ_DIR)/util \
+             $(OBJ_DIR)/textbox \
              $(OBJ_DIR)/mob \
              $(OBJ_DIR)/state \
              $(OBJ_DIR)/gui \

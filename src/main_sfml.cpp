@@ -1,23 +1,23 @@
 // src/main_sfml.cpp
 #include <SFML/Graphics.hpp>
+#include "textbox/Textbox.hpp"
+#include "util/DialogueManager.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
 
 // forward declarations
 void runRuins(sf::RenderWindow &win);
-// void runForest(sf::RenderWindow &win);
-// void runTundra(sf::RenderWindow &win);
-void runShop(sf::RenderWindow &window);
-void runTavern(sf::RenderWindow &window);
+void runShop(sf::RenderWindow &win);
+void runTavern(sf::RenderWindow &win);
 
-// display a vertical menu, return selected index or ‑1 if window closed
-int showMenu(sf::RenderWindow &window,
-             sf::Sprite &background,
+// show vertical menu, return index or ‑1
+int showMenu(sf::RenderWindow &win,
+             sf::Sprite &bg,
              sf::Font &font,
              const std::vector<std::string> &items)
 {
-    const unsigned W = window.getSize().x;
+    const unsigned W = win.getSize().x;
     std::vector<sf::Text> texts;
     for (auto &s : items)
     {
@@ -27,16 +27,16 @@ int showMenu(sf::RenderWindow &window,
     }
     for (size_t i = 0; i < texts.size(); ++i)
     {
-        float x = (W - texts[i].getGlobalBounds().width) * 0.5f;
+        float x = (W - texts[i].getGlobalBounds().width) * .5f;
         float y = 200.f + i * 100.f;
         texts[i].setPosition(x, y);
     }
 
     int sel = 0;
-    while (window.isOpen())
+    while (win.isOpen())
     {
         sf::Event e;
-        while (window.pollEvent(e))
+        while (win.pollEvent(e))
         {
             if (e.type == sf::Event::Closed)
                 return -1;
@@ -51,13 +51,15 @@ int showMenu(sf::RenderWindow &window,
             }
         }
         for (size_t i = 0; i < texts.size(); ++i)
-            texts[i].setFillColor(i == sel ? sf::Color::Yellow : sf::Color::White);
+            texts[i].setFillColor(i == sel
+                                      ? sf::Color::Yellow
+                                      : sf::Color::White);
 
-        window.clear();
-        window.draw(background);
+        win.clear();
+        win.draw(bg);
         for (auto &t : texts)
-            window.draw(t);
-        window.display();
+            win.draw(t);
+        win.display();
     }
     return -1;
 }
@@ -65,43 +67,60 @@ int showMenu(sf::RenderWindow &window,
 int main()
 {
     const unsigned W = 1080, H = 720;
-    sf::RenderWindow window({W, H}, "ZZZ");
+    sf::RenderWindow window({W, H}, "My Game");
     window.setFramerateLimit(60);
 
-    // load background
+    // load background (cover‑fit)
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/main-menu-bg.png"))
         return -1;
     sf::Sprite bgSpr(bgTex);
-
-    // cover‐fit to window size
     auto imgSz = bgTex.getSize();
     float scale = std::max(W / (float)imgSz.x, H / (float)imgSz.y);
     bgSpr.setScale(scale, scale);
-    float px = (W - imgSz.x * scale) * 0.5f;
-    float py = (H - imgSz.y * scale) * 0.5f;
-    bgSpr.setPosition(px, py);
+    bgSpr.setPosition((W - imgSz.x * scale) * .5f,
+                      (H - imgSz.y * scale) * .5f);
 
     // load font
     sf::Font font;
-    if (!font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf"))
-    {
-        std::cerr << "Failed to load font\n";
-        return -1;
-    }
+    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
+        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    std::vector<std::string> menuItems = {
-        "ENTER DUNGEON",
-        "SHOP",
-        "TAVERN",
-        "EXIT"};
+    // 1) Dialogue intro
+    DialogueManager dm;
+    dm.layout(window);
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName("Ash");
+    dm.startDialogue("mission1_intro");
 
     while (window.isOpen())
     {
-        window.setTitle("ZZZ");
+        sf::Event e;
+        while (window.pollEvent(e))
+        {
+            if (e.type == sf::Event::Closed)
+                return 0;
+            if (e.type == sf::Event::Resized)
+                dm.layout(window);
+            else
+                dm.handleInput(e);
+        }
+        window.clear();
+        window.draw(bgSpr);
+        dm.draw(window);
+        window.display();
+        if (dm.isFinished())
+            break;
+    }
 
-        int choice = showMenu(window, bgSpr, font, menuItems);
-        if (choice < 0 || choice == 3) // exit
+    // 2) Main menu
+    std::vector<std::string> menu = {
+        "ENTER DUNGEON", "SHOP", "TAVERN", "EXIT"};
+    while (window.isOpen())
+    {
+        window.setTitle("My Game");
+        int choice = showMenu(window, bgSpr, font, menu);
+        if (choice < 0 || choice == 3)
             break;
 
         switch (choice)
@@ -118,8 +137,7 @@ int main()
         default:
             break;
         }
-
-        // reset view in case dungeon changed it
+        // reset view
         window.setView(window.getDefaultView());
     }
 
