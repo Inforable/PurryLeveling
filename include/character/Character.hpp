@@ -14,11 +14,11 @@ class Character : public Unit
 protected:
     int exp;
     int mastery;
-    int gold;
+    static int gold;
 
     SkillTree skillTree;
     std::vector<Skill *> skillList;
-    Inventory *backpack;
+    static Inventory *backpack;
     Equipment *equipped;
 
 public:
@@ -27,22 +27,19 @@ public:
 
     int getExp() const;
     int getMastery() const;
-    int getGold() const;
 
     void addExp(int amount);
-    void addGold(int amount);
-    void spendGold(int amount);
+    static int getGold();
+    static void addGold(int amount);
+    static void spendGold(int amount);
     void gainMastery(int amount);
-
-    void unlockSkill(const std::string &skillName);
 
     Inventory* getInventory() const;
     Equipment* getEquipment() const;
 
-    virtual void levelUp() = 0;
-    // virtual void printStatus() const;
-    void printStatus() const;
+    void levelUp();
 
+    virtual void setSkillTree();
     void attack(Unit *target) override;
     void useSkill(Unit *target);
     void reset() override;

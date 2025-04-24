@@ -1,4 +1,5 @@
 #include "mob/Mob.hpp"
+#include <iostream>
 
 Mob::Mob(std::string name, int level, int baseExp)
     : Unit(name, level), baseExpReward(baseExp) {}
@@ -10,6 +11,5 @@ int Mob::getExpReward() const {
 }
 
 void Mob::onDeath(Unit* killer) {
-    // Optional: bisa override di subclass untuk efek khusus saat mati
-    // Tapi default-nya tidak melakukan apapun
+    std::cout << killer->getName();
 }

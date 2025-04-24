@@ -8,10 +8,3 @@ Necromancer::Necromancer(const std::string &name)
         "assets/images/unit/character/mage/Mage-Idle.png",
         21, 21, 4, 19, 19, 6.f, 125.f);
 }
-
-void Necromancer::levelUp()
-{
-    exp += 5;
-    maxHP += 5;
-    currentHP = maxHP;
-}

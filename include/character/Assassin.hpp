@@ -4,5 +4,4 @@
 class Assassin : public Character {
 public:
   Assassin(const std::string& name);
-  void levelUp() override;
 };

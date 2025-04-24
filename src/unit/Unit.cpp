@@ -24,19 +24,17 @@ Unit::Unit(std::string name, int level)
     // Base ARM & WRD
     int defense = std::max(0, level - 5);
 
-    baseStats = Stats({
-        {"SPD", speed},
-        {"STR", str},
-        {"INT", intel},
-        {"HPM", hp},
-        {"MPM", mp},
-        {"CR%", 5},      // default crit chance
-        {"DG%", dodge},  // dodge
-        {"ARM", defense},
-        {"WRD", defense},
-        {"HPR", 5},       // regen (default)
-        {"MPR", 5}
-    });
+    baseStats.setStat("SPD", speed);
+    baseStats.setStat("STR", str);
+    baseStats.setStat("INT", intel);
+    baseStats.setStat("HPM", hp);
+    baseStats.setStat("MPM", mp);
+    baseStats.setStat("CR%", 5);
+    baseStats.setStat("DG%", dodge);
+    baseStats.setStat("ARM", defense);
+    baseStats.setStat("WRD", defense);
+    baseStats.setStat("HPR", 5);
+    baseStats.setStat("MPR", 5);
 
     extraStats = Stats(); // kosong di awal
     currentHP = getMaxHP();

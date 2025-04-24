@@ -8,11 +8,3 @@ Fighter::Fighter(const std::string &name)
         "assets/images/unit/character/fighter/Soldier-Idle.png",
         100, 100, 6, 24, 24, 6.f, 125.f);
 }
-
-void Fighter::levelUp()
-{
-    // placeholder
-    exp += 10;
-    maxHP += 10;
-    currentHP = maxHP;
-}

@@ -30,9 +30,12 @@ CLI_SRC := \
    src/inventory/Inventory.cpp \
    src/inventory/Equipment.cpp \
    src/skill/Skill.cpp \
-   src/skill/Effect.cpp \
+   src/skill/SkillTree.cpp \
+   src/skill/SkillTreeNode.cpp \
+   src/effect/Effect.cpp \
    src/item/Item.cpp \
-   src/mob/Mob.cpp
+   src/mob/Mob.cpp \
+   src/stats/Stats.cpp
 SFML_SRC := \
     src/main_sfml.cpp \
     src/character/Character.cpp \
@@ -45,8 +48,11 @@ SFML_SRC := \
     src/inventory/Inventory.cpp \
     src/inventory/Equipment.cpp \
     src/skill/Skill.cpp \
-    src/skill/Effect.cpp \
+    src/skill/SkillTree.cpp \
+    src/skill/SkillTreeNode.cpp \
+    src/effect/Effect.cpp \
     src/item/Item.cpp \
+    src/stats/Stats.cpp \
   	src/mob/Mob.cpp
 
 # Object files
@@ -82,10 +88,16 @@ $(OBJ_DIR)/inventory/%.o: src/inventory/%.cpp | directories
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/stats/%.o: src/stats/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/item/%.o: src/mob/%.cpp | directories
+$(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Create directories
@@ -95,6 +107,8 @@ directories:
              $(OBJ_DIR)/unit \
              $(OBJ_DIR)/inventory \
              $(OBJ_DIR)/skill \
+             $(OBJ_DIR)/effect \
+             $(OBJ_DIR)/stats \
 			 $(OBJ_DIR)/item \
 			 $(OBJ_DIR)/mob \
              $(BIN_DIR)

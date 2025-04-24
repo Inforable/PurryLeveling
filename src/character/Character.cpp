@@ -3,101 +3,76 @@
 
 using namespace std;
 
+// Static members definition
+int Character::gold = 0;
+Inventory* Character::backpack = new Inventory();
+
 Character::Character(string name)
-    : Unit(name, 1), exp(0), mastery(0), gold(0)
+    : Unit(name, 1), exp(0), mastery(0)
 {
-    backpack = new Inventory();
     equipped = new Equipment();
 }
 
 Character::~Character()
 {
-    delete backpack;
     delete equipped;
 }
 
-int Character::getExp() const
-{
-    return exp;
-}
+int Character::getExp() const { return exp; }
+int Character::getMastery() const { return mastery; }
 
-int Character::getMastery() const
-{
-    return mastery;
-}
-
-int Character::getGold() const
-{
-    return gold;
-}
-
-void Character::addExp(int amount)
-{
+void Character::addExp(int amount) {
     exp += amount;
 }
 
-void Character::addGold(int amount)
-{
-    gold += amount;
-}
-
-void Character::spendGold(int amount)
-{
-    if (gold >= amount)
-        gold -= amount;
-    else
-        cout << name << " does not have enough gold!\n";
-}
-
-void Character::gainMastery(int amount)
-{
+void Character::gainMastery(int amount) {
     mastery += amount;
 }
 
-void Character::unlockSkill(const string &skillName)
-{
-    if (skillTree.find(skillName) != skillTree.end())
-    {
-        addSkill(skillTree[skillName]);
-        spendGold(skillTree[skillName]->getMasteryCost());
-    }
-    else
-    {
-        cout << "Skill not found in skill tree.\n";
+int Character::getGold() {
+    return gold;
+}
+
+void Character::addGold(int amount) {
+    gold += amount;
+}
+
+void Character::spendGold(int amount) {
+    if (gold >= amount) {
+        gold -= amount;
+    } else {
+        cout << "Not enough gold!\n";
     }
 }
 
-Inventory *Character::getInventory() const
-{
+Inventory* Character::getInventory() const {
     return backpack;
 }
 
-Equipment *Character::getEquipment() const
-{
+Equipment* Character::getEquipment() const {
     return equipped;
 }
 
-void Character::printStatus() const
-{
-    cout << "===== STATUS =====\n";
-    cout << "Name     : " << name << "\n";
-    cout << "Level    : " << level << "\n";
-    cout << "HP       : " << currentHP << "/" << maxHP << "\n";
-    cout << "Mana     : " << currentMana << "/" << maxMana << "\n";
-    cout << "Gold     : " << gold << "\n";
-    cout << "EXP      : " << exp << "\n";
-    cout << "Mastery  : " << mastery << "\n";
-    cout << "===================\n";
+void Character::levelUp(){
+    if (exp >= level*400 && level != exp/400) level++;
 }
 
-void Character::attack(Unit *target)
-{
+void Character::attack(Unit* target) {
+    // Basic attack logic placeholder
+    cout << target->getName();
 }
 
-void Character::useSkill(Unit *target)
-{ 
+void Character::useSkill(Unit* target) {
+    // Skill logic placeholder
+    cout << target->getName();
 }
 
-void Character::reset()
-{
+void Character::reset() {
+    fullHeal();
+    fullRestore();
+    activeEffects.clear();
+}
+
+void Character::setSkillTree() {
+    
 }

@@ -8,6 +8,7 @@ private:
     SkillTreeNode* root;
 
 public:
+  SkillTree();
   SkillTree(SkillTreeNode* root);
   ~SkillTree();
 
@@ -16,7 +17,7 @@ public:
   // Operasi navigasi / aksi
   bool canUnlock(SkillTreeNode* node) const;
   bool unlock(SkillTreeNode* node) const;
-  void resetTree(); // optional
+  // void resetTree(); // optional
 };
 
 #endif
