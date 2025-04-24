@@ -13,6 +13,8 @@ using namespace std;
 class Floor {
     private:
         char rank;
+        int currentX;
+        int currentY;
         int floorNumber;
         int mainChamberCount;
         int branchCount;
@@ -91,6 +93,27 @@ class Floor {
         
         // Getters
         Chamber* getChamber(int x, int y);
+        // Getters for rank, floorNumber, mainChamberCount, branchCount, maxBranchLength, minBranchLength
+        char getRank() const;
+        int getFloorNumber() const;
+        int getMainChamberCount() const;
+        int getBranchCount() const;
+        int getMaxBranchLength() const;
+        int getMinBranchLength() const;
+        // Getters for currentX and currentY
+        int getX() const;
+        int getY() const;
+        
+        // Setters
+        void setRank(char rank);
+        void setFloorNumber(int floorNumber);
+        void setMainChamberCount(int mainChamberCount);
+        void setBranchCount(int branchCount);
+        void setMaxBranchLength(int maxBranchLength);
+        void setMinBranchLength(int minBranchLength);
+        // Setters for currentX and currentY
+        void setPosition(int x, int y);
+
 
         // Checks if a chamber exists at the specified coordinates
         bool hasChamber(int x, int y) const;
@@ -117,6 +140,7 @@ class Floor {
         void visitChamber(int x, int y);
 
         void printFloor();
+        void printFloorRevealed();
 
 };
 

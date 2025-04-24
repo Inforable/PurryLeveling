@@ -3,7 +3,7 @@
 using namespace std;
 
 Chamber::Chamber(char type, bool up, bool down, bool right, bool left, int branchID)
-    : type(type), isVisited(false), isRevealed(false), branchID(branchID), up(up), down(down), right(right), left(left) {}
+    : type(type), isVisited(false), isRevealed(true), branchID(branchID), up(up), down(down), right(right), left(left) {}
 
 Chamber::~Chamber() {}
 
@@ -73,5 +73,11 @@ void Chamber::visitChamber() {
         isVisited = true;
     } else {
         cout << "You have already visited this chamber." << endl;
+    }
+}
+
+void Chamber::reveal() {
+    if (!isRevealed) {
+        isRevealed = true;
     }
 }

@@ -39,7 +39,7 @@ class Chamber {
         void setRight(bool value);
         void setLeft(bool value);
         
-
+        void reveal();
         virtual void visitChamber();
 };
 

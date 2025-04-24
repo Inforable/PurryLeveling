@@ -4,9 +4,11 @@
 // Constructor
 MobChamber::MobChamber()
     : Chamber('M', false, false, false, false, -1) {
+        this->setIsRevealed(false);
 }
 MobChamber::MobChamber(int branchID)
     : Chamber('M', false, false, false, false, branchID) {
+        this->setIsRevealed(false);
 }
 
 MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID)
