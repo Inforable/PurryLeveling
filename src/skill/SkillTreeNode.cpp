@@ -1,23 +1,46 @@
 #include "skill/SkillTreeNode.hpp"
 
 SkillTreeNode::SkillTreeNode(Skill* skill)
-  : skill(skill), unlocked(false) {}
+    : skill(skill), unlocked(false) {}
+
+SkillTreeNode::~SkillTreeNode() {}
+
+Skill* SkillTreeNode::getSkill() const {
+    return skill;
+}
+
+void SkillTreeNode::addChild(SkillTreeNode* child) {
+    children.push_back(child);
+    child->addParent(this); // auto-link back
+}
+
+void SkillTreeNode::addParent(SkillTreeNode* parent) {
+    parents.push_back(parent);
+}
+
+const std::vector<SkillTreeNode*>& SkillTreeNode::getChildren() const {
+    return children;
+}
+
+const std::vector<SkillTreeNode*>& SkillTreeNode::getParents() const {
+    return parents;
+}
 
 bool SkillTreeNode::canUnlock() const {
-  for (SkillTreeNode* parent : parents) {
-    if (!parent->unlocked) return false;
+  for (const auto& parent : parents) {
+    if (!parent->isUnlocked()) return false;
   }
   return true;
 }
 
 void SkillTreeNode::unlock() {
-  unlocked = true;
+  if (canUnlock()) setUnlocked(true);
 }
 
-void SkillTreeNode::addChild(SkillTreeNode* child) {
-  children.push_back(child);
+void SkillTreeNode::setUnlocked(bool val) {
+  unlocked = val;
 }
 
-void SkillTreeNode::addParent(SkillTreeNode* parent) {
-  parents.push_back(parent);
+bool SkillTreeNode::isUnlocked() const {
+  return unlocked;
 }

@@ -47,15 +47,15 @@ int main()
         &fighter, &assassin, &mage, &berserker, &necro};
 
     // 3) instantiate mobs
-    std::vector<Mob> mobs = {
-        Mob("skeleton1", 1, 10),
-        Mob("skeleton2", 1, 12),
-        Mob("skull", 1, 15),
-        Mob("vampire", 1, 20)};
-    for (auto &m : mobs)
-        m.initIdleFromFiles(
-            "assets/images/unit/mob/" + m.getName() + "/v2",
-            m.getName() + "_v2_", 4, 6.f, 125.f);
+    // std::vector<Mob> mobs = {
+    //     Mob("skeleton1", 1, 10),
+    //     Mob("skeleton2", 1, 12),
+    //     Mob("skull", 1, 15),
+    //     Mob("vampire", 1, 20)};
+    // for (auto &m : mobs)
+    //     m.initIdleFromFiles(
+    //         "assets/images/unit/mob/" + m.getName() + "/v2",
+    //         m.getName() + "_v2_", 4, 6.f, 125.f);
 
     // 4) layout heroes row
     const float dispSize = 125.f, gapX = 40.f;
@@ -66,14 +66,14 @@ int main()
         heroes[i]->setIdlePosition(startX + i * (dispSize + gapX), posY);
 
     // 5) layout mobs row below
-    float mobY = posY + dispSize + gapX;
-    float mobTotalW = mobs.size() * dispSize + (mobs.size() - 1) * gapX;
-    float mobStartX = (w - mobTotalW) * 0.5f;
-    std::vector<Unit *> mobPtrs;
-    for (auto &m : mobs)
-        mobPtrs.push_back(&m);
-    for (size_t i = 0; i < mobPtrs.size(); i++)
-        mobPtrs[i]->setIdlePosition(mobStartX + i * (dispSize + gapX), mobY);
+    // float mobY = posY + dispSize + gapX;
+    // float mobTotalW = mobs.size() * dispSize + (mobs.size() - 1) * gapX;
+    // float mobStartX = (w - mobTotalW) * 0.5f;
+    // std::vector<Unit *> mobPtrs;
+    // for (auto &m : mobs)
+    //     mobPtrs.push_back(&m);
+    // for (size_t i = 0; i < mobPtrs.size(); i++)
+    //     mobPtrs[i]->setIdlePosition(mobStartX + i * (dispSize + gapX), mobY);
 
     // 6) main loop
     sf::Clock clock;
@@ -87,15 +87,15 @@ int main()
         float dt = clock.restart().asSeconds();
         for (auto c : heroes)
             c->updateIdle(dt);
-        for (auto m : mobPtrs)
-            m->updateIdle(dt);
+        // for (auto m : mobPtrs)
+        //     m->updateIdle(dt);
 
         win.clear();
         win.draw(bg);
         for (auto c : heroes)
             c->drawIdle(win);
-        for (auto m : mobPtrs)
-            m->drawIdle(win);
+        // for (auto m : mobPtrs)
+        //     m->drawIdle(win);
         win.display();
     }
 

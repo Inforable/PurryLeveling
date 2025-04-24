@@ -1,9 +1,11 @@
-#ifndef _SKILL_H
-#define _SKILL_H
+#ifndef _SKILL_HPP
+#define _SKILL_HPP
 
 #include <string>
 #include <vector>
 #include "effect/Effect.hpp"
+
+class Unit; // forward declaration
 
 class Skill {
 protected:
@@ -18,15 +20,19 @@ public:
   Skill(std::string name, int manaCost, int masteryCost, int baseDamage, float effectChance);
   virtual ~Skill();
 
+  // Getters
   std::string getName() const;
   int getManaCost() const;
   int getMasteryCost() const;
   int getBaseDamage() const;
   float getEffectChance() const;
   std::vector<Effect*> getEffects() const;
-  std::vector<std::string> getChildSkillNames() const;
 
+  // Setters
   void addEffect(Effect* effect);
+
+  // Virtual casting interface (wajib override)
+  virtual void cast(Unit* caster, Unit* target) = 0;
 };
 
 #endif
