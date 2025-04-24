@@ -94,8 +94,8 @@ void Character::attack(Unit *target)
 {
 }
 
-void Character::useSkill(Skill *skill, Unit *target)
-{
+void Character::useSkill(Unit *target)
+{ return;
 }
 
 void Character::reset()

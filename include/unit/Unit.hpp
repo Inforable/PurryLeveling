@@ -7,7 +7,7 @@
 #include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
-#include "skill/Effect.hpp"
+#include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
 
@@ -51,11 +51,11 @@ public:
     void setLevel(int lvl);
     void setName(const std::string& n);
 
-    void fullHeal();      // currentHP = MaxHP
-    void fullRestore();   // currentMP = MaxMP
+    void fullHeal();        // currentHP = MaxHP
+    void fullRestore();     // currentMP = MaxMP
 
-    void clampHP();
-    void clampMP();
+    void clampHP();         // pembatas HP
+    void clampMP();         // pembatas MP
 
     bool isDead() const;
 

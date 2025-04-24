@@ -44,7 +44,7 @@ public:
     void printStatus() const;
 
     void attack(Unit *target) override;
-    void useSkill(Unit *target) override;
+    void useSkill(Unit *target);
     void reset() override;
 };
 
