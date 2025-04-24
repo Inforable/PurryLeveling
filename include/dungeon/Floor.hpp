@@ -20,6 +20,8 @@ class Floor {
         int branchCount;
         int maxBranchLength;
         int minBranchLength;
+        int regenChamberCount;
+        int ChestChamberCount;
         unordered_map<int, unordered_map<int, Chamber*>> chambers;
 
         
@@ -32,6 +34,8 @@ class Floor {
         maxBranchLength = 0;
         minBranchLength = 0;
         populate chamberMatrix;
+        regen = 0;
+        chest = 0;
 
         */
         Floor();
@@ -45,6 +49,8 @@ class Floor {
         branchCount = 0;
         maxBranchLength = 0;
         minBranchLength = 0;
+        regen = 0;
+        chest = 0;
         populate chamberMatrix;
         ____
         rank = 'D'
@@ -52,31 +58,41 @@ class Floor {
         branchCount = 2;
         maxBranchLength = 1;
         minBranchLength = 1;
-        populate chamberMatrix;
+        regen = 0;
+        chest = 0;
+        
         ____
         rank = 'C'
         mainChamberCount = 3;
         branchCount = 4;
         maxBranchLength = 2;
         minBranchLength = 1;
+        regen = 2;
+        chest = 0-1;
         ____
         rank = 'B'
         mainChamberCount = 4;
         branchCount = 5;
         maxBranchLength = 2;
         minBranchLength = 1;
+        regen = 3;
+        chest = 0-2;
         ____
         rank = 'A'
         mainChamberCount = 5;
         branchCount = 6;
         maxBranchLength = 2;
         minBranchLength = 1;
+        regen = 3;
+        chest = 0-2;
         ____
         rank = 'S'
         mainChamberCount = 6;
         branchCount = 6;
         maxBranchLength = 2;
         minBranchLength = 1;
+        regen = 4;
+        chest = 0-2;
         ____
         */
         Floor(char rank);

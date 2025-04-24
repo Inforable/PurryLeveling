@@ -45,6 +45,60 @@ Chamber* Floor::getChamber(int x, int y) {
     }
 }
 
+//getters for rank, floorNumber, mainChamberCount, branchCount, maxBranchLength, minBranchLength
+char Floor::getRank() const {
+    return rank;
+}
+int Floor::getFloorNumber() const {
+    return floorNumber;
+}
+int Floor::getMainChamberCount() const {
+    return mainChamberCount;
+}
+int Floor::getBranchCount() const {
+    return branchCount;
+}
+int Floor::getMaxBranchLength() const {
+    return maxBranchLength;
+}
+int Floor::getMinBranchLength() const {
+    return minBranchLength;
+}
+// Get position
+int Floor::getX() const {
+    return currentX;
+}
+int Floor::getY() const {
+    return currentY;
+}
+
+// Setters
+void Floor::setPosition(int x, int y) {
+    currentX = x;
+    currentY = y;
+}
+void Floor::setRank(char rank) {
+    this->rank = rank;
+}
+void Floor::setFloorNumber(int floorNumber) {
+    this->floorNumber = floorNumber;
+}
+void Floor::setMainChamberCount(int mainChamberCount) {
+    this->mainChamberCount = mainChamberCount;
+}
+void Floor::setBranchCount(int branchCount) {
+    this->branchCount = branchCount;
+}
+void Floor::setMaxBranchLength(int maxBranchLength) {
+    this->maxBranchLength = maxBranchLength;
+}
+void Floor::setMinBranchLength(int minBranchLength) {
+    this->minBranchLength = minBranchLength;
+}
+
+
+
+
 bool Floor::hasChamber(int x, int y) const {
     auto it = chambers.find(x);
     if (it == chambers.end()) return false;
@@ -88,13 +142,31 @@ void Floor::generateChambers(char rank, int mainChamberCount, int branchCount, i
     int startX = 0;
     int startY = 0;
     placeEntrance();
+
     generateCriticalPath(startX, startY, mainChamberCount, -1, 'M');
+
+    vector<pair<int, int>> mainPathChambers;
+    for (const auto& x_row : chambers) {
+        for (const auto& y_cell : x_row.second) {
+            Chamber* chamber = y_cell.second;
+            if (chamber->getBranchID() == 0) {
+                mainPathChambers.emplace_back(x_row.first, y_cell.first);
+            }
+        }
+    }
     for (int i = 0; i < branchCount; ++i) {
         int branchLength = minBranchLength + (rand() % (maxBranchLength - minBranchLength + 1));
-        int branchX = startX, branchY = startY;
-        generateBranchPath(branchX, branchY, branchLength, -1, 'M', i, branchLength);
+        
+        if (!mainPathChambers.empty()) {
+            int index = rand() % mainPathChambers.size();
+            int branchX = mainPathChambers[index].first;
+            int branchY = mainPathChambers[index].second;
+
+            generateBranchPath(branchX, branchY, branchLength, -1, 'M', i + 1, branchLength);
+        }
     }
 }
+
 
 void Floor::placeEntrance() {
     placeChamber(0, 0, new Chamber('S', false, false, false, false, -1));
@@ -151,7 +223,7 @@ bool Floor::generateCriticalPath(int x, int y, int chambersLeft, int prevDir, ch
             if (chambersLeft == 1) {
                 placeChamber(newX, newY, new BossChamber());
             } else {
-                placeChamber(newX, newY, new MobChamber(-1));
+                placeChamber(newX, newY, new MobChamber(0));
             }
             connectDoors(x, y, newX, newY, dir);
             if (generateCriticalPath(newX, newY, chambersLeft - 1, dir, type)) {
@@ -196,9 +268,21 @@ bool Floor::generateBranchPath(int x, int y, int chambersLeft, int prevDir, char
 void Floor::visitChamber(int x, int y) {
     if (hasChamber(x, y)) {
         chambers[x][y]->visitChamber();
+        setPosition(x, y);
+        if (chambers[x][y]->getUp()) {
+            chambers[x][y-1]->reveal();
+        }
+        if (chambers[x][y]->getDown()) {
+            chambers[x][y+1]->reveal();
+        }
+        if (chambers[x][y]->getRight()) {
+            chambers[x+1][y]->reveal();
+        }
+        if (chambers[x][y]->getLeft()) {
+            chambers[x-1][y]->reveal();
+        }
     }
 }
-
 void Floor::printFloor() {
     if (chambers.empty()) return;
 
@@ -249,6 +333,72 @@ void Floor::printFloor() {
         std::cout << "\n";
     }
 }
+
+void Floor::printFloorRevealed() {
+    if (chambers.empty()) return;
+
+    int minX = INT_MAX, maxX = INT_MIN, minY = INT_MAX, maxY = INT_MIN;
+    for (const auto& x_entry : chambers) {
+        int x = x_entry.first;
+        for (const auto& y_entry : x_entry.second) {
+            int y = y_entry.first;
+            minX = std::min(minX, x);
+            maxX = std::max(maxX, x);
+            minY = std::min(minY, y);
+            maxY = std::max(maxY, y);
+        }
+    }
+
+    for (int y = minY; y <= maxY; ++y) {
+        // Top doors
+        for (int x = minX; x <= maxX; ++x) {
+            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed()) {
+                bool topVisible = false;
+                if (chambers[x][y]->getUp() && hasChamber(x, y - 1) && chambers[x][y - 1]->getIsRevealed()) {
+                    topVisible = true;
+                }
+                std::cout << (topVisible ? "  |  " : "     ");
+            } else {
+                std::cout << "     ";
+            }
+        }
+        std::cout << "\n";
+
+        // Left door, chamber, right door
+        for (int x = minX; x <= maxX; ++x) {
+            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed()) {
+                char type = chambers[x][y]->getType();
+                bool leftVisible = false, rightVisible = false;
+                if (chambers[x][y]->getLeft() && hasChamber(x - 1, y) && chambers[x - 1][y]->getIsRevealed()) {
+                    leftVisible = true;
+                }
+                if (chambers[x][y]->getRight() && hasChamber(x + 1, y) && chambers[x + 1][y]->getIsRevealed()) {
+                    rightVisible = true;
+                }
+                std::cout << (leftVisible ? "-" : " ") << "[" << type << "]" << (rightVisible ? "-" : " ");
+            } else {
+                std::cout << "     ";
+            }
+        }
+        std::cout << "\n";
+
+        // Bottom doors
+        for (int x = minX; x <= maxX; ++x) {
+            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed()) {
+                bool bottomVisible = false;
+                if (chambers[x][y]->getDown() && hasChamber(x, y + 1) && chambers[x][y + 1]->getIsRevealed()) {
+                    bottomVisible = true;
+                }
+                std::cout << (bottomVisible ? "  |  " : "     ");
+            } else {
+                std::cout << "     ";
+            }
+        }
+        std::cout << "\n";
+    }
+}
+
+
 
 
 

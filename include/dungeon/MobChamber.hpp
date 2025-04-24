@@ -6,7 +6,7 @@
 #include "Chamber.hpp"
 
 class MobChamber : public Chamber {
-    private:
+    protected:
     // std::vector<Mob> mobs;
     
     public:

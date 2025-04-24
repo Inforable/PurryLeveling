@@ -16,6 +16,7 @@ BossChamber::BossChamber(bool up, bool down, bool right, bool left)
 BossChamber::~BossChamber() {}
 
 void BossChamber::visitChamber() {
+    if (!isVisited) setIsVisited(true);
     if (isCleared) {
         std::cout << "You have entered a cleared Boss Chamber. You may go back from here." << std::endl;
     } else {

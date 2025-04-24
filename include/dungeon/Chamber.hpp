@@ -3,7 +3,7 @@
 using namespace std;
 
 class Chamber {
-    private:
+    protected:
         char type; //S = start(default), M = mob, B = boss, C = chest, R = regen
         bool isVisited;
         bool isRevealed;
