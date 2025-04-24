@@ -7,6 +7,8 @@ using namespace std;
 int Character::gold = 0;
 Inventory* Character::backpack = new Inventory();
 
+Character::Character(): Unit(), exp(0), mastery(0) {}
+
 Character::Character(string name)
     : Unit(name, 1), exp(0), mastery(0)
 {
@@ -53,13 +55,9 @@ Equipment* Character::getEquipment() const {
     return equipped;
 }
 
-void Character::levelUp(){
-    if (exp >= level*400 && level != exp/400) level++;
-}
-
 void Character::attack(Unit* target) {
     // Basic attack logic placeholder
-    cout << target->getName();
+    target->currentHP -= attackDamage;
 }
 
 void Character::useSkill(Unit* target) {
@@ -71,8 +69,4 @@ void Character::reset() {
     fullHeal();
     fullRestore();
     activeEffects.clear();
-}
-
-void Character::setSkillTree() {
-    
 }

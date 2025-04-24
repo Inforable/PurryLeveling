@@ -17,29 +17,31 @@ protected:
     static int gold;
 
     SkillTree skillTree;
-    std::vector<Skill *> skillList;
     static Inventory *backpack;
     Equipment *equipped;
 
 public:
+    Character();
     Character(std::string name);
     virtual ~Character();
 
     int getExp() const;
+    void addExp(int amount);
+
+    virtual void levelUp() = 0;
+
     int getMastery() const;
 
-    void addExp(int amount);
+    void gainMastery(int amount);
+
     static int getGold();
     static void addGold(int amount);
     static void spendGold(int amount);
-    void gainMastery(int amount);
 
-    Inventory* getInventory() const;
+    static Inventory* getInventory() const;
     Equipment* getEquipment() const;
 
-    void levelUp();
-
-    virtual void setSkillTree();
+    virtual void setSkillTree() = 0;
     void attack(Unit *target) override;
     void useSkill(Unit *target);
     void reset() override;

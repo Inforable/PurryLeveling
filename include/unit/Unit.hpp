@@ -11,36 +11,33 @@
 #include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
 
-class Unit
-{
+class Unit {
 protected:
-    // Nama entitas (bisa karakter atau mob)
     std::string name;
-
-    // Level unit, memengaruhi scaling stat & damage
-    // Mob juga punya level (Konvensi aja)
     int level;
+    int attackDamage;
 
-    // Daftar efek aktif (buff/debuff) pada unit
-    std::vector<Effect *> activeEffects;
+    std::vector<Effect*> activeEffects;
+    std::vector<Skill *> skillList;
 
-    // Base stats yang linear dengan level
     Stats baseStats;
-
-    // Modifier stats dari item, debuff, atau buff
     Stats extraStats;
 
     int currentHP, currentMP;
 
-    // Idle animation
     Animation idleAnim;
 
 public:
+    Unit();
     Unit(std::string name, int level);
+    Unit(std::string name, int level, const Stats& baseStats);
     virtual ~Unit();
 
+    // Info dasar
     std::string getName() const;
     int getLevel() const;
+
+    // HP/MP
     int getCurrentHP() const;
     int getMaxHP() const;
     int getCurrentMana() const;
@@ -51,50 +48,44 @@ public:
     void setLevel(int lvl);
     void setName(const std::string& n);
 
-    void fullHeal();        // currentHP = MaxHP
-    void fullRestore();     // currentMP = MaxMP
-
-    void clampHP();         // pembatas HP
-    void clampMP();         // pembatas MP
-
+    void fullHeal();
+    void fullRestore();
+    void clampHP();
+    void clampMP();
     bool isDead() const;
 
+    // Akses stats
+    Stats getBaseStats() const;
+    Stats getExtraStats() const;
+    Stats getEffectiveStats() const;
+
+    // Efek
     void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
 
-    void addEffect(Effect *effect);
-    void removeEffect(const std::string &effectName);
+    void addEffect(Effect* effect);
+    void removeEffect(const std::string& effectName);
 
-    Stats getEffectiveStats() const;
+    void useSkill(const std::string& skillName, Unit* target);
+    void addSkill(Skill* skill);
+    void removeSkill(const std::string& skillName);
 
-
-    // Di-override Turunan
-
-    // Attack dasar ke target
-    virtual void attack(Unit *target) = 0;
-
-    // Reset state unit (efek, summon, rage, dll)
+    // Pure virtual (override by character/mob)
+    virtual void attack(Unit* target) = 0;
     virtual void reset() = 0;
 
-    // Idle animation
-    // slice a sheet: sheetPath, full frame size, frame count, sub-region size, fps, display size
-    void initIdleFromSheet(const std::string &sheetPath,
-                           int frameW, int frameH, int count,
-                           int subW, int subH,
-                           float fps, float displaySize);
+    // Animasi idle
+    void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
+                           int subW, int subH, float fps, float displaySize);
 
-    // load individual files: folder, baseName, count, fps, displaySize
-    void initIdleFromFiles(const std::string &folder,
-                           const std::string &baseName,
-                           int count,
-                           float fps,
-                           float displaySize);
+    void initIdleFromFiles(const std::string& folder, const std::string& baseName,
+                           int count, float fps, float displaySize);
 
     void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
     void setIdleScale(float s) { idleAnim.setScale(s); }
     void updateIdle(float dt) { idleAnim.update(dt); }
-    void drawIdle(sf::RenderWindow &w) { idleAnim.draw(w); }
+    void drawIdle(sf::RenderWindow& w) { idleAnim.draw(w); }
 };
 
 #endif

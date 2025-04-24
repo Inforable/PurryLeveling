@@ -1,37 +1,59 @@
 #ifndef _STATS_HPP
 #define _STATS_HPP
 
-#include <map>
 #include <string>
 #include <stdexcept>
 
 class Stats {
-  private:
-    std::map<std::string, int> statMap {
-      {"STR", 0}, // strength
-      {"INT", 0}, // intelligence
-      {"SPD", 0}, // speed
-      {"ARM", 0}, // armor
-      {"WRD", 0}, // warding
-      {"CR%", 0}, // crit chance
-      {"DG%", 0}, // dodge chance
-      {"HPM", 0}, // hp max
-      {"HPR", 0}, // hp regen
-      {"MPM", 0}, // mp max
-      {"MPR", 0}, // mp regen
-    };
+protected:
+    int STR; // strength
+    int INT; // intelligence
+    int SPD; // speed
+    int ARM; // armor - phys. dmg
+    int WRD; // warding - magic dmg
+    int HPM; // hp max
+    int HPR; // hp regen
+    int MPM; // mp max
+    int MPR; // mp regen
 
-  public:
+public:
     Stats(); // default constructor
+    Stats(int str, int intl, int spd, int arm, int wrd,
+          int hpm, int hpr, int mpm, int mpr);
+    
+    static Stats zero(); // buat stats yang semua 0
+    
+    // scaled with level
+    Stats(int level);
 
-    int getStat(const std::string& key) const;
-    void setStat(const std::string& key, int value);
-    void modifyStat(const std::string& key, int delta);
-    bool hasStat(const std::string& key) const;
+    // cctor
+    // Stats(const Stats& other);
 
     // Combine two Stats
     Stats operator+(const Stats& other) const;
     Stats& operator+=(const Stats& other);
+
+    // Getters
+    int getSTR() const;
+    int getINT() const;
+    int getSPD() const;
+    int getARM() const;
+    int getWRD() const;
+    int getHPM() const;
+    int getHPR() const;
+    int getMPM() const;
+    int getMPR() const;
+
+    // Setters
+    void setSTR(int val);
+    void setINT(int val);
+    void setSPD(int val);
+    void setARM(int val);
+    void setWRD(int val);
+    void setHPM(int val);
+    void setHPR(int val);
+    void setMPM(int val);
+    void setMPR(int val);
 };
 
 #endif
