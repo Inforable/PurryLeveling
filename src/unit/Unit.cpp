@@ -1,104 +1,129 @@
 #include "unit/Unit.hpp"
 #include <iostream>
+#include <algorithm>
 
 using namespace std;
 
-Unit::Unit(string name, int level)
-    : name(name), level(level), currentHP(100), maxHP(100),
-      currentMana(50), maxMana(50), healthRegen(5), manaRegen(5),
-      attackDamage(10)
+Unit::Unit(std::string name, int level)
+    : name(name), level(level)
 {
-    stats = {{"str", 0}, {"agi", 0}, {"int", 0}, {"dex", 0}, {"vit", 0}, {"lck", 0}};
+    // Base Speed
+    int speed = 20 + std::min(10, level) + 2 * std::max(0, level - 10);
+
+    // Base STR & INT
+    int str = speed * 5;
+    int intel = str;
+
+    // Base HP & MP
+    int hp = speed * 15;
+    int mp = hp;
+
+    // Base DODGE = 2^((level / 10) + 1)
+    int dodge = 1 << ((level / 10) + 1);
+
+    // Base ARM & WRD
+    int defense = std::max(0, level - 5);
+
+    baseStats = Stats({
+        {"SPD", speed},
+        {"STR", str},
+        {"INT", intel},
+        {"HPM", hp},
+        {"MPM", mp},
+        {"CR%", 5},      // default crit chance
+        {"DG%", dodge},  // dodge
+        {"ARM", defense},
+        {"WRD", defense},
+        {"HPR", 5},       // regen (default)
+        {"MPR", 5}
+    });
+
+    extraStats = Stats(); // kosong di awal
+    currentHP = getMaxHP();
+    currentMP = getMaxMana();
 }
 
 Unit::~Unit() {}
 
-string Unit::getName() const
-{
-    return name;
+string Unit::getName() const { return name; }
+int Unit::getLevel() const { return level; }
+
+int Unit::getCurrentHP() const { return currentHP; }
+int Unit::getCurrentMana() const { return currentMP; }
+
+int Unit::getMaxHP() const {
+    return std::max(1, getEffectiveStats().getStat("HPM"));
 }
 
-int Unit::getLevel() const
-{
-    return level;
+int Unit::getMaxMana() const {
+    return std::max(0, getEffectiveStats().getStat("MPM"));
 }
 
-int Unit::getCurrentHP() const
-{
-    return currentHP;
+void Unit::setCurrentHP(int hp) {
+    currentHP = hp;
+    clampHP();
 }
 
-int Unit::getMaxHP() const
-{
-    return maxHP;
+void Unit::setCurrentMP(int mp) {
+    currentMP = mp;
+    clampMP();
 }
 
-int Unit::getCurrentMana() const
-{
-    return currentMana;
+void Unit::setLevel(int lvl) {
+    level = lvl;
 }
 
-int Unit::getMaxMana() const
-{
-    return maxMana;
+void Unit::setName(const std::string& n) {
+    name = n;
 }
 
-void Unit::takeDamage(int amount)
-{
+void Unit::fullHeal() {
+    currentHP = getMaxHP();
+}
+
+void Unit::fullRestore() {
+    currentMP = getMaxMana();
+}
+
+void Unit::clampHP() {
+    currentHP = std::clamp(currentHP, 0, getMaxHP());
+}
+
+void Unit::clampMP() {
+    currentMP = std::clamp(currentMP, 0, getMaxMana());
+}
+
+bool Unit::isDead() const {
+    return currentHP <= 0;
+}
+
+void Unit::takeDamage(int amount) {
     currentHP -= amount;
-    if (currentHP < 0)
-        currentHP = 0;
-    cout << name << " takes " << amount << " damage. (" << currentHP << "/" << maxHP << ")\n";
+    clampHP();
+    cout << name << " takes " << amount << " damage. (" << currentHP << "/" << getMaxHP() << ")\n";
 }
 
-void Unit::heal(int amount)
-{
+void Unit::heal(int amount) {
     currentHP += amount;
-    if (currentHP > maxHP)
-        currentHP = maxHP;
-    cout << name << " heals " << amount << " HP. (" << currentHP << "/" << maxHP << ")\n";
+    clampHP();
+    cout << name << " heals " << amount << " HP. (" << currentHP << "/" << getMaxHP() << ")\n";
 }
 
-void Unit::restoreMana(int amount)
-{
-    currentMana += amount;
-    if (currentMana > maxMana)
-        currentMana = maxMana;
-    cout << name << " restores " << amount << " Mana. (" << currentMana << "/" << maxMana << ")\n";
+void Unit::restoreMana(int amount) {
+    currentMP += amount;
+    clampMP();
+    cout << name << " restores " << amount << " MP. (" << currentMP << "/" << getMaxMana() << ")\n";
 }
 
-void Unit::addSkill(Skill *skill)
-{
-    skills.push_back(skill);
-    cout << name << " learned skill: " << skill->getName() << "\n";
-}
-
-void Unit::removeSkill(const string &skillName)
-{
-    for (auto it = skills.begin(); it != skills.end(); ++it)
-    {
-        if ((*it)->getName() == skillName)
-        {
-            skills.erase(it);
-            cout << name << " forgot skill: " << skillName << "\n";
-            break;
-        }
-    }
-}
-
-void Unit::addEffect(Effect *effect)
-{
+void Unit::addEffect(Effect* effect) {
     activeEffects.push_back(effect);
     effect->apply(this);
     cout << name << " gains effect: " << effect->getName() << "\n";
 }
 
-void Unit::removeEffect(const string &effectName)
-{
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it)
-    {
-        if ((*it)->getName() == effectName)
-        {
+void Unit::removeEffect(const std::string& effectName) {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        if ((*it)->getName() == effectName) {
             (*it)->remove(this);
             activeEffects.erase(it);
             cout << name << " loses effect: " << effectName << "\n";
@@ -107,7 +132,11 @@ void Unit::removeEffect(const string &effectName)
     }
 }
 
-void Unit::initIdleFromSheet(const std::string &sheetPath,
+Stats Unit::getEffectiveStats() const {
+    return baseStats + extraStats;
+}
+
+void Unit::initIdleFromSheet(const std::string& sheetPath,
                              int frameW, int frameH, int count,
                              int subW, int subH,
                              float fps, float displaySize)
@@ -121,8 +150,8 @@ void Unit::initIdleFromSheet(const std::string &sheetPath,
     idleAnim.setScale(scale);
 }
 
-void Unit::initIdleFromFiles(const std::string &folder,
-                             const std::string &baseName,
+void Unit::initIdleFromFiles(const std::string& folder,
+                             const std::string& baseName,
                              int count,
                              float fps,
                              float displaySize)

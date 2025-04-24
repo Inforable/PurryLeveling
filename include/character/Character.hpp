@@ -3,6 +3,8 @@
 
 #include "unit/Unit.hpp"
 #include "gui/Animation.hpp"
+#include "skill/Skill.hpp"
+#include "skill/SkillTree.hpp"
 #include "inventory/Inventory.hpp"
 #include "inventory/Equipment.hpp"
 #include <map>
@@ -14,7 +16,8 @@ protected:
     int mastery;
     int gold;
 
-    std::map<std::string, Skill *> skillTree;
+    SkillTree skillTree;
+    std::vector<Skill *> skillList;
     Inventory *backpack;
     Equipment *equipped;
 
@@ -33,15 +36,15 @@ public:
 
     void unlockSkill(const std::string &skillName);
 
-    Inventory *getInventory() const;
-    Equipment *getEquipment() const;
+    Inventory* getInventory() const;
+    Equipment* getEquipment() const;
 
     virtual void levelUp() = 0;
     // virtual void printStatus() const;
     void printStatus() const;
 
     void attack(Unit *target) override;
-    void useSkill(Skill *skill, Unit *target) override;
+    void useSkill(Unit *target) override;
     void reset() override;
 };
 
