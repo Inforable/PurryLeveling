@@ -3,11 +3,14 @@
 
 // Constructor
 MobChamber::MobChamber()
-    : Chamber('M', false, false, false, false) {
+    : Chamber('M', false, false, false, false, -1) {
+}
+MobChamber::MobChamber(int branchID)
+    : Chamber('M', false, false, false, false, branchID) {
 }
 
-MobChamber::MobChamber(bool up, bool down, bool right, bool left)
-    : Chamber('M', up, down, right, left) {
+MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID)
+    : Chamber('M', up, down, right, left, branchID) {
 }
 // Destructor
 MobChamber::~MobChamber() {}

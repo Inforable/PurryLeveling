@@ -1,7 +1,9 @@
 #include "Chamber.hpp"
+#include <iostream>
+using namespace std;
 
-Chamber::Chamber(char type, bool up, bool down, bool right, bool left)
-    : type(type), isVisited(false), isRevealed(false), up(up), down(down), right(right), left(left) {}
+Chamber::Chamber(char type, bool up, bool down, bool right, bool left, int branchID)
+    : type(type), isVisited(false), isRevealed(false), branchID(branchID), up(up), down(down), right(right), left(left) {}
 
 Chamber::~Chamber() {}
 
@@ -12,9 +14,11 @@ char Chamber::getType() const {
 bool Chamber::getIsVisited() {
     return isVisited;
 }
-
-void Chamber::setIsVisited(bool visited) {
-    isVisited = visited;
+bool Chamber::getIsRevealed() const {
+    return isRevealed;
+}
+int Chamber::getBranchID() const {
+    return branchID;
 }
 
 bool Chamber::getUp() const {
@@ -37,6 +41,16 @@ void Chamber::setType(char type) {
     this->type = type;
 }
 
+void Chamber::setIsVisited(bool visited) {
+    isVisited = visited;
+}
+void Chamber::setIsRevealed(bool revealed) {
+    isRevealed = revealed;
+}
+void Chamber::setBranchID(int id) {
+    branchID = id;
+}
+
 void Chamber::setUp(bool value) {
     up = value;
 }
@@ -51,4 +65,13 @@ void Chamber::setRight(bool value) {
 
 void Chamber::setLeft(bool value) {
     left = value;
+}
+
+void Chamber::visitChamber() {
+    if (!isVisited) {
+        cout << "You have entered a chamber!" << endl;
+        isVisited = true;
+    } else {
+        cout << "You have already visited this chamber." << endl;
+    }
 }

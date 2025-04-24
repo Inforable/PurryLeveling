@@ -12,14 +12,13 @@ class MobChamber : public Chamber {
     public:
     // Constructor
     MobChamber();
+    MobChamber(int branchID);
 
-    MobChamber(bool up, bool down, bool right, bool left);
+    MobChamber(bool up, bool down, bool right, bool left, int branchID = -1);
 
     // Destructor
     ~MobChamber();
 
-    void visitChamber() override {
-        // Trigger an encounter (change scene to battle, much like pokemon)
-    }
+    void visitChamber();
 };
 #endif // MOBCHAMBER_HPP

@@ -1,9 +1,9 @@
 #include "BossChamber.hpp"
 #include <iostream>
 
-// Constructor
 BossChamber::BossChamber()
-    : MobChamber(false, false, false, false), isCleared(false) { // Initialize as a Boss chamber with no doors by default
+    : MobChamber(false, false, false, false, -1), isCleared(false) { // Initialize as a Boss chamber with no doors by default
+        this->setType('B');
 }
 
 BossChamber::BossChamber(bool up, bool down, bool right, bool left)
@@ -11,10 +11,8 @@ BossChamber::BossChamber(bool up, bool down, bool right, bool left)
         this->setType('B');
 }
 
-// Destructor
 BossChamber::~BossChamber() {}
 
-// Override visitChamber
 void BossChamber::visitChamber() {
     if (isCleared) {
         std::cout << "You have entered a cleared Boss Chamber. You may go back from here." << std::endl;

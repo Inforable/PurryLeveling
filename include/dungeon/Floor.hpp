@@ -1,6 +1,10 @@
 #ifndef _FLOOR_H_
 #define _FLOOR_H_
 #include "Chamber.hpp"
+#include "BossChamber.hpp"
+#include "MobChamber.hpp"
+#include "ChestChamber.hpp"
+#include "RegenChamber.hpp"
 using namespace std;
 #include <array>
 #define MAX_MAIN_CHAMBER_COUNT 7 //E = 1, D = 2, C = 3, B = 4, A = 5, S = 6
@@ -14,7 +18,8 @@ class Floor {
         int branchCount;
         int maxBranchLength;
         int minBranchLength;
-        std::unordered_map<pair<int,int>, Chamber*> chambers;
+        unordered_map<int, unordered_map<int, Chamber*>> chambers;
+
         
     public:
         /*
@@ -83,25 +88,30 @@ class Floor {
 
         // Destructor
         ~Floor();
+        
+        // Getters
+        Chamber* getChamber(int x, int y);
 
+        // Checks if a chamber exists at the specified coordinates
+        bool hasChamber(int x, int y) const;
 
         // Place a chamber in the dungeon floor at the specified coordinates
         void placeChamber(int x, int y, Chamber* chamber);
-
         // Remove a chamber from the dungeon floor at the specified coordinates
         void removeChamber(int x, int y);
-        
-
         // Generate chamberMatrix based on the rank and other parameters
         void generateChambers(char rank, int mainChamberCount, int branchCount, int maxBranchLength, int minBranchLength);
+        // Place the entrance chamber at the starting position (0, 0)
         void placeEntrance();
-
 
         // Generate a random direction for the chamber placement
         int generateRandomDirection(int prevDir);
-
+        // Connect two chambers in the dungeon floor
+        // dir = 0: up, 1: down, 2: right, 3: left
+        void connectDoors(int x1, int y1, int x2, int y2, int dir);
         // Generate 
-        void generateFrom(int x, int y, int chambersLeft, int prevDir, char type);
+        bool generateCriticalPath(int x, int y, int chambersLeft, int prevDir, char type);
+        bool generateBranchPath(int x, int y, int chambersLeft, int prevDir, char type, int branchID, int branchLength);
 
         // Visit a specific chamber in the dungeon floor
         void visitChamber(int x, int y);
