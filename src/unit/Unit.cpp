@@ -4,14 +4,12 @@
 Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50) {
     baseStats = Stats();
     extraStats = Stats::zero();
-    attackDamage = baseStats.getSTR();
 }
 
 Unit::Unit(std::string name, int level)
     : name(name), level(level), currentHP(100), currentMP(50) {
     baseStats = Stats(level);
     extraStats = Stats::zero();
-    attackDamage = baseStats.getSTR();
 }
 
 Unit::Unit(std::string name, int level, const Stats& baseStats)

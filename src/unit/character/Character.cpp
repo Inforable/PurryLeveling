@@ -60,7 +60,7 @@ Equipment* Character::getEquipment() const {
 }
 
 void Character::attack(Unit* target) {
-    target->currentHP -= attackDamage;
+    target->currentHP -= getEffectiveStats().getSTR();
 }
 
 void Character::useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo) {
@@ -79,8 +79,9 @@ void Character::reset() {
 }
 
 void Character::levelUp() {
+    exp -= level * 400;
     level++;
-    float scale = static_cast<float>(level) / 100.0f;
+    float scale = Stats::getScale(level);
     float scale2 = scale * scale;
 
     baseStats.setSPD(21 + static_cast<int>(25 * scale));
@@ -93,4 +94,11 @@ void Character::levelUp() {
     baseStats.setHPR(static_cast<int>(21.0f + static_cast<float>(480 * scale2)));
     baseStats.setMPR(static_cast<int>(14.0f + static_cast<float>(486 * scale2)));
     baseStats.setDGC((2.0f + 8.0f * scale) / 100.0f);  // convert to 0.0–1.0
+}
+
+void Character::tryLevelUp() {
+    while (exp >= level * 400) {
+        levelUp();
+        std::cout << name << " leveled up to " << level << "!" << std::endl;
+    }
 }

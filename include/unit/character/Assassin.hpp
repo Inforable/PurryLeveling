@@ -4,19 +4,20 @@
 #include "unit/character/Character.hpp"
 
 class Assassin : public Character {
-public:
-  Assassin(const std::string& name);
-  Assassin();
-  Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped);
+  private:
+    float crit_chance; // level 1 = 1%, level 50 = 50%
+    float crit_multiplier; // level 1 = 1x, level 50 = 4x
 
-  float crit_chance; // level 1 = 1%, level 50 = 50%
-  float crit_multiplier; // level 1 = 1x, level 50 = 4x
+  public:
+    Assassin(const std::string& name);
+    Assassin();
+    Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped);
 
-  void attack(Unit* target) override;
-  void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
-  void levelUp() override;
-  void takeDamage(int amount) override;
-  void setSkillTree() override;
-};
+    void attack(Unit* target) override;
+    void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
+    void levelUp() override;
+    void takeDamage(int amount) override;
+    void setSkillTree() override;
+  };
 
 #endif

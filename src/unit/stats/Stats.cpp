@@ -88,3 +88,23 @@ void Stats::setHPR(int val) { HPR = val; }
 void Stats::setMPM(int val) { MPM = val; }
 void Stats::setMPR(int val) { MPR = val; }
 void Stats::setDGC(int val) { DGC = val; }
+
+void Stats::setBonusStats(const std::string& atr, float bonus) {
+    if (atr == "STR") STR += static_cast<int>(bonus);
+    else if (atr == "INT") INT += static_cast<int>(bonus);
+    else if (atr == "SPD") SPD += static_cast<int>(bonus);
+    else if (atr == "ARM") ARM += static_cast<int>(bonus);
+    else if (atr == "WRD") WRD += static_cast<int>(bonus);
+    else if (atr == "HPM") HPM += static_cast<int>(bonus);
+    else if (atr == "HPR") HPR += bonus;
+    else if (atr == "MPM") MPM += static_cast<int>(bonus);
+    else if (atr == "MPR") MPR += bonus;
+    else if (atr == "DGC") DGC += bonus;
+    else {
+        throw std::invalid_argument("Invalid attribute name: " + atr);
+    }
+}
+
+float Stats::getScale(int level){
+    return static_cast<float>(level) / 100.0f;
+}

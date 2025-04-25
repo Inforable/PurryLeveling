@@ -1,7 +1,21 @@
-#pragma once
+#ifndef _FIGHTER_HPP
+#define _FIGHTER_HPP
+
 #include "unit/character/Character.hpp"
 
 class Fighter : public Character {
-public:
-  Fighter(const std::string& name);
+  private:
+    float blockChance; // Chance to reduce damage to 0 when hit
+  public:
+    Fighter(const std::string& name);
+    Fighter();
+    Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped);
+
+    void attack(Unit* target) override;
+    void takeDamage(int amount) override;
+    void useSkill(const std::string& skillName, std::vector<Unit* target>) override;
+    void levelUp() override;
+    void setSkillTree() override;
 };
+
+#endif

@@ -15,7 +15,6 @@ class Unit {
 protected:
     std::string name;
     int level;
-    int attackDamage;
 
     std::vector<Effect*> activeEffects;
     std::vector<Skill *> skillList;

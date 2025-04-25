@@ -57,6 +57,9 @@ public:
     void setMPM(int val);
     void setMPR(int val);
     void setDGC(int val);
+
+    void setBonusStats(const std::string& atr, float bonus);
+    static float getScale(int level);
 };
 
 #endif

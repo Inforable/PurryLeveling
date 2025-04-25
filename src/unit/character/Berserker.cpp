@@ -18,8 +18,14 @@ Berserker::Berserker() : Character() {
 }
 
 Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped) {
+    : Character(name, level, exp, mastery, skillTree, equipped) {
     rageMultiplier = 1.0f;
+
+    float scale = Stats::getScale(level);
+    int bonusSTR = static_cast<int>(60.0f * pow(scale, 1.5f)); // 0 → 60+
+
+    baseStats.setBonusStats("STR", bonusSTR);
+
     initIdleFromSheet(
         "assets/images/unit/character/fighter/Soldier-Idle.png",
         100, 100, 6, 24, 24, 6.f, 125.f);
@@ -41,12 +47,18 @@ void Berserker::useSkill(const std::string& skillName, Unit* target) {
 }
 
 void Berserker::levelUp() {
-    level++;
-    baseStats.setSTR(baseStats.getSTR() + 5);
-    baseStats.setINT(baseStats.getINT() + 1);
-    baseStats.setSPD(baseStats.getSPD() + 2);
-    baseStats.setHPM(baseStats.getHPM() + 150);
-    baseStats.setMPM(baseStats.getMPM() + 50);
+    // Hitung bonus STR lama dari level sebelumnya
+    float scaleBefore = static_cast<float>(level) / 100.0f;
+    int oldBonusSTR = static_cast<int>(60.0f * pow(scaleBefore, 1.5f));
+    baseStats.setBonusStats("STR", (-1)*oldBonusSTR);
+
+    // Naik level
+    Character::levelUp();
+
+    // Hitung bonus STR baru
+    float scaleAfter = static_cast<float>(level) / 100.0f;
+    int newBonusSTR = static_cast<int>(60.0f * pow(scaleAfter, 1.5f));
+    baseStats.setSTR(baseStats.getSTR() + newBonusSTR);
 }
 
 void Berserker::reset() {

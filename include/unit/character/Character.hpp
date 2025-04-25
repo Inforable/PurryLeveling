@@ -30,6 +30,7 @@ public:
     void addExp(int amount);
 
     virtual void levelUp();
+    void tryLevelUp();
 
     int getMastery() const;
 

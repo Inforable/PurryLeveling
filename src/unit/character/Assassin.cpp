@@ -21,15 +21,13 @@ Assassin::Assassin()
 }
 
 Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped)
-    : Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped) {
+    : Character(name, level, exp, mastery, skillTree, equipped) {
 
-    float scale = static_cast<float>(level) / 100.0f;
+    float scale = Stats::getScale(level);
+    baseStats.setBonusStats("SPD", static_cast<int>(20.0f * scale * scale));
 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
-    int extraSPD = static_cast<int>(20.0f * scale * scale); // 0 → 20
-
-    baseStats.setSPD(baseStats.getSPD() + extraSPD);
 
     initIdleFromSheet(
         "assets/images/unit/character/assassin/Assassin-Idle.png",
@@ -62,17 +60,17 @@ void Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target)
 
 void Assassin::levelUp() {
     // Hitung bonus SPD lama dari level sebelumnya
-    float scaleBefore = static_cast<float>(level) / 100.0f;
+    float scaleBefore = Stats::getScale(level);
     int oldBonusSPD = static_cast<int>(20.0f * scaleBefore * scaleBefore);
-    baseStats.setSPD(baseStats.getSPD() - oldBonusSPD);
+    baseStats.setBonusStats("SPD", (-1)*oldBonusSPD);
 
     // Naik level
     Character::levelUp();
 
     // Hitung bonus SPD baru
-    float scaleAfter = static_cast<float>(level) / 100.0f;
+    float scaleAfter = Stats::getScale(level);
     int newBonusSPD = static_cast<int>(20.0f * scaleAfter * scaleAfter);
-    baseStats.setSPD(baseStats.getSPD() + newBonusSPD);
+    baseStats.setBonusStats("SPD", newBonusSPD);
 
     // Update crit stats
     crit_chance = (1.0f + 49.0f * scaleAfter) / 100.0f;
