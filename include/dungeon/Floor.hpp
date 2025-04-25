@@ -23,6 +23,7 @@ class Floor {
         int minBranchLength;
         int regenChamberCount;
         int chestChamberCount;
+        bool isCleared;
         unordered_map<int, unordered_map<int, Chamber*>> chambers;
 
         
@@ -97,6 +98,7 @@ class Floor {
         ____
         */
         Floor(char rank);
+        Floor(int floorNumber, char rank);
 
 
         /*
@@ -117,6 +119,7 @@ class Floor {
         int getBranchCount() const;
         int getMaxBranchLength() const;
         int getMinBranchLength() const;
+        bool getIsCleared() const;
         // Getters for currentX and currentY
         int getX() const;
         int getY() const;
@@ -128,6 +131,7 @@ class Floor {
         void setBranchCount(int branchCount);
         void setMaxBranchLength(int maxBranchLength);
         void setMinBranchLength(int minBranchLength);
+        void setIsCleared(bool isCleared);
         // Setters for currentX and currentY
         void setPosition(int x, int y);
 

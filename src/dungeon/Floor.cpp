@@ -5,13 +5,13 @@
 #include <ctime>
 
 Floor::Floor()
-    : rank('E'), floorNumber(0), mainChamberCount(1), branchCount(0),
-      maxBranchLength(0), minBranchLength(0) {
+    : rank('E'), floorNumber(1), mainChamberCount(1), branchCount(0),
+      maxBranchLength(0), minBranchLength(0), isCleared(false){
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
 }
 
 Floor::Floor(char rank)
-    : rank(rank), floorNumber(0) {
+    : rank(rank), floorNumber(1), isCleared(false) {
     switch(rank) {
         case 'E': 
             mainChamberCount = 1; branchCount = 0; maxBranchLength = 0; minBranchLength = 0; 
@@ -61,9 +61,13 @@ Floor::Floor(char rank)
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
 }
 
+Floor::Floor(int floorNumber, char rank) : Floor(rank){
+    this->floorNumber = floorNumber;
+}
+
 Floor::Floor(char rank, int mainChamberCount, int branchCount, int maxBranchLength, int minBranchLength)
-    : rank(rank), floorNumber(0), mainChamberCount(mainChamberCount), branchCount(branchCount),
-      maxBranchLength(maxBranchLength), minBranchLength(minBranchLength) {
+    : rank(rank), floorNumber(1), mainChamberCount(mainChamberCount), branchCount(branchCount),
+      maxBranchLength(maxBranchLength), minBranchLength(minBranchLength), isCleared(false) {
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
 }
 
@@ -102,6 +106,10 @@ int Floor::getMaxBranchLength() const {
 int Floor::getMinBranchLength() const {
     return minBranchLength;
 }
+bool Floor::getIsCleared() const {
+    return isCleared;
+}
+
 // Get position
 int Floor::getX() const {
     return currentX;
@@ -132,6 +140,9 @@ void Floor::setMaxBranchLength(int maxBranchLength) {
 }
 void Floor::setMinBranchLength(int minBranchLength) {
     this->minBranchLength = minBranchLength;
+}
+void Floor::setIsCleared(bool isCleared) {
+    this->isCleared = isCleared;
 }
 
 
