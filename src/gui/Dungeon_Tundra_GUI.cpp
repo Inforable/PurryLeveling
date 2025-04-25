@@ -1,4 +1,4 @@
-// src/gui/Dungeon_Ruins_GUI.cpp
+// src/gui/Dungeon_Tundra_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>
 #include <tmxlite/Layer.hpp>
@@ -6,58 +6,67 @@
 #include <iostream>
 #include <stdexcept>
 #include "character/Fighter.hpp"
-#include "util/DialogueManager.hpp"
 #include "gui/HUD.hpp"
 
 void runTundra(sf::RenderWindow &window)
 {
     window.setTitle("Dungeon: Tundra");
 
-    // load font
+    // —————————————————————————
+    // 1) Load font
+    // —————————————————————————
     sf::Font font;
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.startDialogue("mission1_intro");
-
-    // 1b) zoomed view
+    // —————————————————————————
+    // 2) Prepare zoomed view
+    // —————————————————————————
     sf::View view = window.getDefaultView();
     view.zoom(0.2f);
 
-    // 2) Load TMX
-    tmx::Map map;
-    if (!map.load("assets/map/ruins/level1.tmx"))
-        throw std::runtime_error("Failed to load Ruins TMX");
+    // —————————————————————————
+    // 3) Prepare offscreen buffer + shader
+    // —————————————————————————
+    sf::RenderTexture sceneRT;
+    if (!sceneRT.create(window.getSize().x, window.getSize().y))
+        throw std::runtime_error("Failed to create sceneRT");
 
-    // 3) Grab tilesets
+    sf::Shader torch;
+    if (!torch.loadFromFile("src/gui/shaders/torch.frag", sf::Shader::Fragment))
+        throw std::runtime_error("Failed to load torch.frag – check your path!");
+
+    // Set constants once
+    torch.setUniform("radius", 200.f);
+    torch.setUniform("falloff", 250.f);
+    // Always bind the sprite’s texture via CurrentTexture
+    torch.setUniform("texture", sf::Shader::CurrentTexture);
+
+    // —————————————————————————
+    // 4) Load TMX map + build vertex arrays
+    // —————————————————————————
+    tmx::Map map;
+    if (!map.load("assets/map/ruins/level1_33x23.tmx"))
+        throw std::runtime_error("Failed to load Tundra TMX");
+
     auto tilesets = map.getTilesets();
     if (tilesets.size() < 2)
-        throw std::runtime_error("Ruins map needs two tilesets");
+        throw std::runtime_error("Tundra map needs two tilesets");
 
-    // Floor texture
-    sf::Texture floorTex;
-    floorTex.loadFromFile(tilesets[0].getImagePath());
+    sf::Texture floorTex, charTex;
+    if (!floorTex.loadFromFile(tilesets[0].getImagePath()) ||
+        !charTex.loadFromFile(tilesets[1].getImagePath()))
+        throw std::runtime_error("Failed to load one of the tileset textures");
     floorTex.setSmooth(false);
-    unsigned floorFirstGID = tilesets[0].getFirstGID();
-
-    // Object/character texture
-    sf::Texture charTex;
-    charTex.loadFromFile(tilesets[1].getImagePath());
     charTex.setSmooth(false);
-    unsigned charFirstGID = tilesets[1].getFirstGID();
 
-    // tile size
-    auto tszU = map.getTileSize(); // tmx::Vector2u
-    sf::Vector2f tileSize(tszU.x, tszU.y);
+    unsigned floorFirstGID = tilesets[0].getFirstGID();
+    unsigned charFirstGID = tilesets[1].getFirstGID();
+    auto tszU = map.getTileSize();
+    sf::Vector2f tileSize(float(tszU.x), float(tszU.y));
     unsigned floorCols = floorTex.getSize().x / tszU.x;
     unsigned charCols = charTex.getSize().x / tszU.x;
 
-    // 4) Build floor & object VertexArrays
     std::vector<sf::VertexArray> floorLayers, charLayers;
     for (auto &layerPtr : map.getLayers())
     {
@@ -76,17 +85,21 @@ void runTundra(sf::RenderWindow &window)
                 unsigned gid = tiles[i].ID;
                 if (!gid)
                     continue;
+
                 bool isChar = gid >= charFirstGID;
                 unsigned first = isChar ? charFirstGID : floorFirstGID;
                 unsigned cols = isChar ? charCols : floorCols;
                 unsigned local = gid - first;
+
                 float tx = (local % cols) * tileSize.x;
                 float ty = (local / cols) * tileSize.y;
                 int v = i * 4;
+
                 va[v + 0].position = {x * tileSize.x, y * tileSize.y};
                 va[v + 1].position = {(x + 1) * tileSize.x, y * tileSize.y};
                 va[v + 2].position = {(x + 1) * tileSize.x, (y + 1) * tileSize.y};
                 va[v + 3].position = {x * tileSize.x, (y + 1) * tileSize.y};
+
                 va[v + 0].texCoords = {tx, ty};
                 va[v + 1].texCoords = {tx + tileSize.x, ty};
                 va[v + 2].texCoords = {tx + tileSize.x, ty + tileSize.y};
@@ -99,7 +112,9 @@ void runTundra(sf::RenderWindow &window)
             floorLayers.push_back(std::move(va));
     }
 
-    // 5) Instantiate Fighter at 16px size
+    // —————————————————————————
+    // 5) Instantiate Fighter + HUD
+    // —————————————————————————
     Fighter fighter("Syafiq");
     fighter.initIdleFromSheet(
         "assets/images/unit/character/fighter/Soldier-Idle.png",
@@ -108,97 +123,98 @@ void runTundra(sf::RenderWindow &window)
     HUD hud(HUD::Mode::Dungeon);
     hud.setUnit(&fighter);
 
-    // base = room5 center tile
+    // Center at room 5
     sf::Vector2f base{16 * tileSize.x, 11 * tileSize.y};
     fighter.setIdlePosition(base.x, base.y);
 
-    // 6) movement setup (3×3 grid)
+    // 3×3 room grid
     int room = 5, COLS = 3, ROWS = 3;
-    sf::Vector2f stepH{tileSize.x * 8.f, 0.f};
-    sf::Vector2f stepV{0.f, tileSize.y * 6.f};
+    sf::Vector2f stepH{tileSize.x * 8.f, 0.f}, stepV{0.f, tileSize.y * 6.f};
     auto updatePos = [&]()
     {
         int idx = room - 1;
         int col = idx % COLS, row = idx / COLS;
-        sf::Vector2f delta = stepH * float(col - 1) + stepV * float(row - 1);
-        fighter.setIdlePosition(base.x + delta.x,
-                                base.y + delta.y);
+        sf::Vector2f d = stepH * float(col - 1) + stepV * float(row - 1);
+        fighter.setIdlePosition(base.x + d.x, base.y + d.y);
         std::cout << "Room " << room
                   << " at (" << col << "," << row << ")\n";
     };
     updatePos();
 
-    // apply zoomed view
+    // —————————————————————————
+    // 6) Main loop
+    // —————————————————————————
     window.setView(view);
-
-    // 7) Main loop
     sf::Clock clock;
+
     while (window.isOpen())
     {
+        // — handle events
         sf::Event ev;
-        // inside runTundra(event loop):
         while (window.pollEvent(ev))
         {
             if (ev.type == sf::Event::Closed)
-                return; // back to menu
+                return;
 
             if (ev.type == sf::Event::KeyPressed)
             {
-                int idx = room - 1, col = idx % COLS, row = idx / COLS;
+                int idx = room - 1;
+                int col = idx % COLS, row = idx / COLS;
 
-                // — Return to menu on Enter in room 5 —
                 if (ev.key.code == sf::Keyboard::Enter && room == 5)
                     return;
+                if (ev.key.code == sf::Keyboard::Left && col > 0)
+                    --room;
+                if (ev.key.code == sf::Keyboard::Right && col < COLS - 1)
+                    ++room;
+                if (ev.key.code == sf::Keyboard::Up && row > 0)
+                    room -= COLS;
+                if (ev.key.code == sf::Keyboard::Down && row < ROWS - 1)
+                    room += COLS;
 
-                switch (ev.key.code)
-                {
-                case sf::Keyboard::Left:
-                    if (col > 0)
-                    {
-                        room--;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Right:
-                    if (col < COLS - 1)
-                    {
-                        room++;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Up:
-                    if (row > 0)
-                    {
-                        room -= COLS;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Down:
-                    if (row < ROWS - 1)
-                    {
-                        room += COLS;
-                        updatePos();
-                    }
-                    break;
-                default:
-                    break;
-                }
+                updatePos();
             }
         }
 
+        // — update animation
         float dt = clock.restart().asSeconds();
         fighter.updateIdle(dt);
 
-        // recenter view on fighter
         view.setCenter(fighter.getIdlePosition());
-        window.setView(view);
+        sceneRT.setView(view);
 
-        window.clear(sf::Color::Black);
+        // — draw world into offscreen texture
+        sceneRT.clear();
+        sceneRT.setView(view);
+
         for (auto &va : floorLayers)
-            window.draw(va, &floorTex);
+            sceneRT.draw(va, &floorTex);
         for (auto &va : charLayers)
-            window.draw(va, &charTex);
-        fighter.drawIdle(window);
+            sceneRT.draw(va, &charTex);
+        fighter.drawIdle(sceneRT);
+
+        sceneRT.display();
+
+        // — debug: dump once to disk
+        static bool dumped = false;
+        if (!dumped)
+        {
+            sceneRT.getTexture().copyToImage().saveToFile("debug_scene.png");
+            dumped = true;
+        }
+
+        // — apply torch shader
+        auto worldP = fighter.getIdlePosition();
+        auto pix = window.mapCoordsToPixel(worldP, view);
+        auto sz = window.getSize();
+        // Y-flip so gl_FragCoord.y matches:
+        sf::Glsl::Vec2 lightPos{pix.x, float(sz.y) - pix.y};
+        torch.setUniform("lightPos", lightPos);
+
+        // — draw final composition
+        window.clear();
+        window.setView(window.getDefaultView());
+        window.draw(sf::Sprite(sceneRT.getTexture()), &torch);
 
         hud.update();
         hud.draw(window);

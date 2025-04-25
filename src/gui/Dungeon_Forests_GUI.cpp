@@ -31,7 +31,7 @@ void runForests(sf::RenderWindow &window)
 
     // 2) Load TMX
     tmx::Map map;
-    if (!map.load("assets/map/ruins/level1.tmx"))
+    if (!map.load("assets/map/ruins/level1_33x23.tmx"))
         throw std::runtime_error("Failed to load Ruins TMX");
 
     // 3) Grab tilesets

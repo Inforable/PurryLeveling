@@ -91,7 +91,7 @@ public:
     void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
     void setIdleScale(float s) { idleAnim.setScale(s); }
     void updateIdle(float dt) { idleAnim.update(dt); }
-    void drawIdle(sf::RenderWindow &w) { idleAnim.draw(w); }
+    void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
 };
 
 #endif
