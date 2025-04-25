@@ -6,10 +6,23 @@
 #include <iostream>
 #include <stdexcept>
 #include "character/Fighter.hpp"
+#include "util/DialogueManager.hpp"
 
 void runRuins(sf::RenderWindow &window)
 {
     window.setTitle("Dungeon: Ruins");
+    
+    // load font
+    sf::Font font;
+    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
+        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
+    
+    // 1) Dialogue intro
+    DialogueManager dm;
+    dm.layout(window);
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName("Ash");
+    dm.startDialogue("mission1_intro");
 
     // 1b) zoomed view
     sf::View view = window.getDefaultView();

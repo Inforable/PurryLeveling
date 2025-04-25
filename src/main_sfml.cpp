@@ -109,7 +109,7 @@ int main()
         window.draw(bgSpr);
         dm.draw(window);
         window.display();
-        if (dm.isFinished())
+        if (dm.isActive())
             break;
     }
 
