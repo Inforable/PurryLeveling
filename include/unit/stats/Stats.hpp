@@ -15,7 +15,7 @@ protected:
     int HPR; // hp regen
     int MPM; // mp max
     int MPR; // mp regen
-    int DGC; // dodge chance
+    float DGC; // dodge chance
 
 public:
     Stats(); // default constructor
@@ -44,7 +44,7 @@ public:
     int getHPR() const;
     int getMPM() const;
     int getMPR() const;
-    int getDGC() const;
+    float getDGC() const;
 
     // Setters
     void setSTR(int val);

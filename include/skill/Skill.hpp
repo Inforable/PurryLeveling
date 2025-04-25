@@ -32,7 +32,7 @@ public:
   void addEffect(Effect* effect);
 
   // Virtual casting interface (wajib override)
-  virtual void cast(Unit* caster, Unit* target) = 0;
+  virtual void cast(Unit* caster, std::vector<Unit*> target) = 0;
 };
 
 #endif

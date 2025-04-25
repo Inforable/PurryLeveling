@@ -27,7 +27,7 @@ Stats::Stats(int level) : Stats() {
     HPR = 21 + static_cast<int>(480 * scale * scale); // 21 → 501
     MPR = 14 + static_cast<int>(486 * scale * scale); // 14 → 500
 
-    DGC = 2 + static_cast<int>(scale * 8);
+    DGC = (2 + (scale * 8)) / 100.0f;
 }
 
 // // Copy constructor
@@ -75,7 +75,7 @@ int Stats::getHPM() const { return HPM; }
 int Stats::getHPR() const { return HPR; }
 int Stats::getMPM() const { return MPM; }
 int Stats::getMPR() const { return MPR; }
-int Stats::getDGC() const { return DGC; }
+float Stats::getDGC() const { return DGC; }
 
 // Setters
 void Stats::setSTR(int val) { STR = val; }

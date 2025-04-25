@@ -6,12 +6,15 @@
 class Assassin : public Character {
 public:
   Assassin(const std::string& name);
-  int crit_chance; // level 1 = 25%, level 50 = 50%
-  int crit_multiplier; // level 1 = 2x, level 50 = 6x
+  Assassin();
+  Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped);
+
+  float crit_chance; // level 1 = 1%, level 50 = 50%
+  float crit_multiplier; // level 1 = 1x, level 50 = 4x
 
   void attack(Unit* target) override;
-  void useSkill(const std::string& skillName, Unit* target) override;
   void levelUp() override;
+  void takeDamage(int amount) override;
   void setSkillTree() override;
 };
 

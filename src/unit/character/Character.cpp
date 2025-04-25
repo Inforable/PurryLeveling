@@ -15,6 +15,10 @@ Character::Character(string name)
     equipped = new Equipment();
 }
 
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
+    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped){
+}
+
 Character::~Character()
 {
     delete equipped;
@@ -67,4 +71,21 @@ void Character::reset() {
     fullHeal();
     fullRestore();
     activeEffects.clear();
+}
+
+void Character::levelUp() {
+    level++;
+    float scale = static_cast<float>(level) / 100.0f;
+    float scale2 = scale * scale;
+
+    baseStats.setSPD(21 + static_cast<int>(25 * scale));
+    baseStats.setSTR(105 + static_cast<int>(1400 * scale));
+    baseStats.setINT(105 + static_cast<int>(1400 * scale));
+    baseStats.setHPM(315 + static_cast<int>(11700 * scale));
+    baseStats.setMPM(315 + static_cast<int>(11700 * scale));
+    baseStats.setARM(static_cast<int>(40 * scale));
+    baseStats.setWRD(static_cast<int>(40 * scale));
+    baseStats.setHPR(static_cast<int>(21.0f + static_cast<float>(480 * scale2)));
+    baseStats.setMPR(static_cast<int>(14.0f + static_cast<float>(486 * scale2)));
+    baseStats.setDGC((2.0f + 8.0f * scale) / 100.0f);  // convert to 0.0–1.0
 }

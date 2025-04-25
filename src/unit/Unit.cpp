@@ -54,6 +54,15 @@ Stats Unit::getEffectiveStats() const {
 }
 
 void Unit::takeDamage(int amount) {
+    float dodgeChance = getEffectiveStats().getDGC();       
+
+    float roll = static_cast<float>(rand()) / RAND_MAX;
+    if (roll < dodgeChance) {
+        std::cout << name << " dodged the attack!" << std::endl;
+        return;
+    }
+    
+    std::cout << name << " is hit!" << std::endl;
     currentHP -= amount;
     clampHP();
 }
@@ -83,7 +92,7 @@ void Unit::removeEffect(const std::string& effectName) {
     }
 }
 
-void Unit::useSkill(const std::string& skillName, Unit* target){
+void Unit::useSkill(const std::string& skillName, std::vector<Unit*> target){
     for (auto it = skillList.begin(); it != skillList.end(); ++it) {
         if ((*it)->getName() == skillName) {
             (*it)->cast(this, target);

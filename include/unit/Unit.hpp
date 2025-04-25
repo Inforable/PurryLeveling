@@ -67,7 +67,7 @@ public:
     void addEffect(Effect* effect);
     void removeEffect(const std::string& effectName);
 
-    void useSkill(const std::string& skillName, Unit* target);
+    void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(Skill* skill);
     void removeSkill(const std::string& skillName);
 
