@@ -21,5 +21,5 @@ MobChamber::~MobChamber() {}
 void MobChamber::visitChamber() {
     if (!isVisited) setIsVisited(true);
     std::cout << "You have entered a Mob Chamber!" << std::endl;
-    std::cout << "Placeholder: Triggering battle scene..." << std::endl;
+    std::cout << "Please check << endl";
 }
