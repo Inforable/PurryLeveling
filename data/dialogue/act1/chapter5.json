@@ -20,7 +20,7 @@
     "noir_response": [
       {
         "speaker": "Commander Noir (Comms)",
-        "line": "From what we know, they were an advanced race—the **Seraphis Order**. They built the seal that holds The Maw. But something went wrong, and the order fell. No one's been able to decipher their true purpose. It's why we need you to find out.",
+        "line": "From what we know, they were an advanced race—the Seraphis Order. They built the seal that holds The Maw. But something went wrong, and the order fell. No one's been able to decipher their true purpose. It's why we need you to find out.",
         "expression": {
           "character": "noir",
           "pose": "serious"
