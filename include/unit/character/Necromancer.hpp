@@ -1,5 +1,5 @@
 #pragma once
-#include "Character.hpp"
+#include "unit/character/Character.hpp"
 
 class Necromancer : public Character {
 public:

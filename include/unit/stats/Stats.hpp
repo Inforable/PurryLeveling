@@ -15,11 +15,12 @@ protected:
     int HPR; // hp regen
     int MPM; // mp max
     int MPR; // mp regen
+    int DGC; // dodge chance
 
 public:
     Stats(); // default constructor
     Stats(int str, int intl, int spd, int arm, int wrd,
-          int hpm, int hpr, int mpm, int mpr);
+          int hpm, int hpr, int mpm, int mpr, int dgc);
     
     static Stats zero(); // buat stats yang semua 0
     
@@ -43,6 +44,7 @@ public:
     int getHPR() const;
     int getMPM() const;
     int getMPR() const;
+    int getDGC() const;
 
     // Setters
     void setSTR(int val);
@@ -54,6 +56,7 @@ public:
     void setHPR(int val);
     void setMPM(int val);
     void setMPR(int val);
+    void setDGC(int val);
 };
 
 #endif

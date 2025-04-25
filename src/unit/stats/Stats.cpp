@@ -1,33 +1,33 @@
-#include "stats/Stats.hpp"
+#include "unit/stats/Stats.hpp"
 
 // Default constructor
 Stats::Stats()
     : STR(105), INT(105), SPD(21), ARM(0), WRD(0),
-      HPM(315), HPR(21), MPM(315), MPR(14) {}
+      HPM(315), HPR(21), MPM(315), MPR(14), DGC(2) {}
 
 Stats Stats::zero() {
-    return Stats(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    return Stats(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // User-defined constructor
 Stats::Stats(int str, int intl, int spd, int arm, int wrd,
-             int hpm, int hpr, int mpm, int mpr)
+             int hpm, int hpr, int mpm, int mpr, int dgc)
     : STR(str), INT(intl), SPD(spd), ARM(arm), WRD(wrd),
-      HPM(hpm), HPR(hpr), MPM(mpm), MPR(mpr) {}
+      HPM(hpm), HPR(hpr), MPM(mpm), MPR(mpr), DGC(dgc) {}
 
 Stats::Stats(int level) : Stats() {
-    int baseSPD = 20 + std::min(10, level) + 2 * std::max(0, level - 10);
+    float scale = static_cast<float>(level) / 100.0f;
 
-    SPD = baseSPD;
-    STR = INT = baseSPD * 5;
-    HPM = MPM = baseSPD * 15;
+    SPD = 21 + static_cast<int>(25 * scale);
+    STR = INT = 105 + static_cast<int>(1400 * scale);
+    HPM = MPM = 315 + static_cast<int>(11700 * scale);
 
-    // Armor & warding mulai dari level 5 ke atas
-    ARM = WRD = std::max(0, level - 5);
+    ARM = WRD = static_cast<int>(scale * 40);
 
-    // Regenerasi konstan per level
-    HPR = level / 2 + 1;
-    MPR = level / 3 + 1;
+    HPR = 21 + static_cast<int>(480 * scale * scale); // 21 → 501
+    MPR = 14 + static_cast<int>(486 * scale * scale); // 14 → 500
+
+    DGC = 2 + static_cast<int>(scale * 8);
 }
 
 // // Copy constructor
@@ -46,7 +46,8 @@ Stats Stats::operator+(const Stats& other) const {
         HPM + other.HPM,
         HPR + other.HPR,
         MPM + other.MPM,
-        MPR + other.MPR
+        MPR + other.MPR,
+        DGC + other.DGC
     );
 }
 
@@ -60,6 +61,7 @@ Stats& Stats::operator+=(const Stats& other) {
     HPR += other.HPR;
     MPM += other.MPM;
     MPR += other.MPR;
+    DGC += other.DGC;
     return *this;
 }
 
@@ -73,6 +75,7 @@ int Stats::getHPM() const { return HPM; }
 int Stats::getHPR() const { return HPR; }
 int Stats::getMPM() const { return MPM; }
 int Stats::getMPR() const { return MPR; }
+int Stats::getDGC() const { return DGC; }
 
 // Setters
 void Stats::setSTR(int val) { STR = val; }
@@ -84,3 +87,4 @@ void Stats::setHPM(int val) { HPM = val; }
 void Stats::setHPR(int val) { HPR = val; }
 void Stats::setMPM(int val) { MPM = val; }
 void Stats::setMPR(int val) { MPR = val; }
+void Stats::setDGC(int val) { DGC = val; }
