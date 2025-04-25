@@ -1,0 +1,186 @@
+// src/gui/Dungeon_Choice_GUI.cpp
+#include <SFML/Graphics.hpp>
+#include <iostream>
+#include <vector>
+#include <string>
+#include "gui/Dungeon_Choice_GUI.hpp"
+
+// forward declarations
+void runRuins(sf::RenderWindow &);
+void runForests(sf::RenderWindow &);
+void runTundra(sf::RenderWindow &);
+
+// pick a rank, horizontal layout + same bg, return rank or "" on Back/close
+static std::string runRankChoice(sf::RenderWindow &window)
+{
+    window.setTitle("Select Difficulty Rank");
+
+    // background
+    sf::Texture bgTex;
+    bgTex.loadFromFile("assets/images/background/main-menu-bg.png");
+    sf::Sprite bg(bgTex);
+    auto winSz = window.getSize();
+    auto imgSz = bgTex.getSize();
+    float scale = std::max(winSz.x / (float)imgSz.x, winSz.y / (float)imgSz.y);
+    bg.setScale(scale, scale);
+    bg.setPosition((winSz.x - imgSz.x * scale) * .5f,
+                   (winSz.y - imgSz.y * scale) * .5f);
+
+    // ranks
+    std::vector<std::string> ranks = {"E", "D", "C", "B", "A", "S"};
+    sf::Font font;
+    font.loadFromFile("assets/fonts/Silver.ttf");
+    std::vector<sf::Text> texts;
+    for (auto &s : ranks)
+    {
+        sf::Text t(s, font, 48);
+        t.setFillColor(s == "S" ? sf::Color::Red : sf::Color::White);
+        texts.push_back(t);
+    }
+    // Back button
+    sf::Text back("Back", font, 36);
+    back.setFillColor(sf::Color::White);
+
+    // horizontal layout: center the strip
+    float totalW = 0;
+    for (auto &t : texts)
+        totalW += t.getGlobalBounds().width;
+    float padding = 20.f;
+    totalW += padding * (texts.size() - 1);
+    float startX = (winSz.x - totalW) * .5f;
+    float y1 = 200.f;
+    float x = startX;
+    for (auto &t : texts)
+    {
+        t.setPosition(x, y1);
+        x += t.getGlobalBounds().width + padding;
+    }
+    // place Back below
+    float y2 = y1 + 100.f;
+    float bx = (winSz.x - back.getGlobalBounds().width) * .5f;
+    back.setPosition(bx, y2);
+
+    int sel = 0; // 0..texts.size() for ranks, last index=Back
+    int count = texts.size() + 1;
+
+    while (window.isOpen())
+    {
+        sf::Event ev;
+        while (window.pollEvent(ev))
+        {
+            if (ev.type == sf::Event::Closed)
+                return "";
+            if (ev.type == sf::Event::KeyPressed)
+            {
+                if (ev.key.code == sf::Keyboard::Left)
+                    sel = (sel + count - 1) % count;
+                if (ev.key.code == sf::Keyboard::Right)
+                    sel = (sel + 1) % count;
+                if (ev.key.code == sf::Keyboard::Enter)
+                {
+                    if (sel == (int)texts.size()) // Back
+                        return "";
+                    return ranks[sel];
+                }
+            }
+        }
+
+        window.clear();
+        window.draw(bg);
+        // draw ranks
+        for (int i = 0; i < (int)texts.size(); ++i)
+        {
+            texts[i].setFillColor(
+                i == sel ? (ranks[i] == "S" ? sf::Color::Red : sf::Color::Yellow)
+                         : sf::Color::White);
+            window.draw(texts[i]);
+        }
+        // draw Back
+        back.setFillColor(sel == (int)texts.size()
+                              ? sf::Color::Yellow
+                              : sf::Color::White);
+        window.draw(back);
+        window.display();
+    }
+    return "";
+}
+
+void runDungeonChoice(sf::RenderWindow &window)
+{
+    window.setTitle("Select a Dungeon Theme");
+    // load & cover‑fit background
+    sf::Texture bgTex;
+    bgTex.loadFromFile("assets/images/background/main-menu-bg.png");
+    sf::Sprite bg(bgTex);
+    auto winSz = window.getSize();
+    auto imgSz = bgTex.getSize();
+    float scale = std::max(winSz.x / (float)imgSz.x, winSz.y / (float)imgSz.y);
+    bg.setScale(scale, scale);
+    bg.setPosition((winSz.x - imgSz.x * scale) * .5f,
+                   (winSz.y - imgSz.y * scale) * .5f);
+
+    // font + theme items
+    sf::Font font;
+    font.loadFromFile("assets/fonts/Silver.ttf");
+    std::vector<std::string> themes = {"Ruins", "Forests", "Tundra", "Back"};
+    std::vector<sf::Text> texts;
+    for (auto &s : themes)
+    {
+        sf::Text t(s, font, 48);
+        t.setFillColor(sf::Color::White);
+        texts.push_back(t);
+    }
+    for (size_t i = 0; i < texts.size(); ++i)
+    {
+        float x = (winSz.x - texts[i].getGlobalBounds().width) * .5f;
+        float y = 150 + i * 100;
+        texts[i].setPosition(x, y);
+    }
+
+    int sel = 0;
+    while (window.isOpen())
+    {
+        sf::Event ev;
+        while (window.pollEvent(ev))
+        {
+            if (ev.type == sf::Event::Closed)
+                return;
+            if (ev.type == sf::Event::KeyPressed)
+            {
+                if (ev.key.code == sf::Keyboard::Up)
+                    sel = (sel + themes.size() - 1) % themes.size();
+                if (ev.key.code == sf::Keyboard::Down)
+                    sel = (sel + 1) % themes.size();
+                if (ev.key.code == sf::Keyboard::Enter)
+                {
+                    if (sel + 1 == (int)themes.size())
+                        return; // Back
+                    std::string theme = themes[sel];
+                    // ask for rank
+                    std::string rank = runRankChoice(window);
+                    if (rank.empty())
+                        break; // user backed out
+                    std::cout << "Chosen Theme: " << theme
+                              << ", Rank: " << rank << "\n";
+                    // invoke dungeon
+                    if (theme == "Ruins")
+                        runRuins(window);
+                    if (theme == "Forests")
+                        runForests(window);
+                    if (theme == "Tundra")
+                        runTundra(window);
+                    // reset view for next menu
+                    window.setView(window.getDefaultView());
+                }
+            }
+        }
+        window.clear();
+        window.draw(bg);
+        for (size_t i = 0; i < texts.size(); ++i)
+        {
+            texts[i].setFillColor(i == sel ? sf::Color::Yellow : sf::Color::White);
+            window.draw(texts[i]);
+        }
+        window.display();
+    }
+}

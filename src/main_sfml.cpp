@@ -2,12 +2,13 @@
 #include <SFML/Graphics.hpp>
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
+#include "gui/Dungeon_Choice_GUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
 
 // forward declarations
-void runRuins(sf::RenderWindow &win);
+void runDungeonChoice(sf::RenderWindow &window);
 void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
 
@@ -126,7 +127,7 @@ int main()
         switch (choice)
         {
         case 0:
-            runRuins(window);
+            runDungeonChoice(window);
             break;
         case 1:
             runShop(window);
