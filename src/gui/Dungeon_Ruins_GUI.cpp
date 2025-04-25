@@ -7,16 +7,17 @@
 #include <stdexcept>
 #include "character/Fighter.hpp"
 #include "util/DialogueManager.hpp"
+#include "gui/HUD.hpp"
 
 void runRuins(sf::RenderWindow &window)
 {
     window.setTitle("Dungeon: Ruins");
-    
+
     // load font
     sf::Font font;
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
-    
+
     // 1) Dialogue intro
     DialogueManager dm;
     dm.layout(window);
@@ -99,10 +100,13 @@ void runRuins(sf::RenderWindow &window)
     }
 
     // 5) Instantiate Fighter at 16px size
-    Fighter fighter("Hero");
+    Fighter fighter("Syafiq");
     fighter.initIdleFromSheet(
         "assets/images/unit/character/fighter/Soldier-Idle.png",
         100, 100, 6, 24, 24, 6.f, 20.f);
+
+    HUD hud(HUD::Mode::Dungeon);
+    hud.setUnit(&fighter);
 
     // base = room5 center tile
     sf::Vector2f base{16 * tileSize.x, 11 * tileSize.y};
@@ -195,6 +199,10 @@ void runRuins(sf::RenderWindow &window)
         for (auto &va : charLayers)
             window.draw(va, &charTex);
         fighter.drawIdle(window);
+
+        hud.update();
+        hud.draw(window);
+
         window.display();
     }
 }
