@@ -2,7 +2,7 @@
     "mission4_intro": [
       {
         "speaker": "Commander Noir (Comms)",
-        "line": "{player}, we’ve picked up a distress signal from Commander Elan. It’s coming from deep within the Cavern of Echoes, located under the ruins of the Seraphis Temple. Something’s not right... the corruption is worsening. Go in, find him, and retrieve any data. We need to know how far this reaches.",
+        "line": "{player}, we've picked up a distress signal from Commander Elan. It's coming from deep within the Cavern of Echoes, located under the ruins of the Seraphis Temple. Something's not right... the corruption is worsening. Go in, find him, and retrieve any data. We need to know how far this reaches.",
         "expression": {
           "character": "noir",
           "pose": "neutral"
@@ -11,7 +11,7 @@
       {
         "type": "choice",
         "choices": [
-          { "text": "Understood, I’ll find Elan.", "next": "mission4_landing" },
+          { "text": "Understood, I'll find Elan.", "next": "mission4_landing" },
           { "text": "What happened to Elan? Is he still alive?", "next": "noir_response" },
           { "text": "You think Elan is... compromised?", "next": "noir_response" }
         ]
@@ -21,7 +21,7 @@
     "noir_response": [
       {
         "speaker": "Commander Noir (Comms)",
-        "line": "Last we heard, he was with a scouting party. But that was before the signal cut out. Whatever’s going on down there... it’s spreading fast. Stay focused, Echo.",
+        "line": "Last we heard, he was with a scouting party. But that was before the signal cut out. Whatever's going on down there... it's spreading fast. Stay focused, {player}.",
         "expression": {
           "character": "noir",
           "pose": "serious"
@@ -36,7 +36,7 @@
     "mission4_landing": [
       {
         "speaker": "{player}",
-        "line": "The Cavern of Echoes... Elan’s beacon is close. But the walls... they're shifting. It feels like the place itself is alive, echoing something deep within.",
+        "line": "The Cavern of Echoes... Elan's beacon is close. But the walls... they're shifting. It feels like the place itself is alive, echoing something deep within.",
         "expression": {
           "character": "player",
           "pose": "neutral"
@@ -46,22 +46,22 @@
   
     "mission4_combat": [
       {
-        "speaker": "Elan’s Phantom (Corrupted)",
-        "line": "Elan... he... broke... We’re... all lost... It was too late..."
+        "speaker": "Elan's Phantom (Corrupted)",
+        "line": "Elan... he... broke... We're... all lost... It was too late..."
       }
     ],
     
     "mission4_boss_fight": [
       {
         "speaker": "Corrupted Elan",
-        "line": "You... you’re too late. The Maw... it has me now. No one can stop it. Not even you."
+        "line": "You... you're too late. The Maw... it has me now. No one can stop it. Not even you."
       }
     ],
     
     "mission4_end": [
       {
         "speaker": "Commander Noir (Comms)",
-        "line": "Echo-Seven, what did you find? Report."
+        "line": "{player}, what did you find? Report."
       },
       {
         "type": "choice",
