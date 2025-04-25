@@ -5,6 +5,11 @@ ChestChamber::ChestChamber()
     : Chamber('C', false, false, false, false, -1), isOpened(false) {
         this->setIsRevealed(false);
 }
+ChestChamber::ChestChamber(int branchID)
+    : Chamber('C', false, false, false, false, branchID), isOpened(false) {
+        this->setIsRevealed(false);
+        // cout << "\n CHEST!!!" << endl << type << endl;
+    }
 ChestChamber::~ChestChamber() {}
 
 void ChestChamber::openChest() {

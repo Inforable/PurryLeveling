@@ -1,4 +1,5 @@
 #include "Floor.hpp"
+#include "rng.hpp"
 #include <iostream>
 #include <random>
 #include <ctime>
@@ -12,12 +13,49 @@ Floor::Floor()
 Floor::Floor(char rank)
     : rank(rank), floorNumber(0) {
     switch(rank) {
-        case 'E': mainChamberCount = 1; branchCount = 0; maxBranchLength = 0; minBranchLength = 0; break;
-        case 'D': mainChamberCount = 2; branchCount = 2; maxBranchLength = 1; minBranchLength = 1; break;
-        case 'C': mainChamberCount = 3; branchCount = 4; maxBranchLength = 2; minBranchLength = 1; break;
-        case 'B': mainChamberCount = 4; branchCount = 5; maxBranchLength = 2; minBranchLength = 1; break;
-        case 'A': mainChamberCount = 5; branchCount = 6; maxBranchLength = 2; minBranchLength = 1; break;
-        case 'S': mainChamberCount = 6; branchCount = 6; maxBranchLength = 2; minBranchLength = 1; break;
+        case 'E': 
+            mainChamberCount = 1; branchCount = 0; maxBranchLength = 0; minBranchLength = 0; 
+            regenChamberCount = 0;
+            chestChamberCount = 0;
+            break;
+        case 'D': 
+            mainChamberCount = 2; branchCount = 2; maxBranchLength = 1; minBranchLength = 1; regenChamberCount = 0; 
+            chestChamberCount = 0; 
+            break;
+        case 'C': 
+            mainChamberCount = 3; branchCount = 4; maxBranchLength = 2; minBranchLength = 1; regenChamberCount = 2;
+            chestChamberCount = 0;
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            break;
+        case 'B': mainChamberCount = 4; branchCount = 5; maxBranchLength = 2; minBranchLength = 1; regenChamberCount = 3;
+            chestChamberCount = 0;
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            break;
+        case 'A': mainChamberCount = 5; branchCount = 6; maxBranchLength = 2; minBranchLength = 1; regenChamberCount = 3;
+            chestChamberCount = 0;
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            break;
+        case 'S': mainChamberCount = 6; branchCount = 6; maxBranchLength = 2; minBranchLength = 1; regenChamberCount = 4;
+            chestChamberCount = 0;
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            if (takeChance(CHEST_SPAWN_CHANCE)) {
+                chestChamberCount++;
+            }
+            break;
         default: mainChamberCount = 1; branchCount = 0; maxBranchLength = 0; minBranchLength = 0; break;
     }
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
@@ -161,8 +199,15 @@ void Floor::generateChambers(char rank, int mainChamberCount, int branchCount, i
             int index = rand() % mainPathChambers.size();
             int branchX = mainPathChambers[index].first;
             int branchY = mainPathChambers[index].second;
-
-            generateBranchPath(branchX, branchY, branchLength, -1, 'M', i + 1, branchLength);
+            if (i < regenChamberCount) {
+                generateBranchPath(branchX, branchY, branchLength, -1, 'R', i + 1, branchLength); //bikin regen chamber
+            }
+            else if (i < regenChamberCount + chestChamberCount) {
+                generateBranchPath(branchX, branchY, branchLength, -1, 'C', i + 1, branchLength);
+            }
+            else {
+                generateBranchPath(branchX, branchY, branchLength, -1, 'M', i + 1, branchLength);
+            }
         }
     }
 }
@@ -251,7 +296,16 @@ bool Floor::generateBranchPath(int x, int y, int chambersLeft, int prevDir, char
             case 3: newX -= 1; break; // Left
         }
         if (!hasChamber(newX, newY)) {
-            placeChamber(newX, newY, new MobChamber(branchID));
+            if (chambersLeft == 1) {
+                switch (type) {
+                    case 'C': placeChamber(newX, newY, new ChestChamber(branchID)); break;
+                    case 'R': placeChamber(newX, newY, new RegenChamber(branchID)); break;
+                    default: placeChamber(newX, newY, new MobChamber(branchID)); break;
+                }
+                
+            } else {
+                placeChamber(newX, newY, new MobChamber(branchID));
+            }
             connectDoors(x, y, newX, newY, dir);
             if (generateBranchPath(newX, newY, chambersLeft - 1, dir, type, branchID, branchLength)) {
                 return true;

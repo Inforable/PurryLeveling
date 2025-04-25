@@ -5,6 +5,13 @@ RegenChamber::RegenChamber()
     : Chamber('R', false, false, false, false, -1), isUsed(false) {
         this->setIsRevealed(false);
 }
+
+RegenChamber::RegenChamber(int branchID)
+    : Chamber('R', false, false, false, false, branchID), isUsed(false) {
+        this->setIsRevealed(false);
+        // cout << "\n REGEN!!!" << endl << type << endl;
+}
+
 RegenChamber::~RegenChamber() {}
 
 void RegenChamber::regenerate() {

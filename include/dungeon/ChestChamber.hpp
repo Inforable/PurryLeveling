@@ -9,6 +9,7 @@ private:
     bool isOpened;
 public:
     ChestChamber();
+    ChestChamber(int branchID);
     ~ChestChamber();
     void openChest();
     void visitChamber() override;

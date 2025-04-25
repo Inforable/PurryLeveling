@@ -21,4 +21,4 @@ public:
     
 };
 
-#endif // BOSSCHAMBER_HPP
+#endif

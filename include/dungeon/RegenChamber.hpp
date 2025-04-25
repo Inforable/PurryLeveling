@@ -8,6 +8,7 @@ private:
     bool isUsed;
 public:
     RegenChamber();
+    RegenChamber(int branchID);
     ~RegenChamber();
 
     void regenerate(); // Function to handle regeneration logic

@@ -3,7 +3,7 @@
 using namespace std;
 
 int main() {
-    Floor myFloor('S');
+    Floor myFloor('C');
 
     cout << "Generated Chambers:" << endl;
     myFloor.printFloor();
