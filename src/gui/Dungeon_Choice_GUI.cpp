@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "state/DungeonController.hpp"
 
 // forward declarations
 void runRuins(sf::RenderWindow &);
@@ -153,23 +154,24 @@ void runDungeonChoice(sf::RenderWindow &window)
                     sel = (sel + 1) % themes.size();
                 if (ev.key.code == sf::Keyboard::Enter)
                 {
-                    if (sel + 1 == (int)themes.size())
+                    if (sel == (int)themes.size() - 1)
                         return; // Back
-                    std::string theme = themes[sel];
-                    // ask for rank
-                    std::string rank = runRankChoice(window);
-                    if (rank.empty())
-                        break; // user backed out
-                    std::cout << "Chosen Theme: " << theme
-                              << ", Rank: " << rank << "\n";
-                    // invoke dungeon
-                    if (theme == "Ruins")
-                        runRuins(window);
-                    if (theme == "Forests")
-                        runForests(window);
-                    if (theme == "Tundra")
-                        runTundra(window);
-                    // reset view for next menu
+                    // choose rank
+                    std::string rankStr = runRankChoice(window);
+                    if (rankStr.empty())
+                        break;              // user backed out
+                    char rank = rankStr[0]; // take first character
+                    std::cout << "Theme=" << themes[sel] << "  Rank=" << rank << "\n";
+                    // dispatch
+                    std::string mapFile;
+                    if (themes[sel] == "Ruins")
+                        mapFile = "assets/map/ruins/level1_33x23.tmx";
+                    if (themes[sel] == "Forests")
+                        mapFile = "assets/map/forest/level1_33x23.tmx";
+                    if (themes[sel] == "Tundra")
+                        mapFile = "assets/map/tundra/level1_33x23.tmx";
+                    DungeonController dc(window, rank, mapFile);
+                    dc.run();
                     window.setView(window.getDefaultView());
                 }
             }

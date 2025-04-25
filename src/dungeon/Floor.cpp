@@ -651,3 +651,35 @@ void Floor::printFloorRevealed()
         std::cout << "\n";
     }
 }
+
+int Floor::getWidth() const
+{
+    if (chambers.empty())
+        return 0;
+    int minX = std::numeric_limits<int>::max();
+    int maxX = std::numeric_limits<int>::min();
+    for (auto const &[x, row] : chambers)
+    {
+        minX = std::min(minX, x);
+        maxX = std::max(maxX, x);
+    }
+    return maxX - minX + 1;
+}
+
+// height = maxY - minY + 1
+int Floor::getHeight() const
+{
+    if (chambers.empty())
+        return 0;
+    int minY = std::numeric_limits<int>::max();
+    int maxY = std::numeric_limits<int>::min();
+    for (auto const &[x, row] : chambers)
+    {
+        for (auto const &[y, chamberPtr] : row)
+        {
+            minY = std::min(minY, y);
+            maxY = std::max(maxY, y);
+        }
+    }
+    return maxY - minY + 1;
+}
