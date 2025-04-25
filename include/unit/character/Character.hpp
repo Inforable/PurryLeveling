@@ -44,7 +44,7 @@ public:
 
     virtual void setSkillTree() = 0;
     void attack(Unit *target) override;
-    virtual void useSkill(const std::string& skillName, Unit* target);
+    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo);
     virtual void reset() override;
 };
 

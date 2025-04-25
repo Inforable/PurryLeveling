@@ -63,8 +63,13 @@ void Character::attack(Unit* target) {
     target->currentHP -= attackDamage;
 }
 
-void Character::useSkill(const std::string& skillName, Unit* target) {
-    Unit::useSkill(skillName, target);
+void Character::useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo) {
+    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
+        if ((*it)->getName() == skillName) {
+            (*it)->cast(this, target, extraInfo);
+            break;
+        }
+    }
 }
 
 void Character::reset() {

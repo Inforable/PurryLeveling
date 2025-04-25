@@ -13,6 +13,7 @@ public:
   float crit_multiplier; // level 1 = 1x, level 50 = 4x
 
   void attack(Unit* target) override;
+  void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
   void levelUp() override;
   void takeDamage(int amount) override;
   void setSkillTree() override;

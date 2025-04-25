@@ -51,6 +51,15 @@ void Assassin::attack(Unit* target) {
     target->takeDamage(damage);
 }
 
+void Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+    if (roll < crit_chance) {
+        useSkill(skillName, target, crit_multiplier);
+        std::cout << name << " lands a critical hit!" << std::endl;
+        return;
+    }
+    Unit::useSkill(skillName, target);
+}
+
 void Assassin::levelUp() {
     // Hitung bonus SPD lama dari level sebelumnya
     float scaleBefore = static_cast<float>(level) / 100.0f;
