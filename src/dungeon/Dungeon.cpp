@@ -1,4 +1,4 @@
-#include "Dungeon.hpp"
+#include "dungeon/Dungeon.hpp"
 
 Dungeon::Dungeon() {
     this->rank = 'E';

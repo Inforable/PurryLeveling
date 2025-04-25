@@ -1,4 +1,4 @@
-#include "Chamber.hpp"
+#include "dungeon/Chamber.hpp"
 #include <iostream>
 using namespace std;
 

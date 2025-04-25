@@ -1,4 +1,4 @@
-#include "RegenChamber.hpp"
+#include "dungeon/RegenChamber.hpp"
 #include <iostream>
 
 RegenChamber::RegenChamber()

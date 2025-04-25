@@ -1,4 +1,4 @@
-#include "ChestChamber.hpp"
+#include "dungeon/ChestChamber.hpp"
 #include <iostream>
 
 ChestChamber::ChestChamber()

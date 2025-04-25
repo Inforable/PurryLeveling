@@ -1,4 +1,4 @@
-#include "rng.hpp"
+#include "dungeon/rng.hpp"
 #include <random>
 
 bool takeChance(int x) {

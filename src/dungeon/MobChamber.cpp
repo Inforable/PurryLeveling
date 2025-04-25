@@ -1,4 +1,4 @@
-#include "MobChamber.hpp"
+#include "dungeon/MobChamber.hpp"
 #include <iostream>
 
 // Constructor

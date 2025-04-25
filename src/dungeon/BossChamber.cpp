@@ -1,4 +1,4 @@
-#include "BossChamber.hpp"
+#include "dungeon/BossChamber.hpp"
 #include <iostream>
 
 BossChamber::BossChamber()
