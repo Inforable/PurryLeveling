@@ -128,13 +128,8 @@ Floor::~Floor()
 Chamber *Floor::getChamber(int x, int y)
 {
     if (hasChamber(x, y))
-    {
         return chambers[x][y];
-    }
-    else
-    {
-        return nullptr;
-    }
+    return nullptr;
 }
 
 // getters for rank, floorNumber, mainChamberCount, branchCount, maxBranchLength, minBranchLength
@@ -508,16 +503,19 @@ void Floor::printFloor()
     if (chambers.empty())
         return;
 
-    int minX, minY = std::numeric_limits<int>::max();
-    int maxX, maxY = std::numeric_limits<int>::min();
-    for (const auto &x_entry : chambers)
+    int minX = std::numeric_limits<int>::max();
+    int minY = std::numeric_limits<int>::max();
+    int maxX = std::numeric_limits<int>::min();
+    int maxY = std::numeric_limits<int>::min();
+
+    for (auto const &x_row : chambers)
     {
-        int x = x_entry.first;
-        for (const auto &y_entry : x_entry.second)
+        int x = x_row.first;
+        minX = std::min(minX, x);
+        maxX = std::max(maxX, x);
+        for (auto const &y_entry : x_row.second)
         {
             int y = y_entry.first;
-            minX = std::min(minX, x);
-            maxX = std::max(maxX, x);
             minY = std::min(minY, y);
             maxY = std::max(maxY, y);
         }
@@ -529,25 +527,23 @@ void Floor::printFloor()
         for (int x = minX; x <= maxX; ++x)
         {
             if (hasChamber(x, y) && chambers[x][y]->getUp())
-            {
                 std::cout << "  |  ";
-            }
             else
-            {
                 std::cout << "     ";
-            }
         }
         std::cout << "\n";
 
-        // Left door, chamber, right door
+        // Chambers and side doors
         for (int x = minX; x <= maxX; ++x)
         {
             if (hasChamber(x, y))
             {
-                char type = chambers[x][y]->getType();
-                bool left = chambers[x][y]->getLeft();
-                bool right = chambers[x][y]->getRight();
-                std::cout << (left ? "-" : " ") << "[" << type << "]" << (right ? "-" : " ");
+                Chamber *c = chambers[x][y];
+                bool left = c->getLeft();
+                bool right = c->getRight();
+                std::cout << (left ? "-" : " ")
+                          << "[" << c->getType() << "]"
+                          << (right ? "-" : " ");
             }
             else
             {
@@ -560,13 +556,9 @@ void Floor::printFloor()
         for (int x = minX; x <= maxX; ++x)
         {
             if (hasChamber(x, y) && chambers[x][y]->getDown())
-            {
                 std::cout << "  |  ";
-            }
             else
-            {
                 std::cout << "     ";
-            }
         }
         std::cout << "\n";
     }
@@ -577,16 +569,19 @@ void Floor::printFloorRevealed()
     if (chambers.empty())
         return;
 
-    int minX, minY = std::numeric_limits<int>::max();
-    int maxX, maxY = std::numeric_limits<int>::min();
-    for (const auto &x_entry : chambers)
+    int minX = std::numeric_limits<int>::max();
+    int minY = std::numeric_limits<int>::max();
+    int maxX = std::numeric_limits<int>::min();
+    int maxY = std::numeric_limits<int>::min();
+
+    for (auto const &x_row : chambers)
     {
-        int x = x_entry.first;
-        for (const auto &y_entry : x_entry.second)
+        int x = x_row.first;
+        minX = std::min(minX, x);
+        maxX = std::max(maxX, x);
+        for (auto const &y_entry : x_row.second)
         {
             int y = y_entry.first;
-            minX = std::min(minX, x);
-            maxX = std::max(maxX, x);
             minY = std::min(minY, y);
             maxY = std::max(maxY, y);
         }
@@ -597,38 +592,28 @@ void Floor::printFloorRevealed()
         // Top doors
         for (int x = minX; x <= maxX; ++x)
         {
-            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed())
-            {
-                bool topVisible = false;
-                if (chambers[x][y]->getUp() && hasChamber(x, y - 1) && chambers[x][y - 1]->getIsRevealed())
-                {
-                    topVisible = true;
-                }
-                std::cout << (topVisible ? "  |  " : "     ");
-            }
-            else
-            {
-                std::cout << "     ";
-            }
+            Chamber *c = nullptr;
+            if (hasChamber(x, y))
+                c = chambers[x][y];
+            bool visible = c && c->getIsRevealed();
+            bool top = visible && c->getUp() && hasChamber(x, y - 1) && chambers[x][y - 1]->getIsRevealed();
+            std::cout << (top ? "  |  " : "     ");
         }
         std::cout << "\n";
 
-        // Left door, chamber, right door
+        // Chambers and side doors
         for (int x = minX; x <= maxX; ++x)
         {
-            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed())
+            Chamber *c = nullptr;
+            if (hasChamber(x, y))
+                c = chambers[x][y];
+            if (c && c->getIsRevealed())
             {
-                char type = chambers[x][y]->getType();
-                bool leftVisible = false, rightVisible = false;
-                if (chambers[x][y]->getLeft() && hasChamber(x - 1, y) && chambers[x - 1][y]->getIsRevealed())
-                {
-                    leftVisible = true;
-                }
-                if (chambers[x][y]->getRight() && hasChamber(x + 1, y) && chambers[x + 1][y]->getIsRevealed())
-                {
-                    rightVisible = true;
-                }
-                std::cout << (leftVisible ? "-" : " ") << "[" << type << "]" << (rightVisible ? "-" : " ");
+                bool left = c->getLeft() && hasChamber(x - 1, y) && chambers[x - 1][y]->getIsRevealed();
+                bool right = c->getRight() && hasChamber(x + 1, y) && chambers[x + 1][y]->getIsRevealed();
+                std::cout << (left ? "-" : " ")
+                          << "[" << c->getType() << "]"
+                          << (right ? "-" : " ");
             }
             else
             {
@@ -640,19 +625,12 @@ void Floor::printFloorRevealed()
         // Bottom doors
         for (int x = minX; x <= maxX; ++x)
         {
-            if (hasChamber(x, y) && chambers[x][y]->getIsRevealed())
-            {
-                bool bottomVisible = false;
-                if (chambers[x][y]->getDown() && hasChamber(x, y + 1) && chambers[x][y + 1]->getIsRevealed())
-                {
-                    bottomVisible = true;
-                }
-                std::cout << (bottomVisible ? "  |  " : "     ");
-            }
-            else
-            {
-                std::cout << "     ";
-            }
+            Chamber *c = nullptr;
+            if (hasChamber(x, y))
+                c = chambers[x][y];
+            bool visible = c && c->getIsRevealed();
+            bool bottom = visible && c->getDown() && hasChamber(x, y + 1) && chambers[x][y + 1]->getIsRevealed();
+            std::cout << (bottom ? "  |  " : "     ");
         }
         std::cout << "\n";
     }
@@ -664,10 +642,10 @@ int Floor::getWidth() const
         return 0;
     int minX = std::numeric_limits<int>::max();
     int maxX = std::numeric_limits<int>::min();
-    for (auto const &[x, row] : chambers)
+    for (auto const &x_row : chambers)
     {
-        minX = std::min(minX, x);
-        maxX = std::max(maxX, x);
+        minX = std::min(minX, x_row.first);
+        maxX = std::max(maxX, x_row.first);
     }
     return maxX - minX + 1;
 }
@@ -679,12 +657,12 @@ int Floor::getHeight() const
         return 0;
     int minY = std::numeric_limits<int>::max();
     int maxY = std::numeric_limits<int>::min();
-    for (auto const &[x, row] : chambers)
+    for (auto const &x_row : chambers)
     {
-        for (auto const &[y, chamberPtr] : row)
+        for (auto const &y_entry : x_row.second)
         {
-            minY = std::min(minY, y);
-            maxY = std::max(maxY, y);
+            minY = std::min(minY, y_entry.first);
+            maxY = std::max(maxY, y_entry.first);
         }
     }
     return maxY - minY + 1;

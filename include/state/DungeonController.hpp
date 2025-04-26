@@ -1,4 +1,5 @@
 #pragma once
+
 #include <SFML/Graphics.hpp>
 #include "dungeon/Dungeon.hpp"
 #include "dungeon/Floor.hpp"
@@ -18,19 +19,36 @@ public:
     void run();
 
 private:
+    // Dynamic backend
     Dungeon dungeon_;
     Floor *currentFloor_;
+
+    // Rendering & GUI
     sf::RenderWindow &window_;
     sf::View camera_;
     sf::RenderTexture sceneRT_;
     sf::Shader torchShader_;
-    std::vector<std::unique_ptr<Character>> party_;
     HUD hud_;
-    int mapCols_, mapRows_;
-    std::vector<std::vector<bool>> visited_;
+
+    // Party
+    std::vector<std::unique_ptr<Character>> party_;
+    Character *hero_; // direct pointer to first party member
+
+    // Movement & map tracking
     sf::Vector2i curChamber_;
+    int mapCols_, mapRows_;
+
+    // Position mapping for sprite
+    sf::Vector2f basePos_; // screen center corresponds to chamber (0,0)
+    float step_;           // pixels per chamber
+
+    // Map file path (static TMX, for fallback)
     std::string mapFile_;
 
+    // Input/output tracking
+    std::vector<std::vector<bool>> visited_;
+
+    // Lifecycle
     void loadAssets(char rank);
     void handleInput();
     void updateView();
