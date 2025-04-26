@@ -73,15 +73,15 @@ bool DialogueManager::loadDialogueFromFile(const string& filePath) {
 string DialogueManager::processText(const string& text, const unordered_map<string, string>& replacements) const {
     string result = text;
     for (const auto& [placeholder, replacement] : replacements) {
-        cout << "replacement: " << replacement << endl;
-        cout << "placeholder: " << placeholder << endl;
+        //cout << "replacement: " << replacement << endl;
+        //cout << "placeholder: " << placeholder << endl;
         size_t pos = result.find(placeholder);
         while (pos != string::npos) {
             result.replace(pos, placeholder.length(), replacement);
             pos = result.find(placeholder, pos + replacement.length());
         }
     }
-    cout << "result: " << result << endl;
+    //cout << "result: " << result << endl;
     return result;
 }
 
@@ -98,13 +98,18 @@ void DialogueManager::startDialogue(const string& dialogueKey) {
     isDialogueActive = true;
     showingChoices = false;
 
+    cout << "Dialogues in " << dialogueKey << ": " << currentSection.size() << endl;
+
     advanceDialogue();
 }
 
 bool DialogueManager::advanceDialogue() {
     if (!isDialogueActive || currentLineIndex >= currentSection.size()) {
+        isDialogueActive = false;
         return false;
     }
+
+    cout << "Current Line: " << currentLineIndex << endl;
 
     const json& currentEntry = currentSection[currentLineIndex];
 
@@ -156,6 +161,7 @@ bool DialogueManager::advanceDialogue() {
     }
 
     ++currentLineIndex;
+
     return advanceDialogue();
 }
 
@@ -193,7 +199,7 @@ void DialogueManager::handleInput(const Event& event) {
 
                 const json& choicesEntry = currentSection[currentLineIndex - 1];
                 const json& selectedOption = choicesEntry["choices"][selectedChoiceIndex];
-
+                
                 if (selectedOption.contains("next") && !selectedOption["next"].empty()) {
                     startDialogue(selectedOption["next"]);
                 }

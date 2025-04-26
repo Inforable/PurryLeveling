@@ -26,10 +26,10 @@ int main()
     DialogueManager dm;
     dm.layout(window);
     
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter3.json");
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
     dm.setPlayerName("Ash");
     dm.setPartnerName("Matoi");
-    dm.startDialogue("mission3_mira_appearance");
+    dm.startDialogue("mission1_intro");
 
     // Main loop
     while (window.isOpen())
