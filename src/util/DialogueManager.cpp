@@ -70,15 +70,18 @@ bool DialogueManager::loadDialogueFromFile(const string& filePath) {
     }
 }
 
-string DialogueManager::processText(const string& text) const {
+string DialogueManager::processText(const string& text, const unordered_map<string, string>& replacements) const {
     string result = text;
-    size_t pos = result.find("{player}");
-    while (pos != string::npos) {
-        result.replace(pos, 8, playerName);
-        pos = result.find("{player}", pos + playerName.length());
+    for (const auto& [placeholder, replacement] : replacements) {
+        size_t pos = result.find(placeholder);
+        while (pos != string::npos) {
+            result.replace(pos, placeholder.length(), replacement);
+            pos = result.find(placeholder, pos + replacement.length());
+        }
     }
     return result;
 }
+
 
 void DialogueManager::startDialogue(const string& dialogueKey) {
     if (!dialogueData.contains(dialogueKey)) {
@@ -87,7 +90,7 @@ void DialogueManager::startDialogue(const string& dialogueKey) {
     }
 
     currentDialogueKey = dialogueKey;
-    currentSection = dialogueData[dialogueKey].get<std::vector<json>>();
+    currentSection = dialogueData[dialogueKey].get<vector<json>>();
     currentLineIndex = 0;
     isDialogueActive = true;
     showingChoices = false;
@@ -138,8 +141,8 @@ bool DialogueManager::advanceDialogue() {
         }
     }
     else if (currentEntry.contains("speaker") && currentEntry.contains("line")) {
-        string speaker = processText(currentEntry["speaker"]);
-        string line = processText(currentEntry["line"]);
+        string speaker = processText(currentEntry["speaker"], replacements);
+        string line = processText(currentEntry["line"], replacements);
 
         speakerBox.setWrappedText(speaker, wrapWidth);
 
@@ -229,9 +232,11 @@ void DialogueManager::draw(RenderWindow& window) {
     window.setView(old);
 }
 
-void DialogueManager::setPlayerName(const string& name) {
-    playerName = name;
-}
+void DialogueManager::setPlayerName(const string& name) { playerName = name; }
+
+void DialogueManager::setPartnerName(const string& name) { partnerName = name; }
+
+void DialogueManager::setItemName(const string& name) { itemName = name; }
 
 void DialogueManager::layout(const RenderWindow& win) {
     Vector2f size = win.getDefaultView().getSize();

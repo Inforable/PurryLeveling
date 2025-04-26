@@ -5,9 +5,8 @@
 #include <SFML/Graphics.hpp>
 #include <nlohmann/json.hpp>
 #include <string>
+#include <unordered_map>
 #include <vector>
-#include <map>
-#include <memory>
 
 using json = nlohmann::json;
 using namespace std;
@@ -37,6 +36,14 @@ class DialogueManager {
         vector<json> currentSection;
         size_t currentLineIndex;
         string playerName;
+        string partnerName;
+        string itemName;
+
+        unordered_map<string, string> replacements = {
+            {"{player}", playerName},
+            {"{partner}", partnerName},
+            {"{item}", itemName}
+        };
 
         Font font;
         Textbox speakerBox;
@@ -50,7 +57,7 @@ class DialogueManager {
         bool showingChoices;
         int selectedChoiceIndex;
 
-        string processText(const string& text) const;
+        string processText(const string& target, const unordered_map<string, string>& replacements) const;
 
         void setupTextboxes();
         void setupChoiceBoxes(const vector<DialogueChoice>& choices);
@@ -70,6 +77,8 @@ class DialogueManager {
         void draw(RenderWindow& window);
 
         void setPlayerName(const string& name);
+        void setPartnerName(const string& name);
+        void setItemName(const string& name);
         bool isActive() const { return isDialogueActive; }
         bool hasChoices() const { return showingChoices; }
         void layout(const RenderWindow& win);
