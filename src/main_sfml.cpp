@@ -91,6 +91,7 @@ int main()
     dm.layout(window);
     dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
     dm.setPlayerName("Ash");
+    dm.setPartnerName("Matoi");
     dm.startDialogue("mission1_intro");
 
     while (window.isOpen())
