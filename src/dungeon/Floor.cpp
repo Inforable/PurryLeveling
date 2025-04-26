@@ -3,7 +3,6 @@
 #include <iostream>
 #include <random>
 #include <ctime>
-#include <limits>
 
 Floor::Floor()
     : rank('E'), floorNumber(1), mainChamberCount(1), branchCount(0),
@@ -406,6 +405,11 @@ bool Floor::generateCriticalPath(int x, int y, int chambersLeft, int prevDir, ch
                 return generateCriticalPath(x, y, chambersLeft, prevDir, type);
             }
         }
+        else
+        {
+            newX = x;
+            newY = y;
+        }
     }
     return false;
 }
@@ -467,6 +471,10 @@ bool Floor::generateBranchPath(int x, int y, int chambersLeft, int prevDir, char
                 return generateBranchPath(x, y, chambersLeft, prevDir, type, branchID, branchLength);
             }
         }
+        else
+        {
+            newX = x, newY = y;
+        }
     }
     return false;
 }
@@ -502,7 +510,6 @@ void Floor::printFloor()
 
     int minX, minY = std::numeric_limits<int>::max();
     int maxX, maxY = std::numeric_limits<int>::min();
-
     for (const auto &x_entry : chambers)
     {
         int x = x_entry.first;
@@ -572,7 +579,6 @@ void Floor::printFloorRevealed()
 
     int minX, minY = std::numeric_limits<int>::max();
     int maxX, maxY = std::numeric_limits<int>::min();
-
     for (const auto &x_entry : chambers)
     {
         int x = x_entry.first;
