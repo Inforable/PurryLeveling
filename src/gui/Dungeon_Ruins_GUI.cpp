@@ -142,6 +142,13 @@ void runRuins(sf::RenderWindow &window)
             if (ev.type == sf::Event::Closed)
                 return; // back to menu
 
+            if (ev.type == sf::Event::Resized)
+                dm.layout(window);
+                
+            if (dm.isActive()) dm.handleInput(ev);
+
+            else
+
             if (ev.type == sf::Event::KeyPressed)
             {
                 int idx = room - 1, col = idx % COLS, row = idx / COLS;
@@ -202,6 +209,7 @@ void runRuins(sf::RenderWindow &window)
 
         hud.update();
         hud.draw(window);
+        dm.draw(window);
 
         window.display();
     }

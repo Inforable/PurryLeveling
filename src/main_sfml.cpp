@@ -107,10 +107,8 @@ int main()
         }
         window.clear();
         window.draw(bgSpr);
-        dm.draw(window);
         window.display();
-        if (dm.isActive())
-            break;
+        break;
     }
 
     // 2) Main menu
