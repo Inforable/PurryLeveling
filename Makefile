@@ -35,7 +35,7 @@ CLI_SRC := \
    src/effect/Effect.cpp \
    src/item/Item.cpp \
    src/unit/mob/Mob.cpp \
-   src/stats/Stats.cpp\
+   src/unit/stats/Stats.cpp\
    src/battle/BattleManager.cpp 
 SFML_SRC := \
     src/main_sfml.cpp \
