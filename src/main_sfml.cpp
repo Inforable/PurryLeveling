@@ -1,6 +1,6 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-include <iostream>
+#include <iostream>
 #include "unit/character/Fighter.hpp"
 #include "unit/character/Assassin.hpp"
 #include "unit/character/Mage.hpp"
