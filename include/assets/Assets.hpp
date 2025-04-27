@@ -1,0 +1,53 @@
+#pragma once
+#include <string>
+
+namespace Assets
+{
+  // Chest
+  inline const std::string CHEST_PNG = "assets/images/objects/chest.png";
+  inline std::string getChestPath() { return CHEST_PNG; }\
+
+  // Regen
+  inline const std::string REGEN_PNG = "assets/images/objects/regen.png";
+  inline std::string getRegenPath() { return REGEN_PNG; }
+
+  // Fighter idle sheet
+  inline const std::string FIGHTER_IDLE_SHEET =
+    "assets/images/unit/character/fighter/Soldier-Idle.png";
+  inline std::string getFighterIdlePath() { return FIGHTER_IDLE_SHEET; }
+
+  // Assassin idle sheet
+  inline const std::string ASSASSIN_IDLE_SHEET =
+    "assets/images/unit/character/assassin/Assassin-Idle.png";
+  inline std::string getAssassinIdlePath() { return ASSASSIN_IDLE_SHEET; }
+
+  // Mage idle sheet
+  inline const std::string MAGE_IDLE_SHEET =
+    "assets/images/unit/character/mage/Mage-Idle-2.png";
+  inline std::string getMageIdlePath() { return MAGE_IDLE_SHEET; }
+
+  // Necromancer idle sheet
+  inline const std::string NECROMANCER_IDLE_SHEET =
+    "assets/images/unit/character/fighter/Soldier-Idle.png";
+  inline std::string getNecromancerIdlePath() { return NECROMANCER_IDLE_SHEET; }
+
+  // Berseker idle sheet
+  inline const std::string BERSERKER_IDLE_SHEET =
+    "assets/images/unit/character/mage/Mage-Idle-2.png";
+  inline std::string getBerserkerIdlePath() { return BERSERKER_IDLE_SHEET; }
+
+  // Mob idle folder by name
+  inline std::string getMobIdleFolder(const std::string &mobName)
+  {
+    return "assets/images/unit/mob/" + mobName + "/v2";
+  }
+  // Mob idle base filename
+  inline std::string getMobIdleBase(const std::string &mobName)
+  {
+    return mobName + "_v2_";
+  }
+
+  // Torch shader
+  inline const std::string TORCH_FRAG = "src/gui/shaders/torch.frag";
+  inline std::string getTorchFrag() { return TORCH_FRAG; }
+}

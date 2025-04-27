@@ -667,3 +667,18 @@ int Floor::getHeight() const
     }
     return maxY - minY + 1;
 }
+
+int Floor::getMobChamberCount() const
+{
+    int count = 0;
+    for (auto const &row : chambers)
+    {
+        for (auto const &cell : row.second)
+        {
+            Chamber *c = cell.second;
+            if (c && c->getType() == 'M')
+                ++count;
+        }
+    }
+    return count;
+}

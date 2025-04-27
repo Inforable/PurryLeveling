@@ -31,8 +31,8 @@ private:
     sf::Vector2f tileSize_;
     float mapScaleX_ = 1.f;
     float mapScaleY_ = 1.f;
-    unsigned templateCols_ = 0; // ↪ newly added
-    unsigned templateRows_ = 0; // ↪ newly added
+    unsigned templateCols_ = 0;
+    unsigned templateRows_ = 0;
 
     // Offscreen & shader
     sf::RenderWindow &window_;
@@ -49,11 +49,14 @@ private:
     Fighter *hero_ = nullptr;
 
     // Mob pool & textures
-    sf::Texture mobTex_;                        // ↪ newly added
-    sf::Texture chestTex_;                      // ↪ newly added
-    std::vector<std::unique_ptr<Mob>> mobPool_; // ↪ newly added
-    size_t nextMobIdx_ = 0;                     // ↪ newly added
-    size_t currentMobIdx_ = 0;                  // ↪ newly added
+    sf::Texture mobTex_;                        
+    sf::Texture chestTex_, regenTex_;                      
+    std::vector<std::unique_ptr<Mob>> mobPool_; 
+    size_t nextMobIdx_ = 0;                     
+    size_t currentMobIdx_ = 0;      
+
+    // Objects
+    sf::Sprite chestSpr_, regenSpr_;            
 
     // Logical movement
     sf::Vector2i curChamber_;
@@ -61,7 +64,7 @@ private:
 
     // Layout / scaling
     sf::Vector2f basePos_;
-    float step_ = 0.f; // ↪ already declared, just keep
+    float step_ = 0.f;
 
     // Main loops
     void handleInput();
