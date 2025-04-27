@@ -3,7 +3,7 @@
 void runRuins(sf::RenderWindow &window, char startRank)
 {
     DungeonController dc(window, startRank,
-        "assets/map/ruins/ruins_66x46.tmx");
+        "assets/map/ruins/template_21x15.tmx");
     dc.run();
 }
 
