@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="66" height="46" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="1">
- <tileset firstgid="1" source="OOPPixelArt/2D Pixel Dungeon Pack 16x16.tsx"/>
- <tileset firstgid="101" source="OOPPixelArt/2D Pixel Dungeon Pack Character.tsx"/>
+ <tileset firstgid="1" source="2D Pixel Dungeon Pack 16x16.tsx"/>
+ <tileset firstgid="101" source="2D Pixel Dungeon Pack Character.tsx"/>
  <layer id="1" name="Tile Layer 1" width="66" height="46">
   <data encoding="csv">
 79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,79,

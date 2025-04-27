@@ -133,3 +133,7 @@ void Unit::initIdleFromFiles(const std::string &folder,
     float h = idleAnim.frames[0].getSize().y;
     idleAnim.setScale(displaySize / float(h));
 }
+
+void Unit::setIdleOrigin(float ox, float oy) {
+  idleAnim.sprite.setOrigin(ox, oy);
+}

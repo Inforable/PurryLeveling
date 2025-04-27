@@ -1,3 +1,12 @@
+#include "state/DungeonController.hpp"
+
+void runRuins(sf::RenderWindow &window, char startRank)
+{
+    DungeonController dc(window, startRank,
+        "assets/map/ruins/ruins_66x46.tmx");
+    dc.run();
+}
+
 // src/gui/Dungeon_Ruins_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>
@@ -32,7 +41,7 @@ void runRuins(sf::RenderWindow &window)
 
     // 3) Load TMX map
     tmx::Map map;
-    if (!map.load("assets/map/ruins/level1_33x23.tmx"))
+    if (!map.load("assets/map/ruins/level1_66x46.tmx"))
         throw std::runtime_error("Failed to load Ruins TMX");
     auto tilesets = map.getTilesets();
     if (tilesets.size() < 2)

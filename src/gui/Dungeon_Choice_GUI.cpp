@@ -7,7 +7,7 @@
 #include "state/DungeonController.hpp"
 
 // forward declarations
-void runRuins(sf::RenderWindow &);
+void runRuins(sf::RenderWindow &window, char startRank);
 void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
@@ -164,14 +164,12 @@ void runDungeonChoice(sf::RenderWindow &window)
                     std::cout << "Theme=" << themes[sel] << "  Rank=" << rank << "\n";
                     // dispatch
                     std::string mapFile;
-                    if (themes[sel] == "Ruins")
-                        mapFile = "assets/map/ruins/level1_33x23.tmx";
-                    if (themes[sel] == "Forests")
-                        mapFile = "assets/map/forest/level1_33x23.tmx";
-                    if (themes[sel] == "Tundra")
-                        mapFile = "assets/map/tundra/level1_33x23.tmx";
-                    DungeonController dc(window, rank, mapFile);
-                    dc.run();
+                    if (sel == 0)
+                        runRuins(window, rank);
+                    // else if (sel == 1)
+                        // runForests(window, rank);
+                    // else if (sel == 2)
+                        // runTundra(window, rank);
                     window.setView(window.getDefaultView());
                 }
             }

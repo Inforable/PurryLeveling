@@ -92,6 +92,9 @@ public:
     void setIdleScale(float s) { idleAnim.setScale(s); }
     void updateIdle(float dt) { idleAnim.update(dt); }
     void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
+    sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
+    void setIdleOrigin(float ox, float oy);
+    sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
 };
 
 #endif
