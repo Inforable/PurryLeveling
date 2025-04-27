@@ -68,7 +68,7 @@ int showMenu(sf::RenderWindow &win,
 int main()
 {
     const unsigned W = 1080, H = 720;
-    sf::RenderWindow window({W, H}, "My Game");
+    sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
 
     // load background (cover‑fit)
