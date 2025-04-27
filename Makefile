@@ -13,7 +13,7 @@ BIN_DIR    := bin
 DATA_DIR   := data
 INCLUDE_DIR:= include
 
-# Target executable
+# Binaries
 CLI_BIN    := $(BIN_DIR)/game
 SFML_BIN   := $(BIN_DIR)/game-sfml
 
@@ -47,7 +47,9 @@ SFML_SRC := \
     src/skill/Skill.cpp \
     src/skill/Effect.cpp \
     src/item/Item.cpp \
-  	src/mob/Mob.cpp
+  	 src/mob/Mob.cpp \
+    src/util/DialogueManager.cpp \
+    src/textbox/Textbox.cpp
 
 # Object files
 CLI_OBJ := $(patsubst src/%.cpp,obj/%.o,$(CLI_SRC))
@@ -87,6 +89,12 @@ $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 
 $(OBJ_DIR)/item/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/Textbox.o: $(TEXTBOX_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/DialogueManager.o: $(DIALOGUE_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
 # Create directories
 directories:

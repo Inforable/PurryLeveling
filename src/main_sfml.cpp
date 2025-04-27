@@ -1,4 +1,6 @@
 #include <SFML/Graphics.hpp>
+#include "textbox/Textbox.hpp"
+#include "util/DialogueManager.hpp"
 #include <vector>
 #include "character/Fighter.hpp"
 #include "character/Assassin.hpp"
@@ -9,94 +11,61 @@
 
 int main()
 {
-    // 1) background
+    // 0) Try Textbox
+    Font silver;
+    silver.loadFromFile("assets/fonts/Silver.ttf");
+
+    // 1) Load background and set window size
     sf::Texture bgTex;
     bgTex.loadFromFile("assets/images/tiles/main-menu-bg.png");
     sf::Sprite bg(bgTex);
     unsigned int w = bgTex.getSize().x;
     unsigned int h = bgTex.getSize().y;
 
-    sf::RenderWindow win({w, h}, "SFML Sprite Animation");
-    win.setFramerateLimit(60);
+    sf::RenderWindow window({1080, 720}, "SFML Sprite Animation");
+    window.setFramerateLimit(60);
 
-    // 2) instantiate heroes
-    Fighter fighter("Fighter");
-    Assassin assassin("Assassin");
-    Mage mage("Mage");
-    Berserker berserker("Berserker");
-    Necromancer necro("Necromancer");
+    // 1.5) Try Dialogue
+    window.setView(window.getDefaultView());
+    DialogueManager dm;
+    dm.layout(window);
+    
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName("Ash");
+    dm.setPartnerName("Matoi");
+    dm.startDialogue("mission1_intro");
 
-    // load their idle animations
-    fighter.initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
-    assassin.initIdleFromSheet(
-        "assets/images/unit/character/assassin/Assassin-Idle.png",
-        32, 32, 10, 32, 32, 8.f, 125.f);
-    mage.initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        21, 21, 4, 21, 21, 6.f, 125.f);
-    berserker.initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
-    necro.initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        21, 21, 4, 21, 21, 6.f, 125.f);
-
-    std::vector<Unit *> heroes = {
-        &fighter, &assassin, &mage, &berserker, &necro};
-
-    // 3) instantiate mobs
-    std::vector<Mob> mobs = {
-        Mob("skeleton1", 1, 10),
-        Mob("skeleton2", 1, 12),
-        Mob("skull", 1, 15),
-        Mob("vampire", 1, 20)};
-    for (auto &m : mobs)
-        m.initIdleFromFiles(
-            "assets/images/unit/mob/" + m.getName() + "/v2",
-            m.getName() + "_v2_", 4, 6.f, 125.f);
-
-    // 4) layout heroes row
-    const float dispSize = 125.f, gapX = 40.f;
-    float totalW = heroes.size() * dispSize + (heroes.size() - 1) * gapX;
-    float startX = (w - totalW) * 0.5f;
-    float posY = (h - dispSize - dispSize - gapX) * 0.5f; // leave room for mobs
-    for (size_t i = 0; i < heroes.size(); i++)
-        heroes[i]->setIdlePosition(startX + i * (dispSize + gapX), posY);
-
-    // 5) layout mobs row below
-    float mobY = posY + dispSize + gapX;
-    float mobTotalW = mobs.size() * dispSize + (mobs.size() - 1) * gapX;
-    float mobStartX = (w - mobTotalW) * 0.5f;
-    std::vector<Unit *> mobPtrs;
-    for (auto &m : mobs)
-        mobPtrs.push_back(&m);
-    for (size_t i = 0; i < mobPtrs.size(); i++)
-        mobPtrs[i]->setIdlePosition(mobStartX + i * (dispSize + gapX), mobY);
-
-    // 6) main loop
-    sf::Clock clock;
-    while (win.isOpen())
+    // Main loop
+    while (window.isOpen())
     {
-        sf::Event e;
-        while (win.pollEvent(e))
-            if (e.type == sf::Event::Closed)
-                win.close();
+        sf::Event ev;
 
-        float dt = clock.restart().asSeconds();
-        for (auto c : heroes)
-            c->updateIdle(dt);
-        for (auto m : mobPtrs)
-            m->updateIdle(dt);
+        while (window.pollEvent(ev)){
+            switch (ev.type){
+                case sf::Event::Closed:
+                    window.close();
+                    break;
+                case sf::Event::Resized:
+                    dm.layout(window);
+                    break;
+                default:
+                    dm.handleInput(ev);
+                    break;
+            }
+        }
 
-        win.clear();
-        win.draw(bg);
-        for (auto c : heroes)
-            c->drawIdle(win);
-        for (auto m : mobPtrs)
-            m->drawIdle(win);
-        win.display();
+        
+        window.clear();
+        window.draw(bgSprite); // draw background
+
+        // Draw textbox
+        //tb.drawTo(window);
+
+        // Draw dialogue
+        dm.draw(window);
+
+
+        window.display();
     }
 
     return 0;
