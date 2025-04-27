@@ -23,3 +23,6 @@ bool Effect::getIsBuff() const {
     return isBuff;
 }
 
+EffectTag Effect::getEffectTag() const {
+    return effectTag;
+}

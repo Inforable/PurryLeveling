@@ -2,8 +2,8 @@
 
 
 PoisonEffect::PoisonEffect(std::string name, std::string description, 
-    int duration, int percentage, int damage, bool isPhysical, bool isBuff) : 
-    LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, isBuff), 
+    int duration, int percentage, int damage, bool isPhysical, bool isBuff, bool isImmutable) : 
+    LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, isBuff, isImmutable), 
     percentage(percentage), damage(damage) {
 }
 
@@ -15,4 +15,8 @@ void PoisonEffect::apply(Unit* caster, Unit* target) {
     LastingEffect::apply(caster, target);
     // Apply the damage over time effect
     target->onDamageTaken(nullptr, damage * percentage / 100);
+}
+
+void PoisonEffect::remove(Unit* target) {
+    target->removeEffect(this);
 }

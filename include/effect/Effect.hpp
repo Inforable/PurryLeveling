@@ -31,6 +31,7 @@ class Effect {
         std::string getDescription() const;
         bool getIsPhysical() const;
         bool getIsBuff() const;
+        bool getEffectTag() const;
 
         /**
          * @brief Applies this effect to the target unit.

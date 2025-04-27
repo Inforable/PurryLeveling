@@ -12,7 +12,7 @@ class PoisonEffect : public LastingEffect {
         int damage;
     private:
         PoisonEffect(std::string name, std::string description, 
-            int duration, int percentage, int damage, bool isPhysical = true, bool isBuff);
+            int duration, int percentage, int damage, bool isPhysical = true, bool isImmutable);
         ~PoisonEffect() override;
         void apply(Unit* caster, Unit* target) override;
     void remove(Unit* target) override;

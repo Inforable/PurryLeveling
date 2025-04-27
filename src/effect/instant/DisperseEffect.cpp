@@ -8,6 +8,10 @@ DisperseEffect::DisperseEffect(std::string name, std::string description, bool i
 DisperseEffect::~DisperseEffect() {
 }
 
+bool DisperseEffect::getIsPurify() const {
+    return isPurify();
+}
+
 void DisperseEffect::apply(Unit* caster, Unit* target) {
     // Apply the disperse effect to the target unit
     if (target->onEffectTaken(target, this)) {
