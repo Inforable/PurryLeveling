@@ -28,3 +28,16 @@ int Item::getBaseValue() const {
 std::vector<Effect*> Item::getEffects() const {
   return effects;
 }
+
+int Item::onDamageTaken(Unit* caster, Unit* target, int damage) {
+  return damage;
+}
+bool Item::onEffectTaken(Unit* caster, Unit* target, Effect* effect) {
+  return true;
+}
+void Item::onTurnStart(Unit* target) {
+  // Default implementation does nothing
+}
+void Item::onTurnEnd(Unit* target) {
+  // Default implementation does nothing
+}

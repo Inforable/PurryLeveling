@@ -1,12 +1,15 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
-#include "character/Fighter.hpp"
-#include "character/Assassin.hpp"
-#include "character/Berserker.hpp"
-#include "character/Mage.hpp"
-#include "character/Necromancer.hpp"
-#include "mob/Mob.hpp"
-
+include <iostream>
+#include "unit/character/Fighter.hpp"
+#include "unit/character/Assassin.hpp"
+#include "unit/character/Mage.hpp"
+#include "unit/character/Berserker.hpp"
+#include "unit/character/Necromancer.hpp"
+#include "unit/mob/Mob.hpp"
+#include "unit/mob/SkeletonMob.hpp"
+#include "battle/BattleManager.hpp"
+#include "effect/LastingEffect.hpp"
 int main()
 {
     // 1) background

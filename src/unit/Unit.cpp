@@ -107,6 +107,9 @@ void Unit::removeSkill(const std::string& skillName) {
     }
 }
 
+int Unit::getTurnCount() const {
+    return turnCount;
+}
 void Unit::resetTurnCount() {
     this->turnCount = 0;
 }
@@ -151,6 +154,17 @@ void Unit::onTurnEnd() {
         copyQueue.pop();
         eff->onTurnEnd(this);
     }
+}
+
+int Unit::onDamageTaken(Unit* caster, int damage) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        damage = eff->onDamageTaken(caster, this, damage);
+    }
+    takeDamage(damage);
+    return damage;
 }
 
 void Unit::initIdleFromSheet(const std::string& sheetPath,

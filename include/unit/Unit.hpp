@@ -99,7 +99,6 @@ public:
 
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
-    virtual void reset() = 0;
 
     // Animasi idle
     void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
