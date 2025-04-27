@@ -46,8 +46,8 @@ class Skill {
         std::string getName() const;
         int getManaCost() const;
         int getCooldown() const;
-        int getTargetEffect() const;
-        int getCasterEffect() const;
+        std::vector<std::pair<Effect*, int>> getTargetEffect() const;
+        std::vector<std::pair<Effect*, int>> getCasterEffect() const;
 
         // Setters
         void setName(std::string name);
