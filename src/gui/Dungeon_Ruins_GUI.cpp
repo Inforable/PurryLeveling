@@ -1,3 +1,12 @@
+#include "state/DungeonController.hpp"
+
+void runRuins(sf::RenderWindow &window, char startRank)
+{
+    DungeonController dc(window, startRank,
+        "assets/map/ruins/ruins_66x46.tmx");
+    dc.run();
+}
+
 // src/gui/Dungeon_Ruins_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>
@@ -11,53 +20,53 @@
 
 void runRuins(sf::RenderWindow &window)
 {
-    window.setTitle("Dungeon: Ruins");
+    // 1) Camera & torch shader
+    sf::View gameView = window.getDefaultView();
+    gameView.zoom(0.2f);
 
-    // load font
-    sf::Font font;
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
+    sf::RenderTexture sceneRT;
+    sceneRT.create(window.getSize().x, window.getSize().y);
 
-    // 1b) zoomed view
-    sf::View view = window.getDefaultView();
-    view.zoom(0.2f);
+    sf::Shader torch;
+    torch.loadFromFile("src/gui/shaders/torch.frag", sf::Shader::Fragment);
+    torch.setUniform("radius", 150.f);
+    torch.setUniform("falloff", 100.f);
 
-    // 2) Load TMX
+    // 2) Dialogue intro (overlay on map)
+    DialogueManager dm;
+    dm.layout(window);
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName("Ash");
+    dm.startDialogue("mission1_intro");
+
+    // 3) Load TMX map
     tmx::Map map;
-    if (!map.load("assets/map/ruins/level1.tmx"))
+    if (!map.load("assets/map/ruins/level1_66x46.tmx"))
         throw std::runtime_error("Failed to load Ruins TMX");
-
-    // 3) Grab tilesets
     auto tilesets = map.getTilesets();
     if (tilesets.size() < 2)
-        throw std::runtime_error("Ruins map needs two tilesets");
+        throw std::runtime_error("Need two tilesets");
 
-    // Floor texture
-    sf::Texture floorTex;
+    sf::Texture floorTex, charTex;
     floorTex.loadFromFile(tilesets[0].getImagePath());
-    floorTex.setSmooth(false);
-    unsigned floorFirstGID = tilesets[0].getFirstGID();
-
-    // Object/character texture
-    sf::Texture charTex;
     charTex.loadFromFile(tilesets[1].getImagePath());
+    floorTex.setSmooth(false);
     charTex.setSmooth(false);
-    unsigned charFirstGID = tilesets[1].getFirstGID();
+    unsigned floorGID = tilesets[0].getFirstGID();
+    unsigned charGID = tilesets[1].getFirstGID();
 
-    // tile size
-    auto tszU = map.getTileSize(); // tmx::Vector2u
-    sf::Vector2f tileSize(tszU.x, tszU.y);
-    unsigned floorCols = floorTex.getSize().x / tszU.x;
-    unsigned charCols = charTex.getSize().x / tszU.x;
+    auto tsz = map.getTileSize();
+    sf::Vector2f tileSize(tsz.x, tsz.y);
+    unsigned floorCols = floorTex.getSize().x / tsz.x;
+    unsigned charCols = charTex.getSize().x / tsz.x;
 
-    // 4) Build floor & object VertexArrays
+    // 4) Build VertexArrays
     std::vector<sf::VertexArray> floorLayers, charLayers;
-    for (auto &layerPtr : map.getLayers())
+    for (auto &L : map.getLayers())
     {
-        if (layerPtr->getType() != tmx::Layer::Type::Tile)
+        if (L->getType() != tmx::Layer::Type::Tile)
             continue;
-
-        auto &TL = layerPtr->getLayerAs<tmx::TileLayer>();
+        auto &TL = L->getLayerAs<tmx::TileLayer>();
         auto dims = TL.getSize();
         auto &tiles = TL.getTiles();
         sf::VertexArray va(sf::Quads, dims.x * dims.y * 4);
@@ -69,10 +78,11 @@ void runRuins(sf::RenderWindow &window)
                 unsigned gid = tiles[i].ID;
                 if (!gid)
                     continue;
-                bool isChar = gid >= charFirstGID;
-                unsigned first = isChar ? charFirstGID : floorFirstGID;
+                bool isChar = gid >= charGID;
+                unsigned first = isChar ? charGID : floorGID;
                 unsigned cols = isChar ? charCols : floorCols;
                 unsigned local = gid - first;
+
                 float tx = (local % cols) * tileSize.x;
                 float ty = (local / cols) * tileSize.y;
                 int v = i * 4;
@@ -85,133 +95,86 @@ void runRuins(sf::RenderWindow &window)
                 va[v + 2].texCoords = {tx + tileSize.x, ty + tileSize.y};
                 va[v + 3].texCoords = {tx, ty + tileSize.y};
             }
-
-        if (layerPtr->getName() == "Objects")
+        if (L->getName() == "Objects")
             charLayers.push_back(std::move(va));
         else
             floorLayers.push_back(std::move(va));
     }
 
-    // 5) Instantiate Fighter at 16px size
-    Fighter fighter("Syafiq");
+    // 5) Fighter + HUD
+    Fighter fighter("Hero");
     fighter.initIdleFromSheet(
         "assets/images/unit/character/fighter/Soldier-Idle.png",
         100, 100, 6, 24, 24, 6.f, 20.f);
-
     HUD hud(HUD::Mode::Dungeon);
     hud.setUnit(&fighter);
-    string name = fighter.getName();
-    
-    // 6) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName(name);
-    dm.startDialogue("mission1_intro");
-
-    // base = room5 center tile
     sf::Vector2f base{16 * tileSize.x, 11 * tileSize.y};
     fighter.setIdlePosition(base.x, base.y);
 
-    // 6) movement setup (3×3 grid)
+    // 6) Movement
     int room = 5, COLS = 3, ROWS = 3;
-    sf::Vector2f stepH{tileSize.x * 8.f, 0.f};
-    sf::Vector2f stepV{0.f, tileSize.y * 6.f};
+    sf::Vector2f stepH{8 * tileSize.x, 0}, stepV{0, 6 * tileSize.y};
     auto updatePos = [&]()
     {
-        int idx = room - 1;
-        int col = idx % COLS, row = idx / COLS;
-        sf::Vector2f delta = stepH * float(col - 1) + stepV * float(row - 1);
-        fighter.setIdlePosition(base.x + delta.x,
-                                base.y + delta.y);
+        int idx = room - 1, col = idx % COLS, row = idx / COLS;
+        sf::Vector2f d = stepH * float(col - 1) + stepV * float(row - 1);
+        fighter.setIdlePosition(base.x + d.x, base.y + d.y);
         std::cout << "Room " << room
                   << " at (" << col << "," << row << ")\n";
     };
     updatePos();
 
-    // apply zoomed view
-    window.setView(view);
-
-    // 7) Main loop
+    // Dialogue & dungeon loop
     sf::Clock clock;
     while (window.isOpen())
     {
         sf::Event ev;
-        // inside runRuins(event loop):
         while (window.pollEvent(ev))
         {
             if (ev.type == sf::Event::Closed)
-                return; // back to menu
-
-            if (ev.type == sf::Event::Resized)
-                dm.layout(window);
-                
-            if (dm.isActive()) dm.handleInput(ev);
-
-            else
-
-            if (ev.type == sf::Event::KeyPressed)
+                return;
+            else if (ev.type == sf::Event::KeyPressed)
             {
                 int idx = room - 1, col = idx % COLS, row = idx / COLS;
-
-                // — Return to menu on Enter in room 5 —
                 if (ev.key.code == sf::Keyboard::Enter && room == 5)
                     return;
-
-                switch (ev.key.code)
-                {
-                case sf::Keyboard::Left:
-                    if (col > 0)
-                    {
-                        room--;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Right:
-                    if (col < COLS - 1)
-                    {
-                        room++;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Up:
-                    if (row > 0)
-                    {
-                        room -= COLS;
-                        updatePos();
-                    }
-                    break;
-                case sf::Keyboard::Down:
-                    if (row < ROWS - 1)
-                    {
-                        room += COLS;
-                        updatePos();
-                    }
-                    break;
-                default:
-                    break;
-                }
+                if (ev.key.code == sf::Keyboard::Left && col > 0)
+                    room--;
+                if (ev.key.code == sf::Keyboard::Right && col < COLS - 1)
+                    room++;
+                if (ev.key.code == sf::Keyboard::Up && row > 0)
+                    room -= COLS;
+                if (ev.key.code == sf::Keyboard::Down && row < ROWS - 1)
+                    room += COLS;
+                updatePos();
             }
         }
 
         float dt = clock.restart().asSeconds();
         fighter.updateIdle(dt);
 
-        // recenter view on fighter
-        view.setCenter(fighter.getIdlePosition());
-        window.setView(view);
-
-        window.clear(sf::Color::Black);
+        // render to texture
+        sceneRT.clear();
+        sceneRT.setView(gameView);
         for (auto &va : floorLayers)
-            window.draw(va, &floorTex);
+            sceneRT.draw(va, &floorTex);
         for (auto &va : charLayers)
-            window.draw(va, &charTex);
-        fighter.drawIdle(window);
+            sceneRT.draw(va, &charTex);
+        fighter.drawIdle(sceneRT);
+        sceneRT.display();
 
+        // apply torch shader
+        torch.setUniform("texture", sceneRT.getTexture());
+        auto worldP = fighter.getIdlePosition();
+        auto pixP = window.mapCoordsToPixel(worldP, gameView);
+        // torch.setUniform("lightPos", sf::Vector2f(pixP));
+        torch.setUniform("lightPos", sf::Glsl::Vec2(pixP));
+
+        window.clear();
+        window.setView(window.getDefaultView());
+        window.draw(sf::Sprite(sceneRT.getTexture()), &torch);
         hud.update();
         hud.draw(window);
-        dm.draw(window);
-
         window.display();
     }
 }

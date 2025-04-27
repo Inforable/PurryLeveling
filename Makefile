@@ -49,6 +49,7 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/character/*.cpp) \
     $(wildcard $(SRC_DIR)/unit/*.cpp)      \
     $(wildcard $(SRC_DIR)/inventory/*.cpp) \
+    $(wildcard $(SRC_DIR)/dungeon/*.cpp) \
     $(wildcard $(SRC_DIR)/skill/*.cpp)     \
     $(wildcard $(SRC_DIR)/effect/*.cpp) \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
@@ -91,7 +92,10 @@ $(OBJ_DIR)/unit/%.o: src/unit/%.cpp | directories
 $(OBJ_DIR)/inventory/%.o: src/inventory/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(OBJ_DIR)/skill/%.o: src/effect/%.cpp | directories
+$(OBJ_DIR)/dungeon/%.o: src/dungeon/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
@@ -128,6 +132,7 @@ directories:
              $(OBJ_DIR)/character \
              $(OBJ_DIR)/unit \
              $(OBJ_DIR)/inventory \
+             $(OBJ_DIR)/dungeon \
              $(OBJ_DIR)/effect \
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/item \

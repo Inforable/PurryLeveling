@@ -16,6 +16,7 @@ protected:
 
     std::map<std::string, Skill *> skillTree;
     Inventory *backpack;
+    Animation idleAnim;
     Equipment *equipped;
 
 public:
@@ -43,7 +44,6 @@ public:
     void attack(Unit *target) override;
     void useSkill(Skill *skill, Unit *target) override;
     void reset() override;
-    sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
 };
 
 #endif
