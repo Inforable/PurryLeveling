@@ -1,0 +1,71 @@
+#pragma once
+
+#include "Effect.hpp"
+
+class LastingEffect : public Effect {
+    protected:
+        int duration;
+        int remainingDuration;
+        int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
+
+    public:
+    LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff);
+    ~LastingEffect() override;
+    void decrementDuration();
+    bool isExpired() const;
+    virtual void apply(Unit* caster, Unit* target) override;
+    /**
+     * @brief Removes this effect from the target unit.
+     * 
+     * This method is called when the effect duration ends, 
+     * is manually dispelled, or otherwise needs to be removed. 
+     * It should reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
+     * 
+     * @param target The unit from which the effect is being removed.
+     */
+    virtual void remove(Unit* target) = 0;
+    
+    /**
+     * @brief Called at the start of the target unit's turn.
+     * 
+     * This method allows the effect to apply its behavior (such as damage over time, healing, buff refresh, etc.)
+     * when the target's turn begins. Typically used by effects like poison, regeneration, or temporary buffs.
+     * 
+     * @param target The unit whose turn has started.
+     */
+    virtual bool onTurnStart(Unit* target) = 0;// {
+    //     if (remainingDuration > 0) {
+    //         remainingDuration--;
+    //     }
+    //     if (remainingDuration == 0) {
+    //         remove(target);
+    //     }
+    // }
+
+    virtual void onTurnEnd(Unit* target) = 0;
+
+    /**
+     * @brief Allows the effect to modify the damage a unit receives.
+     * 
+     * This method is called whenever the unit takes damage.
+     * The effect can adjust (increase, reduce, or nullify) the incoming damage.
+     * 
+     * @param caster The unit causing the damage.
+     * @param target The unit receiving the damage.
+     * @param damage The original damage amount before modifications.
+     * @return The final damage amount after the effect's modification.
+     */
+    virtual int onDamageTaken(Unit* caster, Unit* target, int damage) = 0;
+
+    /**
+     * @brief Allows the effect to control whether another effect can be applied to the unit.
+     * 
+     * This method is called when the unit is about to receive a new effect.
+     * It can allow or deny the application of the incoming effect.
+     * 
+     * @param target The unit that is about to receive the new effect.
+     * @param effect The incoming effect that is trying to apply.
+     * @return true to allow the effect to be applied, false to deny it.
+     */
+    virtual bool onEffectTaken(Unit* target, Effect* effect) = 0;
+};

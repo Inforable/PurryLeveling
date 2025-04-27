@@ -6,26 +6,31 @@
 class Unit; // forward declaration
 
 class Effect {
-protected:
-  std::string name;
-  std::string description;
-  int duration;
-  int remainingDuration;
+    protected:
+        std::string name;
+        std::string description;
+        bool isPhysical = true;
+        bool isBuff = true; // Effect is a buff or debuff
 
-public:
-  Effect(std::string name, std::string description, int duration);
-  virtual ~Effect();
+    public:
+        Effect(std::string name, std::string description, bool isPhysical, bool isBuff);
+        virtual ~Effect();
 
-  std::string getName() const;
-  std::string getDescription() const;
-  int getDuration() const;
-  int getRemainingDuration() const;
+        std::string getName() const;
+        std::string getDescription() const;
+        bool getIsPhysical() const;
+        bool getIsBuff() const;
 
-  void decrementDuration();
-  bool isExpired() const;
-
-  virtual void apply(Unit* target) = 0;
-  virtual void remove(Unit* target) = 0;
+        /**
+         * @brief Applies this effect to the target unit.
+         * 
+         * This method defines what happens when the effect is initially applied to a unit,
+         * such as modifying stats, applying conditions, or triggering visual/auditory cues.
+         * 
+         * @param caster The unit that applied the effect (can be nullptr if no caster).
+         * @param target The unit receiving the effect.
+         */
+        virtual void apply(Unit* caster, Unit* target) = 0;
 };
 
 #endif

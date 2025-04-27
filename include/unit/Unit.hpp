@@ -4,89 +4,108 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <algorithm>
+#include <math.h>
 #include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
 #include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
+#include "stats/Stats.hpp"
+#include "effect/LastingEffect.hpp"
+#include <queue>
 
-class Unit
-{
+enum class Tag {
+    PLAYER,  // The unit is part of the player's team
+    MINION,  // The unit is a minion
+    ENEMY,    // The unit is part of the enemy team
+};
+
+class Unit {
 protected:
-    // Nama entitas (bisa karakter atau mob)
     std::string name;
-
-    // Level unit, memengaruhi scaling stat & damage
-    // Mob juga punya level (Konvensi aja)
     int level;
+    int turnCount = 0;
+    Tag tag = Tag::MINION;
+    std::vector<Skill *> skillList;
 
-    // Health Points (HP): status hidup unit
-    int currentHP, maxHP;
+    Stats baseStats;
+    Stats extraStats;
+    std::priority_queue<
+        LastingEffect*, 
+        std::vector<LastingEffect*>, 
+        bool(*)(LastingEffect*, LastingEffect*)
+    > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+                    //return a->getPriority() > b->getPriority(); 
+                    // })
 
-    // Mana Points (MP): sumber daya untuk menggunakan skill
-    int currentMana, maxMana;
+    int currentHP, currentMP;
 
-    // Regenerasi HP dan Mana setiap turn
-    int healthRegen, manaRegen;
-
-    // Base attack damage (tanpa skill)
-    int attackDamage;
-
-    // Daftar skill yang dimiliki unit
-    std::vector<Skill *> skills;
-
-    // Daftar efek aktif (buff/debuff) pada unit
-    std::vector<Effect *> activeEffects;
-
-    std::map<std::string, int> stats;
-
-    // Idle animation
     Animation idleAnim;
 
+
 public:
+    Unit();
     Unit(std::string name, int level);
+    Unit(std::string name, int level, const Stats& baseStats);
     virtual ~Unit();
 
+    // Info dasar
     std::string getName() const;
     int getLevel() const;
+
+    // HP/MP
     int getCurrentHP() const;
     int getMaxHP() const;
     int getCurrentMana() const;
     int getMaxMana() const;
+    int getTurnCount() const;
+    Tag getTag() const;
 
-    void takeDamage(int amount);
+    void setCurrentHP(int hp);
+    void setCurrentMP(int mp);
+    void setLevel(int lvl);
+    void setName(const std::string& n);
+    void setTag(const Tag& t);
+
+    void fullHeal();
+    void fullRestore();
+    void clampHP();
+    void clampMP();
+    bool isDead() const;
+
+    // Akses stats
+    Stats getBaseStats() const;
+    Stats getExtraStats() const;
+    Stats getEffectiveStats() const;
+
+    // Efek
+    virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
 
-    void addSkill(Skill *skill);
-    void removeSkill(const std::string &skillName);
-    void addEffect(Effect *effect);
-    void removeEffect(const std::string &effectName);
+    void addEffect(LastingEffect* effect);
+    void removeEffect(const std::string& effectName);
 
-    // Di-override Turunan
+    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
+    void addSkill(Skill* skill);
+    void removeSkill(const std::string& skillName);
+    void resetTurnCount();
+    virtual void advanceTurnCount(int add);
+    virtual void onTurnStart();
+    virtual int onDamageTaken(Unit* caster, int damage);
+    virtual void onTurnEnd();
+    virtual bool onEffectTaken(Unit* target, Effect* effect);
 
-    // Attack dasar ke target
-    virtual void attack(Unit *target) = 0;
+    // Pure virtual (override by character/mob)
+    virtual void attack(Unit* target) = 0;
 
-    // Gunakan skill ke target
-    virtual void useSkill(Skill *skill, Unit *target) = 0;
+    // Animasi idle
+    void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
+                           int subW, int subH, float fps, float displaySize);
 
-    // Reset state unit (efek, summon, rage, dll)
-    virtual void reset() = 0;
-
-    // Idle animation
-    // slice a sheet: sheetPath, full frame size, frame count, sub-region size, fps, display size
-    void initIdleFromSheet(const std::string &sheetPath,
-                           int frameW, int frameH, int count,
-                           int subW, int subH,
-                           float fps, float displaySize);
-
-    // load individual files: folder, baseName, count, fps, displaySize
-    void initIdleFromFiles(const std::string &folder,
-                           const std::string &baseName,
-                           int count,
-                           float fps,
-                           float displaySize);
+    void initIdleFromFiles(const std::string& folder, const std::string& baseName,
+                           int count, float fps, float displaySize);
 
     void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
     void setIdleScale(float s) { idleAnim.setScale(s); }

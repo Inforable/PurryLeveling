@@ -2,117 +2,176 @@
 #include "effect/Effect.hpp"
 #include <iostream>
 
-using namespace std;
-
-Unit::Unit(string name, int level)
-    : name(name), level(level), currentHP(100), maxHP(100),
-      currentMana(50), maxMana(50), healthRegen(5), manaRegen(5),
-      attackDamage(10)
-{
-    stats = {{"str", 0}, {"agi", 0}, {"int", 0}, {"dex", 0}, {"vit", 0}, {"lck", 0}};
+Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50) {
+    baseStats = Stats();
+    extraStats = Stats::zero();
 }
+
+Unit::Unit(std::string name, int level)
+    : name(name), level(level), currentHP(100), currentMP(50) {
+    baseStats = Stats(level);
+    extraStats = Stats::zero();
+}
+
+Unit::Unit(std::string name, int level, const Stats& baseStats)
+    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50) {}
 
 Unit::~Unit() {}
 
-string Unit::getName() const
-{
-    return name;
+std::string Unit::getName() const { return name; }
+int Unit::getLevel() const { return level; }
+int Unit::getCurrentHP() const { return currentHP; }
+int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
+int Unit::getCurrentMana() const { return currentMP; }
+int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
+
+void Unit::setCurrentHP(int hp) { currentHP = hp; }
+void Unit::setCurrentMP(int mp) { currentMP = mp; }
+void Unit::setLevel(int lvl) { level = lvl; }
+void Unit::setName(const std::string& n) { name = n; }
+
+void Unit::fullHeal() { currentHP = getMaxHP(); }
+void Unit::fullRestore() { currentMP = getMaxMana(); }
+
+void Unit::clampHP() {
+    if (currentHP > getMaxHP()) currentHP = getMaxHP();
+    if (currentHP < 0) currentHP = 0;
 }
 
-int Unit::getLevel() const
-{
-    return level;
+void Unit::clampMP() {
+    if (currentMP > getMaxMana()) currentMP = getMaxMana();
+    if (currentMP < 0) currentMP = 0;
 }
 
-int Unit::getCurrentHP() const
-{
-    return currentHP;
+bool Unit::isDead() const { return currentHP <= 0; }
+
+Stats Unit::getBaseStats() const { return baseStats; }
+Stats Unit::getExtraStats() const { return extraStats; }
+
+Stats Unit::getEffectiveStats() const {
+    return baseStats + extraStats;
 }
 
-int Unit::getMaxHP() const
-{
-    return maxHP;
-}
+void Unit::takeDamage(int amount) {
+    float dodgeChance = getEffectiveStats().getDGC();       
 
-int Unit::getCurrentMana() const
-{
-    return currentMana;
-}
-
-int Unit::getMaxMana() const
-{
-    return maxMana;
-}
-
-void Unit::takeDamage(int amount)
-{
+    float roll = static_cast<float>(rand()) / RAND_MAX;
+    if (roll < dodgeChance) {
+        std::cout << name << " dodged the attack!" << std::endl;
+        return;
+    }
+    
+    std::cout << name << " is hit!" << std::endl;
     currentHP -= amount;
-    if (currentHP < 0)
-        currentHP = 0;
-    cout << name << " takes " << amount << " damage. (" << currentHP << "/" << maxHP << ")\n";
+    clampHP();
 }
 
-void Unit::heal(int amount)
-{
+void Unit::heal(int amount) {
     currentHP += amount;
-    if (currentHP > maxHP)
-        currentHP = maxHP;
-    cout << name << " heals " << amount << " HP. (" << currentHP << "/" << maxHP << ")\n";
+    clampHP();
 }
 
-void Unit::restoreMana(int amount)
-{
-    currentMana += amount;
-    if (currentMana > maxMana)
-        currentMana = maxMana;
-    cout << name << " restores " << amount << " Mana. (" << currentMana << "/" << maxMana << ")\n";
+void Unit::restoreMana(int amount) {
+    currentMP += amount;
+    clampMP();
 }
 
-void Unit::addSkill(Skill *skill)
-{
-    skills.push_back(skill);
-    cout << name << " learned skill: " << skill->getName() << "\n";
+void Unit::addEffect(LastingEffect* effect) {
+    activeEffects.push(effect);
 }
 
-void Unit::removeSkill(const string &skillName)
-{
-    for (auto it = skills.begin(); it != skills.end(); ++it)
-    {
-        if ((*it)->getName() == skillName)
-        {
-            skills.erase(it);
-            cout << name << " forgot skill: " << skillName << "\n";
+void Unit::removeEffect(const std::string& effectName) {
+    //activeEffects.pop(effect)
+}
+
+
+void Unit::useSkill(const std::string& skillName, std::vector<Unit*> target){
+    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
+        if ((*it)->getName() == skillName) {
+            (*it)->cast(this, target, 1.0f);
             break;
         }
     }
 }
 
-void Unit::addEffect(Effect *effect)
-{
-    activeEffects.push_back(effect);
-    effect->apply(this);
-    cout << name << " gains effect: " << effect->getName() << "\n";
+void Unit::addSkill(Skill* skill) {
+    skillList.push_back(skill);
 }
 
-void Unit::removeEffect(const string &effectName)
-{
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it)
-    {
-        if ((*it)->getName() == effectName)
-        {
-            (*it)->remove(this);
-            activeEffects.erase(it);
-            cout << name << " loses effect: " << effectName << "\n";
+void Unit::removeSkill(const std::string& skillName) {
+    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
+        if ((*it)->getName() == skillName) {
+            //(*it)->remove(this);
+            skillList.erase(it);
             break;
         }
     }
 }
 
-void Unit::initIdleFromSheet(const std::string &sheetPath,
+int Unit::getTurnCount() const {
+    return turnCount;
+}
+void Unit::resetTurnCount() {
+    this->turnCount = 0;
+}
+
+void Unit::advanceTurnCount(int add) {
+    this->turnCount += add;
+}
+
+void Unit::onTurnStart() {
+    bool takeTurn = true;
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto it = copyQueue.top();
+        copyQueue.pop();
+        if (it->onTurnStart(this)) {
+            takeTurn = false;
+        }
+    }
+    if (takeTurn) {
+        std::cout << "I am doing my turn!" << std::endl;
+    }
+    onTurnEnd();
+}
+
+bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        if (!eff->onEffectTaken(this, effect)) {
+            return false;
+        }
+    }
+    effect->apply(caster, this);
+    return true;
+}
+
+void Unit::onTurnEnd() {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        eff->onTurnEnd(this);
+    }
+}
+
+int Unit::onDamageTaken(Unit* caster, int damage) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        damage = eff->onDamageTaken(caster, this, damage);
+    }
+    takeDamage(damage);
+    return damage;
+}
+
+void Unit::initIdleFromSheet(const std::string& sheetPath,
                              int frameW, int frameH, int count,
                              int subW, int subH,
-                             float fps, float displaySize)
-{
+                             float fps, float displaySize) {
     sf::Texture tex;
     tex.loadFromFile(sheetPath);
     tex.setSmooth(false);
@@ -122,12 +181,11 @@ void Unit::initIdleFromSheet(const std::string &sheetPath,
     idleAnim.setScale(scale);
 }
 
-void Unit::initIdleFromFiles(const std::string &folder,
-                             const std::string &baseName,
+void Unit::initIdleFromFiles(const std::string& folder,
+                             const std::string& baseName,
                              int count,
                              float fps,
-                             float displaySize)
-{
+                             float displaySize) {
     idleAnim.fps = fps;
     idleAnim.loadFromFiles(folder, baseName, count);
     float h = idleAnim.frames[0].getSize().y;

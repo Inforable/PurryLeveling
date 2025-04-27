@@ -1,54 +1,52 @@
 #include "skill/SkillTree.hpp"
-#include <iostream>
+#include <stack>
 
-SkillTree::~SkillTree() {
-  for (auto& [name, node] : nodes) {
-    delete node;
-  }
+SkillTree::SkillTree(SkillTreeNode* root)
+    : root(root) {}
+
+SkillTree::SkillTree(){
+  //SkillTreeNode* adr = (SkillTreeNode*)malloc(sizeof(SkillTreeNode));
+  //root = adr;
 }
 
-void SkillTree::addSkill(Skill* skill) {
-  if (nodes.find(skill->getName()) == nodes.end()) {
-    nodes[skill->getName()] = new SkillTreeNode(skill);
-  }
+SkillTree::~SkillTree() {}
+
+SkillTreeNode* SkillTree::getRoot() const {
+    return root;
 }
 
-void SkillTree::addDependency(const std::string& parentName, const std::string& childName) {
-  if (nodes.find(parentName) != nodes.end() && nodes.find(childName) != nodes.end()) {
-    SkillTreeNode* parent = nodes[parentName];
-    SkillTreeNode* child = nodes[childName];
-    parent->addChild(child);
-    child->addParent(parent);
-  }
+bool SkillTree::canUnlock(SkillTreeNode* node) const {
+    return node->canUnlock();
 }
 
-bool SkillTree::unlockSkill(const std::string& name) {
-  if (nodes.find(name) != nodes.end()) {
-    SkillTreeNode* node = nodes[name];
-    if (!node->unlocked && node->canUnlock()) {
-      node->unlock();
-      return true;
+bool SkillTree::unlock(SkillTreeNode* node) const {
+    if (node->canUnlock()) {
+        node->unlock();
+        return true;
     }
-  }
-  return false;
+    return false;
 }
 
-bool SkillTree::isUnlocked(const std::string& name) const {
-  auto it = nodes.find(name);
-  return (it != nodes.end() && it->second->unlocked);
-}
+// void SkillTree::resetTree() {
+//   // DFS traversal to reset all nodes to locked
+//   std::stack<SkillTreeNode*> stack;
+//   std::vector<SkillTreeNode*> visited;
 
-Skill* SkillTree::getSkill(const std::string& name) const {
-  auto it = nodes.find(name);
-  return (it != nodes.end() ? it->second->skill : nullptr);
-}
+//   stack.push(root);
 
-std::vector<Skill*> SkillTree::getUnlockableSkills() const {
-  std::vector<Skill*> result;
-  for (const auto& [name, node] : nodes) {
-    if (!node->unlocked && node->canUnlock()) {
-      result.push_back(node->skill);
-    }
-  }
-  return result;
-}
+//   while (!stack.empty()) {
+//     SkillTreeNode* current = stack.top();
+//     stack.pop();
+
+//     if (std::find(visited.begin(), visited.end(), current) == visited.end()) {
+//       visited.push_back(current);
+
+//       // Force-reset unlocked flag (⚠️ hacking way, sebaiknya tambahkan setUnlocked(false))
+//       current->setUnlocked(false);
+
+//       for (SkillTreeNode* child : current->getChildren()) {
+//         stack.push(child);
+//       }
+//     }
+//   }
+// }

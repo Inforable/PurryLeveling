@@ -99,10 +99,19 @@ $(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/stats/%.o: src/stats/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/battle/%.o: src/battle/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
@@ -121,8 +130,8 @@ $(OBJ_DIR)/DialogueManager.o: $(DIALOGUE_SRC) | directories
 # Create dirs
 directories:
 	mkdir -p $(OBJ_DIR) \
-             $(OBJ_DIR)/character \
              $(OBJ_DIR)/unit \
+             $(OBJ_DIR)/unit/character \
              $(OBJ_DIR)/inventory \
              $(OBJ_DIR)/dungeon \
              $(OBJ_DIR)/effect \
@@ -133,6 +142,11 @@ directories:
              $(OBJ_DIR)/mob \
              $(OBJ_DIR)/state \
              $(OBJ_DIR)/gui \
+             $(OBJ_DIR)/effect \
+             $(OBJ_DIR)/unit/stats \
+			 $(OBJ_DIR)/item \
+			 $(OBJ_DIR)/unit/mob \
+            $(OBJ_DIR)/battle \
              $(BIN_DIR)
 
 # Run
