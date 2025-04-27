@@ -3,7 +3,7 @@
 using namespace std;
 
 Quest::Quest()
-    : questID(0), questName("quest"), dungeonKey("fKey"), isTaken(false), isActive(false), isCompleted(false) {}
+    : questID(0), questName("quest"), dungeonKey("fKey") {}
 
 Quest::Quest(int qID, string name, string key)
-    : questID(qID), questName(name), dungeonKey(key), isTaken(false), isActive(false), isCompleted(false) {}
+    : questID(qID), questName(name), dungeonKey(key) {}
