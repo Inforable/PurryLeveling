@@ -4,21 +4,21 @@
 ### sfml
  
 ```C++
-    sudo apt-get install libglfw3-dev libglew-dev
+sudo apt-get install libglfw3-dev libglew-dev
 ```
 
 ### tmxlite
 
 ```C++
-    git submodule add https://github.com/fallahn/tmxlite.git third_party/tmxlite
-    git submodule update --init --recursive
+git submodule add https://github.com/fallahn/tmxlite.git third_party/tmxlite
+git submodule update --init --recursive
 ```
 
 ```C++
-    cd third_party/tmxlite/tmxlite
-    mkdir -p build && cd build
-    cmake .. -DCMAKE_BUILD_TYPE=Release
-    make -j$(nproc)
+cd third_party/tmxlite/tmxlite
+mkdir -p build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j$(nproc)
 ```
 
 ## Compile
