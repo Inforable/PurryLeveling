@@ -18,9 +18,7 @@ enum class TargetType {
 enum class SkillType {
   DAMAGE_SKILL,
   EFFECT_SKILL,
-  RAGE_DAMAGE_SKILL,
-  CURRENT_MP_SKILL,
-  MISSING_MP_SKILL
+  PASSIVE_SKILL
 };
 
 class Skill {
@@ -32,6 +30,7 @@ class Skill {
         std::vector<std::pair<Effect*, int>> casterEffect;
         TargetType targetType;
         SkillType skillType;
+        bool isPassive = false;
         
     public:
         /*

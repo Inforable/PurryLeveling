@@ -1,9 +1,9 @@
-#pragma once
+#ifndef DAMAGE_SKILL_HPP
+#define DAMAGE_SKILL_HPP
 
-#include "skill/Skill.hpp"
 
 class DamageSkill : public Skill {
-    private:
+    protected:
         int damageMultiplier;
         bool isPhysicalDamage;
     public:
@@ -14,4 +14,7 @@ class DamageSkill : public Skill {
         ~DamageSkill();
 
         void cast(Unit* caster, std::vector<Unit*> targets) override;
+        void cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier);
 };
+
+#endif

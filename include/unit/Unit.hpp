@@ -11,10 +11,12 @@
 #include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
+#include <queue>
 
-enum class Side {
+enum class Tag {
     PLAYER,  // The unit is part of the player's team
-    ENEMY    // The unit is part of the enemy team
+    MINION,  // The unit is a minion
+    ENEMY,    // The unit is part of the enemy team
 };
 
 class Unit {
@@ -22,7 +24,7 @@ protected:
     std::string name;
     int level;
     int turnCount = 0;
-    Side side = Side::ENEMY;
+    Tag tag = Tag::MINION;
     std::vector<Skill *> skillList;
 
     Stats baseStats;
@@ -55,11 +57,14 @@ public:
     int getMaxHP() const;
     int getCurrentMana() const;
     int getMaxMana() const;
+    int getTurnCount() const;
+    Tag getTag() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
     void setLevel(int lvl);
     void setName(const std::string& n);
+    void setTag(const Tag& t);
 
     void fullHeal();
     void fullRestore();
@@ -73,16 +78,22 @@ public:
     Stats getEffectiveStats() const;
 
     // Efek
-    void takeDamage(int amount);
+    virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
 
     void addEffect(Effect* effect);
     void removeEffect(const std::string& effectName);
 
-    void useSkill(const std::string& skillName, std::vector<Unit*> target);
+    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(Skill* skill);
     void removeSkill(const std::string& skillName);
+    void resetTurnCount();
+    void advanceTurnCount(int add);
+    void onTurnStart();
+    int onDamageTaken(Unit* caster, int damage);
+    void onTurnEnd();
+    bool onEffectTaken(Unit* target, Effect* effect);
 
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
