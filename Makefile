@@ -111,10 +111,10 @@ $(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/quest/%.o: src/quest/%.cpp | directories
-   $(CXX) $(CXXFLAGS) -o $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/button/%.o: src/button/%.cpp | directories
-   $(CXX) $(CXXFLAGS) -o $< -o $@
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/gui/%.o: src/gui/%.cpp | directories
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
