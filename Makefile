@@ -1,6 +1,6 @@
 # TMXLite (submodule in third_party)
 TMX_INCLUDE := -Ithird_party/tmxlite/tmxlite/include
-TMX_LIBDIR  := $(shell pwd)/third_party/tmxlite/tmxlite/build
+TMX_LIBDIR := "$(shell pwd)/third_party/tmxlite/tmxlite/build"
 TMX_LDFLAGS := -L$(TMX_LIBDIR) -ltmxlite -Wl,-rpath=$(TMX_LIBDIR)
 
 # Compiler settings
