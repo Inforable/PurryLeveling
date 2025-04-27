@@ -1,7 +1,10 @@
 # template-if2010-pbo-tubes-1
 
 ## Dependencies
-    sudo apt-get install libglfw3-dev libglew-dev
+```bash
+sudo apt-get install libglfw3-dev libglew-dev 
+sudo apt-get install nlohmann-json3-dev #json lib
+```
 
 ## Compile
 ### CLI ver.
