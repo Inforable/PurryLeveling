@@ -1,19 +1,21 @@
 #include "unit/Unit.hpp"
 #include <iostream>
 
-Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50) {
+Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) 
+{
     baseStats = Stats();
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level)
-    : name(name), level(level), currentHP(100), currentMP(50) {
+    : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); })
+{
     baseStats = Stats(level);
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level, const Stats& baseStats)
-    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50) {}
+    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) {}
 
 Unit::~Unit() {}
 
@@ -189,4 +191,13 @@ void Unit::initIdleFromFiles(const std::string& folder,
     idleAnim.loadFromFiles(folder, baseName, count);
     float h = idleAnim.frames[0].getSize().y;
     idleAnim.setScale(displaySize / float(h));
+}
+
+void Unit::onDisperseEffect(bool isPurify) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        eff->onEffectDispersed(isPurify);
+    }
 }
