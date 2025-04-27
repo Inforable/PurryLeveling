@@ -2,8 +2,7 @@
 #define _EFFECT_H
 
 #include <string>
-
-class Unit; // forward declaration
+#include "unit/Unit.hpp"
 
 class Effect {
     protected:

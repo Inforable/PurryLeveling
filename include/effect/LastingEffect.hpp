@@ -7,6 +7,7 @@ class LastingEffect : public Effect {
         int duration;
         int remainingDuration;
         int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
+        bool isImmutable;
 
     public:
     LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff);
@@ -68,4 +69,6 @@ class LastingEffect : public Effect {
      * @return true to allow the effect to be applied, false to deny it.
      */
     virtual bool onEffectTaken(Unit* target, Effect* effect) = 0;
+
+    void onEffectDispersed(Unit* target);
 };

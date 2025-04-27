@@ -9,7 +9,7 @@ LastingEffect::~LastingEffect() {
 
 void LastingEffect::apply(Unit* caster, Unit* target) {
     // Apply the effect to the target unit
-    target->
+    bool a = target->onEffectTaken(caster, this);
 }
 
 void LastingEffect::decrementDuration() {
@@ -23,4 +23,9 @@ void LastingEffect::decrementDuration() {
 
 bool LastingEffect::isExpired() const {
     return remainingDuration <= 0;
+}
+
+void LastingEffect::onEffectDispersed(Unit* target, bool isPurify) {
+    if (!isImmutable && !isBuff && isPurify) remove(target);
+    if (!isImmutable && isBuff && !isPurify) remove(target);
 }
