@@ -13,8 +13,7 @@ class DamageSkill : public Skill {
                     int damageMultiplier, bool isPhysicalDamage);
         ~DamageSkill();
 
-        void cast(Unit* caster, std::vector<Unit*> targets) override;
-        void cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier);
+        void cast(Unit* caster, std::vector<Unit*> targets, float characterDamageMultiplier) override;
 };
 
 #endif

@@ -1,23 +1,22 @@
 #ifndef _SKILL_TREE_HPP
 #define _SKILL_TREE_HPP
-
-#include "skill/SkillTreeNode.hpp"
+#include <unordered_map>
+#include <memory>
+#include <vector>
+#include <string>
+#include "skill/Skill.hpp"
 
 class SkillTree {
-private:
-    SkillTreeNode* root;
-
-public:
-  SkillTree();
-  SkillTree(SkillTreeNode* root);
-  ~SkillTree();
-
-  SkillTreeNode* getRoot() const;
-
-  // Operasi navigasi / aksi
-  bool canUnlock(SkillTreeNode* node) const;
-  bool unlock(SkillTreeNode* node) const;
-  // void resetTree(); // optional
+  private:
+      std::vector<std::pair<std::shared_ptr<Skill>, bool>> allSkills;
+      std::unordered_map<int, int> dependencies;
+  
+  public:
+      SkillTree();
+      SkillTree(std::string name);
+      ~SkillTree();
+      std::vector<std::shared_ptr<Skill>> getUnlockedSkills();
 };
+  
 
 #endif

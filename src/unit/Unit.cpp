@@ -132,11 +132,12 @@ void Unit::onTurnStart() {
     onTurnEnd();
 }
 
-void Unit::onDamageTaken(Unit* caster, int damage) {
+int Unit::onDamageTaken(Unit* caster, int damage) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
         damage = (*it)->onDamageTaken(caster, this, damage);
     }
     takeDamage(damage);
+    return damage;
 }
 void Unit::onTurnEnd() {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {

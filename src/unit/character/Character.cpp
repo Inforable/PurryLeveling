@@ -1,22 +1,26 @@
-#include "character/Character.hpp"
+#include "unit/character/Character.hpp"
 #include <iostream>
 
 using namespace std;
 
 // Static members definition
 int Character::gold = 0;
-Inventory* Character::backpack = new Inventory();
 
-Character::Character(): Unit(), exp(0), mastery(0), side(PLAYER) {}
+Character::Character(): Unit(), exp(0), mastery(0) {
+    equipped = new Equipment();
+    this->tag = Tag::PLAYER;
+}
 
 Character::Character(string name)
-    : Unit(name, 1), exp(0), mastery(0), side(PLAYER)
+    : Unit(name, 1), exp(0), mastery(0)
 {
     equipped = new Equipment();
+    this->tag = Tag::PLAYER;
 }
 
 Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped), side(PLAYER){
+    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped){
+        this->tag = Tag::PLAYER;
 }
 
 Character::~Character()
@@ -51,7 +55,7 @@ void Character::spendGold(int amount) {
     }
 }
 
-Inventory* Character::getInventory() const {
+Inventory* Character::getInventory() {
     return backpack;
 }
 
@@ -60,7 +64,7 @@ Equipment* Character::getEquipment() const {
 }
 
 void Character::attack(Unit* target) {
-    target->currentHP -= getEffectiveStats().getSTR();
+    int x =target->onDamageTaken(this, getEffectiveStats().getSTR());
 }
 
 void Character::useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo) {
@@ -75,7 +79,9 @@ void Character::useSkill(const std::string& skillName, std::vector<Unit*> target
 void Character::reset() {
     fullHeal();
     fullRestore();
-    activeEffects.clear();
+    while (!activeEffects.empty()) {
+    activeEffects.pop();
+    }
 }
 
 void Character::levelUp() {
@@ -103,39 +109,39 @@ void Character::tryLevelUp() {
     }
 }
 
-void Character::onDamageTaken(Unit* caster, int damage) override {
-    equipped->getWeapon()->onDamageTaken(caster, this, damage);
-    equipped->getArmorBody()->onDamageTaken(caster, this, damage);
-    equipped->getArmorHead()->onDamageTaken(caster, this, damage);
-    equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
-    equipped->getPendant()->onDamageTaken(caster, this, damage);
-    Unit::onDamageTaken(caster, damage);
+int Character::onDamageTaken(Unit* caster, int damage) {
+    damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
+    damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
+    damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
+    damage = equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
+    damage = equipped->getPendant()->onDamageTaken(caster, this, damage);
+    return Unit::onDamageTaken(caster, damage);
 }
 
-void Character::onEffectTaken(Unit* target, Effect* effect) override {
-    equipped->getWeapon()->onEffectTaken(target, effect);
-    equipped->getArmorBody()->onEffectTaken(target, effect);
-    equipped->getArmorHead()->onEffectTaken(target, effect);
-    equipped->getArmorFoot()->onEffectTaken(target, effect);
-    equipped->getPendant()->onEffectTaken(target, effect);
-    Unit::onEffectTaken(target, effect);
+bool Character::onEffectTaken(Unit* target, Effect* effect) {
+    bool isTaken = equipped->getWeapon()->onEffectTaken(target, this, effect);
+    isTaken = equipped->getArmorBody()->onEffectTaken(target, this, effect);
+    isTaken = equipped->getArmorHead()->onEffectTaken(target, this, effect);
+    isTaken = equipped->getArmorFoot()->onEffectTaken(target, this, effect);
+    isTaken = equipped->getPendant()->onEffectTaken(target, this, effect);
+    isTaken = Unit::onEffectTaken(target, effect);
+    return isTaken;
 }
 
-void Character::resetTurnCount() {
-    on
-    Unit::resetTurnCount();
-    equipped->getWeapon()->resetTurnCount();
-    equipped->getArmorBody()->resetTurnCount();
-    equipped->getArmorHead()->resetTurnCount();
-    equipped->getArmorFoot()->resetTurnCount();
-    equipped->getPendant()->resetTurnCount();
-}
-
-void Character::onTurnEnd() override {
+void Character::onTurnEnd() {
     equipped->getWeapon()->onTurnEnd(this);
     equipped->getArmorBody()->onTurnEnd(this);
     equipped->getArmorHead()->onTurnEnd(this);
     equipped->getArmorFoot()->onTurnEnd(this);
     equipped->getPendant()->onTurnEnd(this);
     Unit::onTurnEnd();
+}
+
+void Character::onTurnStart() {
+    equipped->getWeapon()->onTurnStart(this);
+    equipped->getArmorBody()->onTurnStart(this);
+    equipped->getArmorHead()->onTurnStart(this);
+    equipped->getArmorFoot()->onTurnStart(this);
+    equipped->getPendant()->onTurnStart(this);
+    Unit::onTurnStart();
 }

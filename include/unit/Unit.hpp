@@ -89,11 +89,11 @@ public:
     void addSkill(Skill* skill);
     void removeSkill(const std::string& skillName);
     void resetTurnCount();
-    void advanceTurnCount(int add);
-    void onTurnStart();
-    int onDamageTaken(Unit* caster, int damage);
-    void onTurnEnd();
-    bool onEffectTaken(Unit* target, Effect* effect);
+    virtual void advanceTurnCount(int add);
+    virtual void onTurnStart();
+    virtual int onDamageTaken(Unit* caster, int damage);
+    virtual void onTurnEnd();
+    virtual bool onEffectTaken(Unit* target, Effect* effect);
 
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;

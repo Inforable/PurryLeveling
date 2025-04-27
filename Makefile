@@ -20,12 +20,12 @@ SFML_BIN   := $(BIN_DIR)/game-sfml
 # Source files
 CLI_SRC := \
    $(SRC_DIR)/main.cpp \
-   src/character/Character.cpp \
-   src/character/Fighter.cpp \
-   src/character/Assassin.cpp \
-   src/character/Mage.cpp \
-   src/character/Berserker.cpp \
-   src/character/Necromancer.cpp \
+   src/unit/character/Character.cpp \
+   src/unit/character/Fighter.cpp \
+   src/unit/character/Assassin.cpp \
+   src/unit/character/Mage.cpp \
+   src/unit/character/Berserker.cpp \
+   src/unit/character/Necromancer.cpp \
    src/unit/Unit.cpp \
    src/inventory/Inventory.cpp \
    src/inventory/Equipment.cpp \

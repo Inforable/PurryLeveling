@@ -24,6 +24,10 @@ public:
   char getRarity() const;
   int getBaseValue() const;
   std::vector<Effect*> getEffects() const;
+  virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
+  virtual bool onEffectTaken(Unit* caster, Unit* target, Effect* effect);
+  virtual void onTurnStart(Unit* target);
+  virtual void onTurnEnd(Unit* target);
 
   virtual void applyEffect() = 0;
 };

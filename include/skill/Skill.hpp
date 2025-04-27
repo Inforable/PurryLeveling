@@ -53,7 +53,7 @@ class Skill {
         void setManaCost(int manaCost);
         void setCooldown(int cooldown);
 
-        virtual void cast(Unit* caster, std::vector<Unit*> targets);
+        virtual void cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier);
 };
 
 #endif

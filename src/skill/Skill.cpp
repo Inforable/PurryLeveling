@@ -23,7 +23,7 @@ void Skill::setName(std::string name) { this->name = name; }
 void Skill::setManaCost(int manaCost) { this->manaCost = manaCost; }
 void Skill::setCooldown(int cooldown) { this->cooldown = cooldown; }
 
-void Skill::cast(Unit* caster, std::vector<Unit*> targets) {
+void Skill::cast(Unit* caster, std::vector<Unit*> targets, int damageMultiplier) {
     // Check if caster has enough mana
     if (caster->getCurrentMana() < manaCost) {
         std::cout << "Not enough mana to cast " << name << "!\n";

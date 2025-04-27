@@ -10,7 +10,7 @@ DamageSkill::DamageSkill(std::string name, int manaCost, int cooldown, TargetTyp
 
 DamageSkill:: ~DamageSkill() {}
 
-void DamageSkill::cast(Unit* caster, std::vector<Unit*> targets) {
+void DamageSkill::cast(Unit* caster, std::vector<Unit*> targets, float casterDamageMultiplier) {
     // Check if caster has enough mana
     if (caster->getCurrentMana() < manaCost) {
         std::cout << "Not enough mana to cast " << name << "!\n";
