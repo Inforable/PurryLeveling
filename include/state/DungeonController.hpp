@@ -1,3 +1,4 @@
+// src/state/DungeonController.hpp
 #pragma once
 
 #include <SFML/Graphics.hpp>
@@ -9,6 +10,7 @@
 #include <memory>
 #include <vector>
 #include "character/Fighter.hpp"
+#include "mob/Mob.hpp" // ↪ for the Mob pool
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
 
@@ -21,47 +23,51 @@ public:
     void run();
 
 private:
-    // TMX map data
+    // TMX template room
     tmx::Map map_;
-    unsigned floorFirstGID_, objectFirstGID_;
-    sf::Texture floorTex_, objectTex_;
+    unsigned firstGID_;
+    sf::Texture floorTex_;
+    std::vector<sf::VertexArray> floorLayers_;
     sf::Vector2f tileSize_;
-    unsigned floorCols_, objectCols_;
-    std::vector<sf ::VertexArray> floorLayers_, objectLayers_;
+    float mapScaleX_ = 1.f;
+    float mapScaleY_ = 1.f;
+    unsigned templateCols_ = 0; // ↪ newly added
+    unsigned templateRows_ = 0; // ↪ newly added
 
-    // Dynamic backend
-    Dungeon dungeon_;
-    Floor *currentFloor_;
-
-    // Rendering & GUI
+    // Offscreen & shader
     sf::RenderWindow &window_;
-    sf::View camera_;
     sf::RenderTexture sceneRT_;
     sf::Shader torchShader_;
     HUD hud_;
 
-    // Party
-    std::vector<std::unique_ptr<Unit>> party_;
-    Unit *hero_;
+    // Dynamic dungeon backend
+    Dungeon dungeon_;
+    Floor *currentFloor_ = nullptr;
 
-    // Movement & map tracking
+    // Hero
+    std::vector<std::unique_ptr<Fighter>> party_;
+    Fighter *hero_ = nullptr;
+
+    // Mob pool & textures
+    sf::Texture mobTex_;                        // ↪ newly added
+    sf::Texture chestTex_;                      // ↪ newly added
+    std::vector<std::unique_ptr<Mob>> mobPool_; // ↪ newly added
+    size_t nextMobIdx_ = 0;                     // ↪ newly added
+    size_t currentMobIdx_ = 0;                  // ↪ newly added
+
+    // Logical movement
     sf::Vector2i curChamber_;
-    int mapCols_, mapRows_;
-
-    // Position mapping for sprite
-    sf::Vector2f basePos_;
-    float step_;
-
-    // Static TMX path
-    std::string mapFile_;
-
-    // Input tracking
     std::vector<std::vector<bool>> visited_;
 
-    // Internal
-    void loadAssets(char rank);
+    // Layout / scaling
+    sf::Vector2f basePos_;
+    float step_ = 0.f; // ↪ already declared, just keep
+
+    // Main loops
     void handleInput();
-    void updateView();
     void renderScene();
     void renderMinimap();
+
+    DungeonController(const DungeonController &) = delete;
+    DungeonController &operator=(const DungeonController &) = delete;
 };

@@ -1,42 +1,76 @@
 # template-if2010-pbo-tubes-1
 
 ## Dependencies
-    sudo apt-get install libglfw3-dev libglew-dev
+### sfml
+ 
+```C++
+sudo apt-get install libglfw3-dev libglew-dev
+```
+
+### tmxlite
+
+```C++
+git submodule add https://github.com/fallahn/tmxlite.git third_party/tmxlite
+git submodule update --init --recursive
+```
+
+```C++
+cd third_party/tmxlite/tmxlite
+mkdir -p build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+make -j$(nproc)
+```
 
 ## Compile
+
 ### CLI ver.
+
     make cli
 
 ### GUI ver.
+
     make sfml
 
 ### Both CLI & GUI
+
     make
 
 ## Run
+
 ### CLI ver.
+
     make run
 
 ### GUI ver.
+
     make run_sfml
 
 ## Usage
+
 ### Dialogue Manager
+
 1. Load font
+
 ```C++
 Font font;
 font.loadFromFile("path/to/font");
 ```
+
 2. Set Window
+
 ```C++
 window.setView(window.getDefaultView());
 ```
+
 3. Create Dialogue Manager Object
+
 ```C++
 DialogueManager dm;
 dm.layout(window); //set auto layout
 ```
+
 4. Set Dialogue Manager Properties
+
 ```C++
 dm.loadDialogueFromFile("path/to/file.json");
 dm.setPlayerName("name");
@@ -44,6 +78,7 @@ dm.startDialogue("dialogue_in_json");
 ```
 
 5. Set Event Triggers
+
 ```C++
 while (window.pollEvent(ev)){
     switch (ev.type){
