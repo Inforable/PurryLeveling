@@ -6,10 +6,11 @@
 class Unit; // forward declaration
 
 class Effect {
-    std::string name;
-    std::string description;
-    bool isPhysical = true;
-    bool isBuff = true; // Effect is a buff or debuff
+    protected:
+        std::string name;
+        std::string description;
+        bool isPhysical = true;
+        bool isBuff = true; // Effect is a buff or debuff
 
     public:
         Effect(std::string name, std::string description, bool isPhysical, bool isBuff);
@@ -17,6 +18,8 @@ class Effect {
 
         std::string getName() const { return name;};
         std::string getDescription() const { return description;};
+        bool getIsPhysical() const;
+        bool getIsBuff() const;
 
         /**
          * @brief Applies this effect to the target unit.

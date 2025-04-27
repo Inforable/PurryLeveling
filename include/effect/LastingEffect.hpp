@@ -3,16 +3,17 @@
 #include "Effect.hpp"
 
 class LastingEffect : public Effect {
-    private:
+    protected:
         int duration;
         int remainingDuration;
         int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
 
     public:
-    LastingEffect(std::string name, std::string description, int duration, bool isPhysical);
+    LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff);
     ~LastingEffect() override;
     void decrementDuration();
     bool isExpired() const;
+    virtual void apply(Unit* caster, Unit* target) override;
     /**
      * @brief Removes this effect from the target unit.
      * 
@@ -40,6 +41,8 @@ class LastingEffect : public Effect {
     //         remove(target);
     //     }
     // }
+
+    virtual void onTurnEnd(Unit* target) = 0;
 
     /**
      * @brief Allows the effect to modify the damage a unit receives.
