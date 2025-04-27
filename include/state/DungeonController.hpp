@@ -7,10 +7,11 @@
 #include <tmxlite/TileLayer.hpp>
 #include "dungeon/Dungeon.hpp"
 #include "dungeon/Floor.hpp"
+#include "util/DialogueManager.hpp"
 #include <memory>
 #include <vector>
 #include "character/Fighter.hpp"
-#include "mob/Mob.hpp" // ↪ for the Mob pool
+#include "mob/Mob.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
 
@@ -23,6 +24,7 @@ public:
     void run();
 
 private:
+
     // TMX template room
     tmx::Map map_;
     unsigned firstGID_;
@@ -36,6 +38,7 @@ private:
 
     // Offscreen & shader
     sf::RenderWindow &window_;
+    DialogueManager dialogue_;
     sf::RenderTexture sceneRT_;
     sf::Shader torchShader_;
     HUD hud_;
@@ -49,14 +52,14 @@ private:
     Fighter *hero_ = nullptr;
 
     // Mob pool & textures
-    sf::Texture mobTex_;                        
-    sf::Texture chestTex_, regenTex_;                      
-    std::vector<std::unique_ptr<Mob>> mobPool_; 
-    size_t nextMobIdx_ = 0;                     
-    size_t currentMobIdx_ = 0;      
+    sf::Texture mobTex_;
+    sf::Texture chestTex_, regenTex_;
+    std::vector<std::unique_ptr<Mob>> mobPool_;
+    size_t nextMobIdx_ = 0;
+    size_t currentMobIdx_ = 0;
 
     // Objects
-    sf::Sprite chestSpr_, regenSpr_;            
+    sf::Sprite chestSpr_, regenSpr_;
 
     // Logical movement
     sf::Vector2i curChamber_;
@@ -70,6 +73,7 @@ private:
     void handleInput();
     void renderScene();
     void renderMinimap();
+    void drawBackground();
 
     DungeonController(const DungeonController &) = delete;
     DungeonController &operator=(const DungeonController &) = delete;

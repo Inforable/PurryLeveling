@@ -74,6 +74,7 @@ class DialogueManager {
         bool hasChoices() const { return showingChoices; }
         void layout(const RenderWindow& win);
         void layoutChoiceBoxes();
+        const std::string &getCurrentKey() const { return currentDialogueKey; }
 };
 
 #endif

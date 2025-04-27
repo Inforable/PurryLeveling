@@ -1,0 +1,63 @@
+{
+  "chest_prompt": [
+    {
+      "speaker": "",
+      "line": "You’ve found a chest! Open it?",
+      "expression": { "character": "", "pose": "" }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "Yes", "next": "chest_opened" },
+        { "text": "No", "next": "chest_skipped" }
+      ]
+    }
+  ],
+
+  "chest_opened": [
+    {
+      "speaker": "",
+      "line": "You opened the chest!",
+      "expression": { "character": "", "pose": "" }
+    }
+  ],
+
+  "chest_skipped": [
+    {
+      "speaker": "",
+      "line": "You left it closed.",
+      "expression": { "character": "", "pose": "" }
+    }
+  ],
+
+  "regen_prompt": [
+    {
+      "speaker": "",
+      "line": "A healing potion! Use it?",
+      "expression": { "character": "", "pose": "" }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "Yes", "next": "regen_used" },
+        { "text": "No", "next": "regen_skipped" }
+      ]
+    }
+  ],
+
+  "regen_used": [
+    {
+      "speaker": "",
+      "line": "GAWK GAWK GAWK! You feel rejuvenated!",
+      "expression": { "character": "", "pose": "" }
+    }
+  ],
+
+  "regen_skipped": [
+    {
+      "speaker": "",
+      "line": "You walk away thirsting...",
+      "expression": { "character": "", "pose": "" }
+    }
+  ]
+}

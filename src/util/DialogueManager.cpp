@@ -97,6 +97,7 @@ void DialogueManager::startDialogue(const string& dialogueKey) {
 
 bool DialogueManager::advanceDialogue() {
     if (!isDialogueActive || currentLineIndex >= currentSection.size()) {
+        isDialogueActive = false;
         return false;
     }
 
