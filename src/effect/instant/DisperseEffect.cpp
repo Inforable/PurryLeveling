@@ -1,14 +1,14 @@
-#include "Disperse.hpp"
+#include "DisperseEffect.hpp"
 #include "unit/Unit.hpp"
 
-Disperse::Disperse(std::string name, std::string description, bool isPhysical, bool isPurify) : 
+DisperseEffect::DisperseEffect(std::string name, std::string description, bool isPhysical, bool isPurify) : 
     Effect(name, description, isPhysical), isPurify(isPurify) {
 }
 
-Disperse::~Disperse() {
+DisperseEffect::~DisperseEffect() {
 }
 
-void Disperse::apply(Unit* caster, Unit* target) {
+void DisperseEffect::apply(Unit* caster, Unit* target) {
     // Apply the disperse effect to the target unit
     if (target->onEffectTaken(target, this)) {
         target->onDisperseEffect(isPurify)
