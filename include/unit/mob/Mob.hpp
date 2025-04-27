@@ -10,16 +10,18 @@ class Mob : public Unit
 {
 protected:
     int baseExpReward;
-
+    int skillCount = 1;
+    std::vector<Skill*> skills;
 public:
     Mob(std::string name, int level, int baseExp);
     virtual ~Mob();
-
-    virtual void attack(Unit *target) = 0;  // PURE VIRTUAL
-    virtual void reset() = 0;              // PURE VIRTUAL
-    virtual void onDeath(Unit *killer);
-
+    virtual void attack(Unit *target) = 0;
+    virtual void reset();
+    void onDeath(Unit *killer);
     int getExpReward() const;
+    Skill* getSkill(int index) const;
+    virtual void castSkill(int index, Unit* target);
+
 };
 
 #endif
