@@ -83,12 +83,12 @@ void Unit::addEffect(Effect* effect) {
 void Unit::removeEffect(const std::string& effectName) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
         if ((*it)->getName() == effectName) {
-            (*it)->remove(this);
             activeEffects.erase(it);
             break;
         }
     }
 }
+
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> target){
     for (auto it = skillList.begin(); it != skillList.end(); ++it) {
@@ -111,6 +111,46 @@ void Unit::removeSkill(const std::string& skillName) {
             break;
         }
     }
+}
+
+void Unit::resetTurnCount() {
+    this->turnCount = 0;
+}
+
+void Unit::advanceTurnCount(int add) {
+    this->turnCount += add;
+}
+
+void Unit::onTurnStart() {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        if ((*it)->onTurnStart(this));
+            bool skipTurn = true;
+    }
+    if (!skipTurn) {
+        cout << "I am doing my turn!" << endl;
+    }
+    onTurnEnd();
+}
+
+void Unit::onDamageTaken(Unit* caster, int damage) {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        damage = (*it)->onDamageTaken(caster, this, damage);
+    }
+    takeDamage(damage);
+}
+void Unit::onTurnEnd() {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        (*it)->onTurnEnd(this);
+    }
+}
+
+void Unit::onEffectTaken(Unit* target, Effect* effect) {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
+        if ((*it)->onEffectTaken(target, effect)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void Unit::initIdleFromSheet(const std::string& sheetPath,

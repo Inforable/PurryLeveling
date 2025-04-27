@@ -17,7 +17,7 @@ protected:
     static int gold;
 
     SkillTree *skillTree;
-    static Inventory *backpack;
+    Inventory *backpack;
     Equipment *equipped;
 
 public:
@@ -40,7 +40,7 @@ public:
     static void addGold(int amount);
     static void spendGold(int amount);
 
-    static Inventory* getInventory() const;
+    Inventory* getInventory();
     Equipment* getEquipment() const;
 
     virtual void setSkillTree() = 0;
