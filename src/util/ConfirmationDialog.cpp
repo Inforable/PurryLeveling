@@ -1,4 +1,4 @@
-#include "ConfirmationDialog.hpp"
+#include "util/ConfirmationDialog.hpp"
 
 ConfirmationDialog::ConfirmationDialog(sf::Font& font)
     : visible(false)
@@ -16,8 +16,8 @@ ConfirmationDialog::ConfirmationDialog(sf::Font& font)
     messageBox.setPosition({0.f, 0.f});
 
     // Setup buttons size/position relative to center later
-    yesButton.setSize({100.f, 30.f});
-    noButton.setSize({100.f, 30.f});
+    yesButton.setSize({50.f, 30.f});
+    noButton.setSize({50.f, 30.f});
 }
 
 void ConfirmationDialog::show(const std::string& message, int questID) {
@@ -42,6 +42,7 @@ void ConfirmationDialog::handleInput(const sf::Event& e) {
         }
         else if (noButton.isMouseOver(e)) {
             visible = false;
+            pendingQuestID = -1;
         }
     }
 }

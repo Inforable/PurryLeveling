@@ -35,6 +35,7 @@ class Textbox {
         Textbox& operator=(Textbox&&) noexcept = default;
         
         void setFont(Font &font);
+        void setColor(const Color &color);
         void setPosition(Vector2f pos);
         void setLimit(bool ToF);
         void setLimit(bool ToF, int lim);

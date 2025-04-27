@@ -1,5 +1,5 @@
 #include "util/QuestManager.hpp"
-#include "ConfirmationDialog.hpp"
+#include "util/ConfirmationDialog.hpp"
 #include <iostream>
 
 QuestManager::QuestManager()
@@ -22,8 +22,10 @@ Quest* QuestManager::findQuest(int questID) {
 }
 
 void QuestManager::acceptQuest(int questID) {
-    if (auto* q = findQuest(questID))
+    if (auto* q = findQuest(questID)) {
         q->setStatus(QuestStatus::Taken);
+        cout << "Quest: " << q->getName() << " accepted!" << endl;
+    }
 }
 
 void QuestManager::completeQuest(int questID) {
@@ -35,10 +37,11 @@ void QuestManager::completeQuest(int questID) {
 
 void QuestManager::setupEntries() {
     entryBounds.clear();
-    float y = 20.f;
+    float y = 160.f;
+    float x = 160.f;
     for (size_t i = 0; i < questList.size(); ++i) {
-        entryBounds.emplace_back(10.f, y + listOffsetY, 200.f, 30.f);
-        y += 40.f;
+        entryBounds.emplace_back(x, y + listOffsetY, 200.f, 30.f);
+        y += 60.f;
     }
 }
 
@@ -62,40 +65,56 @@ void QuestManager::handleInput(const sf::Event& event, sf::RenderWindow& window)
     if (event.type == sf::Event::MouseButtonPressed && hoveredIndex >= 0) {
         int qid = questList[hoveredIndex].getID();
         dialog->show("Accept quest '" + questList[hoveredIndex].getName() + "'?", qid);
+        if (dialog->pendingQuestID != -1) acceptQuest(qid);
     }
 }
 
 void QuestManager::draw(sf::RenderWindow& window) {
     drawList(window);
     if (hoveredIndex >= 0)
-        drawDetails(window, questList[hoveredIndex], 220.f, 20.f);
+        drawDetails(window, questList[hoveredIndex], 520.f, 160.f);
     if (dialog->isVisible())
         dialog->draw(window);
 }
 
 void QuestManager::drawList(sf::RenderWindow& window) {
     for (size_t i = 0; i < questList.size(); ++i) {
-        sf::Text txt(questList[i].getName(), font, 18);
-        txt.setPosition(entryBounds[i].left, entryBounds[i].top);
-        if ((int)i == hoveredIndex)
-            txt.setFillColor(sf::Color::Yellow);
-        window.draw(txt);
+        Textbox txt(28, Color::White, false);
+        RectangleShape bg({300.f, 60.f});
+        bg.setFillColor(sf::Color(0, 0, 0, 180));
+        txt.setFont(font);
+        txt.setText(questList[i].getName());
+        txt.setPosition({entryBounds[i].left + 20, entryBounds[i].top + 10});
+        bg.setPosition({entryBounds[i].left, entryBounds[i].top});
+        if ((int)i == hoveredIndex) {
+            txt.setColor(Color::Yellow);
+            bg.setFillColor(sf::Color(40, 40, 40, 180));
+        }
+        if (questList[i].getStatus() == QuestStatus::Taken) txt.setColor(Color::Cyan);
+        if (questList[i].getStatus() == QuestStatus::Completed) txt.setColor(Color::Green);
+        window.draw(bg);
+        txt.drawTo(window);
     }
 }
 
 void QuestManager::drawDetails(sf::RenderWindow& window, const Quest& q, float x, float y) {
     // background
-    sf::RectangleShape bg({300.f, 200.f});
+
+    sf::RectangleShape bg({400.f, 250.f});
     bg.setPosition(x, y);
     bg.setFillColor(sf::Color(0, 0, 0, 180));
     window.draw(bg);
 
-    float ty = y + 10.f;
+    float wrapWidth = 340.f;
+
+    float ty = y + 20.f;
     auto drawLine = [&](const std::string& line){
-        sf::Text t(line, font, 16);
-        t.setPosition(x + 10.f, ty);
-        window.draw(t);
-        ty += 20.f;
+        Textbox t(26, Color::White, false);
+        t.setFont(font);
+        t.setWrappedText(line, wrapWidth);
+        t.setPosition({x + 20, ty});
+        t.drawTo(window);
+        ty += 30.f;
     };
 
     drawLine("Name: " + q.getName());

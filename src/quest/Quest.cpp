@@ -1,4 +1,4 @@
-#include "Quest.hpp"
+#include "quest/Quest.hpp"
 
 using namespace std;
 

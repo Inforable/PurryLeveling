@@ -1,4 +1,4 @@
-#include "Button.hpp"
+#include "button/Button.hpp"
 
 Button::Button(const std::string& label, const sf::Font& font, unsigned int charSize)
     : text_(label, font, charSize)

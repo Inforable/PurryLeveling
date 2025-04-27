@@ -87,6 +87,10 @@ void Textbox::clear() {
     textbox.setString(isSelected ? "_" : "");
 }
 
+void Textbox::setColor(const Color &color) {
+    textbox.setFillColor(color);
+}
+
 void Textbox::setText(const string& str) {
     text.str("");
     text << str;
