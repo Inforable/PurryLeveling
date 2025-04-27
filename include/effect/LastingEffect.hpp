@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Effect.hpp"
+#include "effect/lasting/DoomEffect.hpp"
+#include "effect/lasting/FatedEffect.hpp"
+#include "effect/lasting/PoisonEffect.hpp"
 
 class LastingEffect : public Effect {
     protected:
@@ -20,7 +23,7 @@ class LastingEffect : public Effect {
      * 
      * This method is called when the effect duration ends, 
      * is manually dispelled, or otherwise needs to be removed. 
-     * It sonhould reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
+     * It should reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
      * 
      * @param target The unit from which the effect is being removed.
      */

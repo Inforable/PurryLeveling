@@ -1,6 +1,6 @@
 #pragma once
 
-#include "LastingEffect.hpp"
+#include "effect/LastingEffect.hpp"
 
 
 /**

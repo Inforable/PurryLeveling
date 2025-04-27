@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Effect.hpp"
+#include "effect/Effect.hpp"
 
 
 class MPSteal : public Effect {
