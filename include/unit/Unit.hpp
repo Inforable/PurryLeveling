@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include <algorithm>
 #include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
@@ -11,20 +12,33 @@
 #include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
 
+enum class Side {
+    PLAYER,  // The unit is part of the player's team
+    ENEMY    // The unit is part of the enemy team
+};
+
 class Unit {
 protected:
     std::string name;
     int level;
-
-    std::vector<Effect*> activeEffects;
+    int turnCount = 0;
+    Side side = Side::ENEMY;
     std::vector<Skill *> skillList;
 
     Stats baseStats;
     Stats extraStats;
+    std::priority_queue<
+        Effect*, 
+        std::vector<Effect*>, 
+        bool(*)(Effect*, Effect*)
+    > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+                    //return a->getPriority() > b->getPriority(); 
+                    // })
 
     int currentHP, currentMP;
 
     Animation idleAnim;
+
 
 public:
     Unit();
