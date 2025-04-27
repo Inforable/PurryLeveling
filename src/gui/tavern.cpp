@@ -1,6 +1,7 @@
 // src/gui/tavern.cpp
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include "util/QuestManager.hpp"
 
 // Called from main_sfml.cpp when user picks "TAVERN"
 void runTavern(sf::RenderWindow &window)
@@ -37,7 +38,18 @@ void runTavern(sf::RenderWindow &window)
     back.setFillColor(sf::Color::White);
     back.setPosition(10.f, 10.f);
 
-    // 4) Event loop
+    // 4) Setup Quest Manager
+    QuestManager qm;
+    qm.addQuest( Quest(1, "Find the Lost Key",       "AncientRuins", 5,
+        "Retrieve the golden key hidden in the ruins.",
+        {"Enter Ruins", "Defeat Guardian", "Grab Key"},
+        {"500 XP", "Rusty Sword"}) );
+    qm.addQuest( Quest(2, "Deliver Message",        "KingsRoad",    2,
+            "Take this letter to the king's guard at the road checkpoint.",
+            {"Talk to Innkeeper", "Travel to Checkpoint", "Hand over Letter"},
+            {"100 XP", "10 Gold"}) );
+
+    // 5) Event loop
     while (window.isOpen())
     {
         sf::Event e;
@@ -53,12 +65,16 @@ void runTavern(sf::RenderWindow &window)
                 if (back.getGlobalBounds().contains(pos))
                     return; // back to menu
             }
+
+            qm.handleInput(e, window);
         }
 
+        qm.update(window);
         // 5) Draw
         window.clear();
         window.draw(bg);
         window.draw(back);
+        qm.draw(window);
         window.display();
     }
 }
