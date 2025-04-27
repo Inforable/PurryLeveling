@@ -13,7 +13,7 @@ private:
     std::vector<Unit*> units;
     std::vector<Unit*> playerUnits;         // Player-side units
     std::vector<Unit*> enemyUnits;          // Enemy-side units
-    int turnIndex = 0;                      // Tracks whose turn it is
+    Unit* currentUnit = nullptr;                     // Tracks whose turn it is
     bool battleOver = false;                // Battle end condition
     BattleManager() = default;
     BattleManager(const BattleManager&) = delete; // Prevent copying
