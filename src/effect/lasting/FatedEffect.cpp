@@ -15,17 +15,6 @@ FatedEffect::apply(Unit* caster, Unit* target) {
     }
 }
 
-bool FatedEffect::onTurnStart(Unit* target) {
-    return true;
-}
-
-void FatedEffect::onTurnEnd(Unit* target) {
-}
-
-int FatedEffect::onDamageTaken(Unit* target) {
-    return damage;
-}
-
 bool FatedEffect::onEffectTaken(Unit* target, Effect* effect) {
     if (effect->getEffectTag() == EffectTag::DISPERSE) {
         DisperseEffect* disperse = static_cast<DisperseEffect*>(effect);
@@ -34,4 +23,6 @@ bool FatedEffect::onEffectTaken(Unit* target, Effect* effect) {
                 (!disperse->getIsPurify() && !this->isBadFated));
     }
 }
+
+
     

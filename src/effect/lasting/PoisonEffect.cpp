@@ -2,7 +2,7 @@
 
 
 PoisonEffect::PoisonEffect(std::string name, std::string description, 
-    int duration, int percentage, int damage, bool isPhysical, bool isBuff, bool isImmutable) : 
+    int duration, float percentage, int damage, bool isPhysical, bool isBuff, bool isImmutable) : 
     LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, isBuff, isImmutable), 
     percentage(percentage), damage(damage) {
 }
@@ -11,12 +11,27 @@ PoisonEffect::~PoisonEffect() {
 }
 
 void PoisonEffect::apply(Unit* caster, Unit* target) {
-    // Apply the poison effect to the target unit
-    LastingEffect::apply(caster, target);
-    // Apply the damage over time effect
-    target->onDamageTaken(nullptr, damage * percentage / 100);
+    if (onEffectTaken(target, this)) {
+        if (isPhysical) {
+            damage = caster->getEffectiveStats().getSTR();
+        } else {
+            damage = caster->getEffectiveStats().getINT();
+        }
+        target->addEffect(this);
+    }
 }
 
-void PoisonEffect::remove(Unit* target) {
-    target->removeEffect(this);
+bool PoisonEffect::onTurnStart(Unit* target) {
+    int dot = damage*percentage;
+    target->onDamageTaken(nullptr, dot);
+    return true;
+}
+
+bool PoisonEffect::onEffectTaken(Unit* target, Effect* effect) {
+    if (effect->getEffectTag() == EffectTag::DISPERSE) {
+        DisperseEffect* disperse = static_cast<DisperseEffect*>(effect);
+        return !((disperse->getIsPurify() && this->isBadFated) 
+                || 
+                (!disperse->getIsPurify() && !this->isBadFated));
+    }
 }

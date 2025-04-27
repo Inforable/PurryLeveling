@@ -20,11 +20,11 @@ class LastingEffect : public Effect {
      * 
      * This method is called when the effect duration ends, 
      * is manually dispelled, or otherwise needs to be removed. 
-     * It should reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
+     * It sonhould reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
      * 
      * @param target The unit from which the effect is being removed.
      */
-    virtual void remove(Unit* target) = 0;
+    virtual void remove(Unit* target);
     
     /**
      * @brief Called at the start of the target unit's turn.
@@ -34,7 +34,7 @@ class LastingEffect : public Effect {
      * 
      * @param target The unit whose turn has started.
      */
-    virtual bool onTurnStart(Unit* target) = 0;// {
+    virtual bool onTurnStart(Unit* target);// {
     //     if (remainingDuration > 0) {
     //         remainingDuration--;
     //     }
@@ -43,7 +43,7 @@ class LastingEffect : public Effect {
     //     }
     // }
 
-    virtual void onTurnEnd(Unit* target) = 0;
+    virtual void onTurnEnd(Unit* target);
 
     /**
      * @brief Allows the effect to modify the damage a unit receives.
@@ -56,7 +56,7 @@ class LastingEffect : public Effect {
      * @param damage The original damage amount before modifications.
      * @return The final damage amount after the effect's modification.
      */
-    virtual int onDamageTaken(Unit* caster, Unit* target, int damage) = 0;
+    virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
 
     /**
      * @brief Allows the effect to control whether another effect can be applied to the unit.
@@ -68,7 +68,7 @@ class LastingEffect : public Effect {
      * @param effect The incoming effect that is trying to apply.
      * @return true to allow the effect to be applied, false to deny it.
      */
-    virtual bool onEffectTaken(Unit* target, Effect* effect) = 0;
+    virtual bool onEffectTaken(Unit* target, Effect* effect);
 
     void onEffectDispersed(Unit* target);
 };

@@ -9,15 +9,18 @@ LastingEffect::~LastingEffect() {
 
 void LastingEffect::apply(Unit* caster, Unit* target) {
     // Apply the effect to the target unit
-    bool a = target->onEffectTaken(caster, this);
+    if (target->onEffectTaken(caster, this)) {
+        target->addEffect(this);
+    }
+}
+
+void LastingEffect::remove(Unit* target) {
+    target->removeEffect(this);
 }
 
 void LastingEffect::decrementDuration() {
     if (remainingDuration > 0) {
         remainingDuration--;
-    }
-    if (remainingDuration == 0) {
-
     }
 }
 
@@ -25,7 +28,25 @@ bool LastingEffect::isExpired() const {
     return remainingDuration <= 0;
 }
 
+
+bool LastingEffect::onEffectTaken(Unit*target, Effect* effect) {
+    return true;
+}
+
 void LastingEffect::onEffectDispersed(Unit* target, bool isPurify) {
     if (!isImmutable && !isBuff && isPurify) remove(target);
     if (!isImmutable && isBuff && !isPurify) remove(target);
+}
+
+bool LastingEffect::onTurnStart(Unit* target) {
+    return true;
+}
+void LastingEffect::onTurnEnd(Unit* target) {
+    decrementDuration();
+    if (remainingDuration == 0) {
+        remove(target);
+    }
+}
+int onDamageTaken(Unit* caster, Unit* target, int damage) {
+    return damage;
 }
