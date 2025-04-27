@@ -2,36 +2,54 @@
 #define QUEST_HPP
 
 #include <string>
+#include <vector>
+#include <unordered_map>
 
 enum class QuestStatus { Available, Taken, Active, Completed };
 
 class Quest {
-    private:
-        std::string questName;
-        std::string dungeonKey;
-        std::string description;
-        std::vector<std::string> objectives;
-        std::vector<std::string> rewards;
-        std::unordered_map<std::string, bool> objectiveProgress;
+private:
+    int questID;
+    std::string questName;
+    std::string dungeonKey;
+    int level;
+    std::string description;
+    std::vector<std::string> objectives;
+    std::vector<std::string> rewards;
+    std::unordered_map<std::string, bool> objectiveProgress;
+    QuestStatus status;
 
-        int questID;
-        int level;
+public:
+    Quest();
+    Quest(int qID,
+          const std::string& name,
+          const std::string& key,
+          int lvl,
+          const std::string& desc,
+          const std::vector<std::string>& objs,
+          const std::vector<std::string>& rwd);
 
-        QuestStatus status = QuestStatus::Available;
-    public:
-        Quest();
-        Quest(int qID, std::string name, std::string key);
+    // getters
+    int getID() const { return questID; }
+    const std::string& getName() const { return questName; }
+    const std::string& getKey() const { return dungeonKey; }
+    int getLevel() const { return level; }
+    const std::string& getDescription() const { return description; }
+    const std::vector<std::string>& getObjectives() const { return objectives; }
+    const std::vector<std::string>& getRewards() const { return rewards; }
+    QuestStatus getStatus() const { return status; }
 
-        void setStatus(const QuestStatus& s) { status = s; }
+    // status
+    void setStatus(QuestStatus s) { status = s; }
 
-        int getID() const { return questID; }
-        std::string getName() const { return questName; }
-        std::string getKey() const { return dungeonKey; }
-
-        bool checkAllObjectives() const {
-            return std::all_of(objectiveProgress.begin(), objectiveProgress.end(),
-                               [](auto &p){ return p.second; });
-          }
+    // objective tracking
+    void updateObjective(const std::string& obj, bool complete) {
+        if (objectiveProgress.count(obj)) objectiveProgress[obj] = complete;
+    }
+    bool isAllObjectivesComplete() const {
+        for (auto& p : objectiveProgress) if (!p.second) return false;
+        return true;
+    }
 };
 
-#endif
+#endif // QUEST_HPP
