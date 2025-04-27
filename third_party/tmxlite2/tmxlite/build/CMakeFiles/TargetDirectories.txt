@@ -1,0 +1,7 @@
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/tmxlite.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/edit_cache.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/rebuild_cache.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/list_install_components.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/install.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/install/local.dir
+/home/wiweka/if2010-2425-tubes-1-zzz/third_party/tmxlite2/tmxlite/build/CMakeFiles/install/strip.dir
