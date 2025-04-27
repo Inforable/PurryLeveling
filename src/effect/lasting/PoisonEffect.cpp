@@ -3,7 +3,7 @@
 
 PoisonEffect::PoisonEffect(std::string name, std::string description, 
     int duration, int percentage, int damage, bool isPhysical, bool isBuff) : 
-    LastingEffect(name, description, duration, isPhysical, isBuff), 
+    LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, isBuff), 
     percentage(percentage), damage(damage) {
 }
 

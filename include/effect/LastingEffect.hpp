@@ -10,7 +10,7 @@ class LastingEffect : public Effect {
         bool isImmutable;
 
     public:
-    LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff);
+    LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff);
     ~LastingEffect() override;
     void decrementDuration();
     bool isExpired() const;

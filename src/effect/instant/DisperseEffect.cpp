@@ -2,7 +2,7 @@
 #include "unit/Unit.hpp"
 
 DisperseEffect::DisperseEffect(std::string name, std::string description, bool isPhysical, bool isPurify) : 
-    Effect(name, description, isPhysical), isPurify(isPurify) {
+    Effect(name, description, EffectTag::DISPERSE, isPhysical), isPurify(isPurify) {
 }
 
 DisperseEffect::~DisperseEffect() {

@@ -1,7 +1,7 @@
 #include "LastingEffect.hpp"
 
-LastingEffect::LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff) 
-    : Effect(name, description, isPhysical, isBuff), duration(duration), remainingDuration(duration) {
+LastingEffect::LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable) 
+    : Effect(name, description, effectTag, isPhysical, isBuff), duration(duration), remainingDuration(duration), isImmutable(isImmutable) {
 }
 
 LastingEffect::~LastingEffect() {

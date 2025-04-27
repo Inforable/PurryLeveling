@@ -4,15 +4,27 @@
 #include <string>
 #include "unit/Unit.hpp"
 
+enum class EffectTag {
+    DISPERSE,
+    HP_GAIN,
+    INSTANT_DEATH,
+    MP_DRAIN,
+    MP_GAIN,
+    MP_STEAL,
+    POISON,
+    FATED
+};
+
 class Effect {
     protected:
         std::string name;
         std::string description;
+        EffectTag effectTag;
         bool isPhysical = true;
         bool isBuff = true; // Effect is a buff or debuff
 
     public:
-        Effect(std::string name, std::string description, bool isPhysical, bool isBuff);
+        Effect(std::string name, std::string description, EffectTag effectTag, bool isPhysical, bool isBuff);
         virtual ~Effect();
 
         std::string getName() const;
