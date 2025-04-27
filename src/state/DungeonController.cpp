@@ -124,7 +124,10 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     // center origin & position
     auto b = hero_->getIdleSprite().getLocalBounds();
     hero_->setIdleOrigin(b.width / 2.f, b.height / 2.f);
-    hero_->setIdlePosition(mapPxW / 2.f, mapPxH / 2.f);
+    // hero_->setIdlePosition(mapPxW / 2.f, mapPxH / 2.f);
+    hero_->setIdlePosition(
+        mapPxW / 2.f - tileSize_.x,
+        mapPxH / 2.f);
 }
 
 void DungeonController::run()
@@ -229,7 +232,7 @@ void DungeonController::renderScene()
     out.setOrigin(rtSz.x / 2.f, rtSz.y / 2.f);
     auto winSz = window_.getSize();
     out.setPosition(winSz.x / 2.f, winSz.y / 2.f);
-    constexpr float EXTRA_ZOOM = 1.2f;
+    constexpr float EXTRA_ZOOM = 1.4f;
     out.setScale(mapScaleX_ * EXTRA_ZOOM, mapScaleY_ * EXTRA_ZOOM);
     window_.draw(out, &torchShader_);
 
