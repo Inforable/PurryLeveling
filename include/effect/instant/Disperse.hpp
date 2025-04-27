@@ -5,7 +5,7 @@
 class Disperse : public Effect {
     public:
         Disperse(std::string name, std::string description, bool isPhysical = true);
-        ~Disperse() override;
+        ~Disperse();
 
         void apply(Unit* caster, Unit* target) override;
 };
