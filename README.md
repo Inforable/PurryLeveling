@@ -1,14 +1,13 @@
 # template-if2010-pbo-tubes-1
 
 ## Dependencies
-
-    sfml
-
+### sfml
+ 
 ```C++
     sudo apt-get install libglfw3-dev libglew-dev
 ```
 
-    tmxlite
+### tmxlite
 
 ```C++
     git submodule add https://github.com/fallahn/tmxlite.git third_party/tmxlite
