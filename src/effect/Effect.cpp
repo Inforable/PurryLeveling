@@ -15,11 +15,11 @@ std::string Effect::getDescription() const {
     return description;
 }
 
-bool isPhysical() const {
+bool Effect::getIsPhysical() const {
     return isPhysical;
 }
 
-bool isBuff() const {
-    return isBuff
+bool Effect::getIsBuff() const {
+    return isBuff;
 }
 

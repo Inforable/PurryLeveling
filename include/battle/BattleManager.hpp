@@ -20,7 +20,7 @@ private:
     BattleManager& operator=(const BattleManager&) = delete; // Prevent assignment
     
 public:
-    BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits) {}
+    BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits);
 
     // Attach an observer to receive battle event notifications
     void addObserver(BattleObserver* observer);

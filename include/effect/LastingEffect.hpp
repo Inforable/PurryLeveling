@@ -33,7 +33,7 @@ class LastingEffect : public Effect {
      * 
      * @param target The unit whose turn has started.
      */
-    virtual void onTurnStart(Unit* target) = 0;// {
+    virtual bool onTurnStart(Unit* target) = 0;// {
     //     if (remainingDuration > 0) {
     //         remainingDuration--;
     //     }

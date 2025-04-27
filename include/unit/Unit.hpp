@@ -5,12 +5,14 @@
 #include <vector>
 #include <map>
 #include <algorithm>
+#include <math.h>
 #include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
 #include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
+#include "effect/LastingEffect.hpp"
 #include <queue>
 
 enum class Tag {
@@ -30,9 +32,9 @@ protected:
     Stats baseStats;
     Stats extraStats;
     std::priority_queue<
-        Effect*, 
-        std::vector<Effect*>, 
-        bool(*)(Effect*, Effect*)
+        LastingEffect*, 
+        std::vector<LastingEffect*>, 
+        bool(*)(LastingEffect*, LastingEffect*)
     > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
                     //return a->getPriority() > b->getPriority(); 
                     // })
@@ -82,7 +84,7 @@ public:
     void heal(int amount);
     void restoreMana(int amount);
 
-    void addEffect(Effect* effect);
+    void addEffect(LastingEffect* effect);
     void removeEffect(const std::string& effectName);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);

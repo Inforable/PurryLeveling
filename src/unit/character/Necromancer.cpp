@@ -63,10 +63,10 @@ void Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> targ
     std::cout << name << " uses forbidden magic: " << skillName << "!" << std::endl;
 
     int INT = getEffectiveStats().getINT();
-    useSkill(skillName, target, INT);
+    // useSkill(skillName, target, INT);
 
     // TO-DO : Make Event Listener
-    restoreHP(static_cast<int>(INT * 0.5f));
+    // restoreHP(static_cast<int>(INT * 0.5f));
 }
 
 void Necromancer::levelUp() {
@@ -86,7 +86,7 @@ void Necromancer::levelUp() {
 
 void Necromancer::reset() {
     summon = 0;
-    activeEffects.clear();
+    while(!activeEffects.empty()) activeEffects.pop();
     fullHeal();
     fullRestore();
 }

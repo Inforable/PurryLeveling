@@ -75,25 +75,19 @@ void Unit::restoreMana(int amount) {
     clampMP();
 }
 
-void Unit::addEffect(Effect* effect) {
-    activeEffects.push_back(effect);
-    effect->apply(this);
+void Unit::addEffect(LastingEffect* effect) {
+    activeEffects.push(effect);
 }
 
 void Unit::removeEffect(const std::string& effectName) {
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        if ((*it)->getName() == effectName) {
-            activeEffects.erase(it);
-            break;
-        }
-    }
+    //activeEffects.pop(effect)
 }
 
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> target){
     for (auto it = skillList.begin(); it != skillList.end(); ++it) {
         if ((*it)->getName() == skillName) {
-            (*it)->cast(this, target);
+            (*it)->cast(this, target, 1.0f);
             break;
         }
     }
@@ -106,7 +100,7 @@ void Unit::addSkill(Skill* skill) {
 void Unit::removeSkill(const std::string& skillName) {
     for (auto it = skillList.begin(); it != skillList.end(); ++it) {
         if ((*it)->getName() == skillName) {
-            (*it)->remove(this);
+            //(*it)->remove(this);
             skillList.erase(it);
             break;
         }
@@ -122,36 +116,41 @@ void Unit::advanceTurnCount(int add) {
 }
 
 void Unit::onTurnStart() {
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        if ((*it)->onTurnStart(this));
-            bool skipTurn = true;
+    bool takeTurn = true;
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto it = copyQueue.top();
+        copyQueue.pop();
+        if (it->onTurnStart(this)) {
+            takeTurn = false;
+        }
     }
-    if (!skipTurn) {
-        cout << "I am doing my turn!" << endl;
+    if (takeTurn) {
+        std::cout << "I am doing my turn!" << std::endl;
     }
     onTurnEnd();
 }
 
-int Unit::onDamageTaken(Unit* caster, int damage) {
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        damage = (*it)->onDamageTaken(caster, this, damage);
-    }
-    takeDamage(damage);
-    return damage;
-}
-void Unit::onTurnEnd() {
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        (*it)->onTurnEnd(this);
-    }
-}
-
-void Unit::onEffectTaken(Unit* target, Effect* effect) {
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it) {
-        if ((*it)->onEffectTaken(target, effect)) {
-            return true;
+bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        if (!eff->onEffectTaken(this, effect)) {
+            return false;
         }
     }
-    return false;
+    effect->apply(caster, this);
+    return true;
+}
+
+void Unit::onTurnEnd() {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        eff->onTurnEnd(this);
+    }
 }
 
 void Unit::initIdleFromSheet(const std::string& sheetPath,

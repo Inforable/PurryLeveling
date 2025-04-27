@@ -5,8 +5,8 @@ SkillTree::SkillTree(SkillTreeNode* root)
     : root(root) {}
 
 SkillTree::SkillTree(){
-  SkillTreeNode* adr = (SkillTreeNode*)malloc(sizeof(SkillTreeNode));
-  root = adr;
+  //SkillTreeNode* adr = (SkillTreeNode*)malloc(sizeof(SkillTreeNode));
+  //root = adr;
 }
 
 SkillTree::~SkillTree() {}

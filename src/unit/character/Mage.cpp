@@ -48,7 +48,7 @@ void Mage::takeDamage(int amount) {
 }
 
 void Mage::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    useSkill(skillName, target, getEffectiveStats().getINT());
+    //useSkill(skillName, target, getEffectiveStats().getINT());
     restoreMana(static_cast<int>(extraMana * 0.5f));
 }
 

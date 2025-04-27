@@ -1,5 +1,6 @@
 #include "skill/Skill.hpp"
 #include "unit/Unit.hpp"
+#include <iostream>
 
 Skill::Skill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
                std::vector<std::pair<Effect*, int>> targetEffect,
@@ -23,7 +24,7 @@ void Skill::setName(std::string name) { this->name = name; }
 void Skill::setManaCost(int manaCost) { this->manaCost = manaCost; }
 void Skill::setCooldown(int cooldown) { this->cooldown = cooldown; }
 
-void Skill::cast(Unit* caster, std::vector<Unit*> targets, int damageMultiplier) {
+void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier) {
     // Check if caster has enough mana
     if (caster->getCurrentMana() < manaCost) {
         std::cout << "Not enough mana to cast " << name << "!\n";

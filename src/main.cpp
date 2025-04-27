@@ -7,6 +7,8 @@
 #include "unit/mob/Mob.hpp"
 #include "unit/mob/SkeletonMob.hpp"
 #include "battle/BattleManager.hpp"
+#include "effect/LastingEffect.hpp"
+
 
 int main()
 {

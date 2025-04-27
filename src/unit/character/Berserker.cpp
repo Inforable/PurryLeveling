@@ -40,9 +40,9 @@ void Berserker::attack(Unit* target) {
     rageMultiplier += 0.1f; // build rage per action
 }
 
-void Berserker::useSkill(const std::string& skillName, Unit* target) {
+void Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " unleashes rage with skill: " << skillName << std::endl;
-    useSkill(skillName, target, rageMultiplier);
+    //useSkill(skillName, target, rageMultiplier);
     rageMultiplier += 0.1f;
 }
 
@@ -63,7 +63,9 @@ void Berserker::levelUp() {
 
 void Berserker::reset() {
     rageMultiplier = 1.0f;
-    activeEffects.clear();
+    while (!activeEffects.empty()) {
+        activeEffects.pop();
+    }
     fullHeal();
     fullRestore();
 }

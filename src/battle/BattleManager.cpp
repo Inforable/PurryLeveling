@@ -1,5 +1,5 @@
-#include "BattleManager.hpp"
-//#include "Unit.hpp"
+#include "battle/BattleManager.hpp"
+#include "unit/Unit.hpp"
 
 
 BattleManager::BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits) 
@@ -87,7 +87,7 @@ void BattleManager::nextTurn() {
     // Calculate how many "ticks" (1 "tick" will add unit turn count by unit->getEffectiveStats()->getSPD()) needed to get to 100 for each unit
     // Get smallest tick and save it to a variable
     Unit* nextUnit = nullptr;
-    float minTicksNeeded = INT_MAX;
+    float minTicksNeeded = 9999999.f;
     for (auto* unit : units) {
         if (unit->isDead()) continue;
         int spd = unit->getEffectiveStats().getSPD(); // Misal SPD stat

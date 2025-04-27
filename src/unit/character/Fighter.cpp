@@ -18,7 +18,7 @@ Fighter::Fighter() : Character() {
 }
 
 Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped) {
+    : Character(name, level, exp, mastery, skillTree, equipped) {
 
     float scale = Stats::getScale(level);
 
@@ -50,12 +50,12 @@ void Fighter::takeDamage(int amount) {
 }
 
 void Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    Character::useSkill(skillName, target);
+    Character::useSkill(skillName, target, 1);
 
     int str = getEffectiveStats().getSTR();
     heal(static_cast<int>(str * 0.25f));
     clampHP();
-    std::cout << name << " recovers " << healAmount << " HP from inner strength!" << std::endl;
+    // std::cout << name << " recovers " << healAmount << " HP from inner strength!" << std::endl;
 }
 
 void Fighter::levelUp() {

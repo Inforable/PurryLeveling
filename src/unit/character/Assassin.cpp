@@ -50,8 +50,9 @@ void Assassin::attack(Unit* target) {
 }
 
 void Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+    float roll = static_cast<float>(rand()) / RAND_MAX;
     if (roll < crit_chance) {
-        useSkill(skillName, target, crit_multiplier);
+        // useSkill(skillName, target, crit_multiplier);
         std::cout << name << " lands a critical hit!" << std::endl;
         return;
     }

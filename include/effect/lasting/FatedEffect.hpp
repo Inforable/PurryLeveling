@@ -12,7 +12,7 @@ public:
 
     void apply(Unit* caster, Unit* target) override;
     void remove(Unit* target) override;
-    void onTurnStart(Unit* target) override;
+    bool onTurnStart(Unit* target) override;
     int onDamageTaken(Unit* caster, Unit* target, int damage) override;
     bool onEffectTaken(Unit* target, Effect* effect) override;
 };

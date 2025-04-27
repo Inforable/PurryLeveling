@@ -34,16 +34,17 @@ CLI_SRC := \
    src/skill/SkillTreeNode.cpp \
    src/effect/Effect.cpp \
    src/item/Item.cpp \
-   src/mob/Mob.cpp \
-   src/stats/Stats.cpp
+   src/unit/mob/Mob.cpp \
+   src/stats/Stats.cpp\
+   src/battle/BattleManager.cpp 
 SFML_SRC := \
     src/main_sfml.cpp \
-    src/character/Character.cpp \
-    src/character/Fighter.cpp \
-    src/character/Assassin.cpp \
-    src/character/Mage.cpp \
-    src/character/Berserker.cpp \
-    src/character/Necromancer.cpp \
+    src/unit/character/Character.cpp \
+    src/unit/character/Fighter.cpp \
+    src/unit/character/Assassin.cpp \
+    src/unit/character/Mage.cpp \
+    src/unit/character/Berserker.cpp \
+    src/unit/character/Necromancer.cpp \
     src/unit/Unit.cpp \
     src/inventory/Inventory.cpp \
     src/inventory/Equipment.cpp \
@@ -52,8 +53,9 @@ SFML_SRC := \
     src/skill/SkillTreeNode.cpp \
     src/effect/Effect.cpp \
     src/item/Item.cpp \
-    src/stats/Stats.cpp \
-  	src/mob/Mob.cpp
+    src/unit/stats/Stats.cpp \
+  	 src/unit/mob/Mob.cpp \
+    src/battle/BattleManager.cpp |
 
 # Object files
 CLI_OBJ := $(patsubst src/%.cpp,obj/%.o,$(CLI_SRC))
@@ -100,17 +102,21 @@ $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/battle/%.o: src/battle/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 # Create directories
 directories:
 	mkdir -p $(OBJ_DIR) \
-             $(OBJ_DIR)/character \
              $(OBJ_DIR)/unit \
+             $(OBJ_DIR)/unit/character \
              $(OBJ_DIR)/inventory \
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/effect \
-             $(OBJ_DIR)/stats \
+             $(OBJ_DIR)/unit/stats \
 			 $(OBJ_DIR)/item \
-			 $(OBJ_DIR)/mob \
+			 $(OBJ_DIR)/unit/mob \
+            $(OBJ_DIR)/battle \
              $(BIN_DIR)
 
 # Run targets

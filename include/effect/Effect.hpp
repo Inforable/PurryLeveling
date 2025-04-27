@@ -16,8 +16,8 @@ class Effect {
         Effect(std::string name, std::string description, bool isPhysical, bool isBuff);
         virtual ~Effect();
 
-        std::string getName() const { return name;};
-        std::string getDescription() const { return description;};
+        std::string getName() const;
+        std::string getDescription() const;
         bool getIsPhysical() const;
         bool getIsBuff() const;
 
