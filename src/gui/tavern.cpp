@@ -40,14 +40,30 @@ void runTavern(sf::RenderWindow &window)
 
     // 4) Setup Quest Manager
     QuestManager qm;
-    qm.addQuest( Quest(1, "Find the Lost Key",       "AncientRuins", 5,
-        "Retrieve the golden key hidden in the ruins.",
-        {"Enter Ruins", "Defeat Guardian", "Grab Key"},
+    qm.addQuest( Quest(1, "Chapter 1 - Dropzone Alpha",       "Forest", 1,
+        "Investigate the landing site and locate the missing Warden recon squad.",
+        {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
         {"500 XP", "Rusty Sword"}) );
-    qm.addQuest( Quest(2, "Deliver Message",        "KingsRoad",    2,
-            "Take this letter to the king's guard at the road checkpoint.",
-            {"Talk to Innkeeper", "Travel to Checkpoint", "Hand over Letter"},
-            {"100 XP", "10 Gold"}) );
+    qm.addQuest( Quest(2, "Chapter 2 - Whispers in the Roots",        "Forest",    5,
+        "Follow anomalous readings deeper into the forest.",
+        {"Investigate the Relic", "Defeat the Guardians", "Investigate Signal Source", "Defeat Selene"},
+        {"750 XP", "80 Gold"}) );
+    qm.addQuest( Quest(3, "Chapter 3 - The Dreaming Tree",        "Forest",    10,
+        "Explore the overgrown ruin emitting a strange pulse.",
+        {"Interact with the Relic", "Defeat the Guardians", "Investigate the Anomaly", "Defeat Root's Warden"},
+        {"1000 XP", "120 Gold"}) );
+    qm.addQuest( Quest(4, "Chapter 4 - The Warden's Fall",        "Tundra",    15,
+        "Track the beacon from Commander Elan's last transmission.",
+        {"Find the Distress Signal", "Defeat Elan"},
+        {"1500 XP", "160 Gold"}) );
+    qm.addQuest( Quest(5, "Chapter 5 - Root of Contagion",        "Ruins",    20,
+        "Enter the sealed sector guarded by ancient energy.",
+        {"Reach the Nexus Vault", "Defeat the Guardians", "???"},
+        {"2250 XP", "250 Gold"}) );   
+    qm.addQuest( Quest(6, "Chapter 6 - Shattered Light",        "Ruins",    30,
+        "Confront the source of the corruption signal.",
+        {"Reach The Maw and Seal It", "Defeat Lars", "Seal the Maw"},
+        {"3000 XP", "1000 Gold"}) );     
 
     // 5) Event loop
     while (window.isOpen())
