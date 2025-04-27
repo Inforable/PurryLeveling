@@ -29,7 +29,7 @@ void runTavern(sf::RenderWindow &window)
 
     // 3) Back button
     sf::Font font;
-    if (!font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf"))
+    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
     {
         std::cerr << "Failed to load font, using default\n";
     }

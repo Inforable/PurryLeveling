@@ -18,13 +18,6 @@ void runRuins(sf::RenderWindow &window)
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.startDialogue("mission1_intro");
-
     // 1b) zoomed view
     sf::View view = window.getDefaultView();
     view.zoom(0.2f);
@@ -107,6 +100,14 @@ void runRuins(sf::RenderWindow &window)
 
     HUD hud(HUD::Mode::Dungeon);
     hud.setUnit(&fighter);
+    string name = fighter.getName();
+    
+    // 6) Dialogue intro
+    DialogueManager dm;
+    dm.layout(window);
+    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
+    dm.setPlayerName(name);
+    dm.startDialogue("mission1_intro");
 
     // base = room5 center tile
     sf::Vector2f base{16 * tileSize.x, 11 * tileSize.y};
