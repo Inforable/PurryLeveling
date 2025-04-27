@@ -49,13 +49,28 @@ void BattleManager::startBattle() {
     // Start the battle loop
         while (!battleOver) {
             // Advance next turn
-
+            nextTurn(); // Advance the turn for the current unit
+            if (currentUnit) {
+                notifyTurnStart(currentUnit);
+                currentUnit->onTurnStart();
+                notifyTurnEnd(currentUnit);
+                currentUnit->onTurnEnd();
+            }
             // Check if the battle is over
+            if (isBattleOver()) {
+                bool won = checkBattleOutcome(); // Check if the battle is over and determine the outcome
+                notifyBattleEnded(won); // Notify observers about the battle outcome
+                break; // Exit the loop if the battle is over
+            }
         }
 }
 
 bool BattleManager::isBattleOver() {
     // Check if all units on either side are defeated
+    if (playerUnits.empty() || enemyUnits.empty()) {
+        battleOver = true; // Battle is over
+        return true;
+    }
 }
 
 bool BattleManager::checkBattleOutcome() {
@@ -106,11 +121,5 @@ void BattleManager::nextTurn() {
         int spd = unit->getEffectiveStats().getSPD();
         unit->advanceTurnCount(spd * minTicksNeeded);
     }
-
-    // Notify observers about the turn start for the current unit
-
-    // Call the current unit's onTurnStart() method
-
-    
 
 }
