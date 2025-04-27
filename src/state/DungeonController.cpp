@@ -1,5 +1,7 @@
+// src/state/DungeonController.cpp
 #include "state/DungeonController.hpp"
 #include "character/Fighter.hpp"
+#include "mob/Mob.hpp"
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
@@ -8,12 +10,14 @@
 DungeonController::DungeonController(sf::RenderWindow &window,
                                      char startRank,
                                      const std::string &tmxFile)
-    : window_(window), dungeon_(startRank), hud_(HUD::Mode::Dungeon)
+    : window_(window),
+      dungeon_(startRank),
+      hud_(HUD::Mode::Dungeon)
 {
     std::srand(unsigned(std::time(nullptr)));
 
     //
-    // 1) Load the 21×15 template room
+    // 1) Load & bake the 21×15 template room
     //
     if (!map_.load(tmxFile))
         throw std::runtime_error("Failed to load template: " + tmxFile);
@@ -28,20 +32,18 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     tileSize_ = {float(tsz.x), float(tsz.y)};
     unsigned cols = floorTex_.getSize().x / tsz.x;
 
-    // Bake only the first layer
-    unsigned templateCols = 0, templateRows = 0;
+    // Bake only the first tile layer
     for (auto &layerPtr : map_.getLayers())
     {
         if (layerPtr->getType() != tmx::Layer::Type::Tile)
             continue;
-
         auto const &TL = layerPtr->getLayerAs<tmx::TileLayer>();
         auto dims = TL.getSize();
-        templateCols = dims.x;
-        templateRows = dims.y;
+        templateCols_ = dims.x;
+        templateRows_ = dims.y;
         auto const &tiles = TL.getTiles();
-
         sf::VertexArray va(sf::Quads, dims.x * dims.y * 4);
+
         for (unsigned y = 0; y < dims.y; ++y)
             for (unsigned x = 0; x < dims.x; ++x)
             {
@@ -65,37 +67,32 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                 va[v + 2].texCoords = {tx + tileSize_.x, ty + tileSize_.y};
                 va[v + 3].texCoords = {tx, ty + tileSize_.y};
             }
-
         floorLayers_.push_back(std::move(va));
-        break; // only the first tile layer
+        break;
     }
 
     //
-    // 2) Compute the map → window scale
+    // 2) Compute map→window scale & allocate RT
     //
     auto winSz = window_.getSize();
-    float mapPxW = float(templateCols) * tileSize_.x;
-    float mapPxH = float(templateRows) * tileSize_.y;
+    float mapPxW = float(templateCols_) * tileSize_.x;
+    float mapPxH = float(templateRows_) * tileSize_.y;
     mapScaleX_ = float(winSz.x) / mapPxW;
     mapScaleY_ = float(winSz.y) / mapPxH;
-
-    //
-    // 3) Create offscreen buffer at *map* resolution
-    //
     sceneRT_.create(unsigned(mapPxW), unsigned(mapPxH));
 
     //
-    // 4) Load mob & chest textures
+    // 3) Load mob & chest textures
     //
-    if (!mobTex_.loadFromFile("assets/images/unit/mob/mob.png"))
-        throw std::runtime_error("Missing mob.png");
     if (!chestTex_.loadFromFile("assets/images/objects/chest.png"))
         throw std::runtime_error("Missing chest.png");
+    if (!mobTex_.loadFromFile("assets/images/unit/mob/mob.png"))
+        throw std::runtime_error("Missing mob.png");
     mobTex_.setSmooth(false);
     chestTex_.setSmooth(false);
 
     //
-    // 5) Torch shader
+    // 4) Torch shader
     //
     if (!torchShader_.loadFromFile("src/gui/shaders/torch.frag", sf::Shader::Fragment))
         throw std::runtime_error("Failed to load torch shader");
@@ -104,7 +101,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     torchShader_.setUniform("texture", sf::Shader::CurrentTexture);
 
     //
-    // 6) Build dynamic dungeon backend
+    // 5) Build dynamic backend & initial chamber
     //
     currentFloor_ = dungeon_.getFloor(dungeon_.getFloorNumber());
     currentFloor_->printFloor();
@@ -112,7 +109,35 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     currentFloor_->visitChamber(0, 0);
 
     //
-    // 7) Create hero and center it in map-space
+    // // 6) Instantiate mobPool_ by counting 'M'‐chambers
+    // //
+    // int mobCount = 0;
+    // for (unsigned y = 0; y < templateRows_; ++y)
+    //     for (unsigned x = 0; x < templateCols_; ++x)
+    //         if (auto c = currentFloor_->getChamber(x, y))
+    //             if (c->getType() == 'M')
+    //                 ++mobCount;
+
+    // std::vector<std::string> types = {
+    //     "skeleton1", "skeleton2", "skull", "vampire"};
+    // mobPool_.reserve(mobCount);
+    // for (int i = 0; i < mobCount; ++i)
+    // {
+    //     auto &nm = types[i % types.size()];
+    //     auto m = std::make_unique<Mob>(nm, 1, 0);
+    //     m->initIdleFromFiles(
+    //         "assets/images/unit/mob/" + nm + "/v2",
+    //         nm + "_v2_", 4, 6.f, 75.f);
+    //     auto heroBounds = hero_->getIdleSprite().getLocalBounds(); // in pixels
+    //     auto mobBounds = m->getIdleSprite().getLocalBounds();      // in pixels
+    //     // center mob origin
+    //     float scale = heroBounds.height / mobBounds.height;
+    //     m->getIdleSprite().setScale(scale, scale);
+    //     mobPool_.push_back(std::move(m));
+    // }
+
+    //
+    // 7) Create hero & place off‐center (so room for mob)
     //
     party_.push_back(std::make_unique<Fighter>("Hero"));
     hero_ = party_.back().get();
@@ -121,13 +146,39 @@ DungeonController::DungeonController(sf::RenderWindow &window,
         100, 100, 6, 24, 24, 6.f, 20.f);
     hud_.setUnit(hero_);
 
-    // center origin & position
     auto b = hero_->getIdleSprite().getLocalBounds();
     hero_->setIdleOrigin(b.width / 2.f, b.height / 2.f);
-    // hero_->setIdlePosition(mapPxW / 2.f, mapPxH / 2.f);
-    hero_->setIdlePosition(
-        mapPxW / 2.f - tileSize_.x,
-        mapPxH / 2.f);
+    // move hero one tile left of map midpoint
+    hero_->setIdlePosition(mapPxW / 2.f - tileSize_.x, mapPxH / 2.f);
+
+    // 6) Instantiate mobPool_ by counting 'M'‐chambers
+    //
+    int mobCount = 0;
+    for (unsigned y = 0; y < templateRows_; ++y)
+        for (unsigned x = 0; x < templateCols_; ++x)
+            if (auto c = currentFloor_->getChamber(x, y))
+                if (c->getType() == 'M')
+                    ++mobCount;
+
+    std::vector<std::string> types = {
+        "skeleton1", "skeleton2", "skull", "vampire"};
+    mobPool_.reserve(mobCount);
+    for (int i = 0; i < mobCount; ++i)
+    {
+        auto &nm = types[i % types.size()];
+        auto m = std::make_unique<Mob>(nm, 1, 0);
+        m->initIdleFromFiles(
+            "assets/images/unit/mob/" + nm + "/v2",
+            nm + "_v2_", 4, 6.f, 75.f);
+        auto heroBounds = hero_->getIdleSprite().getLocalBounds(); // in pixels
+        auto mobBounds = m->getIdleSprite().getLocalBounds();      // in pixels
+        // center mob origin
+        float scale = heroBounds.height / mobBounds.height;
+        m->getIdleSprite().setScale(scale, scale);
+        mobPool_.push_back(std::move(m));
+    }
+
+    step_ = tileSize_.x; // (unused)
 }
 
 void DungeonController::run()
@@ -138,6 +189,9 @@ void DungeonController::run()
         handleInput();
         float dt = clk.restart().asSeconds();
         hero_->updateIdle(dt);
+        // animate all mobs off‐screen too
+        for (auto &m : mobPool_)
+            m->updateIdle(dt);
         renderScene();
     }
 }
@@ -148,13 +202,16 @@ void DungeonController::handleInput()
     while (window_.pollEvent(ev))
     {
         if (ev.type == sf::Event::Closed)
+        {
             window_.close();
+            return;
+        }
 
         if (ev.type == sf::Event::KeyPressed)
         {
             int ox = curChamber_.x, oy = curChamber_.y;
             int nx = ox, ny = oy;
-            Chamber *room = currentFloor_->getChamber(ox, oy);
+            auto room = currentFloor_->getChamber(ox, oy);
             if (room)
             {
                 if (ev.key.code == sf::Keyboard::Left && room->getLeft())
@@ -166,17 +223,25 @@ void DungeonController::handleInput()
                 if (ev.key.code == sf::Keyboard::Down && room->getDown())
                     ny++;
             }
-
             if (nx != ox || ny != oy)
             {
                 curChamber_ = {nx, ny};
                 currentFloor_->visitChamber(nx, ny);
 
+                // grab the chamber pointer once
+                Chamber *c = currentFloor_->getChamber(nx, ny);
+
+                // if it's a mob‐room, pick the next mob
+                if (c && c->getType() == 'M')
+                {
+                    currentMobIdx_ = nextMobIdx_;
+                    nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
+                }
+
                 std::cout << "Rank=" << dungeon_.getRank()
                           << "  Floor=" << dungeon_.getFloorNumber() << "\n";
                 std::cout << "Moved to chamber (" << nx << "," << ny << ")"
-                          << "  Type=" << currentFloor_->getChamber(nx, ny)->getType()
-                          << "\n";
+                          << "  Type=" << (c ? c->getType() : '?') << "\n";
                 currentFloor_->printFloorRevealed();
             }
         }
@@ -185,46 +250,32 @@ void DungeonController::handleInput()
 
 void DungeonController::renderScene()
 {
-    // 1) Draw floor into sceneRT_
+    // 1) draw floor
     sceneRT_.clear();
     for (auto &va : floorLayers_)
         sceneRT_.draw(va, &floorTex_);
 
-    // 2) Based on current chamber type, draw mob or chest
-    Chamber *here = currentFloor_->getChamber(curChamber_.x, curChamber_.y);
-    if (here)
+    // 2) if mob‐room, draw the selected Mob to the right of hero
+    auto room = currentFloor_->getChamber(curChamber_.x, curChamber_.y);
+    if (room && room->getType() == 'M' && !mobPool_.empty())
     {
-        sf::Sprite spr;
-        if (here->getType() == 'M')
-        {
-            spr.setTexture(mobTex_);
-            spr.setOrigin(8.f, 8.f); // 16×16 → origin at center
-            // place to the RIGHT of hero
-            spr.setPosition(
-                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 0.5f, 0.f));
-            sceneRT_.draw(spr);
-        }
-        else if (here->getType() == 'C')
-        {
-            spr.setTexture(chestTex_);
-            spr.setOrigin(8.f, 8.f);
-            // place to the LEFT of hero
-            spr.setPosition(
-                hero_->getIdlePosition() - sf::Vector2f(tileSize_.x * 0.5f, 0.f));
-            sceneRT_.draw(spr);
-        }
+        auto &mob = mobPool_[currentMobIdx_];
+        mob->setIdlePosition(
+            hero_->getIdlePosition().x + tileSize_.x * 0.5f,
+            hero_->getIdlePosition().y);
+        mob->drawIdle(sceneRT_);
     }
 
-    // 3) Draw hero on top
+    // 3) hero on top
     hero_->drawIdle(sceneRT_);
     sceneRT_.display();
 
-    // 4) Tell torch where our hero is (in window coords)
-    auto h = hero_->getIdlePosition(); // map coords
+    // 4) torch light
+    auto h = hero_->getIdlePosition();
     sf::Glsl::Vec2 lightWindow{h.x * mapScaleX_, h.y * mapScaleY_};
     torchShader_.setUniform("lightPos", lightWindow);
 
-    // 5) Composite out→screen, centered + scaled + extra zoom
+    // 5) composite
     window_.clear();
     window_.setView(window_.getDefaultView());
     sf::Sprite out(sceneRT_.getTexture());
@@ -241,3 +292,5 @@ void DungeonController::renderScene()
     hud_.draw(window_);
     window_.display();
 }
+
+void DungeonController::renderMinimap() {}
