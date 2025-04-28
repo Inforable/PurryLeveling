@@ -1,4 +1,4 @@
-#include "SleepEffect.hpp"
+#include "effect/lasting/SleepEffect.hpp"
 
 
 SleepEffect::SleepEffect(std::string name, std::string description, 

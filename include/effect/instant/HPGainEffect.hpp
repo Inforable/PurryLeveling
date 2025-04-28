@@ -7,7 +7,7 @@ class HPGainEffect : public Effect {
         float percentage; // Percentage of target HP or Percentage of Caster's STR/INT
         bool isHPBased;
     public:
-        HPGainEffect(std::string name, std::string description, int percentage, bool isHPBased = false);
+        HPGainEffect(std::string name, std::string description, bool isPhysical, bool isBuff, int percentage, bool isHPBased);
         ~HPGainEffect() override;
         void apply(Unit* caster, Unit* target) override;
 

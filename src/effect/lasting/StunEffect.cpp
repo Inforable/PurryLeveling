@@ -1,4 +1,4 @@
-#include "StunEffect.hpp"
+#include "effect/lasting/StunEffect.hpp"
 
 
 StunEffect::StunEffect(std::string name, std::string description, 

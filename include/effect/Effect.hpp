@@ -20,7 +20,9 @@ enum class EffectTag {
     SPEED_UP,
     SLOW,
     CRIT_CHANCE,
-    DECAY
+    DECAY,
+    SLEEP,
+    STUN
 };
 
 class Effect {

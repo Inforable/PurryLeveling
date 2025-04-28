@@ -92,8 +92,8 @@ public:
     virtual void onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
     virtual void onTurnEnd();
-    virtual bool onEffectTaken(Unit* target, Effect* effect);
-
+    virtual bool onEffectTaken(Unit* caster, Effect* effect);
+    virtual bool onEffectDispersed(bool isPurify);
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
 
