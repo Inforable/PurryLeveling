@@ -3,13 +3,6 @@
 
 #include <string>
 #include "unit/Unit.hpp"
-#include "effect/LastingEffect.hpp"
-#include "effect/instant/DisperseEffect.hpp"
-#include "effect/instant/HPGainEffect.hpp"
-#include "effect/instant/InstantDeathEffect.hpp"
-#include "effect/instant/MPDrainEffect.hpp"
-#include "effect/instant/MPGainEffect.hpp"
-#include "effect/instant/MPStealEffect.hpp"
 
 enum class EffectTag {
     DISPERSE,

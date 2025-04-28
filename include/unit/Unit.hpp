@@ -6,11 +6,9 @@
 #include <map>
 #include <algorithm>
 #include <math.h>
-#include <SFML/Graphics.hpp>
 #include <utility>
 #include "skill/Skill.hpp"
 #include "effect/Effect.hpp"
-#include "gui/Animation.hpp"
 #include "stats/Stats.hpp"
 #include "effect/LastingEffect.hpp"
 #include <queue>
@@ -100,20 +98,20 @@ public:
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
 
-    // Animasi idle
-    void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
-                           int subW, int subH, float fps, float displaySize);
+    // // Animasi idle
+    // void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
+    //                        int subW, int subH, float fps, float displaySize);
 
-    void initIdleFromFiles(const std::string& folder, const std::string& baseName,
-                           int count, float fps, float displaySize);
+    // void initIdleFromFiles(const std::string& folder, const std::string& baseName,
+    //                        int count, float fps, float displaySize);
 
-    void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
-    void setIdleScale(float s) { idleAnim.setScale(s); }
-    void updateIdle(float dt) { idleAnim.update(dt); }
-    void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
-    sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
-    void setIdleOrigin(float ox, float oy);
-    sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
+    // void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
+    // void setIdleScale(float s) { idleAnim.setScale(s); }
+    // void updateIdle(float dt) { idleAnim.update(dt); }
+    // void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
+    // sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
+    // void setIdleOrigin(float ox, float oy);
+    // sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
 };
 
 #endif
