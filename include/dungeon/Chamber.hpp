@@ -4,7 +4,7 @@ using namespace std;
 
 class Chamber {
     protected:
-        char type; //S = start(default), M = mob, B = boss, C = chest, R = regen
+        char type; //S = start(default), M = mob, B = boss, C = chest, R = regen, E = event
         bool isVisited;
         bool isRevealed;
         int branchID; // ID for the branch this chamber belongs to. -1 if part of critical path

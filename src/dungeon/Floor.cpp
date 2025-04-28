@@ -399,11 +399,9 @@ bool Floor::generateCriticalPath(int x, int y, int chambersLeft, int prevDir, ch
                 removeChamber(newX, newY);
                 return generateCriticalPath(x, y, chambersLeft, prevDir, type);
             }
-        }
-        else
-        {
-            newX = x;
-            newY = y;
+        } 
+        else {
+            newX = x; newY = y;
         }
     }
     return false;
@@ -465,9 +463,7 @@ bool Floor::generateBranchPath(int x, int y, int chambersLeft, int prevDir, char
                 removeChamber(newX, newY);
                 return generateBranchPath(x, y, chambersLeft, prevDir, type, branchID, branchLength);
             }
-        }
-        else
-        {
+        } else {
             newX = x, newY = y;
         }
     }
