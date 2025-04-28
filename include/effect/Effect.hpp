@@ -20,7 +20,11 @@ enum class EffectTag {
     MP_STEAL,
     POISON,
     FATED,
-    DOOM
+    DOOM,
+    VULNERABLE,
+    PROTECTION,
+    SPEED_UP,
+    SLOW
 };
 
 class Effect {
