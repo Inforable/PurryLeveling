@@ -134,7 +134,6 @@ void Unit::onTurnStart() {
     if (takeTurn) {
         std::cout << "I am doing my turn!" << std::endl;
     }
-    onTurnEnd();
 }
 
 bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
@@ -151,6 +150,7 @@ bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
 }
 
 void Unit::onTurnEnd() {
+    std::cout << "naurr" << std::endl;
     auto copyQueue = activeEffects;
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();

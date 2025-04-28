@@ -53,9 +53,17 @@ void BattleManager::startBattle() {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
+                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn dimulai" << std::endl;
                 notifyTurnStart(currentUnit);
+
+                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnStart();
+
+                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn selesai" << std::endl;
+                
                 notifyTurnEnd(currentUnit);
+                
+                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnEnd();
             }
             // Check if the battle is over

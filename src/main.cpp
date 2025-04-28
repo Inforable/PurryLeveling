@@ -16,7 +16,7 @@ int main()
     std::cout <<"HALO" << std::endl;
     // // Instantiate characters
     // // Fighter     fighter("Fighter");
-    // // Assassin    assassin("Assassin");
+    Assassin    assassin("Assassin");
     // // Mage        mage("Mage");
     // // Berserker   berserker("Berserker");
     // // Necromancer necro("Necromancer");
@@ -39,8 +39,8 @@ int main()
     // std::cout << "Level      : " << skeleton.getLevel() << "\n";
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
-    std::vector<Unit*> players = {&skeleton2};
-    std::vector<Unit*> enemies = {&skeleton};
+    std::vector<Unit*> players = {&assassin};
+    std::vector<Unit*> enemies = {&skeleton, &skeleton2};
     BattleManager battleManager(players, enemies);
     battleManager.startBattle();
     return 0;

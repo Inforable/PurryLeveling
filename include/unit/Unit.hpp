@@ -27,6 +27,7 @@ protected:
     int turnCount = 0;
     Tag tag = Tag::MINION;
     std::vector<Skill *> skillList;
+    
 
     Stats baseStats;
     Stats extraStats;
