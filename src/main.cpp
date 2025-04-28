@@ -22,8 +22,8 @@ int main()
     // // Necromancer necro("Necromancer");
 
     // Instantiate a mob
-    SkeletonMob skeleton("Skeleton", 1, 50);
-    SkeletonMob skeleton2("Skeleton", 1, 50);
+    SkeletonMob skeleton("MAMA", 1, 50);
+    SkeletonMob skeleton2("PAPA", 1, 50);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
