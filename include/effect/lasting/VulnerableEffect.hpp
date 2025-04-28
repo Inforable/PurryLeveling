@@ -12,5 +12,5 @@ public:
     VulnerableEffect(std::string name, std::string description, int duration, bool isPhysical = true, bool isBuff, bool isImmutable, float multiplier);
     ~VulnerableEffect() override;
 
-    int onDamageTaken(Unit* target, int damage) override;
+    int onDamageTaken(Unit* caster, Unit* target, int damage) override;
 };

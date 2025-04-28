@@ -9,6 +9,6 @@ VulnerableEffect::VulnerableEffect(std::string name, std::string description, in
 VulnerableEffect::~VulnerableEffect() {
 }
 
-int VulnerableEffect::onDamageTaken(Unit* target, int damage) {
+int VulnerableEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage * (1+multiplier);
 }

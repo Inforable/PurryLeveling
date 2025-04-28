@@ -9,6 +9,6 @@ ProtectionEffect::ProtectionEffect(std::string name, std::string description, in
 ProtectionEffect::~ProtectionEffect() {
 }
 
-int ProtectionEffect::onDamageTaken(Unit* target, int damage) {
+int ProtectionEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage * (1-multiplier);
 }
