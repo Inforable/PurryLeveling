@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Effect.hpp"
+#include "effect/Effect.hpp"
 #include "effect/lasting/DoomEffect.hpp"
 #include "effect/lasting/FatedEffect.hpp"
 #include "effect/lasting/PoisonEffect.hpp"
