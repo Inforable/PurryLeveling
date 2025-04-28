@@ -1,10 +1,8 @@
 #pragma once
 
 #include "effect/Effect.hpp"
-#include "effect/lasting/DoomEffect.hpp"
-#include "effect/lasting/FatedEffect.hpp"
-#include "effect/lasting/PoisonEffect.hpp"
-#include "effect/Effect.hpp"
+
+class Unit;
 
 class LastingEffect : public Effect {
     protected:
@@ -19,8 +17,10 @@ class LastingEffect : public Effect {
     ~LastingEffect() override;
     void decrementDuration();
     bool isExpired() const;
-    virtual void apply(Unit* caster, Unit* target) override;
-    void onEffectDispersed(Unit* target);
+    virtual void apply(Unit* caster, Unit* target);
+    int getStack() { return stack; };
+    int getPriority() { return priority; };
+    void onEffectDispersed(Unit* target, bool isPurify);
     /**
      * @brief Removes this effect from the target unit.
      * 

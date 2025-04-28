@@ -7,17 +7,17 @@ Mage::Mage(const std::string& name)
     : Character(name) {
     extraMana = 5.0f; // Tambahan mana setiap basic attack
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Mage::Mage() : Character() {
     extraMana = 5.0f;
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
@@ -28,9 +28,9 @@ Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTr
     extraMana = 5.0f + (scale * 10.0f);
     baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 void Mage::attack(Unit* target) {

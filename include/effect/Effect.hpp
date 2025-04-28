@@ -2,7 +2,8 @@
 #define _EFFECT_H
 
 #include <string>
-#include "unit/Unit.hpp"
+
+class Unit;
 
 enum class EffectTag {
     DISPERSE,
@@ -36,7 +37,7 @@ class Effect {
         std::string getDescription() const;
         bool getIsPhysical() const;
         bool getIsBuff() const;
-        bool getEffectTag() const;
+        EffectTag getEffectTag() const;
 
         /**
          * @brief Applies this effect to the target unit.

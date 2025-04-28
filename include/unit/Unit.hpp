@@ -7,8 +7,9 @@
 #include <algorithm>
 #include <math.h>
 #include <utility>
-#include "skill/Skill.hpp"
 #include "effect/Effect.hpp"
+#include "skill/skill/Skill.hpp"
+#include "skill/skill/DamageSkill.hpp"
 #include "stats/Stats.hpp"
 #include "effect/LastingEffect.hpp"
 #include <queue>
@@ -38,8 +39,6 @@ protected:
                     // })
 
     int currentHP, currentMP;
-
-    Animation idleAnim;
 
 
 public:

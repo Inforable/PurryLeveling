@@ -2,21 +2,21 @@
 #include "effect/Effect.hpp"
 #include <iostream>
 
-Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) 
+Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) 
 {
     baseStats = Stats();
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level)
-    : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); })
+    : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); })
 {
     baseStats = Stats(level);
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level, const Stats& baseStats)
-    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) {}
+    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) {}
 
 Unit::~Unit() {}
 

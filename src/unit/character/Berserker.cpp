@@ -5,16 +5,16 @@
 Berserker::Berserker(const std::string& name)
     : Character(name) {
     rageMultiplier = 1.0f;
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Berserker::Berserker() : Character() {
     rageMultiplier = 1.0f;
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
@@ -26,9 +26,9 @@ Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTre
 
     baseStats.setBonusStats("STR", bonusSTR);
 
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 void Berserker::attack(Unit* target) {

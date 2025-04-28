@@ -17,10 +17,10 @@ OBJ_DIR    := obj
 BIN_DIR    := bin
 
 # Sources
-CLI_SRC    := $(SRC_DIR)/main.cpp
-SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
-TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
-DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
+# CLI_SRC    := $(SRC_DIR)/main.cpp
+# SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
+# TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
+# DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
 
 # Objects
 CLI_OBJ    := $(OBJ_DIR)/main.o
@@ -35,13 +35,13 @@ SFML_BIN   := $(BIN_DIR)/game-sfml
 # Sources
 CLI_SRC    := \
     $(SRC_DIR)/main.cpp \
-    $(wildcard $(SRC_DIR)/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/character/*.cpp) \
     $(wildcard $(SRC_DIR)/unit/*.cpp)      \
     $(wildcard $(SRC_DIR)/inventory/*.cpp) \
     $(wildcard $(SRC_DIR)/effect/*.cpp) \
     $(wildcard $(SRC_DIR)/skill/*.cpp)     \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
-    $(wildcard $(SRC_DIR)/mob/*.cpp)
+    $(wildcard $(SRC_DIR)/unit/mob/*.cpp)
 
 SFML_SRC   := \
     src/main_sfml.cpp          \
@@ -97,9 +97,6 @@ $(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
-	$(CXX) $(CXXFLAGS) -c $< -o $@
-
-$(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/stats/%.o: src/stats/%.cpp | directories

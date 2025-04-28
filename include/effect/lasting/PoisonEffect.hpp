@@ -12,8 +12,8 @@ class PoisonEffect : public LastingEffect {
         int damage;
     public:
         PoisonEffect(std::string name, std::string description, 
-            int duration, bool isPhysical = true, bool isImmutable, float damageMultiplier, int damage);
-        ~PoisonEffect() override;
+            int duration, bool isPhysical, bool isImmutable, float damageMultiplier, int damage);
+        ~PoisonEffect();
         void apply(Unit* caster, Unit* target) override;
         bool onTurnStart(Unit* target) override;
 };
