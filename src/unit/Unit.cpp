@@ -170,6 +170,14 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     return damage;
 }
 
+void Unit::onEffectDispersed(bool isPurify) {
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto eff = copyQueue.top();
+        copyQueue.pop();
+        eff->onEffectDispersed(this, isPurify);
+    }
+}
 // void Unit::initIdleFromSheet(const std::string& sheetPath,
 //                              int frameW, int frameH, int count,
 //                              int subW, int subH,

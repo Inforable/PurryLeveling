@@ -7,6 +7,9 @@ SkeletonMob::SkeletonMob(const std::string& name, int level, int baseExp) : Mob(
     skills.push_back(&skill);
 }
 
+SkeletonMob::~SkeletonMob() {
+}
+
 void SkeletonMob::attack(Unit* target) {
     int damage = getEffectiveStats().getSTR() * 2; // Example damage calculation
     std::cout << name << " attacks " << target->getName()

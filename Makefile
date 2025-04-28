@@ -47,8 +47,8 @@ CLI_SRC    := \
     $(wildcard $(SRC_DIR)/skill/skill/*.cpp)  \
     $(wildcard $(SRC_DIR)/skill/skillFactory/*.cpp)  \
     $(wildcard $(SRC_DIR)/item/*.cpp)  \
-    $(wildcard $(SRC_DIR)/battle*.cpp)  \
-    $(wildcard $(SRC_DIR)/dungeon*.cpp)  \
+    $(wildcard $(SRC_DIR)/battle/*.cpp)  \
+    $(wildcard $(SRC_DIR)/dungeon/*.cpp)  \
     
 
 SFML_SRC   := \
