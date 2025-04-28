@@ -1,0 +1,14 @@
+#pragma once
+
+#include "effect/LastingEffect.hpp"
+
+/**
+ * @brief Unit with this effect will take 40% max HP as damage instead on instant death
+ */
+class InstantDeathShieldEffect : public LastingEffect {
+public:
+    FatedEffect(std::string name, std::string description, int duration, bool isPhysical = true, bool isBuff, bool isImmutable, bool isBadFated);
+    ~FatedEffect() override;
+
+    bool onEffectTaken(Unit* target, Effect* effect) override;
+};

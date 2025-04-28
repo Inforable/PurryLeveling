@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Effect.hpp"
+#include "effect/Effect.hpp"
 
 class InstantDeathEffect : public Effect {
     public:
-        InstantDeathEffect(std::string name, std::string description, int duration, bool isPhysical = true);
+        InstantDeathEffect();
         ~InstantDeathEffect() override;
         void apply(Unit* caster, Unit* target) override;
 };

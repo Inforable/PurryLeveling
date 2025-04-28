@@ -4,7 +4,7 @@
 CritChanceEffect::CritChanceEffect(std::string name, std::string description,
     int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isStackable)
     : LastingEffect(name, description, duration, isPhysical, isBuff),
-      bonusCritPerStack(bonusCrit), isStackable(isStackable) {}
+      bonusCritPerStack(bonusCrit), isStackable(isStackable), isImmutable(false) {}
 
 void CritChanceEffect::apply(Unit* caster, Unit* target) {
   Assassin* assassin = static_cast<Assassin*>(target);

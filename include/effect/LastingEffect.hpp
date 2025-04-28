@@ -1,20 +1,23 @@
 #pragma once
 
-#include "effect/Effect.hpp"
+#include "Effect.hpp"
 
 class LastingEffect : public Effect {
     protected:
         int duration;
         int remainingDuration;
-        int stack = 1;
         int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
+        int stack = 1;
+        bool isImmutable;
+        bool isStackable = false;
 
     public:
-    LastingEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff);
+    LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isStackable);
     ~LastingEffect() override;
     void decrementDuration();
     bool isExpired() const;
     virtual void apply(Unit* caster, Unit* target) override;
+    void onEffectDispersed(Unit* target);
     /**
      * @brief Removes this effect from the target unit.
      * 
@@ -24,7 +27,7 @@ class LastingEffect : public Effect {
      * 
      * @param target The unit from which the effect is being removed.
      */
-    virtual void remove(Unit* target) = 0;
+    virtual void remove(Unit* target);
     
     /**
      * @brief Called at the start of the target unit's turn.
@@ -34,17 +37,18 @@ class LastingEffect : public Effect {
      * 
      * @param target The unit whose turn has started.
      */
-    virtual bool onTurnStart(Unit* target) = 0;// {
-    //     if (remainingDuration > 0) {
-    //         remainingDuration--;
-    //     }
-    //     if (remainingDuration == 0) {
-    //         remove(target);
-    //     }
-    // }
+    virtual bool onTurnStart(Unit* target);
 
-    virtual void onTurnEnd(Unit* target) = 0;
-
+    /**
+     * @brief Called at the end of the target unit's turn.
+     * 
+     * This method allows the effect to apply its behavior (such as damage over time, healing, buff refresh, etc.)
+     * when the target's turn ends. Typically used by effects like doom.
+     * 
+     * @param target The unit whose turn has started.
+     */
+    virtual void onTurnEnd(Unit* target);
+    
     /**
      * @brief Allows the effect to modify the damage a unit receives.
      * 
@@ -56,7 +60,7 @@ class LastingEffect : public Effect {
      * @param damage The original damage amount before modifications.
      * @return The final damage amount after the effect's modification.
      */
-    virtual int onDamageTaken(Unit* caster, Unit* target, int damage) = 0;
+    virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
 
     /**
      * @brief Allows the effect to control whether another effect can be applied to the unit.
@@ -68,5 +72,18 @@ class LastingEffect : public Effect {
      * @param effect The incoming effect that is trying to apply.
      * @return true to allow the effect to be applied, false to deny it.
      */
-    virtual bool onEffectTaken(Unit* target, Effect* effect) = 0;
+    virtual bool onEffectTaken(Unit* target, Effect* effect);
+
+    /**
+     * @brief Allows the effect to modify the heal amount a unit receives.
+     * 
+     * This method is called whenever the unit takes heal.
+     * The effect can adjust (increase, reduce, or nullify) the incoming heal.
+     * 
+     * @param caster The unit casting heal.
+     * @param target The unit receiving the heal.
+     * @param damage The original heal amount before modifications.
+     * @return The final heal amount after the effect's modification.
+     */
+    virtual int onHealTaken(Unit* caster, Unit* target, int healAmount);
 };

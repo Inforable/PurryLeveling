@@ -2,17 +2,27 @@
 
 
 PoisonEffect::PoisonEffect(std::string name, std::string description, 
-    int duration, int percentage, int damage, bool isPhysical, bool isBuff) : 
-    LastingEffect(name, description, duration, isPhysical, isBuff), 
-    percentage(percentage), damage(damage) {
+    int duration, bool isPhysical, bool isBuff, bool isImmutable, float damageMultiplier, int damage) : 
+    LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, isBuff, isImmutable), 
+    damageMultiplier(damageMultiplier), damage(damage) {
 }
 
 PoisonEffect::~PoisonEffect() {
 }
 
 void PoisonEffect::apply(Unit* caster, Unit* target) {
-    // Apply the poison effect to the target unit
-    LastingEffect::apply(caster, target);
-    // Apply the damage over time effect
-    target->onDamageTaken(nullptr, damage * percentage / 100);
+    if (onEffectTaken(target, this)) {
+        if (isPhysical) {
+            damage = caster->getEffectiveStats().getSTR()*damageMultiplier;
+        } else {
+            damage = caster->getEffectiveStats().getINT()*damageMultiplier;
+        }
+
+        target->addEffect(this);
+    }
+}
+
+bool PoisonEffect::onTurnStart(Unit* target) {
+    target->onDamageTaken(nullptr, damage);
+    return true;
 }

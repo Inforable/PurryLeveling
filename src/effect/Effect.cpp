@@ -1,7 +1,7 @@
 #include "effect/Effect.hpp"
 #include "unit/Unit.hpp"
 
-Effect::Effect(std::string name, std::string description, bool isPhysical, bool isBuff) : name(name), description(description), isPhysical(isPhysical), isBuff(isBuff) {
+Effect::Effect(std::string name, std::string description, EffectTag effectTag, bool isPhysical, bool isBuff) : name(name), description(description), effectTag(effectTag), isPhysical(isPhysical), isBuff(isBuff) {
 }
 
 Effect::~Effect() {
@@ -23,3 +23,6 @@ bool Effect::getIsBuff() const {
     return isBuff;
 }
 
+EffectTag Effect::getEffectTag() const {
+    return effectTag;
+}

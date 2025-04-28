@@ -41,7 +41,8 @@ CLI_SRC    := \
     $(wildcard $(SRC_DIR)/effect/*.cpp) \
     $(wildcard $(SRC_DIR)/skill/*.cpp)     \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
-    $(wildcard $(SRC_DIR)/mob/*.cpp)
+    $(wildcard $(SRC_DIR)/mob/*.cpp)\
+    $(wildcard $(SRC_DIR)/battle/*.cpp)
 
 SFML_SRC   := \
     src/main_sfml.cpp          \
