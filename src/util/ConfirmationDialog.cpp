@@ -38,11 +38,12 @@ void ConfirmationDialog::handleInput(const sf::Event& e) {
     if (e.type == sf::Event::MouseButtonPressed) {
         if (yesButton.isMouseOver(e)) {
             visible = false;
+            accepted = true;
             // QuestManager will check pendingQuestID after dialog closes
         }
         else if (noButton.isMouseOver(e)) {
             visible = false;
-            pendingQuestID = -1;
+            accepted = false;
         }
     }
 }

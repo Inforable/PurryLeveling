@@ -41,7 +41,7 @@ void QuestManager::setupEntries() {
     float x = 160.f;
     for (size_t i = 0; i < questList.size(); ++i) {
         entryBounds.emplace_back(x, y + listOffsetY, 200.f, 30.f);
-        y += 60.f;
+        y += 70.f;
     }
 }
 
@@ -59,13 +59,13 @@ void QuestManager::update(sf::RenderWindow& window) {
 void QuestManager::handleInput(const sf::Event& event, sf::RenderWindow& window) {
     if (dialog->isVisible()) {
         dialog->handleInput(event);
+        if (dialog->isAccepted()) acceptQuest(dialog->pendingQuestID);
         return;
     }
 
     if (event.type == sf::Event::MouseButtonPressed && hoveredIndex >= 0) {
         int qid = questList[hoveredIndex].getID();
         dialog->show("Accept quest '" + questList[hoveredIndex].getName() + "'?", qid);
-        if (dialog->pendingQuestID != -1) acceptQuest(qid);
     }
 }
 
