@@ -59,5 +59,21 @@
       "line": "You walk away thirsting...",
       "expression": { "character": "", "pose": "" }
     }
+  ],
+
+  "chest_already_opened": [
+    {
+      "speaker": "",
+      "line": "The chest is already opened.",
+      "expression": {}
+    }
+  ],
+
+  "regen_already_used": [
+    {
+      "speaker": "",
+      "line": "You have already used this fountain.",
+      "expression": {}
+    }
   ]
 }

@@ -15,6 +15,7 @@ public:
 
     void visitChamber() override; // Override the visitChamber method from Chamber
 
+    bool getIsUsed();
 };
 
 #endif

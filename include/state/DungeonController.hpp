@@ -14,6 +14,7 @@
 #include "mob/Mob.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
+#include "gui/DungeonDecorationsManager.hpp"
 
 class DungeonController
 {
@@ -24,7 +25,6 @@ public:
     void run();
 
 private:
-
     // TMX template room
     tmx::Map map_;
     unsigned firstGID_;
@@ -54,6 +54,8 @@ private:
     // Mob pool & textures
     sf::Texture mobTex_;
     sf::Texture chestTex_, regenTex_;
+    sf::Texture chestOpenTex_;
+    sf::Sprite chestOpenSpr_;
     std::vector<std::unique_ptr<Mob>> mobPool_;
     size_t nextMobIdx_ = 0;
     size_t currentMobIdx_ = 0;
@@ -77,4 +79,15 @@ private:
 
     DungeonController(const DungeonController &) = delete;
     DungeonController &operator=(const DungeonController &) = delete;
+
+    // TORCH
+    Animation torchAnim;
+    sf::Clock torchClock;
+    std::vector<Animation> torches_;
+
+    // Decorations
+    std::unique_ptr<DecorationsManager> decorations_;
+
+    sf::Texture horizontalDoorTex_, verticalDoorTex_;
+    sf::Sprite horizontalDoorSpr_, verticalDoorSpr_;
 };
