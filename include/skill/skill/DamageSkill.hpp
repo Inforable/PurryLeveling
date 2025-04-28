@@ -1,5 +1,6 @@
 #ifndef DAMAGE_SKILL_HPP
 #define DAMAGE_SKILL_HPP
+#include "skill/skill/Skill.hpp"
 
 
 class DamageSkill : public Skill {

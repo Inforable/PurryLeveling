@@ -19,6 +19,7 @@ class SkillNode {
 
   public:
     // Constructor
+    SkillNode();
     SkillNode(const std::string& id, int masteryCost);
     SkillNode(const std::string& id, int masteryCost, Skill* skill);
 

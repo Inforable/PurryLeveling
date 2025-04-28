@@ -10,7 +10,7 @@ private:
 
 public:
   CritChanceEffect(std::string name, std::string description, 
-    int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isStackable = false);
+  int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isImmutable, bool isStackable = false);
 
   void apply(Unit* caster, Unit* target) override;
   void remove(Unit* target) override;

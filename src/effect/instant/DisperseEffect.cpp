@@ -9,7 +9,7 @@ DisperseEffect::~DisperseEffect() {
 }
 
 bool DisperseEffect::getIsPurify() const {
-    return isPurify();
+    return isPurify;
 }
 
 void DisperseEffect::apply(Unit* caster, Unit* target) {

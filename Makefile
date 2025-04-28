@@ -35,13 +35,21 @@ SFML_BIN   := $(BIN_DIR)/game-sfml
 # Sources
 CLI_SRC    := \
     $(SRC_DIR)/main.cpp \
-    $(wildcard $(SRC_DIR)/unit/character/*.cpp) \
     $(wildcard $(SRC_DIR)/unit/*.cpp)      \
+    $(wildcard $(SRC_DIR)/unit/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/mob/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/stats/*.cpp) \
     $(wildcard $(SRC_DIR)/inventory/*.cpp) \
     $(wildcard $(SRC_DIR)/effect/*.cpp) \
-    $(wildcard $(SRC_DIR)/skill/*.cpp)     \
-    $(wildcard $(SRC_DIR)/item/*.cpp)      \
-    $(wildcard $(SRC_DIR)/unit/mob/*.cpp)
+    $(wildcard $(SRC_DIR)/effect/lasting/*.cpp) \
+    $(wildcard $(SRC_DIR)/effect/instant/*.cpp) \
+    $(wildcard $(SRC_DIR)/skill/*.cpp)  \
+    $(wildcard $(SRC_DIR)/skill/skill/*.cpp)  \
+    $(wildcard $(SRC_DIR)/skill/skillFactory/*.cpp)  \
+    $(wildcard $(SRC_DIR)/item/*.cpp)  \
+    $(wildcard $(SRC_DIR)/battle*.cpp)  \
+    $(wildcard $(SRC_DIR)/dungeon*.cpp)  \
+    
 
 SFML_SRC   := \
     src/main_sfml.cpp          \
@@ -129,14 +137,19 @@ directories:
 	mkdir -p $(OBJ_DIR) \
              $(OBJ_DIR)/unit \
              $(OBJ_DIR)/unit/character \
+             $(OBJ_DIR)/unit/mob \
+             $(OBJ_DIR)/unit/stats \
              $(OBJ_DIR)/inventory \
              $(OBJ_DIR)/dungeon \
              $(OBJ_DIR)/effect \
+             $(OBJ_DIR)/effect/lasting \
+             $(OBJ_DIR)/effect/instant \
              $(OBJ_DIR)/skill \
+             $(OBJ_DIR)/skill/skill \
+             $(OBJ_DIR)/skillFactory \
              $(OBJ_DIR)/item \
              $(OBJ_DIR)/util \
              $(OBJ_DIR)/textbox \
-             $(OBJ_DIR)/mob \
              $(OBJ_DIR)/state \
              $(OBJ_DIR)/gui \
              $(OBJ_DIR)/effect \

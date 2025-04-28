@@ -9,7 +9,7 @@ class FatedEffect : public LastingEffect {
 private:
     bool isBadFated; //true if cannot be purified, false 
 public:
-    FatedEffect(std::string name, std::string description, int duration, bool isPhysical = true, bool isBuff, bool isImmutable, bool isBadFated);
+    FatedEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isBadFated);
     ~FatedEffect() override;
 
     bool onEffectTaken(Unit* target, Effect* effect) override;

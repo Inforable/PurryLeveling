@@ -1,4 +1,4 @@
-#include "Mob.hpp"
+#include "unit/mob/Mob.hpp"
 
 class SkeletonMob : public Mob {
 public:

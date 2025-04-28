@@ -11,6 +11,9 @@
     // Skill* skillEffect;     // The actual effect/ability this node grants
 
 // Constructor
+
+SkillNode::SkillNode()
+    : id(""), masteryCost(0), isActive(false), skillEffect(nullptr) {}
 SkillNode::SkillNode(const std::string& id, int masteryCost):
     id(id), masteryCost(masteryCost), isActive(false), skillEffect(nullptr){}
 

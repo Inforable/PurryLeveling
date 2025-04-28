@@ -18,7 +18,9 @@ enum class EffectTag {
     VULNERABLE,
     PROTECTION,
     SPEED_UP,
-    SLOW
+    SLOW,
+    CRIT_CHANCE,
+    DECAY
 };
 
 class Effect {
