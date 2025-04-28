@@ -21,6 +21,11 @@ public:
     DungeonController(sf::RenderWindow &window,
                       char startRank,
                       const std::string &tmxFile);
+                      
+    DungeonController(sf::RenderWindow &window,
+                    Floor &&fixedFloor,
+                    const std::string &tmxFile);
+
     void run();
 
 private:
