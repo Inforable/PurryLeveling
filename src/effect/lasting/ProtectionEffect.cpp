@@ -10,5 +10,5 @@ ProtectionEffect::~ProtectionEffect() {
 }
 
 int ProtectionEffect::onDamageTaken(Unit* target, int damage) {
-    return damage * multiplier;
+    return damage * (1-multiplier);
 }
