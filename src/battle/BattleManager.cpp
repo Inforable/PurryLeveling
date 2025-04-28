@@ -1,5 +1,6 @@
 #include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
+#include <iostream>
 
 
 BattleManager::BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits) 
@@ -47,6 +48,7 @@ void BattleManager::notifyBattleEnded(bool won) {
 
 void BattleManager::startBattle() {
     // Start the battle loop
+    std::cout << "BATTLE DIMULAI" << std::endl;
         while (!battleOver) {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
@@ -71,6 +73,7 @@ bool BattleManager::isBattleOver() {
         battleOver = true; // Battle is over
         return true;
     }
+    return false;
 }
 
 bool BattleManager::checkBattleOutcome() {
@@ -96,8 +99,11 @@ void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {
 }
 
 void BattleManager::nextTurn() {
+    std::cout << "giliran selanjutnya!" << std::endl;
     // Reset the turn count for current unit to 0
-    if (!currentUnit) currentUnit->resetTurnCount();
+    if (currentUnit) currentUnit->resetTurnCount();
+
+    std::cout << "??!" << std::endl;
     
     // Calculate how many "ticks" (1 "tick" will add unit turn count by unit->getEffectiveStats()->getSPD()) needed to get to 100 for each unit
     // Get smallest tick and save it to a variable
@@ -113,7 +119,8 @@ void BattleManager::nextTurn() {
         }
     }
 
-    if (!nextUnit) return;
+    if (!nextUnit) std::cout << "skibidi" << std::endl; 
+    return;
 
     // Advance each unit's turn count by the smallest tick
     for (auto* unit : units) {

@@ -13,31 +13,33 @@
 
 int main()
 {
-    // Instantiate characters
-    Fighter     fighter("Fighter");
-    Assassin    assassin("Assassin");
-    Mage        mage("Mage");
-    Berserker   berserker("Berserker");
-    Necromancer necro("Necromancer");
+    std::cout <<"HALO" << std::endl;
+    // // Instantiate characters
+    // // Fighter     fighter("Fighter");
+    // // Assassin    assassin("Assassin");
+    // // Mage        mage("Mage");
+    // // Berserker   berserker("Berserker");
+    // // Necromancer necro("Necromancer");
 
     // Instantiate a mob
     SkeletonMob skeleton("Skeleton", 1, 50);
+    SkeletonMob skeleton2("Skeleton", 1, 50);
 
-    // Verify Character status
-    // std::cout << "\n-- Character Statuses --\n";
-    // fighter.printStatus();
-    // assassin.printStatus();
-    // mage.printStatus();
-    // berserker.printStatus();
-    // necro.printStatus();
+    // // Verify Character status
+    // // std::cout << "\n-- Character Statuses --\n";
+    // // fighter.printStatus();
+    // // assassin.printStatus();
+    // // mage.printStatus();
+    // // berserker.printStatus();
+    // // necro.printStatus();
 
-    // Verify Mob
-    std::cout << "\n-- Mob Info --\n";
-    std::cout << "Name       : " << skeleton.getName() << "\n";
-    std::cout << "Level      : " << skeleton.getLevel() << "\n";
-    std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
+    // // Verify Mob
+    // std::cout << "\n-- Mob Info --\n";
+    // std::cout << "Name       : " << skeleton.getName() << "\n";
+    // std::cout << "Level      : " << skeleton.getLevel() << "\n";
+    // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
-    std::vector<Unit*> players = {&fighter};
+    std::vector<Unit*> players = {&skeleton2};
     std::vector<Unit*> enemies = {&skeleton};
     BattleManager battleManager(players, enemies);
     battleManager.startBattle();
