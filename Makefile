@@ -56,6 +56,8 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/mob/*.cpp)       \
     $(wildcard $(SRC_DIR)/state/*.cpp)	   \
     $(wildcard $(SRC_DIR)/util/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/quest/*.cpp)     \
+    $(wildcard $(SRC_DIR)/button/*.cpp)     \
     $(wildcard $(SRC_DIR)/textbox/*.cpp)	   \
     $(wildcard $(SRC_DIR)/gui/*.cpp)
 
@@ -108,6 +110,12 @@ $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 $(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/quest/%.o: src/quest/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/button/%.o: src/button/%.cpp | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/gui/%.o: src/gui/%.cpp | directories
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
@@ -129,6 +137,8 @@ directories:
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/item \
              $(OBJ_DIR)/util \
+             $(OBJ_DIR)/quest \
+             $(OBJ_DIR)/button \
              $(OBJ_DIR)/textbox \
              $(OBJ_DIR)/mob \
              $(OBJ_DIR)/state \

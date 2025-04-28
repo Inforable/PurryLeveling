@@ -1,0 +1,170 @@
+{
+    "mission6_intro": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, we've traced the source to an even darker place—the **Chasm of Light**. A dimensional rift that's pulsing with corrupted energy. Reports say The Maw is attempting to breach through. You're the only one who can seal it now. Be careful, this is the final test.",
+        "expression": {
+          "character": "noir",
+          "pose": "neutral"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Understood, I'll stop it.", "next": "mission6_landing" },
+          { "text": "What happens if I fail?", "next": "noir_response" }
+        ]
+      }
+    ],
+  
+    "noir_response": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "We don't know what will happen, {player}. But {partner}'s linked to the Maw somehow. Her survival... it depends on you. Don't fail her.",
+        "expression": {
+          "character": "noir",
+          "pose": "serious"
+        }
+      },
+      {
+        "type": "goto",
+        "next": "mission6_landing"
+      }
+    ],
+  
+    "mission6_landing": [
+      {
+        "speaker": "{player}",
+        "line": "This place... it feels like reality is breaking apart. The Maw is here, I can feel it. But I have to stop it. For {partner}."
+      },
+      {
+        "speaker": "Audio Log - Warden Theta-3",
+        "line": "We were sent to investigate the Chasm of Light. But something... something twisted happened. Lars, one of our most skilled operatives, was corrupted by the Maw's influence. He's no longer the man we knew. He's... something else now. He's the final obstacle to stopping the Maw. You have to face him."
+      }
+    ],
+  
+    "mission6_combat": [
+      {
+        "speaker": "{player}",
+        "line": "This wasn't Lars. This was something else—something born from the Maw's influence. This is bigger than I realized."
+      }
+    ],
+  
+    "mission6_boss_fight": [
+      {
+        "speaker": "Lars (Dark Force)",
+        "line": "You're too late. The Maw is already mine. Everything will fall under its rule, including *her*."
+      }
+    ],
+  
+    "mission6_end": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, report! What happened? Did you manage to stop The Maw?"
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "I... I failed. The Maw broke through.", "next": "bad_ending" },
+          { "text": "I sealed it. The Maw is contained.", "next": "good_ending" }
+        ]
+      }
+    ],
+  
+    "good_ending": {
+      "commander_noir": [
+        {
+          "speaker": "Commander Noir (Comms)",
+          "line": "Excellent work, {player}. You've done the impossible. The Maw's influence is sealed... and {partner}'s safe. We owe you everything. Now, we can rebuild. But there's still much to learn. This victory isn't just yours—it's the first step in pushing back the darkness."
+        }
+      ],
+      "mira_redemption": [
+        {
+          "speaker": "{partner} (Waking Up)",
+          "line": "You... you did it. You saved me. I can remember everything now. The Maw's influence is gone... for good. I can finally breathe again.",
+          "expression": {
+            "character": "mira",
+            "pose": "relieved"
+          }
+        },
+        {
+          "type": "choice",
+          "choices": [
+            { "text": "It wasn't just me. You helped, {partner}.", "next": "good_ending_conclusion" },
+            { "text": "We did it together. No more darkness.", "next": "good_ending_conclusion" }
+          ]
+        }
+      ],
+      "good_ending_conclusion": [
+        {
+          "speaker": "{partner}",
+          "line": "Together. I'll make sure the truth of the Seraphis Order and the Maw's power never fades. We'll ensure it stays sealed. Thank you... for saving me.",
+          "expression": {
+            "character": "mira",
+            "pose": "smiling"
+          }
+        },
+        {
+          "speaker": "{player}",
+          "line": "With {partner} safe and The Maw sealed, the galaxy has a chance to rebuild. But I know there's still much to uncover. The war may be over for now, but I'm ready for whatever comes next.",
+          "expression": {
+            "character": "player",
+            "pose": "hopeful"
+          }
+        }
+      ]
+    },
+  
+    "bad_ending": {
+      "commander_noir": [
+        {
+          "speaker": "Commander Noir (Comms)",
+          "line": "{player}, report! What happened? Did you manage to stop The Maw?"
+        },
+        {
+          "type": "choice",
+          "choices": [
+            { "text": "I... I failed. The Maw broke through.", "next": "mira_corruption" },
+            { "text": "It's over. {partner}... she's lost. The Maw... it's free.", "next": "mira_corruption" }
+          ]
+        }
+      ],
+      "mira_corruption": [
+        {
+          "speaker": "{partner} (Corrupted - Dark Force)",
+          "line": "You... failed... The Maw is mine now. It was always mine. You were never strong enough.",
+          "expression": {
+            "character": "mira",
+            "pose": "corrupted"
+          }
+        },
+        {
+          "speaker": "{player}",
+          "line": "I see it now... I've become what I feared. The Maw's grip on my soul is stronger than I thought. {partner}'s gone, and I've joined her. There is no turning back.",
+          "expression": {
+            "character": "player",
+            "pose": "defeated"
+          }
+        },
+        {
+          "speaker": "Commander Noir (Comms)",
+          "line": "No... it can't be. {player}... you can't be serious! You were our last hope! You can't fail us. This can't be how it ends.",
+          "expression": {
+            "character": "noir",
+            "pose": "grief-stricken"
+          }
+        }
+      ],
+      "bad_end_conclusion": [
+        {
+          "speaker": "{player}",
+          "line": "The darkness grows. {partner}, once a glimmer of hope, is lost. And so is the player. The Maw is free, and the galaxy falls into eternal darkness. The world will never be the same again.",
+          "expression": {
+            "character": "player",
+            "pose": "empty"
+          }
+        }
+      ]
+    }
+  }
+  

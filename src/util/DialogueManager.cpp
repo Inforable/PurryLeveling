@@ -7,7 +7,7 @@ DialogueManager::DialogueManager()
         isDialogueActive(false),
         showingChoices(false),
         selectedChoiceIndex(0),
-        playerName("Player") {
+        playerName("Player"), partnerName("Partner"), itemName("Item") {
 
         if(!font.loadFromFile("assets/fonts/Silver.ttf")) {
             cerr << "Error loading font" << endl;
@@ -17,11 +17,11 @@ DialogueManager::DialogueManager()
 }
 
 void DialogueManager::setupTextboxes() {
-    speakerBox = Textbox(32, Color::Yellow, false);
+    speakerBox = Textbox(22, Color::Yellow, false);
     speakerBox.setFont(font);
     //speakerBox.setPosition({100.f, 470.f});
 
-    dialogueBox = Textbox(30, Color::White, false);
+    dialogueBox = Textbox(20, Color::White, false);
     dialogueBox.setFont(font);
     //dialogueBox.setPosition({100.f, 510.f});
 
@@ -37,10 +37,10 @@ void DialogueManager::setupChoiceBoxes(const vector<DialogueChoice>& choices) {
     float panelW    = 400.f;
     float padX      = 20.f;
     float choiceH   = 48.f;
-    float wrapWidth = panelW - 2*padX; 
+    float wrapWidth = panelW - 2 * padX; 
 
     for (auto it = choices.begin(); it != choices.end(); ++it) {
-        Textbox box(28, Color::White, false);
+        Textbox box(18, Color::White, false);
         box.setFont(font);
         box.setWrappedText(it->text, wrapWidth);
         choiceBoxes.emplace_back(move(box));
@@ -70,15 +70,21 @@ bool DialogueManager::loadDialogueFromFile(const string& filePath) {
     }
 }
 
-string DialogueManager::processText(const string& text) const {
+string DialogueManager::processText(const string& text, const unordered_map<string, string>& replacements) const {
     string result = text;
-    size_t pos = result.find("{player}");
-    while (pos != string::npos) {
-        result.replace(pos, 8, playerName);
-        pos = result.find("{player}", pos + playerName.length());
+    for (const auto& [placeholder, replacement] : replacements) {
+        //cout << "replacement: " << replacement << endl;
+        //cout << "placeholder: " << placeholder << endl;
+        size_t pos = result.find(placeholder);
+        while (pos != string::npos) {
+            result.replace(pos, placeholder.length(), replacement);
+            pos = result.find(placeholder, pos + replacement.length());
+        }
     }
+    //cout << "result: " << result << endl;
     return result;
 }
+
 
 void DialogueManager::startDialogue(const string& dialogueKey) {
     if (!dialogueData.contains(dialogueKey)) {
@@ -87,10 +93,12 @@ void DialogueManager::startDialogue(const string& dialogueKey) {
     }
 
     currentDialogueKey = dialogueKey;
-    currentSection = dialogueData[dialogueKey].get<std::vector<json>>();
+    currentSection = dialogueData[dialogueKey].get<vector<json>>();
     currentLineIndex = 0;
     isDialogueActive = true;
     showingChoices = false;
+
+    cout << "Dialogues in " << dialogueKey << ": " << currentSection.size() << endl;
 
     advanceDialogue();
 }
@@ -100,6 +108,8 @@ bool DialogueManager::advanceDialogue() {
         isDialogueActive = false;
         return false;
     }
+
+    cout << "Current Line: " << currentLineIndex << endl;
 
     const json& currentEntry = currentSection[currentLineIndex];
 
@@ -114,7 +124,7 @@ bool DialogueManager::advanceDialogue() {
             vector<DialogueChoice> choices;
             for (const auto& choice : currentEntry["choices"]) {
                 DialogueChoice c;
-                c.text = choice["text"];
+                c.text = processText(choice["text"], replacements);
                 c.next = choice.value("next", "");
                 choices.push_back(c);
             }
@@ -139,8 +149,8 @@ bool DialogueManager::advanceDialogue() {
         }
     }
     else if (currentEntry.contains("speaker") && currentEntry.contains("line")) {
-        string speaker = processText(currentEntry["speaker"]);
-        string line = processText(currentEntry["line"]);
+        string speaker = processText(currentEntry["speaker"], replacements);
+        string line = processText(currentEntry["line"], replacements);
 
         speakerBox.setWrappedText(speaker, wrapWidth);
 
@@ -151,6 +161,7 @@ bool DialogueManager::advanceDialogue() {
     }
 
     ++currentLineIndex;
+
     return advanceDialogue();
 }
 
@@ -188,7 +199,7 @@ void DialogueManager::handleInput(const Event& event) {
 
                 const json& choicesEntry = currentSection[currentLineIndex - 1];
                 const json& selectedOption = choicesEntry["choices"][selectedChoiceIndex];
-
+                
                 if (selectedOption.contains("next") && !selectedOption["next"].empty()) {
                     startDialogue(selectedOption["next"]);
                 }
@@ -230,21 +241,24 @@ void DialogueManager::draw(RenderWindow& window) {
     window.setView(old);
 }
 
-void DialogueManager::setPlayerName(const string& name) {
-    playerName = name;
-}
+void DialogueManager::setPlayerName(const string& name) { playerName = name; replacements["{player}"] = playerName; }
+
+void DialogueManager::setPartnerName(const string& name) { partnerName = name; replacements["{partner}"] = partnerName; }
+
+void DialogueManager::setItemName(const string& name) { itemName = name; replacements["{item}"] = itemName; }
 
 void DialogueManager::layout(const RenderWindow& win) {
     Vector2f size = win.getDefaultView().getSize();
 
-    const float margin = 36.f;
+    const float marginX = 0.125 * size.x;
+    const float margin = 40.f;
     const float padX   = 20.f;
     const float padY   = 12.f;
-    const float panelH = 180.f;
-    const float panelW = size.x - 2 * margin;
+    const float panelH = 0.15 * size.y;
+    const float panelW = size.x - 2 * marginX;
 
     dialogueBackground.setSize({panelW, panelH});
-    dialogueBackground.setPosition({margin, size.y - panelH - margin});
+    dialogueBackground.setPosition({marginX, size.y - panelH - margin});
 
     speakerBox.setPosition({dialogueBackground.getPosition().x + padX,
                             dialogueBackground.getPosition().y + padY});
@@ -254,13 +268,14 @@ void DialogueManager::layout(const RenderWindow& win) {
 }
 
 void DialogueManager::layoutChoiceBoxes() {
+    const float padX = 20.f;
     // Get the position of the dialogue box
     float yChoices = dialogueBackground.getPosition().y - 60.f;  // Adjust this padding
     float xChoices = dialogueBackground.getPosition().x + dialogueBackground.getSize().x - 400.f; // Right-aligned
 
     // Set position for each choice box
     for (size_t i = 0; i < choiceBoxes.size(); ++i) {
-        choiceBoxes[i].setPosition({xChoices, yChoices});
+        choiceBoxes[i].setPosition({xChoices + padX, yChoices});
         choiceBackgrounds[i].setPosition({xChoices, yChoices - 4.f});
         yChoices -= 50.f; // Increase vertical spacing between choices
     }
