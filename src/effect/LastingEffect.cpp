@@ -47,6 +47,12 @@ void LastingEffect::onTurnEnd(Unit* target) {
         remove(target);
     }
 }
-int onDamageTaken(Unit* caster, Unit* target, int damage) {
+int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage;
+}
+
+int LastingEffect::onHealTaken(Unit* caster, Unit* target, int healAmount) {
+
+
+    return healAmount;
 }

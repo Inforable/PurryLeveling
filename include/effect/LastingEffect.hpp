@@ -18,6 +18,7 @@ class LastingEffect : public Effect {
     void decrementDuration();
     bool isExpired() const;
     virtual void apply(Unit* caster, Unit* target) override;
+    void onEffectDispersed(Unit* target);
     /**
      * @brief Removes this effect from the target unit.
      * 
@@ -37,17 +38,18 @@ class LastingEffect : public Effect {
      * 
      * @param target The unit whose turn has started.
      */
-    virtual bool onTurnStart(Unit* target);// {
-    //     if (remainingDuration > 0) {
-    //         remainingDuration--;
-    //     }
-    //     if (remainingDuration == 0) {
-    //         remove(target);
-    //     }
-    // }
+    virtual bool onTurnStart(Unit* target);
 
+    /**
+     * @brief Called at the end of the target unit's turn.
+     * 
+     * This method allows the effect to apply its behavior (such as damage over time, healing, buff refresh, etc.)
+     * when the target's turn ends. Typically used by effects like doom.
+     * 
+     * @param target The unit whose turn has started.
+     */
     virtual void onTurnEnd(Unit* target);
-
+    
     /**
      * @brief Allows the effect to modify the damage a unit receives.
      * 
@@ -73,5 +75,16 @@ class LastingEffect : public Effect {
      */
     virtual bool onEffectTaken(Unit* target, Effect* effect);
 
-    void onEffectDispersed(Unit* target);
+    /**
+     * @brief Allows the effect to modify the heal amount a unit receives.
+     * 
+     * This method is called whenever the unit takes heal.
+     * The effect can adjust (increase, reduce, or nullify) the incoming heal.
+     * 
+     * @param caster The unit casting heal.
+     * @param target The unit receiving the heal.
+     * @param damage The original heal amount before modifications.
+     * @return The final heal amount after the effect's modification.
+     */
+    virtual int onHealTaken(Unit* caster, Unit* target, int healAmount);
 };
