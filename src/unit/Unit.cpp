@@ -198,6 +198,6 @@ void Unit::onDisperseEffect(bool isPurify) {
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();
-        eff->onEffectDispersed(isPurify);
+        eff->onEffectDispersed(this, isPurify);
     }
 }

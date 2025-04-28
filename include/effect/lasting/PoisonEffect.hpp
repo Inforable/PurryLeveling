@@ -7,14 +7,13 @@
  * @brief Unit with this effect will take damage every turn
  */
 class PoisonEffect : public LastingEffect {
-    public:
-        float percentage;
-        int damage;
     private:
+        float damageMultiplier;
+        int damage;
+    public:
         PoisonEffect(std::string name, std::string description, 
-            int duration, float percentage, int damage, bool isPhysical = true, bool isImmutable);
+            int duration, bool isPhysical = true, bool isImmutable, float damageMultiplier, int damage);
         ~PoisonEffect() override;
         void apply(Unit* caster, Unit* target) override;
-    void remove(Unit* target) override;
-    bool onTurnStart(Unit* target) override;
+        bool onTurnStart(Unit* target) override;
 };
