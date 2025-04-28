@@ -4,11 +4,13 @@
 #include "effect/lasting/DoomEffect.hpp"
 #include "effect/lasting/FatedEffect.hpp"
 #include "effect/lasting/PoisonEffect.hpp"
+#include "effect/Effect.hpp"
 
 class LastingEffect : public Effect {
     protected:
         int duration;
         int remainingDuration;
+        int stack = 1;
         int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
         bool isImmutable;
 

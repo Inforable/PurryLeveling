@@ -1,78 +1,81 @@
+# TMXLite (submodule in third_party)
+TMX_INCLUDE := -Ithird_party/tmxlite/tmxlite/include
+TMX_LIBDIR := "$(shell pwd)/third_party/tmxlite/tmxlite/build"
+TMX_LDFLAGS := -L$(TMX_LIBDIR) -ltmxlite -Wl,-rpath=$(TMX_LIBDIR)
+
 # Compiler settings
 CXX        := g++
-CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude
+CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE)
 
 # SFML flags
 SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system)
-SFML_LIBS  := $(shell pkg-config --libs sfml-graphics sfml-window sfml-system)
+SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system)
 
-# Directories
+# Dirs
 SRC_DIR    := src
 OBJ_DIR    := obj
 BIN_DIR    := bin
-DATA_DIR   := data
-INCLUDE_DIR:= include
 
-# Target executable
+# Sources
+CLI_SRC    := $(SRC_DIR)/main.cpp
+SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
+TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
+DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
+
+# Objects
+CLI_OBJ    := $(OBJ_DIR)/main.o
+TEXTBOX_OBJ := $(OBJ_DIR)/Textbox.o
+DIALOGUE_OBJ := $(OBJ_DIR)/DialogueManager.o
+SFML_OBJ   := $(OBJ_DIR)/main_sfml.o $(TEXTBOX_OBJ) $(DIALOGUE_OBJ)
+
+# Binaries
 CLI_BIN    := $(BIN_DIR)/game
 SFML_BIN   := $(BIN_DIR)/game-sfml
 
-# Source files
-CLI_SRC := \
-   $(SRC_DIR)/main.cpp \
-   src/unit/character/Character.cpp \
-   src/unit/character/Fighter.cpp \
-   src/unit/character/Assassin.cpp \
-   src/unit/character/Mage.cpp \
-   src/unit/character/Berserker.cpp \
-   src/unit/character/Necromancer.cpp \
-   src/unit/Unit.cpp \
-   src/inventory/Inventory.cpp \
-   src/inventory/Equipment.cpp \
-   src/skill/Skill.cpp \
-   src/skill/SkillTree.cpp \
-   src/skill/SkillTreeNode.cpp \
-   src/effect/Effect.cpp \
-   src/item/Item.cpp \
-   src/unit/mob/Mob.cpp \
-   src/unit/stats/Stats.cpp\
-   src/battle/BattleManager.cpp 
-SFML_SRC := \
-    src/main_sfml.cpp \
-    src/unit/character/Character.cpp \
-    src/unit/character/Fighter.cpp \
-    src/unit/character/Assassin.cpp \
-    src/unit/character/Mage.cpp \
-    src/unit/character/Berserker.cpp \
-    src/unit/character/Necromancer.cpp \
-    src/unit/Unit.cpp \
-    src/inventory/Inventory.cpp \
-    src/inventory/Equipment.cpp \
-    src/skill/Skill.cpp \
-    src/skill/SkillTree.cpp \
-    src/skill/SkillTreeNode.cpp \
-    src/effect/Effect.cpp \
-    src/item/Item.cpp \
-    src/unit/stats/Stats.cpp \
-  	 src/unit/mob/Mob.cpp \
-    src/battle/BattleManager.cpp |
+# Sources
+CLI_SRC    := \
+    $(SRC_DIR)/main.cpp \
+    $(wildcard $(SRC_DIR)/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/*.cpp)      \
+    $(wildcard $(SRC_DIR)/inventory/*.cpp) \
+    $(wildcard $(SRC_DIR)/effect/*.cpp) \
+    $(wildcard $(SRC_DIR)/skill/*.cpp)     \
+    $(wildcard $(SRC_DIR)/item/*.cpp)      \
+    $(wildcard $(SRC_DIR)/mob/*.cpp)
 
-# Object files
-CLI_OBJ := $(patsubst src/%.cpp,obj/%.o,$(CLI_SRC))
-SFML_OBJ := $(patsubst src/%.cpp,obj/%.o,$(SFML_SRC))
+SFML_SRC   := \
+    src/main_sfml.cpp          \
+    src/gui/Dungeon_Ruins_GUI.cpp \
+    $(wildcard $(SRC_DIR)/character/*.cpp) \
+    $(wildcard $(SRC_DIR)/unit/*.cpp)      \
+    $(wildcard $(SRC_DIR)/inventory/*.cpp) \
+    $(wildcard $(SRC_DIR)/dungeon/*.cpp) \
+    $(wildcard $(SRC_DIR)/skill/*.cpp)     \
+    $(wildcard $(SRC_DIR)/effect/*.cpp) \
+    $(wildcard $(SRC_DIR)/item/*.cpp)      \
+    $(wildcard $(SRC_DIR)/mob/*.cpp)       \
+    $(wildcard $(SRC_DIR)/state/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/util/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/textbox/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/gui/*.cpp)
 
-# Default: build both
+# Objects
+CLI_OBJ    := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(CLI_SRC))
+SFML_OBJ   := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(SFML_SRC))
+
+.PHONY: all cli sfml run run_sfml clean directories
+
 all: directories cli sfml
 
-# Build CLI version
+# CLI build
 cli: $(CLI_BIN)
 $(CLI_BIN): $(CLI_OBJ)
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS)
+	$(CXX) $(CXXFLAGS) $^ -o $@
 
-# Build SFML version
+# SFML GUI build
 sfml: directories $(SFML_BIN)
 $(SFML_BIN): $(SFML_OBJ)
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS)
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
 
 # Compile rules
 $(OBJ_DIR)/%.o: src/%.cpp | directories
@@ -85,6 +88,12 @@ $(OBJ_DIR)/unit/%.o: src/unit/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/inventory/%.o: src/inventory/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/dungeon/%.o: src/dungeon/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/effect/%.o: src/effect/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
@@ -105,13 +114,34 @@ $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 $(OBJ_DIR)/battle/%.o: src/battle/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/gui/%.o: src/gui/%.cpp | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/Textbox.o: $(TEXTBOX_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/DialogueManager.o: $(DIALOGUE_SRC) | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
+
 # Create directories
+# Create dirs
 directories:
 	mkdir -p $(OBJ_DIR) \
              $(OBJ_DIR)/unit \
              $(OBJ_DIR)/unit/character \
              $(OBJ_DIR)/inventory \
+             $(OBJ_DIR)/dungeon \
+             $(OBJ_DIR)/effect \
              $(OBJ_DIR)/skill \
+             $(OBJ_DIR)/item \
+             $(OBJ_DIR)/util \
+             $(OBJ_DIR)/textbox \
+             $(OBJ_DIR)/mob \
+             $(OBJ_DIR)/state \
+             $(OBJ_DIR)/gui \
              $(OBJ_DIR)/effect \
              $(OBJ_DIR)/unit/stats \
 			 $(OBJ_DIR)/item \
@@ -119,15 +149,13 @@ directories:
             $(OBJ_DIR)/battle \
              $(BIN_DIR)
 
-# Run targets
+# Run
 run: cli
 	./$(CLI_BIN)
 
 run_sfml: sfml
 	./$(SFML_BIN)
 
-# Clean up
+# Clean
 clean:
 	rm -rf $(OBJ_DIR) $(BIN_DIR)
-
-.PHONY: all cli sfml run run_sfml clean directories

@@ -1,4 +1,5 @@
 #include "unit/Unit.hpp"
+#include "effect/Effect.hpp"
 #include <iostream>
 
 Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) 
@@ -191,6 +192,10 @@ void Unit::initIdleFromFiles(const std::string& folder,
     idleAnim.loadFromFiles(folder, baseName, count);
     float h = idleAnim.frames[0].getSize().y;
     idleAnim.setScale(displaySize / float(h));
+}
+
+void Unit::setIdleOrigin(float ox, float oy) {
+    idleAnim.sprite.setOrigin(ox, oy);
 }
 
 void Unit::onDisperseEffect(bool isPurify) {

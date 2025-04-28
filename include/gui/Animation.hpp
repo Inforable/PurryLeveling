@@ -61,8 +61,10 @@ public:
         sprite.setTexture(frames[idx], true);
     }
 
-    void draw(sf::RenderWindow &w)
+    void draw(sf::RenderTarget &w)
     {
         w.draw(sprite);
     }
+
+    sf::Vector2f getPosition() const { return sprite.getPosition(); }
 };
