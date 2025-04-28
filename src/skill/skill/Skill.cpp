@@ -1,4 +1,4 @@
-#include "skill/Skill.hpp"
+#include "skill/skill/Skill.hpp"
 #include "unit/Unit.hpp"
 #include <iostream>
 

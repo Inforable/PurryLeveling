@@ -146,7 +146,7 @@ directories:
              $(OBJ_DIR)/effect/instant \
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/skill/skill \
-             $(OBJ_DIR)/skillFactory \
+             $(OBJ_DIR)/skill/skillFactory \
              $(OBJ_DIR)/item \
              $(OBJ_DIR)/util \
              $(OBJ_DIR)/textbox \

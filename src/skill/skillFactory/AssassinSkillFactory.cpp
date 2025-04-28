@@ -122,7 +122,7 @@ Skill* AssassinSkillFactory::CreatePassiveB(Assassin& owner){
 
 Skill* AssassinSkillFactory::CreateActive1() {
   // Viper's Kiss: Poison 25% STR
-  PoisonEffect* poison = new PoisonEffect("Viper's Kiss Poison", "Poison 25% STR", 3, 25);
+  PoisonEffect* poison = new PoisonEffect("Viper's Kiss Poison", "Poison 25% STR", 3, false, false, false, 0.25);
 
   std::vector<std::pair<Effect*, int>> targetEffects;
   targetEffects.push_back({poison, 100});
@@ -144,7 +144,7 @@ Skill* AssassinSkillFactory::CreateActive1() {
 
 Skill* AssassinSkillFactory::CreateActive11() {
   // Viper's Kiss II: Poison 40% STR
-  PoisonEffect* poison = new PoisonEffect("Viper's Kiss II Poison", "Poison 40% STR", 3, 40);
+  PoisonEffect* poison = new PoisonEffect("Viper's Kiss II Poison", "Poison 40% STR", 3, false, false, false, 0.4);
 
   std::vector<std::pair<Effect*, int>> targetEffects;
   targetEffects.push_back({poison, 100});
@@ -166,9 +166,9 @@ Skill* AssassinSkillFactory::CreateActive11() {
 
 Skill* AssassinSkillFactory::CreateActive1A() {
   // Slumberfang A: Sleep + Vulnerable + 15% Poison chance
-  SleepEffect* sleep = new SleepEffect("Slumberfang Sleep", "Sleep for 3 turns", 3);
-  VulnerableEffect* vulnerable = new VulnerableEffect("Slumberfang Vulnerable", "+25% damage received", 3, 25);
-  PoisonEffect* poison = new PoisonEffect("Slumberfang Poison", "Poison 40% STR", 3, 40);
+  SleepEffect* sleep = new SleepEffect("Slumberfang Sleep", "Sleep for 3 turns", 3, false, false, false);
+  VulnerableEffect* vulnerable = new VulnerableEffect("Slumberfang Vulnerable", "+25% damage received", 3, false, false, false, 0.25);
+  PoisonEffect* poison = new PoisonEffect("Slumberfang Poison", "Poison 40% STR", 3, true, false, false, 0.4);
 
   std::vector<std::pair<Effect*, int>> targetEffects;
   targetEffects.push_back({sleep, 100});
@@ -192,9 +192,9 @@ Skill* AssassinSkillFactory::CreateActive1A() {
 
 Skill* AssassinSkillFactory::CreateActive1B() {
   // Slumberfang B: Sleep + Poison + 15% Vulnerable chance
-  SleepEffect* sleep = new SleepEffect("Slumberfang Sleep", "Sleep for 3 turns", 3);
-  PoisonEffect* poison = new PoisonEffect("Slumberfang Poison", "Poison 40% STR", 3, 40);
-  VulnerableEffect* vulnerable = new VulnerableEffect("Slumberfang Vulnerable", "+25% damage received", 3, 25);
+  SleepEffect* sleep = new SleepEffect("Slumberfang Sleep", "Sleep for 3 turns", 3, false, false, false);
+  PoisonEffect* poison = new PoisonEffect("Slumberfang Poison", "Poison 40% STR", 3, true, false, false, 0.4);
+  VulnerableEffect* vulnerable = new VulnerableEffect("Slumberfang Vulnerable", "+25% damage received", 3, false, false, false, 0.25);
 
   std::vector<std::pair<Effect*, int>> targetEffects;
   targetEffects.push_back({sleep, 100});
