@@ -18,6 +18,12 @@ class Assassin : public Character {
     void levelUp() override;
     void takeDamage(int amount) override;
     void setSkillTree() override;
+
+    float getCritChance() const;
+    void setCritChance(float chance);
+
+    float getCritMult() const;
+    void setCritMult(float mult);
   };
 
 #endif
