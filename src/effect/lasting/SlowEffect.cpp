@@ -36,7 +36,7 @@ void SlowEffect::apply(Unit* caster, Unit* target) {
     }
 }
 
-void SlowEffect::remove(Unit* caster, Unit* target) {
+void SlowEffect::remove(Unit* target) {
     target->getExtraStats().setSPD
         (
             target->getEffectiveStats().getSPD()/(1-multiplier)
