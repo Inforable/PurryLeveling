@@ -3,18 +3,23 @@
 ## Dependencies
 ### sfml
  
-```C++
+```bash
 sudo apt-get install libglfw3-dev libglew-dev
+```
+### json
+
+```bash
+sudo apt-get install nlohmann-json3-dev #json
 ```
 
 ### tmxlite
 
-```C++
+```bash
 git submodule add https://github.com/fallahn/tmxlite.git third_party/tmxlite
 git submodule update --init --recursive
 ```
 
-```C++
+```bash
 cd third_party/tmxlite/tmxlite
 mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
