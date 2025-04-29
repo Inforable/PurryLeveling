@@ -1,0 +1,151 @@
+{
+  "mission2_intro": [
+    {
+      "speaker": "Commander Noir (Comms)",
+      "line": "{player}, we've got another spike in the energy readings. It's coming from deeper within Nabrith's core, near the Temple of Seraphis. I need you to investigate, but proceed with caution. The corruption is spreading faster than we thought.",
+      "expression": {
+        "character": "noir",
+        "pose": "neutral"
+      }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "I'll take care of it. Keep your distance.", "next": "mission2_landing" },
+        { "text": "Temple of Seraphis? Sounds old.", "next": "noir_response" },
+        { "text": "Is it just the corruption or something else?", "next": "noir_response" }
+      ]
+    }
+  ],
+
+  "noir_response": [
+    {
+      "speaker": "Commander Noir (Comms)",
+      "line": "The Temple of Seraphis was once a sanctuary for a forgotten order, a place of knowledge and power... and perhaps something much darker. Whatever's happening, it's tied to the ancient roots of this world.",
+      "expression": {
+        "character": "noir",
+        "pose": "serious"
+      }
+    },
+    {
+      "type": "goto",
+      "next": "mission2_arrival"
+    }
+  ],
+
+  "mission2_arrival": [
+    {
+      "speaker": "{player}",
+      "line": "The temple looks abandoned... but the air is thick with something--unnatural. The corruption is worse here, like the forest itself is alive and angry.",
+      "expression": {
+        "character": "player",
+        "pose": "neutral"
+      }
+    }
+  ],
+
+  "mission2_distorted_relic": [
+      {
+          "speaker": "{player}",
+          "line": "This relic... it's like nothing I've seen. The glyphs are moving--twisting in real time. Whoever left this here, they didn't want it to be found.",
+          "expression": {
+              "character": "player",
+              "pose": "neutral"
+          }
+      },
+      {
+          "type": "choice",
+          "choices": [
+              { "text": "[Touch the relic]"},
+              { "text": "[Leave it alone for now]"},
+              { "text": "I need a closer look. What's inside?"}
+          ]
+      }
+  ],
+
+  "mission2_post_combat": [
+      {
+          "speaker": "{player}",
+          "line": "The guardians--were they protecting something, or keeping something locked away? They didn't even try to speak.",
+          "expression": {
+            "character": "player",
+            "pose": "curious"
+          }
+      }
+  ],
+
+  "e-a1-2": [
+      {
+          "speaker": "Echo Memory Projection",
+          "line": "We failed. The root must remain sealed. The Maw cannot awaken. Let the seed sleep..."
+      },
+      {
+          "type": "choice",
+          "choices": [
+              { "text": "The Maw again. What's this 'root' they're talking about?" },
+              { "text": "They knew. They sealed it. Why did they fail?" }
+          ]
+      }
+  ],
+
+  "mission2_investigation": [
+      {
+          "speaker": "{player}",
+          "line": "I'm close to the source of signal. Something's pulling me in deeper.",
+          "expression": {
+              "character": "player",
+              "pose": "neutral"
+          }
+      }
+  ],
+
+  "mission2_pre_mini_boss_fight": [
+      {
+          "speaker": "Selene (Corrupted)",
+          "line": "It's too late... the root calls. I tried... but they broke me. You will all fall... into the Maw.",
+          "expression": {
+              "character": "selene",
+              "pose": "corrupted"
+          }
+      }
+
+  ],
+
+  "mission2_end": [
+      {
+          "speaker": "{player}",
+          "line": "Selene... she didn't stand a chance. Something about that rift... it's not just corrupting--it's changing people. I need to know more.",
+          "expression": {
+            "character": "player",
+            "pose": "neutral"
+          }
+      },
+      {
+          "speaker":"Commander Noir (Comms)",
+          "line": "{player}, report, What happened?",
+          "expression": {
+              "character": "noir",
+              "pose": "concerned"
+          }
+      },
+      {
+          "type": "choice",
+          "choices": [
+              { "text": "I found a Warden--Selene--she's beyond help now. Something's pulling everyone into this..." },
+              { "text": "The rift is too powerful. I can't stop it yet, but I've gathered data.", "next": "misison2_end_ex" },
+              { "text": "We're in over our heads. This isn't just a mission anymore.", "next": "misison2_end_ex" }
+          ]
+      }
+  ],
+
+  "mission2_end_ex": [
+      {
+          "speaker": "Commander Noir (Comms)",
+          "line": "Stay focused, {player}. Whatever this is--it's bigger than we thought. Keep gathering intel. I'll have the team analyze what you found.",
+          "expression": {
+            "character": "noir",
+            "pose": "serious"
+          }
+      }
+  ]
+}
