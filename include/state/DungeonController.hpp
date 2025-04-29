@@ -15,6 +15,7 @@
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
 #include "gui/DungeonDecorationsManager.hpp"
+#include "gui/InventoryGUI.hpp"
 
 class Vec2iLess
 {
@@ -32,7 +33,8 @@ class DungeonController
 public:
     DungeonController(sf::RenderWindow &window,
                       char startRank,
-                      const std::string &tmxFile);
+                      const std::string &tmxFile,
+                      Inventory &inv);
     void run();
 
 private:
@@ -104,4 +106,11 @@ private:
 
     std::map<sf::Vector2i, size_t, Vec2iLess> chamberCombo_;
     size_t nextDeco_ = 0;
+
+    // inventory overlay
+    bool showInventory_ = false;
+    Inventory &inventory_;
+    gui::InventoryGUI inventoryGui_;
+    sf::Texture invIconTex_;
+    sf::Sprite invIcon_;
 };

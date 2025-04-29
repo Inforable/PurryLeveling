@@ -1,12 +1,5 @@
 #include "state/DungeonController.hpp"
 
-void runRuins(sf::RenderWindow &window, char startRank)
-{
-    DungeonController dc(window, startRank,
-        "assets/map/ruins/template_21x15.tmx");
-    dc.run();
-}
-
 // src/gui/Dungeon_Ruins_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>

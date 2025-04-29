@@ -8,8 +8,13 @@
 #include <vector>
 #include <string>
 
+// data
+ItemDatabase globalItemDB;
+Shop globalShop;
+Inventory globalInv;
+
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
 void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
 void runLoadandSave(sf::RenderWindow &win);
@@ -97,13 +102,6 @@ int main()
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.setPartnerName("Matoi");
-    dm.startDialogue("mission1_intro");
 
     while (window.isOpen())
     {
@@ -112,10 +110,6 @@ int main()
         {
             if (e.type == sf::Event::Closed)
                 return 0;
-            if (e.type == sf::Event::Resized)
-                dm.layout(window);
-            else
-                dm.handleInput(e);
         }
         window.clear();
         window.draw(bgSpr);
@@ -136,7 +130,7 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window);
+            runDungeonChoice(window, globalInv);
             break;
         case 1:
             runShop(window);
@@ -146,8 +140,11 @@ int main()
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv);
             gui.run(window);
+            globalInv.printInventory();
+            globalShop.printShop();
+            globalItemDB.printItem();
         }
         break;
         default:

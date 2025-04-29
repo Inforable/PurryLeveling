@@ -6,8 +6,11 @@
 #include <sstream>
 #include <filesystem>
 
-LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath)
-    : configPath_(sharedConfigPath)
+LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
+                               ItemDatabase &db,
+                               Shop &shop,
+                               Inventory &inv)
+    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv)
 {
     font_.loadFromFile("assets/fonts/Silver.ttf");
 
@@ -120,9 +123,6 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                             inv_.loadEquipment(in2);
                         }
                         updateInfo();
-                        inv_.printInventory();
-                        shop_.printShop();
-                        db_.printItem();
                     }
                     else if (selected_ == SaveConfig)
                     {

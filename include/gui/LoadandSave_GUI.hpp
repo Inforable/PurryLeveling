@@ -10,7 +10,9 @@
 class LoadandSaveGUI
 {
 public:
-    LoadandSaveGUI(std::string &sharedConfigPath);
+    LoadandSaveGUI(std::string &sharedConfigPath, ItemDatabase &db_,
+                   Shop &shop_,
+                   Inventory &inv_);
     // Run the load/save screen; returns when user hits Back
     void run(sf::RenderWindow &window);
 
@@ -26,10 +28,10 @@ private:
     Textbox pathInput_;
     bool editingPath_ = false;
 
-    // your existing models
-    ItemDatabase db_;
-    Shop shop_;
-    Inventory inv_;
+    // Data
+    ItemDatabase &db_;
+    Shop &shop_;
+    Inventory &inv_;
 
     // SFML UI
     sf::Font font_;
