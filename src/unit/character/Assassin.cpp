@@ -95,15 +95,15 @@ void Assassin::levelUp() {
 }
 
 void Assassin::takeDamage(int amount) {
-    float dodgeChance = getEffectiveStats().getDGC();       
-    float agilityFactor = getEffectiveStats().getSPD() / 200.0f;
-    float totalMissChance = dodgeChance + agilityFactor;
+    // float dodgeChance = getEffectiveStats().getDGC();       
+    // float agilityFactor = getEffectiveStats().getSPD() / 200.0f;
+    // float totalMissChance = dodgeChance + agilityFactor;
 
-    float roll = static_cast<float>(rand()) / RAND_MAX;
-    if (roll < totalMissChance) {
-        std::cout << name << " dodged the attack!" << std::endl;
-        return;
-    }
+    // float roll = static_cast<float>(rand()) / RAND_MAX;
+    // if (roll < totalMissChance) {
+    //     std::cout << name << " dodged the attack!" << std::endl;
+    //     return;
+    // }
 
     std::cout << name << " dodged the attack gracefully like a shadow!" << std::endl;
     currentHP -= amount;

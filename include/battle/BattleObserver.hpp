@@ -11,6 +11,7 @@ public:
     virtual void onTurnStart(Unit* currentTurnCharacter) = 0;
     virtual void onTurnEnd(Unit* currentTurnCharacter) = 0;
     virtual void onBattleEnded(bool won) = 0;
+    virtual void onUnitDead(Unit* unit) = 0;
     virtual ~BattleObserver() = default;
 };
 

@@ -64,7 +64,7 @@ Equipment* Character::getEquipment() const {
 }
 
 void Character::attack(Unit* target) {
-    int x =target->onDamageTaken(this, getEffectiveStats().getSTR());
+    int x = target->onDamageTaken(this, getEffectiveStats().getSTR());
 }
 
 void Character::useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo) {
@@ -110,12 +110,12 @@ void Character::tryLevelUp() {
 }
 
 int Character::onDamageTaken(Unit* caster, int damage) {
-    damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
-    damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
-    damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
-    damage = equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
-    damage = equipped->getPendant()->onDamageTaken(caster, this, damage);
-    return Unit::onDamageTaken(caster, damage);
+    // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
+    // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
+    // damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
+    // damage = equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
+    // damage = equipped->getPendant()->onDamageTaken(caster, this, damage);
+    return this->Unit::onDamageTaken(caster, damage);
 }
 
 bool Character::onEffectTaken(Unit* target, Effect* effect) {

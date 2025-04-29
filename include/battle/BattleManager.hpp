@@ -2,7 +2,7 @@
 #include <vector>
 #include <string>
 #include <algorithm>
-#include "BattleObserver.hpp"
+#include "battle/BattleObserver.hpp"
 //#include "Unit.hpp"
 
 // BattleManager is responsible for controlling the flow of battle,
@@ -46,6 +46,9 @@ public:
     // Notify observers when a new unit is added to the game
     void notifyUnitAdded(Unit* newUnit);
 
+    // Notify observers when a new unit is dead
+    void notifyUnitDead(Unit* deadUnit);
+
     // Start the battle and initialize turn order
     void startBattle();
 
@@ -60,6 +63,8 @@ public:
 
     // Advance the next turn, considering the action points
     void nextTurn();
+
+
 
     // Get all units from the player's side
     const std::vector<Unit*>& getPlayerUnits() const { return playerUnits; }

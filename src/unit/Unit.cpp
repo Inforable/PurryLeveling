@@ -28,7 +28,15 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 
-void Unit::setCurrentHP(int hp) { currentHP = hp; }
+void Unit::setCurrentHP(int hp) {
+    currentHP = hp;
+    if (isDead()) {
+        if (battleManager) {
+            battleManager->notifyUnitDead(this);
+        }
+    }
+    clampHP();
+}
 void Unit::setCurrentMP(int mp) { currentMP = mp; }
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string& n) { name = n; }
@@ -55,19 +63,20 @@ Stats Unit::getEffectiveStats() const {
     return baseStats + extraStats;
 }
 
-void Unit::takeDamage(int amount) {
-    float dodgeChance = getEffectiveStats().getDGC();       
+// void Unit::takeDamage(int amount) {
+//     // float dodgeChance = getEffectiveStats().getDGC();       
 
-    float roll = static_cast<float>(rand()) / RAND_MAX;
-    if (roll < dodgeChance) {
-        std::cout << name << " dodged the attack!" << std::endl;
-        return;
-    }
+//     // float roll = static_cast<float>(rand()) / RAND_MAX;
+//     // if (roll < dodgeChance) {
+//     //     std::cout << name << " dodged the attack!" << std::endl;
+//     //     return;
+//     // }
     
-    std::cout << name << " is hit!" << std::endl;
-    currentHP -= amount;
-    clampHP();
-}
+//     std::cout << name << " is hit!" << std::endl;
+//     currentHP -= amount;
+//     clampHP();
+//     std::cout << currentHP << std::endl;
+// }
 
 void Unit::heal(int amount) {
     currentHP += amount;
@@ -163,16 +172,18 @@ void Unit::onTurnEnd() {
 int Unit::onDamageTaken(Unit* caster, int damage) {
     std::cout << "masuk sini ga" << std::endl;
     auto copyQueue = activeEffects;
-    if (!copyQueue.empty()) std::cout << "KENA DAMAGE" << std::endl;
+    if (!copyQueue.empty()) std::cout << "kok ga kosong jir" << std::endl;
     else {
-        std::cout << "kok ga kosong jir" << std::endl;
+        std::cout << "kosong bang anjay" << std::endl;
     }
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();
+        std::cout << eff->getName() << std::endl;
+
         damage = eff->onDamageTaken(caster, this, damage);
     }
-    takeDamage(damage);
+    setCurrentHP(currentHP - damage);
     return damage;
 }
 
