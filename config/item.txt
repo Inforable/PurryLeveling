@@ -4,7 +4,7 @@ WET Novice_Staff Weapon E 0 10 - - -
 WEG Novice_Gauntlet Weapon E 5 5 - - -
 WDS Adept_Sword Weapon D 20 0 - - -
 WDT Adept_Staff Weapon D 0 20 - - -
-WCG Adept_Gauntlet Weapon D 10 10 - - -
+WDG Adept_Gauntlet Weapon D 10 10 - - -
 WCS Expert_Sword Weapon C 30 0 - - -
 WCT Expert_Staff Weapon C 0 30 - - -
 WCG Expert_Gauntlet Weapon C 15 15 - - -
