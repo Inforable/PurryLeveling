@@ -20,6 +20,7 @@ enum class Tag {
     ENEMY,    // The unit is part of the enemy team
 };
 
+class BattleManager;
 class Unit {
 protected:
     std::string name;
@@ -40,6 +41,7 @@ protected:
                     // })
 
     int currentHP, currentMP;
+    BattleManager* battleManager;
 
 
 public:
@@ -81,6 +83,7 @@ public:
     virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
+    void setBattleManager(BattleManager* battleManager);
 
     void addEffect(LastingEffect* effect);
     void removeEffect(const std::string& effectName);

@@ -12,6 +12,7 @@ SkeletonMob::~SkeletonMob() {
 }
 
 void SkeletonMob::attack(Unit* target) {
+    std::cout << "SERANG!!" << std::endl;
     int damage = getEffectiveStats().getSTR() * 2; // Example damage calculation
     std::cout << name << " attacks " << target->getName()
               << " for " << damage << " damage!" << std::endl;

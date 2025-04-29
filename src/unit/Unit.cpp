@@ -1,5 +1,6 @@
 #include "unit/Unit.hpp"
 #include "effect/Effect.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) 
@@ -160,7 +161,12 @@ void Unit::onTurnEnd() {
 }
 
 int Unit::onDamageTaken(Unit* caster, int damage) {
+    std::cout << "masuk sini ga" << std::endl;
     auto copyQueue = activeEffects;
+    if (!copyQueue.empty()) std::cout << "KENA DAMAGE" << std::endl;
+    else {
+        std::cout << "kok ga kosong jir" << std::endl;
+    }
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();
@@ -177,6 +183,10 @@ void Unit::onEffectDispersed(bool isPurify) {
         copyQueue.pop();
         eff->onEffectDispersed(this, isPurify);
     }
+}
+
+void Unit::setBattleManager(BattleManager* battleManager) {
+    this->battleManager = battleManager;
 }
 // void Unit::initIdleFromSheet(const std::string& sheetPath,
 //                              int frameW, int frameH, int count,

@@ -17,6 +17,7 @@ public:
     virtual ~Mob();
     virtual void attack(Unit *target) = 0;
     void onDeath(Unit *killer);
+    virtual void onTurnStart() override;
     int getExpReward() const;
     Skill* getSkill(int index) const;
 

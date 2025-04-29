@@ -47,6 +47,9 @@ void BattleManager::notifyBattleEnded(bool won) {
 }
 
 void BattleManager::startBattle() {
+    for (auto unit : units) {
+        unit->setBattleManager(this);
+    }
     // Start the battle loop
     std::cout << "BATTLE DIMULAI" << std::endl;
         while (!battleOver) {
