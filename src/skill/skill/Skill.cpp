@@ -20,6 +20,8 @@ int Skill::getManaCost() const { return manaCost; }
 int Skill::getCooldown() const { return cooldown; }
 std::vector<std::pair<Effect*, int>> Skill::getTargetEffect() const { return targetEffect; }
 std::vector<std::pair<Effect*, int>> Skill::getCasterEffect() const { return casterEffect; }
+SkillType Skill::getSkillType() const { return skillType; }
+TargetType Skill::getTargetType() const { return targetType; }
 void Skill::setName(std::string name) { this->name = name; }
 void Skill::setManaCost(int manaCost) { this->manaCost = manaCost; }
 void Skill::setCooldown(int cooldown) { this->cooldown = cooldown; }

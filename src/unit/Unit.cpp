@@ -134,11 +134,14 @@ void Unit::removeEffect(const std::string& effectName) {
     //activeEffects.pop(effect)
 }
 
-
-void Unit::useSkill(const std::string& skillName, std::vector<Unit*> target){
-    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
-        if ((*it)->getName() == skillName) {
-            (*it)->cast(this, target, 1.0f);
+void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    for (Skill* skill : skillList) {
+        if (skill->getName() == skillName) {
+            if (skill->get <= 0) skill->cast(this, targets, skill->getMultiplier());
+            else {
+            float dmgMult = computeOutgoingMultiplierForSkill();
+            skill->cast(this, targets, dmgMult);
+            }
             break;
         }
     }

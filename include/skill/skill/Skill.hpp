@@ -31,7 +31,6 @@ class Skill {
     std::vector<std::pair<Effect*, int>> casterEffect;
     TargetType targetType;
     SkillType skillType;
-    bool isPassive = false;
       
   public:
     /*
@@ -48,6 +47,8 @@ class Skill {
     int getCooldown() const;
     std::vector<std::pair<Effect*, int>> getTargetEffect() const;
     std::vector<std::pair<Effect*, int>> getCasterEffect() const;
+    SkillType getSkillType() const;
+    TargetType getTargetType() const;
 
     // Setters
     void setName(std::string name);
