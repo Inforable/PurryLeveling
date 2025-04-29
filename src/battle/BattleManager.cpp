@@ -105,16 +105,11 @@ bool BattleManager::isBattleOver() {
 
 
 bool BattleManager::checkBattleOutcome() {
-    // Check if all units on either side are defeated
-    if (playerUnits.empty()) {
-        battleOver = true; // Player has lost
-        return false;
-    }
-    if (mobUnits.empty()) {
-        battleOver = true; // Player has won
-        return true;
-    }
-    return false;
+    // Check if all units on the player's side are dead
+    bool allMobDead = std::all_of(mobUnits.begin(), mobUnits.end(), [](Unit* unit) {
+        return unit->isDead();
+    });
+    return allMobDead;
 }
 
 void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {

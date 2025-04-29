@@ -3,7 +3,7 @@
 #include <iostream>
 
 Mob::Mob(std::string name, int level, int baseExp)
-    : Unit(name, level), baseExpReward(baseExp) {}
+    : Unit(name, level, Tag::ENEMY), baseExpReward(baseExp) {}
 
 Mob::~Mob() {}
 

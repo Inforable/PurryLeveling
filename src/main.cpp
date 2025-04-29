@@ -17,14 +17,14 @@ int main()
     std::cout <<"HALO" << std::endl;
     // // Instantiate characters
     // // Fighter     fighter("Fighter");
-    Assassin    assassin("Assassin");
+    Assassin    assassin("Assassin", 75, 10, 10, nullptr, nullptr);
     // // Mage        mage("Mage");
     // // Berserker   berserker("Berserker");
     // // Necromancer necro("Necromancer");
 
     // Instantiate a mob
-    SkeletonMob skeleton("MAMA", 1, 50);
-    SkeletonMob skeleton2("PAPA", 1, 50);
+    SkeletonMob skeleton("MAMA", 1, 1);
+    SkeletonMob skeleton2("PAPA", 1, 1);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";

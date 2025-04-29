@@ -47,6 +47,7 @@ protected:
 public:
     Unit();
     Unit(std::string name, int level);
+    Unit(std::string name, int level, Tag tag);
     Unit(std::string name, int level, const Stats& baseStats);
     virtual ~Unit();
 

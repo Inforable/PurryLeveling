@@ -16,8 +16,16 @@ Unit::Unit(std::string name, int level)
     extraStats = Stats::zero();
 }
 
+Unit::Unit(std::string name, int level, Tag tag)
+    : name(name), level(level), currentHP(100), currentMP(50), tag(tag),  activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); })
+{
+    baseStats = Stats(level);
+    extraStats = Stats::zero();
+}
+
 Unit::Unit(std::string name, int level, const Stats& baseStats)
     : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) {}
+
 
 Unit::~Unit() {}
 
