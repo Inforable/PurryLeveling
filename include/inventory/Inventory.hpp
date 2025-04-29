@@ -14,6 +14,7 @@ private:
     vector<vector<Item *>> backpackSlots;    // 2D vector for backpack slots
     vector<vector<int>> backpackStackCounts; // 2D vector for stack counts
     map<string, Item *> equippedItems;       // Map for equipped items
+    static const std::vector<std::string> EQUIP_SLOTS;
 
 public:
     static const int ROWS = 8; // Row Max
@@ -38,9 +39,9 @@ public:
 
     // Save/Load
     void saveBackpack(ofstream &outFile) const;
-    void loadBackpack(ifstream &inFile);
+    void loadBackpack(ifstream &inFile, ItemDatabase &db);
     void saveEquipment(ofstream &outFile) const;
-    void loadEquipment(ifstream &inFile);
+    void loadEquipment(ifstream &inFile, ItemDatabase &db);
 
     Item *getBackpackSlot(int row, int col) const
     {

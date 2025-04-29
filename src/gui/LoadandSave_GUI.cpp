@@ -116,11 +116,11 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         shop_.loadShop(configPath_ + "/shop.txt");
                         {
                             std::ifstream in1(configPath_ + "/backpack.txt");
-                            inv_.loadBackpack(in1);
+                            inv_.loadBackpack(in1, db_);
                         }
                         {
                             std::ifstream in2(configPath_ + "/equipment.txt");
-                            inv_.loadEquipment(in2);
+                            inv_.loadEquipment(in2, db_);
                         }
                         updateInfo();
                     }

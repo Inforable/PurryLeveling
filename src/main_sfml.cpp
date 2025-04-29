@@ -143,8 +143,8 @@ int main()
             LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv);
             gui.run(window);
             globalInv.printInventory();
-            globalShop.printShop();
-            globalItemDB.printItem();
+            // globalShop.printShop();
+            // globalItemDB.printItem();
         }
         break;
         default:

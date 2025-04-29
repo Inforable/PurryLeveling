@@ -7,7 +7,7 @@ using namespace gui;
 InventoryGUI::InventoryGUI()
 {
     // 12×11 slot background
-    slotsTex_.loadFromFile("assets/images/ui/slots-12x11.png");
+    slotsTex_.loadFromFile("assets/images/ui/inventory-slot.png");
     slotsSpr_.setTexture(slotsTex_);
     font_.loadFromFile("assets/fonts/Silver.ttf");
 }
