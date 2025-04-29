@@ -23,6 +23,8 @@ class Assassin : public Character {
 
     float getCritMult() const;
     void setCritMult(float mult);
+
+    float computeMultiplier(Skill* skill) override;
   };
 
 #endif
