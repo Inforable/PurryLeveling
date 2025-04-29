@@ -9,14 +9,21 @@ private:
     static map<string, Item*> itemMap;
     static vector<string> itemOrderbyLine;
 
+    static float getMultiplier(const string& rarity);
 public:
+    // Load item
     static void loadItem(const string& path);
-    static Item* getItem(const string& id);
 
+    // Getter
+    static Item* getItem(const string& id);
     static const map<string, Item*>& getAllItems(); // Return all items order by ID
     static const vector<string>& getItemOrderbyLine(); // Return all items order by line
 
-    void printItem() const;
+    // Print
+    static void printItem();
+
+    // Clear
+    static void clear();
 };
 
 #endif
