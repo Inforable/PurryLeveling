@@ -29,5 +29,5 @@ void SlowEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(this->getName());
+    target->removeEffect(this);
 }

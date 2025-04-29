@@ -16,7 +16,7 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
 }
 
 void LastingEffect::remove(Unit* target) {
-    target->removeEffect(this->name);
+    target->removeEffect(this);
 }
 
 void LastingEffect::decrementDuration() {

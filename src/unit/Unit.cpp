@@ -51,15 +51,14 @@ int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
 bool Unit::getTargetable() const { return targetable; }
 
-std::vector<LastingEffect*> Unit::getEffects() const { 
+std::vector<LastingEffect*> Unit::getEffects() const {
     std::vector<LastingEffect*> result;
-    auto copyQueue = activeEffects;
-    while (!copyQueue.empty()) {
-        auto it = copyQueue.top();
-        copyQueue.pop();
-        result.push_back(it);
+    for (const auto& pair : activeEffects) {
+        result.push_back(pair.second);
     }
+    return result;
 }
+
 
 std::vector<Skill*> Unit::getSkills() const {
     return skillList;
@@ -127,12 +126,27 @@ void Unit::restoreMana(int amount) {
 }
 
 void Unit::addEffect(LastingEffect* effect) {
-    activeEffects.push(effect);
+    const std::string& name = effect->getName();
+    auto it = activeEffects.find(name);
+    if (it != activeEffects.end()) {
+        delete it->second; // Prevent memory leak
+        activeEffects.erase(it);
+    }
+    activeEffects[name] = effect;
 }
 
-void Unit::removeEffect(const std::string& effectName) {
-    //activeEffects.pop(effect)
+
+void Unit::removeEffect(LastingEffect* effect) {
+    if (!effect) return;
+
+    auto it = activeEffects.find(effect->getName());
+    if (it != activeEffects.end() && it->second == effect) {
+        delete it->second;
+        activeEffects.erase(it);
+    }
 }
+
+
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     for (Skill* skill : skillList) {
@@ -178,11 +192,8 @@ void Unit::advanceTurnCount(int add) {
 
 void Unit::onTurnStart() {
     bool takeTurn = true;
-    auto copyQueue = activeEffects;
-    while (!copyQueue.empty()) {
-        auto it = copyQueue.top();
-        copyQueue.pop();
-        if (it->onTurnStart(this)) {
+    for (auto& [name, effect] : activeEffects) {
+        if (effect->onTurnStart(this)) {
             takeTurn = false;
         }
     }
@@ -191,11 +202,9 @@ void Unit::onTurnStart() {
     }
 }
 
+
 bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
-    auto copyQueue = activeEffects;
-    while (!copyQueue.empty()) {
-        auto eff = copyQueue.top();
-        copyQueue.pop();
+    for (auto& [name, eff] : activeEffects) {
         if (!eff->onEffectTaken(this, effect)) {
             return false;
         }
@@ -204,22 +213,21 @@ bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
     return true;
 }
 
-void Unit::onTurnEnd() {
-    auto copyQueue = activeEffects;
-    while (!copyQueue.empty()) {
-        auto eff = copyQueue.top();
-        copyQueue.pop();
-        eff->onTurnEnd(this);
+
+bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+    for (auto& [name, eff] : activeEffects) {
+        if (!eff->onEffectTaken(this, effect)) {
+            return false;
+        }
     }
+    effect->apply(caster, this);
+    return true;
 }
 
-int Unit::onDamageTaken(Unit* caster, int damage) {
-    auto copyQueue = activeEffects;
-    while (!copyQueue.empty()) {
-        auto eff = copyQueue.top();
-        copyQueue.pop();
-        std::cout << eff->getName() << std::endl;
 
+int Unit::onDamageTaken(Unit* caster, int damage) {
+    for (auto& [name, eff] : activeEffects) {
+        std::cout << eff->getName() << std::endl;
         damage = eff->onDamageTaken(caster, this, damage);
     }
     setCurrentHP(currentHP - damage);
@@ -256,11 +264,8 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
 // }
 
 void Unit::onEffectDispersed(bool isPurify) {
-    auto copyQueue = this->activeEffects;
-    while (!copyQueue.empty()) {
-        auto eff = copyQueue.top();
-        copyQueue.pop();
-        eff->onEffectDispersed(this, isPurify);
+    for (auto& [name, effect] : activeEffects) {
+        effect->onEffectDispersed(this, isPurify);
     }
 }
 

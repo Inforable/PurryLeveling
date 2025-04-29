@@ -33,11 +33,7 @@ protected:
 
     Stats baseStats;
     Stats extraStats;
-    std::priority_queue<
-        LastingEffect*, 
-        std::vector<LastingEffect*>, 
-        bool(*)(LastingEffect*, LastingEffect*)
-    > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+    std::map<std::string,LastingEffect*> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
                     //return a->getPriority() > b->getPriority(); 
                     // })
 
@@ -91,7 +87,7 @@ public:
     void heal(int amount);
     void restoreMana(int amount);
     void addEffect(LastingEffect* effect);
-    void removeEffect(const std::string& effectName);
+    void removeEffect(LastingEffect* effect);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(Skill* skill);

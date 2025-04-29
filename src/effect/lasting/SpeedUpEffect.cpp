@@ -29,5 +29,5 @@ void SpeedUpEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(this->name);
+    target->removeEffect(this);
 }

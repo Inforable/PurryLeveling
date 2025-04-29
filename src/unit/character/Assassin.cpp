@@ -1,6 +1,6 @@
 #include "unit/character/Assassin.hpp"
 #include <iostream>
-#include <cstdlib> // for rand()
+#include "util/RandomHelper.hpp"
 
 Assassin::Assassin(const std::string& name)
     : Character(name) {
@@ -113,4 +113,14 @@ void Assassin::levelUp() {
 void Assassin::setSkillTree() {
     std::cout << name << "'s skill tree is initialized.\n";
     // Future implementation
+}
+
+float Assassin::computeMultiplier(Skill* skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
+    if (RandomUtil::takeChance(crit_chance*100)) {
+        // di sini remove apa buat reset stack?
+        
+        return crit_multiplier;
+    }
+    return 1;
 }

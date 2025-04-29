@@ -14,9 +14,9 @@ FatedEffect::~FatedEffect() {
 bool FatedEffect::onEffectTaken(Unit* target, Effect* effect) {
     if (effect->getEffectTag() == EffectTag::DISPERSE) {
         DisperseEffect* disperse = static_cast<DisperseEffect*>(effect);
-        return !((disperse->getIsPurify() && this->isBuff) 
+        return !((disperse->getIsBuff() && this->isBuff) 
                 || 
-                (!disperse->getIsPurify() && !this->isBuff));
+                (!disperse->getIsBuff() && !this->isBuff));
     }
 }
     
