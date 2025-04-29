@@ -9,11 +9,12 @@ void CLIObserver::onSkillUsed(const std::string& skillName, Unit* user, Unit* ta
 
 void CLIObserver::onDamageDealt(int damage, Unit* target) {
     std::cout << target->getName() << " took " << damage << " damage!" << std::endl;
+    std::cout << target->getCurrentHP() << " left!" << std::endl;
 }
 
 void CLIObserver::onTurnStart(Unit* unit) {
     std::cout << "== Turn Start: " << unit->getName() << " ==" << std::endl;
-
+    std::cout << "Current HP: " << unit->getCurrentHP() << " HP" << std::endl;
     if (unit->getTag() != Tag::ENEMY) {
         // Player's unit → prompt input
         std::cout << "[1] Attack\n[2] Skill\n[3] Pass\n> ";

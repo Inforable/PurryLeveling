@@ -3,23 +3,30 @@
 #include "battle/BattleManager.hpp"
 #include <iostream>
 
-Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50)
+Unit::Unit() : name("Unknown"), level(1)
 {
     baseStats = Stats();
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level)
-    : name(name), level(level), currentHP(100), currentMP(50)
+    : name(name), level(level)
 {
     baseStats = Stats(level);
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level, Tag tag)
-    : name(name), level(level), currentHP(100), currentMP(50), tag(tag)
+    : name(name), level(level), tag(tag)
 {
+    
     baseStats = Stats(level);
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
     extraStats = Stats::zero();
 }
 
