@@ -8,6 +8,7 @@
 #include "dungeon/Dungeon.hpp"
 #include "dungeon/Floor.hpp"
 #include "util/DialogueManager.hpp"
+#include "util/EventManager.hpp"
 #include <memory>
 #include <vector>
 #include "character/Fighter.hpp"
@@ -24,6 +25,7 @@ public:
                       
     DungeonController(sf::RenderWindow &window,
                     Floor &&fixedFloor,
+                    std::vector<ChamberBlueprint> const& blueprint,
                     const std::string &tmxFile);
 
     void run();
@@ -44,6 +46,7 @@ private:
     // Offscreen & shader
     sf::RenderWindow &window_;
     DialogueManager dialogue_;
+    EventManager eventManager_;
     sf::RenderTexture sceneRT_;
     sf::Shader torchShader_;
     HUD hud_;

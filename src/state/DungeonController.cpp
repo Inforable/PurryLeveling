@@ -15,6 +15,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      const std::string &tmxFile)
     : window_(window),
       dungeon_(startRank),
+      dialogue_(),
+      eventManager_(&dialogue_),
       hud_(HUD::Mode::Dungeon)
 {
     std::srand(unsigned(std::time(nullptr)));
@@ -167,9 +169,12 @@ DungeonController::DungeonController(sf::RenderWindow &window,
 
 DungeonController::DungeonController(sf::RenderWindow& window,
                                      Floor &&fixedFloor, 
+                                     std::vector<ChamberBlueprint> const& blueprint,
                                      const std::string& tmxFile)
     : window_(window),
       dungeon_(),
+      dialogue_(),
+      eventManager_(&dialogue_),
       hud_(HUD::Mode::Dungeon)
 {
     std::srand(unsigned(std::time(nullptr)));
@@ -412,6 +417,37 @@ void DungeonController::handleInput()
                     if (dialogue_.getCurrentKey() == "regen_used")
                         static_cast<RegenChamber *>(c)->regenerate();
                     currentFloor_->visitChamber(nx, ny);
+                    continue;
+                }
+                if ( c && c->getType() == 'E')
+                {   
+                    // 1) Trigger the chamber’s own flag so it won’t re-fire if you walk back:
+                    auto *ec = static_cast<EventChamber*>(c);
+
+                    // 2) Grab its eventID:
+                    int eid = ec->getEventID();
+
+                    // 3) Let your EventManager load & start the right dialogue:
+                    eventManager_.handleEvent(eid, window_);
+                    cout << "event triggered" << endl;
+
+                    // 5) Run exactly the same mini-loop you use for chest/regen:
+                    while (dialogue_.isActive())
+                    {
+                        window_.clear();
+                        drawBackground();
+                        dialogue_.draw(window_);
+                        window_.display();
+
+                        sf::Event e2;
+                        if (window_.pollEvent(e2))
+                            dialogue_.handleInput(e2);
+                    }
+                    // 6) Finally mark it visited and restore your default JSON:
+                    ec->triggerEvent();  
+                    currentFloor_->visitChamber(nx, ny);
+                    dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+                    dialogue_.layout(window_);
                     continue;
                 }
 
