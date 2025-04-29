@@ -2,13 +2,14 @@
 #include "unit/character/Assassin.hpp"
 
 CritChanceEffect::CritChanceEffect(std::string name, std::string description,
-    int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isImmutable, bool isStackable)
-    : LastingEffect(name, description, EffectTag::CRIT_CHANCE, duration, isPhysical, isBuff, isImmutable),
+    int duration, int bonusCrit, bool isStackable)
+    : LastingEffect(name, description, EffectTag::CRIT_CHANCE, duration, true, true, false),
       bonusCritPerStack(bonusCrit), isStackable(isStackable) {}
 
 void CritChanceEffect::apply(Unit* caster, Unit* target) {
   Assassin* assassin = static_cast<Assassin*>(target);
-  assassin->setCritChance(assassin->getCritChance() + bonusCritPerStack * stack);
+  Assassin* assassin2 = static_cast<Assassin*>(caster);
+  if (assassin == assassin2) assassin->setCritChance(assassin->getCritChance() + bonusCritPerStack * stack);
 }
 
 void CritChanceEffect::remove(Unit* target) {
@@ -28,20 +29,5 @@ bool CritChanceEffect::onTurnStart(Unit* target) {
     assassin->setCritChance(assassin->getCritChance() + bonusCritPerStack); // Tambah 1x per turn
   }
 
-  return true;
-}
-
-void CritChanceEffect::onTurnEnd(Unit* target) {
-  // No action needed'
-  return;
-}
-
-int CritChanceEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
-  // No action needed
-  return damage;
-}
-
-bool CritChanceEffect::onEffectTaken(Unit* target, Effect* effect) {
-  // No action needed
   return true;
 }

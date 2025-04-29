@@ -206,8 +206,36 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     return damage;
 }
 
-void Unit::onEffectDispersed(bool isPurify) {
-    auto copyQueue = activeEffects;
+void Unit::initIdleFromSheet(const std::string& sheetPath,
+                             int frameW, int frameH, int count,
+                             int subW, int subH,
+                             float fps, float displaySize) {
+    sf::Texture tex;
+    tex.loadFromFile(sheetPath);
+    tex.setSmooth(false);
+    idleAnim.fps = fps;
+    idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
+    float scale = displaySize / float(subH);
+    idleAnim.setScale(scale);
+}
+
+void Unit::initIdleFromFiles(const std::string& folder,
+                             const std::string& baseName,
+                             int count,
+                             float fps,
+                             float displaySize) {
+    idleAnim.fps = fps;
+    idleAnim.loadFromFiles(folder, baseName, count);
+    float h = idleAnim.frames[0].getSize().y;
+    idleAnim.setScale(displaySize / float(h));
+}
+
+void Unit::setIdleOrigin(float ox, float oy) {
+  idleAnim.sprite.setOrigin(ox, oy);
+}
+
+void Unit::onEffectDisperse(bool isPurify) {
+    auto copyQueue = this->activeEffects;
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();

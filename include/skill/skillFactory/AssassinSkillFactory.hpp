@@ -9,10 +9,10 @@ class Assassin;
 
 class AssassinSkillFactory{
   public:
-    static Skill* CreatePassive(Assassin& owner);
-    static Skill* CreatePassive1(Assassin& owner);
-    static Skill* CreatePassiveA(Assassin& owner);
-    static Skill* CreatePassiveB(Assassin& owner);
+    static Skill* CreatePassive();
+    static Skill* CreatePassive1();
+    static Skill* CreatePassiveA();
+    static Skill* CreatePassiveB();
 
     static Skill* CreateActive1();
     static Skill* CreateActive11();

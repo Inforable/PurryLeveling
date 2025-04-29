@@ -2,8 +2,8 @@
 
 
 StunEffect::StunEffect(std::string name, std::string description, 
-    int duration, bool isPhysical, bool isBuff, bool isImmutable) : 
-    LastingEffect(name, description, EffectTag::STUN, duration, isPhysical, isBuff, isImmutable)
+    int duration, bool isImmutable) : 
+    LastingEffect(name, description, EffectTag::STUN, duration, false, false, isImmutable)
 {
 }
 

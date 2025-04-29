@@ -1,7 +1,7 @@
 #include "effect/lasting/DecayEffect.hpp"
 
-DecayEffect::DecayEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, float multiplier) 
-: LastingEffect(name, description, EffectTag::DECAY, duration, isPhysical, isBuff, isImmutable), multiplier(multiplier)
+DecayEffect::DecayEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier) 
+: LastingEffect(name, description, EffectTag::DECAY, duration, false, false, isImmutable), multiplier(multiplier)
 {
     
 }

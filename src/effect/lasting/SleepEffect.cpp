@@ -2,8 +2,8 @@
 
 
 SleepEffect::SleepEffect(std::string name, std::string description, 
-    int duration, bool isPhysical, bool isBuff, bool isImmutable) : 
-    LastingEffect(name, description, EffectTag::SLEEP, duration, isPhysical, isBuff, isImmutable)
+    int duration, bool isBuff, bool isImmutable) : 
+    LastingEffect(name, description, EffectTag::SLEEP, duration, true, isBuff, isImmutable)
 {
 }
 

@@ -34,6 +34,8 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
+<<<<<<< HEAD
+=======
 float Assassin::getCritChance() const {
     return crit_chance;
 }
@@ -50,6 +52,7 @@ void Assassin::setCritMult(float mult){
     crit_multiplier = mult;
 }
 
+>>>>>>> 0c296955adee52c4f84378e1cc70d07265a8cff2
 void Assassin::attack(Unit* target) {
     int baseDamage = getEffectiveStats().getSTR();
     float roll = static_cast<float>(rand()) / RAND_MAX;

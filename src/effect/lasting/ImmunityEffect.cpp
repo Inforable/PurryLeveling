@@ -1,0 +1,32 @@
+#include "effect/lasting/ImmunityEffect.hpp"
+#include "unit/Unit.hpp"
+
+ImmunityEffect::ImmunityEffect(std::string name, std::string description, int duration, EffectTag immuneTo)
+    : LastingEffect(name, description, EffectTag::IMMUNITY, duration, false, true, true), immuneTo(immuneTo) {}
+
+void ImmunityEffect::apply(Unit* caster, Unit* target) {
+}
+
+void ImmunityEffect::remove(Unit* target) {
+}
+
+bool ImmunityEffect::onTurnStart(Unit* target) {
+    if (remainingDuration > 0) {
+        remainingDuration--;
+    }
+    return true;
+}
+
+void ImmunityEffect::onTurnEnd(Unit* target) {
+}
+
+int ImmunityEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+    return damage;
+}
+
+bool ImmunityEffect::onEffectTaken(Unit* target, Effect* effect) {
+    if (effect->getEffectTag() == immuneTo) {
+        return false;
+    }
+    return true;
+}

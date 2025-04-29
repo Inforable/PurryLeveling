@@ -1,8 +1,8 @@
 #include "effect/LastingEffect.hpp"
 #include "unit/Unit.hpp"
 
-LastingEffect::LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable) 
-    : Effect(name, description, effectTag, isPhysical, isBuff), duration(duration), remainingDuration(duration), isImmutable(isImmutable) {
+LastingEffect::LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isStackable) 
+    : Effect(name, description, effectTag, isPhysical, isBuff), duration(duration), remainingDuration(duration), isImmutable(isImmutable), isStackable(isStackable) {
 }
 
 LastingEffect::~LastingEffect() {

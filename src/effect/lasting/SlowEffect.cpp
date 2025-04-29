@@ -1,8 +1,8 @@
 #include "effect/lasting/SlowEffect.hpp"
 #include "unit/Unit.hpp"
 
-SlowEffect::SlowEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, float multiplier) 
-: LastingEffect(name, description, EffectTag::SLOW, duration, isPhysical, isBuff, isImmutable), multiplier(multiplier)
+SlowEffect::SlowEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier) 
+: LastingEffect(name, description, EffectTag::SLOW, duration, true, isBuff, isImmutable), multiplier(multiplier)
 {
 
 }
