@@ -1,5 +1,6 @@
 // src/state/DungeonController.cpp
 #include "state/DungeonController.hpp"
+#include "dungeon/ChamberBlueprint.hpp"
 #include "character/Fighter.hpp"
 #include "mob/Mob.hpp"
 #include "assets/Assets.hpp"
@@ -425,26 +426,29 @@ void DungeonController::handleInput()
                     auto *ec = static_cast<EventChamber*>(c);
 
                     // 2) Grab its eventID:
-                    int eid = ec->getEventID();
-
-                    // 3) Let your EventManager load & start the right dialogue:
-                    eventManager_.handleEvent(eid, window_);
-                    cout << "event triggered" << endl;
-
-                    // 5) Run exactly the same mini-loop you use for chest/regen:
-                    while (dialogue_.isActive())
+                    if(!ec->getIsTriggered())
                     {
-                        window_.clear();
-                        drawBackground();
-                        dialogue_.draw(window_);
-                        window_.display();
+                        ec->triggerEvent();
 
-                        sf::Event e2;
-                        if (window_.pollEvent(e2))
-                            dialogue_.handleInput(e2);
-                    }
-                    // 6) Finally mark it visited and restore your default JSON:
-                    ec->triggerEvent();  
+                        int eid = ec->getEventID();
+
+                        // 3) Let your EventManager load & start the right dialogue:
+                        eventManager_.handleEvent(eid, window_);
+                        // cout << "event triggered" << endl;
+
+                        // 5) Run exactly the same mini-loop you use for chest/regen:
+                        while (dialogue_.isActive())
+                        {
+                            window_.clear();
+                            drawBackground();
+                            dialogue_.draw(window_);
+                            window_.display();
+
+                            sf::Event e2;
+                            if (window_.pollEvent(e2))
+                                dialogue_.handleInput(e2);
+                        }
+                    }  
                     currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);

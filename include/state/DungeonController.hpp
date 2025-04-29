@@ -7,6 +7,7 @@
 #include <tmxlite/TileLayer.hpp>
 #include "dungeon/Dungeon.hpp"
 #include "dungeon/Floor.hpp"
+#include "dungeon/ChamberBlueprint.hpp"
 #include "util/DialogueManager.hpp"
 #include "util/EventManager.hpp"
 #include <memory>
