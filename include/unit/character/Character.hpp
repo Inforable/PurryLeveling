@@ -46,6 +46,7 @@ public:
     void attack(Unit *target) override;
     virtual void reset();
     virtual int onDamageTaken(Unit* caster, int damage) override;
+    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     virtual bool onEffectTaken(Unit* caster, Effect* effect) override;
     virtual void onTurnStart() override;
     virtual void onTurnEnd() override;

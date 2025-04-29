@@ -8,15 +8,16 @@
 class BossMob : public Mob {
 protected:
   bool enraged = false;
+  float rageThreshold; //0-1, % hp ngaktifin rage
 
 public:
-  BossMob(std::string name, int level, int baseExp);
+  BossMob(std::string name, int level, int baseExp, float rageThreshold);
   virtual ~BossMob();
 
   virtual void attack(Unit* target) override;   // Double cast
   virtual void checkPhase();                    // Cek HP untuk enraged mode
   virtual void whenEnraged() = 0;
-  void onDamageTaken() override;
+  int onDamageTaken(Unit* caster, int damage) override;
 
   bool isEnraged() const;
 };

@@ -16,6 +16,8 @@ public:
       Returns true x% of the time
   */
   static bool takeChance(int x);
+
+  static bool takeChance(float x);
 };
 
 #endif

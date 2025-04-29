@@ -4,6 +4,7 @@
 #include "BossChamber.hpp"
 #include "MobChamber.hpp"
 #include "ChestChamber.hpp"
+#include "util/RandomHelper.hpp"
 #include "RegenChamber.hpp"
 using namespace std;
 #include <array>

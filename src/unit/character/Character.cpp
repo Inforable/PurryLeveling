@@ -116,6 +116,10 @@ void Character::tryLevelUp() {
     }
 }
 
+void Character::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    Unit::useSkill(skillName, targets);
+}
+
 int Character::onDamageTaken(Unit* caster, int damage) {
     // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);

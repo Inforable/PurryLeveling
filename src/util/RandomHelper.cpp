@@ -17,16 +17,16 @@ float RandomUtil::getFloat(float min, float max) {
   return dist(rng);
 }
 
-bool takeChance(int x) {
+bool RandomUtil::takeChance(int x) {
   static std::random_device rd;
   static std::mt19937 gen(rd());
   std::uniform_int_distribution<> dist(1, 100);
   return dist(gen) <= x;
 }
 
-bool takeChance(float x) {
+bool RandomUtil::takeChance(float x) {
   static std::random_device rd;
   static std::mt19937 gen(rd());
-  std::uniform_int_distribution<> dist(1, 100);
+  std::uniform_real_distribution<> dist(1, 100);
   return dist(gen) <= x;
 }

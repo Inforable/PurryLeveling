@@ -86,9 +86,7 @@ void Necromancer::levelUp() {
 
 void Necromancer::reset() {
     summon = 0;
-    while(!activeEffects.empty()) activeEffects.pop();
-    fullHeal();
-    fullRestore();
+    Character::reset();
 }
 
 void Necromancer::setSkillTree() {
