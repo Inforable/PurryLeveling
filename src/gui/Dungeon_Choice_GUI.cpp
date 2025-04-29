@@ -4,44 +4,8 @@
 #include <vector>
 #include <string>
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "util/BlueprintManager.hpp"
 #include "state/DungeonController.hpp"
-
-static std::vector<ChamberBlueprint> m1Bp = {
-    // ——— Perimeter ring of empties ———
-    // left of entrance
-    { -1,  0, 'R', 0, 0, false, false, false, true },
-    // above entrance & drone
-    {  0, -1, 'S', 0, 0, false, true,  false, false },
-    {  1, -1, 'S', 0, 0, false, true,  false, false },
-    // above combat
-    {  2, -1, 'S', 0, 0, false, true,  false, false },
-    // above beacon
-    {  3, -1, 'S', 0, 0, false, true,  false, false },
-    {  4, -1, 'S', 0, 0, false, true,  false, false },
-
-    // below the path
-    { -1,  1, 'S',   0, 0, true,  false, false, false },
-    {  0,  1, 'S',   0, 0, true,  false, false, false },
-    // echo fragment branch sits here (we’ll override it next)
-    // other empties
-    {  3,  1, 'S',   0, 0, true,  false, false, false },
-    {  4,  1, 'S',   0, 0, true,  false, false, false },
-
-    // ——— Main corridor & branches ———
-    // Entrance
-    {  0,  0, 'E',  0, 0, true, false, true,  true   },
-    // Crashed drone event
-    {  1,  0, 'E',   1000, 0, false, false, true,  true },
-    // Combat
-    {  2,  0, 'M',   0, 0,        false, false, true,  true },
-    // Beacon / quest end
-    {  3,  0, 'E',   3000, 0, false, false, true,  true },
-    // Far right empty
-    {  4,  0, 'S',   0, 0,        false, false, true,  false },
-
-    // Echo fragment branch off combat
-    {  2,  1, 'E',   5000, 0, true, false, false, false }
-};
 
 // forward declarations
 void runRuins(sf::RenderWindow &window, char startRank);
@@ -157,6 +121,9 @@ void runDungeonChoice(sf::RenderWindow &window)
     bg.setScale(scale, scale);
     bg.setPosition((winSz.x - imgSz.x * scale) * .5f,
                    (winSz.y - imgSz.y * scale) * .5f);
+    
+    //load bp
+    auto m1Bp = BlueprintManager::instance().getBlueprint(1);
 
     // font + theme items
     sf::Font font;

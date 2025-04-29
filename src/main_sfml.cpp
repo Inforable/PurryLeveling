@@ -3,6 +3,7 @@
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "util/BlueprintManager.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -87,13 +88,8 @@ int main()
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.setPartnerName("Matoi");
-    dm.startDialogue("mission1_intro");
+    // Instantiate BP
+    BlueprintManager::instance().loadAll();
 
     while (window.isOpen())
     {
@@ -102,10 +98,6 @@ int main()
         {
             if (e.type == sf::Event::Closed)
                 return 0;
-            if (e.type == sf::Event::Resized)
-                dm.layout(window);
-            else
-                dm.handleInput(e);
         }
         window.clear();
         window.draw(bgSpr);
