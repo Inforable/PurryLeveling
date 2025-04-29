@@ -1,22 +1,5 @@
 #include "state/DungeonController.hpp"
 
-void runRuins(sf::RenderWindow &window, char startRank)
-{
-    DungeonController dc(window, startRank,
-        "assets/map/ruins/template_21x15.tmx");
-    dc.run();
-}
-
-void runRuins(sf::RenderWindow& window, std::vector<ChamberBlueprint>& ruinsBp)
-{
-    Floor fixedFloor(1, 'C', ruinsBp);
-    DungeonController dc(window,
-                         std::move(fixedFloor),
-                         ruinsBp,
-                         "assets/map/ruins/template_21x15.tmx");
-    dc.run();
-}
-
 // src/gui/Dungeon_Ruins_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>

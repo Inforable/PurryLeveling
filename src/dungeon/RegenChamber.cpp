@@ -67,3 +67,8 @@ void RegenChamber::visitChamber()
         std::cout << "You have entered a Regen Chamber!";
     }
 }
+
+bool RegenChamber::getIsUsed()
+{
+    return isUsed;
+}

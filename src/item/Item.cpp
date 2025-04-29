@@ -1,30 +1,46 @@
-#include "item/Item.hpp"
+#include "../../include/item/Item.hpp"
 
-Item::Item(std::string id, std::string name, std::string type, char rarity, int baseValue)
-  : id(id), name(name), type(type), rarity(rarity), baseValue(baseValue) {}
+Item::Item(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& effects) {
+  this->id = id;
+  this->name = name;
+  this->rarity = rarity;
+  this->baseValuePhysical = baseValuePhysical;
+  this->baseValueMagical = baseValueMagical;
+  this->finalValuePhysical = finalValuePhysical;
+  this->finalValueMagical = finalValueMagical;
+  this->effects = effects;
+}
 
 Item::~Item() {}
 
-std::string Item::getId() const {
+string Item::getId() const {
   return id;
 }
 
-std::string Item::getName() const {
+string Item::getName() const {
   return name;
 }
 
-std::string Item::getType() const {
-  return type;
-}
-
-char Item::getRarity() const {
+string Item::getRarity() const {
   return rarity;
 }
 
-int Item::getBaseValue() const {
-  return baseValue;
+int Item::getBaseValuePhysical() const {
+  return baseValuePhysical;
 }
 
-std::vector<Effect*> Item::getEffects() const {
+int Item::getBaseValueMagical() const {
+  return baseValueMagical;
+}
+
+int Item::getFinalValuePyhsical() const {
+  return finalValuePhysical;
+}
+
+int Item::getFinalValueMagical() const {
+  return finalValueMagical;
+}
+
+vector<string> Item::getEffects() const {
   return effects;
 }

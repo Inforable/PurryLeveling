@@ -4,7 +4,6 @@
 #include "unit/Unit.hpp"
 #include "gui/Animation.hpp"
 #include "inventory/Inventory.hpp"
-#include "inventory/Equipment.hpp"
 #include <map>
 
 class Character : public Unit
@@ -17,7 +16,6 @@ protected:
     std::map<std::string, Skill *> skillTree;
     Inventory *backpack;
     Animation idleAnim;
-    Equipment *equipped;
 
 public:
     Character(std::string name);
@@ -35,7 +33,6 @@ public:
     void unlockSkill(const std::string &skillName);
 
     Inventory *getInventory() const;
-    Equipment *getEquipment() const;
 
     virtual void levelUp() = 0;
     // virtual void printStatus() const;

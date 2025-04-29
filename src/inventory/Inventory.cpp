@@ -1,90 +1,192 @@
-#include "inventory/Inventory.hpp"
+#include "../../include/inventory/Inventory.hpp"
 #include <iostream>
 #include <iomanip>
 
-using namespace std;
+const std::vector<std::string> Inventory::EQUIP_SLOTS = {
+    "WEAPON",
+    "ARMOR_HEAD",
+    "ARMOR_BODY",
+    "ARMOR_FOOT",
+    "PENDANT"};
 
-Inventory::Inventory() {}
-Inventory::~Inventory() {}
-
-bool Inventory::addItem(Item* item, int amount) {
-  // Cari slot yang sudah berisi item dengan ID sama dan belum full (max 64)
-  for (auto& [pos, entry] : grid) {
-    if (entry.first && entry.first->getId() == item->getId() && entry.second < 64) {
-      int space = 64 - entry.second;
-      int add = min(space, amount);
-      entry.second += add;
-      amount -= add;
-      if (amount == 0) return true;
-    }
-  }
-
-  // Tambahkan ke slot kosong jika masih ada sisa
-  for (int r = 0; r < ROWS; ++r) {
-    for (int c = 0; c < COLS; ++c) {
-      pair<int, int> pos = {r, c};
-      if (grid.find(pos) == grid.end()) {
-        int add = min(64, amount);
-        grid[pos] = {item, add};
-        amount -= add;
-        if (amount == 0) return true;
-      }
-    }
-  }
-
-  return false; // Inventory penuh
+Inventory::Inventory()
+{
+    backpackSlots.resize(ROWS, vector<Item *>(COLS, nullptr)); // Initialize empty slots
+    backpackStackCounts.resize(ROWS, vector<int>(COLS, 0));    // Initialize stack counts to 0
 }
 
-bool Inventory::removeItem(const string& itemId, int amount) {
-  for (auto it = grid.begin(); it != grid.end(); ) {
-    if (it->second.first && it->second.first->getId() == itemId) {
-      if (it->second.second > amount) {
-        it->second.second -= amount;
+bool Inventory::addItemToBackpack(Item *item, int count)
+{
+    for (int row = 0; row < ROWS; ++row)
+    {
+        for (int col = 0; col < COLS; ++col)
+        {
+            if (backpackSlots[row][col] == nullptr)
+            {
+                backpackSlots[row][col] = item;
+                backpackStackCounts[row][col] = count;
+                return true;
+            }
+            else if (backpackSlots[row][col]->getId() == item->getId() && backpackStackCounts[row][col] < 64)
+            {
+                int currentStack = backpackStackCounts[row][col];
+                int maxStack = 64;
+                int addable = min(maxStack - currentStack, count);
+                backpackStackCounts[row][col] += addable;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool Inventory::removeItemFromBackpack(Item *item, int count)
+{
+    for (int row = 0; row < ROWS; ++row)
+    {
+        for (int col = 0; col < COLS; ++col)
+        {
+            if (backpackSlots[row][col] == item)
+            {
+                if (backpackStackCounts[row][col] >= count)
+                {
+                    backpackStackCounts[row][col] -= count;
+                    if (backpackStackCounts[row][col] == 0)
+                    {
+                        backpackSlots[row][col] = nullptr; // Delete slot if empty
+                    }
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool Inventory::equipItem(const string &slot, Item *item)
+{
+    if (item == nullptr)
+        return false;
+    equippedItems[slot] = item;
+    return true;
+}
+
+bool Inventory::unequipItem(const string &slot)
+{
+    auto it = equippedItems.find(slot);
+    if (it != equippedItems.end())
+    {
+        equippedItems.erase(it);
         return true;
-      } else {
-        amount -= it->second.second;
-        it = grid.erase(it);
-        if (amount <= 0) return true;
-        continue;
-      }
     }
-    ++it;
-  }
-  return false; // Tidak cukup item
+    return false;
 }
 
-void Inventory::printInventory() const {
-  cout << "> BACKPACK" << endl;
-  cout << "    ===================[ Penyimpanan ]====================" << endl;
-  cout << "       A     B     C     D" << endl;
-  for (int r = 0; r < ROWS; ++r) {
-    cout << "  " << setw(2) << setfill('0') << r + 1 << " |";
-    for (int c = 0; c < COLS; ++c) {
-      auto it = grid.find({r, c});
-      if (it != grid.end()) {
-        cout << " " << it->second.first->getId() << "(" << it->second.second << ") ";
-      } else {
-        cout << "       ";
-      }
+void Inventory::printInventory() const
+{
+    cout << "===== Backpack =====\n";
+    for (int row = 0; row < ROWS; ++row)
+    {
+        for (int col = 0; col < COLS; ++col)
+        {
+            if (backpackSlots[row][col])
+            {
+                cout << setw(10) << backpackSlots[row][col]->getName()
+                     << " x" << setw(3) << backpackStackCounts[row][col] << " | ";
+            }
+            else
+            {
+                cout << setw(10) << "[Empty]" << " |";
+            }
+        }
+        cout << endl;
     }
-    cout << "|" << endl;
-  }
-}
 
-int Inventory::getEmptySlotCount() const {
-  return ROWS * COLS - grid.size();
-}
-
-Inventory& Inventory::operator+(Item* item) {
-  addItem(item);
-  return *this;
-}
-
-bool Inventory::operator==(const Item& other) const {
-  for (const auto& [pos, entry] : grid) {
-    if (entry.first && entry.first->getId() == other.getId()) {
-      return true;
+    cout << "\n===== Equipped Items =====\n";
+    for (const auto &equipped : equippedItems)
+    {
+        cout << equipped.first << ": " << equipped.second->getName() << endl;
     }
-  }
-  return false;
+}
+
+bool Inventory::isFull() const
+{
+    for (int row = 0; row < ROWS; ++row)
+    {
+        for (int col = 0; col < COLS; ++col)
+        {
+            if (backpackSlots[row][col] == nullptr)
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+void Inventory::saveBackpack(ofstream &outFile) const
+{
+    for (int row = 0; row < ROWS; ++row)
+    {
+        for (int col = 0; col < COLS; ++col)
+        {
+            if (backpackSlots[row][col])
+            {
+                outFile << row << " " << col << " " << backpackSlots[row][col]->getId()
+                        << " " << backpackStackCounts[row][col] << "\n";
+            }
+        }
+    }
+}
+
+void Inventory::loadBackpack(ifstream &inFile, ItemDatabase &db)
+{
+    string itemID;
+    int row, col, stackCount;
+    while (inFile >> row >> col >> itemID >> stackCount)
+    {
+        Item *item = db.getItem(itemID);
+        std::cout << item->getName() << std::endl;
+        if (item)
+        {
+            addItemToBackpack(item, stackCount);
+        }
+    }
+}
+
+void Inventory::saveEquipment(std::ofstream &outFile) const
+{
+    // one slot per line, always print the slot name first
+    for (auto &slot : EQUIP_SLOTS)
+    {
+        outFile << slot;
+        auto it = equippedItems.find(slot);
+        if (it != equippedItems.end())
+        {
+            outFile << ' ' << it->second->getId();
+        }
+        outFile << '\n';
+    }
+}
+
+void Inventory::loadEquipment(std::ifstream &inFile, ItemDatabase &db)
+{
+    equippedItems.clear();
+    std::string line;
+    while (std::getline(inFile, line))
+    {
+        if (line.empty())
+            continue;
+        std::istringstream iss(line);
+        std::string slot, id;
+        iss >> slot;
+        // if there's a second token, it's the 3-letter ID
+        if (iss >> id)
+        {
+            if (auto *item = db.getItem(id))
+            {
+                equipItem(slot, item);
+            }
+        }
+    }
 }

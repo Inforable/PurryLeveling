@@ -2,14 +2,16 @@
 #include <iostream>
 
 ChestChamber::ChestChamber()
-    : Chamber('C', false, false, false, false, -1), isOpened(false) {
-        this->setIsRevealed(false);
+    : Chamber('C', false, false, false, false, -1), isOpened(false)
+{
+    this->setIsRevealed(false);
 }
 ChestChamber::ChestChamber(int branchID)
-    : Chamber('C', false, false, false, false, branchID), isOpened(false) {
-        this->setIsRevealed(false);
-        // cout << "\n CHEST!!!" << endl << type << endl;
-    }
+    : Chamber('C', false, false, false, false, branchID), isOpened(false)
+{
+    this->setIsRevealed(false);
+    // cout << "\n CHEST!!!" << endl << type << endl;
+}
 ChestChamber::~ChestChamber() {}
 
 // void ChestChamber::openChest() {
@@ -38,22 +40,34 @@ ChestChamber::~ChestChamber() {}
 //     }
 // }
 
-
-void ChestChamber::openChest() {
-    if (!isOpened) {
+void ChestChamber::openChest()
+{
+    if (!isOpened)
+    {
         std::cout << "You have opened the chest!" << std::endl;
         // Placeholder: Add logic for loot or rewards here
         isOpened = true;
-    } else {
+    }
+    else
+    {
         std::cout << "The chest is already opened." << std::endl;
     }
 }
 
-void ChestChamber::visitChamber() {
-    if (!isVisited) setIsVisited(true);
-    if (isOpened) {
+void ChestChamber::visitChamber()
+{
+    if (!isVisited)
+        setIsVisited(true);
+    if (isOpened)
+    {
         std::cout << "You have entered a Chest Chamber, but the chest is already opened." << std::endl;
-    } else {
+    }
+    else
+    {
         std::cout << "You have entered a Chest Chamber!" << std::endl;
     }
+}
+
+bool ChestChamber::getIsOpened() {
+    return isOpened;
 }

@@ -16,23 +16,36 @@
 #include "mob/Mob.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
+#include "gui/DungeonDecorationsManager.hpp"
+#include "gui/InventoryGUI.hpp"
+
+class Vec2iLess
+{
+public:
+    bool operator()(const sf::Vector2i &a,
+                    const sf::Vector2i &b) const
+    {
+        // first by x, then by y
+        return (a.x < b.x) || (a.x == b.x && a.y < b.y);
+    }
+};
 
 class DungeonController
 {
 public:
     DungeonController(sf::RenderWindow &window,
                       char startRank,
-                      const std::string &tmxFile);
+                      const std::string &tmxFile,
+                      Inventory &inv);
                       
     DungeonController(sf::RenderWindow &window,
                     Floor &&fixedFloor,
                     std::vector<ChamberBlueprint> const& blueprint,
-                    const std::string &tmxFile);
-
+                    const std::string &tmxFile,
+                    Inventory &inv);
     void run();
 
 private:
-
     // TMX template room
     tmx::Map map_;
     unsigned firstGID_;
@@ -63,6 +76,8 @@ private:
     // Mob pool & textures
     sf::Texture mobTex_;
     sf::Texture chestTex_, regenTex_;
+    sf::Texture chestOpenTex_;
+    sf::Sprite chestOpenSpr_;
     std::vector<std::unique_ptr<Mob>> mobPool_;
     size_t nextMobIdx_ = 0;
     size_t currentMobIdx_ = 0;
@@ -86,4 +101,25 @@ private:
 
     DungeonController(const DungeonController &) = delete;
     DungeonController &operator=(const DungeonController &) = delete;
+
+    // TORCH
+    Animation torchAnim;
+    sf::Clock torchClock;
+    std::vector<Animation> torches_;
+
+    // Decorations
+    std::unique_ptr<DecorationsManager> decorations_;
+
+    sf::Texture horizontalDoorTex_, verticalDoorTex_;
+    sf::Sprite horizontalDoorSpr_, verticalDoorSpr_;
+
+    std::map<sf::Vector2i, size_t, Vec2iLess> chamberCombo_;
+    size_t nextDeco_ = 0;
+
+    // inventory overlay
+    bool showInventory_ = false;
+    Inventory &inventory_;
+    gui::InventoryGUI inventoryGui_;
+    sf::Texture invIconTex_;
+    sf::Sprite invIcon_;
 };

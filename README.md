@@ -26,6 +26,11 @@ cmake .. -DCMAKE_BUILD_TYPE=Release
 make -j$(nproc)
 ```
 
+### zenity
+```C++
+sudo apt install zenity
+```
+
 ## Compile
 
 ### CLI ver.
