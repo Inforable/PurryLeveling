@@ -8,12 +8,12 @@ class EventChamber : public Chamber {
 private:
     bool isTriggered;
     int eventID;
-    std::function<void(int)> onEventTriggeredCallback;
 public:
     EventChamber();
-    EventChamber(int eID, std::function<void(int)> callback, int branchID);
+    EventChamber(int eID, int branchID);
     ~EventChamber();
     void triggerEvent();
+    int getEventID() const { return eventID; }
     void visitChamber() override;
 };
 

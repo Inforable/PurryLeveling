@@ -114,7 +114,7 @@ Floor::Floor(char rank, int mainChamberCount, int branchCount, int maxBranchLeng
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
 }
 
-Floor::Floor(int floorNumber, char rank = 'C', std::vector<ChamberBlueprint> const& bp) 
+Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp) 
     : rank(rank), floorNumber(floorNumber), isCleared(false)
 {
     for (auto const& b : bp) {
@@ -125,10 +125,11 @@ Floor::Floor(int floorNumber, char rank = 'C', std::vector<ChamberBlueprint> con
             case 'C': c = new ChestChamber(b.branchID); break;
             case 'R': c = new RegenChamber(b.branchID); break;
             case 'B': c = new BossChamber();            break;
+            case 'E': c = new EventChamber(b.eID, b.branchID); break;
             default:  c = new MobChamber(b.branchID);   break;
         }
         placeChamber(b.x, b.y, c);
-        
+
         if (b.up)    c->setUp(true);
         if (b.down)  c->setDown(true);
         if (b.left)  c->setLeft(true);
