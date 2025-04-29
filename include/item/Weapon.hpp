@@ -6,7 +6,7 @@
 class Weapon : public Item {
 public:
     // ctor
-    Weapon(string id, string name, string rarity, int baseValue, vector<string> getEffects);
+    Weapon(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& getEffects);
 
     // dtor
     ~Weapon();

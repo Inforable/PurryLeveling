@@ -6,7 +6,7 @@
 class Pendant : public Item {
 public:
     // ctor
-    Pendant(string id, string name, string rarity, int baseValue, vector<string> effects);
+    Pendant(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& getEffects);
 
     // dtor
     ~Pendant();

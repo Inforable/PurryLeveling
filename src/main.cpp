@@ -41,6 +41,15 @@ int main()
     db.loadItem("config/item.txt");
     db.printItem();
     cout << endl;
+
+    Shop s;
+    s.loadShop("config/shop.txt");
+    s.printShop();
+    cout << endl;
+
+    db.clear();
+    s.clear();
+  
     // load shop
     Shop sh;
     sh.loadShop("config/shop.txt"); 

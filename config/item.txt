@@ -1,4 +1,62 @@
-EXC Excalibur Weapon S 500 Critical_Strike - -
-DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect - -
-MNP Mana_Potion Potion C 0 Mana_Regeneration - -
-PHP Phoenix_Pendant Pendant B 0 Health_Regeneration - -
+#<Item ID> <Item Name> <Item Type> <Rarity> <Base Value Physical/HP> <Base Value Magical> <Effect 1> <Effect 2> <Effect 3>
+WES Novice_Sword Weapon E 10 0 - - -
+WET Novice_Staff Weapon E 0 10 - - -
+WEG Novice_Gauntlet Weapon E 5 5 - - -
+WDS Adept_Sword Weapon D 20 0 - - -
+WDT Adept_Staff Weapon D 0 20 - - -
+WCG Adept_Gauntlet Weapon D 10 10 - - -
+WCS Expert_Sword Weapon C 30 0 - - -
+WCT Expert_Staff Weapon C 0 30 - - -
+WCG Expert_Gauntlet Weapon C 15 15 - - -
+WBS Master_Sword Weapon B 50 0 - - -
+WBT Master_Staff Weapon B 0 50 - - -
+WBG Master_Gauntlet Weapon B 25 25 - - -
+WAS Elder_Sword Weapon A 70 0 - - -
+WAT Elder_Staff Weapon A 0 70 - - -
+WAG Elder_Gauntlet Weapon A 35 35 - - -
+WSS Mythical_Sword Weapon S 90 0 - - -
+WST Mythical_Staff Weapon S 0 90 - - -
+WSG Mythical_Gauntlet Weapon S 45 45 - - -
+AEH Novice_Helmet Armor_Head E 2 0 - - -
+AEB Novice_Cloth Armor_Body E 2 2 - - -
+AEF Novice_Shoes Armor_Foot E 0 2 - - -
+ADH Adept_Helmet Armor_Head D 4 0 - - -
+ADB Adept_Cloth Armor_Body D 4 4 - - -
+ADF Adept_Shoes Armor_Foot D 0 4 - - -
+ACH Expert_Helmet Armor_Head C 6 0 - - -
+ACB Expert_Cloth Armor_Body C 6 6 - - -
+ACF Expert_Shoes Armor_Foot C 0 6 - - -
+ABH Master_Helmet Armor_Head B 8 0 - - -
+ABB Master_Cloth Armor_Body B 8 8 - - -
+ABF Master_Shoes Armor_Foot B 0 8 - - -
+AAH Elder_Helmet Armor_Head A 10 0 - - -
+AAB Elder_Cloth Armor_Body A 10 10 - - -
+AAF Elder_Shoes Armor_Foot A 0 10 - - -
+ASH Mythical_Helmet Armor_Head S 15 0 - - -
+ASB Mythical_Cloth Armor_Body S 15 15 - - -
+ASF Mythical_Shoes Armor_Foot S 0 15 - - -
+DES Small_Health_Potion Potion E 50 0 - - -
+DEM Small_Mana_Elixir Potion E 0 50 - - -
+DDH Health_Potion Potion D 150 0 - - -
+DDM Mana_Elixir Potion D 0 150 - - -
+DCS Swift_Elixir Potion C 50 0 Speed_Up - -
+DCB Stone_Skin_Brew Potion C 50 0 Protection - -
+DBE Elixir_of_Clarity Potion B 0 0 Speed_Up MP_Recovery -
+DBP Purging_Tonic Potion B 0 0 Purify Disperse
+DBF Bloodbrew_Flask Potion B 30 0 Strengthen HP_Recovery -
+DAG Ghostwalk_Potion Potion A 0 0 Hidden Speed_Up -
+DAW Warding_Elixir Potion A 100 0 Protection Hidden -
+DSE Eternity_Flask Potion S 200 200 HP_Recovery MP_Recovery Speed_Up
+DSD Divinity_Serum Potion S 100 100 Protection Critical_Chance Mana_Shield
+PEH Healing_Stone Pendant E 50 0 - - -
+PEM Mystic_Droplet Pendant E 0 50 - - -
+PDG Guardian_Crest Pendant D 100 0 Protection - -
+PDA Arcanum_Crest Pendant D 0 100 Protection - -
+PCV Vital_Core Pendant C 50 0 Protection - -
+PCM Mystic_Core Pendant C 0 50 Protection - -
+PBS Sentinel_Emblem Pendant B 100 0 Reflect Protection -
+PBE Sage_Emblem Pendant B 0 100 Speed_Up Critical_Chance -
+PAL Lifeblood_Heart Pendant A 120 0 Strengthen Protection -
+PAM Mindstream_Heart Pendant A 0 120 Critical_Chance Speed_Up -
+PSE Eternity_Relic Pendant S 200 0 Speed_Up Armor Warding
+PSA Ascendant_Relic Pendant S 0 200 Speed_Up Critical_Chance Warding
