@@ -5,12 +5,13 @@
 #include <vector>
 #include <map>
 #include <algorithm>
-#include <math.h>
 #include <SFML/Graphics.hpp>
-#include <utility>
-#include "skill/Skill.hpp"
-#include "effect/Effect.hpp"
 #include "gui/Animation.hpp"
+#include <math.h>
+#include <utility>
+#include "effect/Effect.hpp"
+#include "skill/skill/Skill.hpp"
+#include "skill/skill/DamageSkill.hpp"
 #include "stats/Stats.hpp"
 #include "effect/LastingEffect.hpp"
 #include <queue>
@@ -28,6 +29,7 @@ protected:
     int turnCount = 0;
     Tag tag = Tag::MINION;
     std::vector<Skill *> skillList;
+    
 
     Stats baseStats;
     Stats extraStats;
@@ -40,8 +42,6 @@ protected:
                     // })
 
     int currentHP, currentMP;
-
-    Animation idleAnim;
 
 
 public:
@@ -95,8 +95,8 @@ public:
     virtual void onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
     virtual void onTurnEnd();
-    virtual bool onEffectTaken(Unit* target, Effect* effect);
-
+    virtual bool onEffectTaken(Unit* caster, Effect* effect);
+    virtual void onEffectDispersed(bool isPurify);
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
 

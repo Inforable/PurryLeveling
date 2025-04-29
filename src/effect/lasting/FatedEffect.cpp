@@ -1,18 +1,14 @@
-#include "FatedEffect.hpp"
+#include "effect/lasting/FatedEffect.hpp"
+#include "unit/Unit.hpp"
+#include "effect/instant/DisperseEffect.hpp"
 
 FatedEffect::FatedEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isBadFated) 
-: LastingEffect(name, description, EffectTag::FATED, duration, isPhysical, isBuff, isImmutable), isBadFated(isBadFated);
+: LastingEffect(name, description, EffectTag::FATED, duration, isPhysical, isBuff, isImmutable), isBadFated(isBadFated)
 {
 
 }
 
 FatedEffect::~FatedEffect() {
-}
-
-FatedEffect::apply(Unit* caster, Unit* target) {
-    if (target->onEffectTaken(caster, this)) {
-        target->addEffect(effect);
-    }
 }
 
 bool FatedEffect::onEffectTaken(Unit* target, Effect* effect) {

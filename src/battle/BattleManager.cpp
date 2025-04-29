@@ -1,5 +1,6 @@
 #include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
+#include <iostream>
 
 
 BattleManager::BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits) 
@@ -47,13 +48,22 @@ void BattleManager::notifyBattleEnded(bool won) {
 
 void BattleManager::startBattle() {
     // Start the battle loop
+    std::cout << "BATTLE DIMULAI" << std::endl;
         while (!battleOver) {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
+                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn dimulai" << std::endl;
                 notifyTurnStart(currentUnit);
+
+                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnStart();
+
+                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn selesai" << std::endl;
+                
                 notifyTurnEnd(currentUnit);
+                
+                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnEnd();
             }
             // Check if the battle is over
@@ -71,6 +81,7 @@ bool BattleManager::isBattleOver() {
         battleOver = true; // Battle is over
         return true;
     }
+    return false;
 }
 
 bool BattleManager::checkBattleOutcome() {
@@ -96,30 +107,40 @@ void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {
 }
 
 void BattleManager::nextTurn() {
+    std::cout << "giliran selanjutnya!" << std::endl;
+
     // Reset the turn count for current unit to 0
-    if (!currentUnit) currentUnit->resetTurnCount();
-    
-    // Calculate how many "ticks" (1 "tick" will add unit turn count by unit->getEffectiveStats()->getSPD()) needed to get to 100 for each unit
-    // Get smallest tick and save it to a variable
+    if (currentUnit) currentUnit->resetTurnCount();
+
+    // Calculate ticks needed
     Unit* nextUnit = nullptr;
     float minTicksNeeded = 9999999.f;
     for (auto* unit : units) {
         if (unit->isDead()) continue;
-        int spd = unit->getEffectiveStats().getSPD(); // Misal SPD stat
-        int ticksNeeded = static_cast<float>((100 - unit->getTurnCount())) / static_cast<float>(spd);
+        int spd = unit->getEffectiveStats().getSPD(); 
+        float ticksNeeded = static_cast<float>(100 - unit->getTurnCount()) / static_cast<float>(spd);
         if (ticksNeeded < minTicksNeeded) {
             minTicksNeeded = ticksNeeded;
             nextUnit = unit;
         }
     }
 
-    if (!nextUnit) return;
+    if (!nextUnit) {
+        std::cout << "Semua unit mati?? Battle harusnya selesai!" << std::endl;
+        battleOver = true;
+        return;
+    }
 
-    // Advance each unit's turn count by the smallest tick
+    // Advance each unit's turn count
     for (auto* unit : units) {
         if (unit->isDead()) continue;
         int spd = unit->getEffectiveStats().getSPD();
         unit->advanceTurnCount(spd * minTicksNeeded);
     }
 
+    // Set current unit to the next unit
+    currentUnit = nextUnit;
+
+    std::cout << "Sekarang giliran " << currentUnit->getName() << "!" << std::endl;
 }
+

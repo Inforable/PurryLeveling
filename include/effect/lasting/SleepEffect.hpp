@@ -9,7 +9,7 @@
 class SleepEffect : public LastingEffect {
     public:
         SleepEffect(std::string name, std::string description, 
-            int duration, float percentage, int damage, bool isPhysical = true, bool isImmutable);
+            int duration, bool isPhysical, bool isBuff, bool isImmutable);
         ~SleepEffect() override;
         int onDamageTaken(Unit* caster, Unit* target, int damage) override;
         bool onTurnStart(Unit* target) override;

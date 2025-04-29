@@ -1,11 +1,11 @@
 #ifndef _BOSS_MOB_HPP
 #define _BOSS_MOB_HPP
 
-#include "mob/SkillCasterMob.hpp"
+#include "unit/mob/Mob.hpp"
 
 #define BOSS_MAX_SKILLS 6
 
-class BossMob : public SkillCasterMob {
+class BossMob : public Mob {
 protected:
   bool enraged = false;
 

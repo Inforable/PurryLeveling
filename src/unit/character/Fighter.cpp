@@ -5,16 +5,16 @@
 Fighter::Fighter(const std::string& name)
     : Character(name) {
     blockChance = 0.1f; // 10% block by default
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Fighter::Fighter() : Character() {
     blockChance = 0.1f;
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
@@ -25,9 +25,9 @@ Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* s
     blockChance = 0.1f + 0.2f * pow(scale, 1.2f);
     baseStats.setBonusStats("STR", static_cast<int>(45.0f * pow(scale, 1.4f)));
     
-    initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
-        100, 100, 6, 24, 24, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+    //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 void Fighter::attack(Unit* target) {

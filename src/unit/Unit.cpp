@@ -2,21 +2,21 @@
 #include "effect/Effect.hpp"
 #include <iostream>
 
-Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) 
+Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) 
 {
     baseStats = Stats();
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level)
-    : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); })
+    : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); })
 {
     baseStats = Stats(level);
     extraStats = Stats::zero();
 }
 
 Unit::Unit(std::string name, int level, const Stats& baseStats)
-    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) {}
+    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) {}
 
 Unit::~Unit() {}
 
@@ -134,7 +134,6 @@ void Unit::onTurnStart() {
     if (takeTurn) {
         std::cout << "I am doing my turn!" << std::endl;
     }
-    onTurnEnd();
 }
 
 bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
@@ -151,6 +150,7 @@ bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
 }
 
 void Unit::onTurnEnd() {
+    std::cout << "naurr" << std::endl;
     auto copyQueue = activeEffects;
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
@@ -197,6 +197,7 @@ void Unit::initIdleFromFiles(const std::string& folder,
 void Unit::setIdleOrigin(float ox, float oy) {
   idleAnim.sprite.setOrigin(ox, oy);
 }
+
 void Unit::onDisperseEffect(bool isPurify) {
     auto copyQueue = activeEffects;
     while (!copyQueue.empty()) {
@@ -205,3 +206,39 @@ void Unit::onDisperseEffect(bool isPurify) {
         eff->onEffectDispersed(this, isPurify);
     }
 }
+// void Unit::initIdleFromSheet(const std::string& sheetPath,
+//                              int frameW, int frameH, int count,
+//                              int subW, int subH,
+//                              float fps, float displaySize) {
+//     sf::Texture tex;
+//     tex.loadFromFile(sheetPath);
+//     tex.setSmooth(false);
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
+//     float scale = displaySize / float(subH);
+//     idleAnim.setScale(scale);
+// }
+
+// void Unit::initIdleFromFiles(const std::string& folder,
+//                              const std::string& baseName,
+//                              int count,
+//                              float fps,
+//                              float displaySize) {
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromFiles(folder, baseName, count);
+//     float h = idleAnim.frames[0].getSize().y;
+//     idleAnim.setScale(displaySize / float(h));
+// }
+
+// void Unit::setIdleOrigin(float ox, float oy) {
+//     idleAnim.sprite.setOrigin(ox, oy);
+// }
+
+// void Unit::onDisperseEffect(bool isPurify) {
+//     auto copyQueue = activeEffects;
+//     while (!copyQueue.empty()) {
+//         auto eff = copyQueue.top();
+//         copyQueue.pop();
+//         eff->onEffectDispersed(this, isPurify);
+//     }
+// }

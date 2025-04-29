@@ -2,8 +2,7 @@
 #define _CHARACTER_HPP
 
 #include "unit/Unit.hpp"
-#include "gui/Animation.hpp"
-#include "skill/Skill.hpp"
+#include "skill/skill/Skill.hpp"
 #include "skill/SkillTree.hpp"
 #include "inventory/Inventory.hpp"
 #include "inventory/Equipment.hpp"

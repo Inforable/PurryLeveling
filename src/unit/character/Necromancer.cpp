@@ -8,18 +8,18 @@ Necromancer::Necromancer(const std::string& name)
     summon = 0;
     summonChance = 0.2f; // 20% summon chance by default
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        21, 21, 4, 19, 19, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     21, 21, 4, 19, 19, 6.f, 125.f);
 }
 
 Necromancer::Necromancer() : Character() {
     summon = 0;
     summonChance = 0.2f;
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        21, 21, 4, 19, 19, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     21, 21, 4, 19, 19, 6.f, 125.f);
 }
 
 Necromancer::Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
@@ -31,9 +31,9 @@ Necromancer::Necromancer(std::string name, int level, int exp, int mastery, Skil
     summonChance = 0.2f + 0.1f * scale; // Scaling summon chance
     baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
 
-    initIdleFromSheet(
-        "assets/images/unit/character/mage/Mage-Idle.png",
-        21, 21, 4, 19, 19, 6.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/mage/Mage-Idle.png",
+    //     21, 21, 4, 19, 19, 6.f, 125.f);
 }
 
 void Necromancer::attack(Unit* target) {

@@ -129,19 +129,22 @@ bool Character::onEffectTaken(Unit* target, Effect* effect) {
 }
 
 void Character::onTurnEnd() {
-    equipped->getWeapon()->onTurnEnd(this);
-    equipped->getArmorBody()->onTurnEnd(this);
-    equipped->getArmorHead()->onTurnEnd(this);
-    equipped->getArmorFoot()->onTurnEnd(this);
-    equipped->getPendant()->onTurnEnd(this);
+    // equipped->getWeapon()->onTurnEnd(this);
+    // equipped->getArmorBody()->onTurnEnd(this);
+    // equipped->getArmorHead()->onTurnEnd(this);
+    // equipped->getArmorFoot()->onTurnEnd(this);
+    // equipped->getPendant()->onTurnEnd(this);
     Unit::onTurnEnd();
 }
 
 void Character::onTurnStart() {
-    equipped->getWeapon()->onTurnStart(this);
-    equipped->getArmorBody()->onTurnStart(this);
-    equipped->getArmorHead()->onTurnStart(this);
-    equipped->getArmorFoot()->onTurnStart(this);
-    equipped->getPendant()->onTurnStart(this);
+    // equipped->getWeapon()->onTurnStart(this);
+    // equipped->getArmorBody()->onTurnStart(this);
+    // equipped->getArmorHead()->onTurnStart(this);
+    // equipped->getArmorFoot()->onTurnStart(this);
+    // equipped->getPendant()->onTurnStart(this);
     Unit::onTurnStart();
+
+    // KONTROL KARAKTER
+    // CLIControl();
 }

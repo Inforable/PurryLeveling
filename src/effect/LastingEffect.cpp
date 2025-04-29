@@ -1,4 +1,5 @@
-#include "LastingEffect.hpp"
+#include "effect/LastingEffect.hpp"
+#include "unit/Unit.hpp"
 
 LastingEffect::LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isStackable) 
     : Effect(name, description, effectTag, isPhysical, isBuff), duration(duration), remainingDuration(duration), isImmutable(isImmutable), isStackable(isStackable) {
@@ -15,7 +16,7 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
 }
 
 void LastingEffect::remove(Unit* target) {
-    target->removeEffect(this);
+    target->removeEffect(this->name);
 }
 
 void LastingEffect::decrementDuration() {

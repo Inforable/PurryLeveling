@@ -65,4 +65,6 @@ public:
     {
         w.draw(sprite);
     }
+
+    sf::Vector2f getPosition() const { return sprite.getPosition(); }
 };

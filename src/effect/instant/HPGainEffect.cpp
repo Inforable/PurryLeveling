@@ -1,13 +1,14 @@
-#include "HPGainEffect.hpp"
+#include "effect/instant/HPGainEffect.hpp"
+#include "unit/Unit.hpp"
 
-HPGainEffect::HPGainEffect(std::string name, std::string description, int percentage, bool isHPBased = false) :
-    InstantEffect(name, description, EffectTag::HP_GAIN, isPhysical), percentage(percentage), isHPBased(isHPBased)
+HPGainEffect::HPGainEffect(std::string name, std::string description, bool isPhysical, bool isBuff, int percentage, bool isHPBased = false) :
+    Effect(name, description, EffectTag::HP_GAIN, isPhysical, isBuff), percentage(percentage), isHPBased(isHPBased)
 {
 }
 
 HPGainEffect::~HPGainEffect() {}
 
-HPGainEffect::apply(Unit* caster, Unit* target) {
+void HPGainEffect::apply(Unit* caster, Unit* target) {
     if (target->onEffectTaken(caster,this)) {
         if (this->isHPBased) {
             int targetMaxHP = target->getBaseStats().getHPM();

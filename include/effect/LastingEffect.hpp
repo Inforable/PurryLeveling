@@ -1,23 +1,26 @@
 #pragma once
 
-#include "Effect.hpp"
+#include "effect/Effect.hpp"
+
+class Unit;
 
 class LastingEffect : public Effect {
     protected:
         int duration;
         int remainingDuration;
-        int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
         int stack = 1;
+        int priority = 0; // Priority of the effect in the queue (higher priority effects are applied first)
         bool isImmutable;
-        bool isStackable = false;
 
     public:
-    LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable, bool isStackable);
+    LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable);
     ~LastingEffect() override;
     void decrementDuration();
     bool isExpired() const;
-    virtual void apply(Unit* caster, Unit* target) override;
-    void onEffectDispersed(Unit* target);
+    virtual void apply(Unit* caster, Unit* target);
+    int getStack() { return stack; };
+    int getPriority() { return priority; };
+    void onEffectDispersed(Unit* target, bool isPurify);
     /**
      * @brief Removes this effect from the target unit.
      * 

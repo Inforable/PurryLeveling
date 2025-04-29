@@ -2,9 +2,9 @@
 #include "unit/character/Assassin.hpp"
 
 CritChanceEffect::CritChanceEffect(std::string name, std::string description,
-    int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isStackable)
-    : LastingEffect(name, description, duration, isPhysical, isBuff),
-      bonusCritPerStack(bonusCrit), isStackable(isStackable), isImmutable(false) {}
+    int duration, bool isPhysical, bool isBuff, int bonusCrit, bool isImmutable, bool isStackable)
+    : LastingEffect(name, description, EffectTag::CRIT_CHANCE, duration, isPhysical, isBuff, isImmutable),
+      bonusCritPerStack(bonusCrit), isStackable(isStackable) {}
 
 void CritChanceEffect::apply(Unit* caster, Unit* target) {
   Assassin* assassin = static_cast<Assassin*>(target);

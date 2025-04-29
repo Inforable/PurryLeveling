@@ -9,7 +9,7 @@
 class StunEffect : public LastingEffect {
     public:
         StunEffect(std::string name, std::string description, 
-            int duration, float percentage, int damage, bool isPhysical = true, bool isImmutable);
+            int duration, bool isPhysical, bool isBuff, bool isImmutable);
         ~StunEffect() override;
         bool onTurnStart(Unit* target) override;
 };

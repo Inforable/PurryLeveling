@@ -9,7 +9,7 @@ class DecayEffect : public LastingEffect {
 private:
     float multiplier; 
 public:
-    DecayEffect(std::string name, std::string description, int duration, bool isPhysical = true, bool isBuff, bool isImmutable);
+    DecayEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, float multiplier);
     ~DecayEffect() override;
 
     int onHealTaken(Unit* caster, Unit* target, int damage) override;

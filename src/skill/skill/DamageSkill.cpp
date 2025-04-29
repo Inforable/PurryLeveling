@@ -1,12 +1,13 @@
-#include "skill/DamageSkill.hpp"
+#include "skill/skill/DamageSkill.hpp"
 #include "unit/Unit.hpp"
+#include <iostream>
 
 DamageSkill::DamageSkill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
                            std::vector<std::pair<Effect*, int>> targetEffect,
                            std::vector<std::pair<Effect*, int>> casterEffect,
-                           int damageMultiplier, bool isPhysicalDamage);
+                           int damageMultiplier, bool isPhysicalDamage)
     : Skill(name, manaCost, cooldown, targetType, skillType, targetEffect, casterEffect),
-      damageMultiplier(damageMultiplier), isMagicalDamage(false) {}
+      damageMultiplier(damageMultiplier), isPhysicalDamage(true) {}
 
 DamageSkill:: ~DamageSkill() {}
 
@@ -22,12 +23,13 @@ void DamageSkill::cast(Unit* caster, std::vector<Unit*> targets, float casterDam
 
     // Deals damage to each target
     for (Unit* target : targets) {
+        int damage = 0;
         if (isPhysicalDamage) {
-            int damage = damageMultiplier * caster->getEffectiveStats().getSTR();
+            damage += damageMultiplier * caster->getEffectiveStats().getSTR();
         } else {
-            int damage = damageMultiplier * caster->getEffectiveStats().getINT();
+            damage += damageMultiplier * caster->getEffectiveStats().getINT();
         }
-        target->takeDamage(caster, damage); // Apply damage to the target
+        target->takeDamage(damage); // Apply damage to the target
     }
 
     // Apply target effects

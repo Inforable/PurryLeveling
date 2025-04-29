@@ -2,14 +2,8 @@
 #define _EFFECT_H
 
 #include <string>
-#include "unit/Unit.hpp"
-#include "effect/LastingEffect.hpp"
-#include "effect/instant/DisperseEffect.hpp"
-#include "effect/instant/HPGainEffect.hpp"
-#include "effect/instant/InstantDeathEffect.hpp"
-#include "effect/instant/MPDrainEffect.hpp"
-#include "effect/instant/MPGainEffect.hpp"
-#include "effect/instant/MPStealEffect.hpp"
+
+class Unit;
 
 enum class EffectTag {
     DISPERSE,
@@ -24,7 +18,11 @@ enum class EffectTag {
     VULNERABLE,
     PROTECTION,
     SPEED_UP,
-    SLOW
+    SLOW,
+    CRIT_CHANCE,
+    DECAY,
+    SLEEP,
+    STUN
 };
 
 class Effect {
@@ -43,7 +41,7 @@ class Effect {
         std::string getDescription() const;
         bool getIsPhysical() const;
         bool getIsBuff() const;
-        bool getEffectTag() const;
+        EffectTag getEffectTag() const;
 
         /**
          * @brief Applies this effect to the target unit.

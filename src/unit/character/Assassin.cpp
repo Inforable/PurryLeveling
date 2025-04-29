@@ -6,18 +6,18 @@ Assassin::Assassin(const std::string& name)
     : Character(name) {
     crit_chance = 0.01f;       // 1%
     crit_multiplier = 1.0f;    // 1x
-    initIdleFromSheet(
-        "assets/images/unit/character/assassin/Assassin-Idle.png",
-        32, 32, 10, 32, 32, 8.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/assassin/Assassin-Idle.png",
+    //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
 Assassin::Assassin()
     : Character() {
     crit_chance = 0.01f;       // 1%
     crit_multiplier = 1.0f;    // 1x
-    initIdleFromSheet(
-        "assets/images/unit/character/assassin/Assassin-Idle.png",
-        32, 32, 10, 32, 32, 8.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/assassin/Assassin-Idle.png",
+    //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
 Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped)
@@ -29,11 +29,30 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
 
-    initIdleFromSheet(
-        "assets/images/unit/character/assassin/Assassin-Idle.png",
-        32, 32, 10, 32, 32, 8.f, 125.f);
+    // initIdleFromSheet(
+    //     "assets/images/unit/character/assassin/Assassin-Idle.png",
+    //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
+<<<<<<< HEAD
+=======
+float Assassin::getCritChance() const {
+    return crit_chance;
+}
+
+void Assassin::setCritChance(float chance){
+    crit_chance = chance;
+}
+
+float Assassin::getCritMult() const {
+    return crit_multiplier;
+}
+
+void Assassin::setCritMult(float mult){
+    crit_multiplier = mult;
+}
+
+>>>>>>> 0c296955adee52c4f84378e1cc70d07265a8cff2
 void Assassin::attack(Unit* target) {
     int baseDamage = getEffectiveStats().getSTR();
     float roll = static_cast<float>(rand()) / RAND_MAX;
