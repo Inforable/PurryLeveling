@@ -44,7 +44,7 @@ Unit::~Unit() {
 
     // // Delete all active effects
     // while (!activeEffects.empty()) {
-    //     LastingEffect* effect = activeEffects.top();
+    //     std::shared_ptr<LastingEffect>ared_ptr<Effect> effect = activeEffects.top();
     //     activeEffects.pop();
     //     delete effect;
     // }
@@ -59,8 +59,8 @@ int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
 bool Unit::getTargetable() const { return targetable; }
 
-std::vector<LastingEffect*> Unit::getEffects() const {
-    std::vector<LastingEffect*> result;
+std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
+    std::vector<std::shared_ptr<LastingEffect>> result;
     for (const auto& pair : activeEffects) {
         result.push_back(pair.second);
     }
@@ -133,23 +133,23 @@ void Unit::restoreMana(int amount) {
     clampMP();
 }
 
-void Unit::addEffect(LastingEffect* effect) {
+void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
     const std::string& name = effect->getName();
     auto it = activeEffects.find(name);
     if (it != activeEffects.end()) {
-        delete it->second; // Prevent memory leak
+        // delete it->second; // Prevent memory leak
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
 }
 
 
-void Unit::removeEffect(LastingEffect* effect) {
+void Unit::removeEffect(std::shared_ptr<LastingEffect> effect) {
     if (!effect) return;
 
     auto it = activeEffects.find(effect->getName());
     if (it != activeEffects.end() && it->second == effect) {
-        delete it->second;
+        // delete it->second;
         activeEffects.erase(it);
     }
 }
@@ -231,7 +231,7 @@ void Unit::onTurnEnd() {
 
 
 
-bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
     std::cout <<"masuk11" <<std::endl;
     for (auto& [name, eff] : activeEffects) {
         std::cout <<"masuk12" <<std::endl;

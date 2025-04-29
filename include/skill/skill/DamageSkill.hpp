@@ -9,8 +9,8 @@ class DamageSkill : public Skill {
         bool isPhysicalDamage;
     public:
         DamageSkill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
-                    std::vector<std::pair<Effect*, int>> targetEffect,
-                    std::vector<std::pair<Effect*, int>> casterEffect,
+                    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
+                    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect,
                     int damageMultiplier, bool isPhysicalDamage);
         ~DamageSkill();
 

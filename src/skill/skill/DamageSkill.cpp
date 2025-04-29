@@ -3,8 +3,8 @@
 #include <iostream>
 
 DamageSkill::DamageSkill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
-                           std::vector<std::pair<Effect*, int>> targetEffect,
-                           std::vector<std::pair<Effect*, int>> casterEffect,
+                           std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
+                           std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect,
                            int damageMultiplier, bool isPhysicalDamage)
     : Skill(name, manaCost, cooldown, targetType, skillType, targetEffect, casterEffect),
       damageMultiplier(damageMultiplier), isPhysicalDamage(true) {}

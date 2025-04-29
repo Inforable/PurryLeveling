@@ -11,14 +11,14 @@ SpeedUpEffect::~SpeedUpEffect() {
 }
 
 void SpeedUpEffect::apply(Unit* caster, Unit* target) {
-    if (target->onEffectTaken(caster, this)) {
+    if (target->onEffectTaken(caster, std::make_shared<SpeedUpEffect>(*this))) {
         target->getExtraStats().setSPD
         (
             target->getEffectiveStats().getSPD()*(1+multiplier)
             - 
             target->getBaseStats().getSPD()
         );
-        target->addEffect(this);
+        target->addEffect(std::make_shared<SpeedUpEffect>(*this));
     }
 }
 
@@ -29,5 +29,5 @@ void SpeedUpEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(this);
+    target->removeEffect(std::make_shared<SpeedUpEffect>(*this));
 }

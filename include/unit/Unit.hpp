@@ -33,7 +33,7 @@ protected:
 
     Stats baseStats;
     Stats extraStats;
-    std::map<std::string, LastingEffect*> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+    std::map<std::string, std::shared_ptr<LastingEffect>> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) {
                     //return a->getPriority() > b->getPriority(); 
                     // })
 
@@ -61,7 +61,7 @@ public:
     int getTurnCount() const;
     Tag getTag() const;
     bool getTargetable() const;
-    std::vector<LastingEffect*> getEffects() const;
+    std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<Skill *> getSkills() const;
 
     void setCurrentHP(int hp);
@@ -86,8 +86,8 @@ public:
     // virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
-    void addEffect(LastingEffect* effect);
-    void removeEffect(LastingEffect* effect);
+    void addEffect(std::shared_ptr<LastingEffect> effect);
+    void removeEffect(std::shared_ptr<LastingEffect> effect);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(Skill* skill);
@@ -101,7 +101,7 @@ public:
     virtual void onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
     virtual void onTurnEnd();
-    virtual bool onEffectTaken(Unit* caster, Effect* effect);
+    virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect);
     virtual void onEffectDispersed(bool isPurify);
     void setBattleManager(BattleManager* battleManager);
     std::vector<Unit*> getPlayerUnits() const;

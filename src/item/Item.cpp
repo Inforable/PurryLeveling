@@ -25,14 +25,14 @@ int Item::getBaseValue() const {
   return baseValue;
 }
 
-std::vector<Effect*> Item::getEffects() const {
+std::vector<std::shared_ptr<Effect>> Item::getEffects() const {
   return effects;
 }
 
 int Item::onDamageTaken(Unit* caster, Unit* target, int damage) {
   return damage;
 }
-bool Item::onEffectTaken(Unit* caster, Unit* target, Effect* effect) {
+bool Item::onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect) {
   return true;
 }
 void Item::onTurnStart(Unit* target) {

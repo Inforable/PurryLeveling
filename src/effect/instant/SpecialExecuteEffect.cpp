@@ -13,7 +13,7 @@ void SpecialExecuteEffect::apply(Unit* caster, Unit* target) {
     bool hasSleep = false;
     bool hasVulnerable = false;
 
-    for (Effect* eff : target->getEffects()) {
+    for (std::shared_ptr<Effect> eff : target->getEffects()) {
         if (eff->getEffectTag() == EffectTag::POISON) hasPoison = true;
         if (eff->getEffectTag() == EffectTag::SLEEP) hasSleep = true;
         if (eff->getEffectTag() == EffectTag::VULNERABLE) hasVulnerable = true;

@@ -10,7 +10,7 @@ InstantDeathEffect::~InstantDeathEffect()
 }
 void InstantDeathEffect::apply(Unit* caster, Unit* target)
 {
-    if (target->onEffectTaken(caster, this)) {
+    if (target->onEffectTaken(caster, std::make_shared<InstantDeathEffect>(*this))) {
         target->onDamageTaken(caster, target->getEffectiveStats().getHPM());
     }
 

@@ -32,10 +32,10 @@
 //     Stats baseStats;
 //     Stats extraStats;
 //     std::priority_queue<
-//         LastingEffect*, 
-//         std::vector<LastingEffect*>, 
-//         bool(*)(LastingEffect*, LastingEffect*)
-//     > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+//         std::shared_ptr<LastingEffect>, 
+//         std::vector<std::shared_ptr<LastingEffect>>, 
+//         bool(*)(std::shared_ptr<LastingEffect>, std::shared_ptr<LastingEffect>)
+//     > activeEffects;// pada setiap constructor, tambahkan : activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) {
 //                     //return a->getPriority() > b->getPriority(); 
 //                     // })
 
@@ -84,7 +84,7 @@
 //     void heal(int amount);
 //     void restoreMana(int amount);
 
-//     void addEffect(LastingEffect* effect);
+//     void addEffect(std::shared_ptr<LastingEffect> effect);
 //     void removeEffect(const std::string& effectName);
 
 //     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
@@ -95,7 +95,7 @@
 //     virtual void onTurnStart();
 //     virtual int onDamageTaken(Unit* caster, int damage);
 //     virtual void onTurnEnd();
-//     virtual bool onEffectTaken(Unit* target, Effect* effect);
+//     virtual bool onEffectTaken(Unit* target, std::shared_ptr<Effect> effect);
 
 //     // Pure virtual (override by character/mob)
 //     virtual void attack(Unit* target) = 0;

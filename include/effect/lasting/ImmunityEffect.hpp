@@ -15,7 +15,7 @@ public:
     bool onTurnStart(Unit* target) override;
     void onTurnEnd(Unit* target) override;
     int onDamageTaken(Unit* caster, Unit* target, int damage) override;
-    bool onEffectTaken(Unit* target, Effect* effect) override;
+    bool onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) override;
 };
 
 #endif // _IMMUNITY_EFFECT_HPP_

@@ -10,7 +10,7 @@ DisperseEffect::~DisperseEffect() {
 
 void DisperseEffect::apply(Unit* caster, Unit* target) {
     // Apply the disperse effect to the target unit
-    if (target->onEffectTaken(target, this)) {
+    if (target->onEffectTaken(target, std::make_shared<DisperseEffect>(*this))) {
         target->onEffectDispersed(isBuff);
     }
     return;

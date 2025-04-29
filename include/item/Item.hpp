@@ -12,7 +12,7 @@ protected:
   std::string type; // Weapon, Armor, Potion, Pendant
   char rarity; // E, D, C, B, A, S
   int baseValue;
-  std::vector<Effect*> effects;
+  std::vector<std::shared_ptr<Effect>> effects;
 
 public:
   Item(std::string id, std::string name, std::string type, char rarity, int baseValue);
@@ -23,9 +23,9 @@ public:
   std::string getType() const;
   char getRarity() const;
   int getBaseValue() const;
-  std::vector<Effect*> getEffects() const;
+  std::vector<std::shared_ptr<Effect>> getEffects() const;
   virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
-  virtual bool onEffectTaken(Unit* caster, Unit* target, Effect* effect);
+  virtual bool onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect);
   virtual void onTurnStart(Unit* target);
   virtual void onTurnEnd(Unit* target);
 

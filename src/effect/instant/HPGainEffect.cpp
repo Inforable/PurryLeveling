@@ -9,7 +9,7 @@ HPGainEffect::HPGainEffect(std::string name, std::string description, bool isPhy
 HPGainEffect::~HPGainEffect() {}
 
 void HPGainEffect::apply(Unit* caster, Unit* target) {
-    if (target->onEffectTaken(caster,this)) {
+    if (target->onEffectTaken(caster,std::make_shared<HPGainEffect>(*this))) {
         if (this->isHPBased) {
             int targetMaxHP = target->getBaseStats().getHPM();
             target->heal(targetMaxHP*percentage);

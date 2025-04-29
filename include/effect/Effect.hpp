@@ -2,6 +2,7 @@
 #define _EFFECT_H
 
 #include <string>
+#include <memory>
 
 class Unit;
 

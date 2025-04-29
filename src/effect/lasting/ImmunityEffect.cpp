@@ -24,7 +24,7 @@ int ImmunityEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage;
 }
 
-bool ImmunityEffect::onEffectTaken(Unit* target, Effect* effect) {
+bool ImmunityEffect::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
     if (effect->getEffectTag() == immuneTo) {
         return false;
     }

@@ -12,14 +12,14 @@ PoisonEffect::~PoisonEffect() {
 }
 
 void PoisonEffect::apply(Unit* caster, Unit* target) {
-    if (onEffectTaken(target, this)) {
+    if (onEffectTaken(target, std::make_shared<PoisonEffect>(*this))) {
         if (isPhysical) {
             damage = caster->getEffectiveStats().getSTR()*damageMultiplier;
         } else {
             damage = caster->getEffectiveStats().getINT()*damageMultiplier;
         }
 
-        target->addEffect(this);
+        target->addEffect(std::make_shared<PoisonEffect>(*this));
     }
 }
 

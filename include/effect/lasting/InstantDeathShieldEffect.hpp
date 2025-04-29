@@ -10,5 +10,5 @@ public:
     FatedEffect(std::string name, std::string description, int duration, bool isPhysical = true, bool isBuff, bool isImmutable, bool isBadFated);
     ~FatedEffect() override;
 
-    bool onEffectTaken(Unit* target, Effect* effect) override;
+    bool onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) override;
 };

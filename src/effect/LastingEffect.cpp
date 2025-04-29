@@ -20,13 +20,13 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
         std::cerr << "ERROR: Caster or Target is null!" << std::endl;
         return;
     }
-    if (target->onEffectTaken(caster, this)) {
-        target->addEffect(this);
+    if (target->onEffectTaken(caster, std::make_shared<LastingEffect>(*this))) {
+        target->addEffect(std::make_shared<LastingEffect>(*this));
     }
 }
 
 void LastingEffect::remove(Unit* target) {
-    target->removeEffect(this);
+    target->removeEffect(std::make_shared<LastingEffect>(*this));
 }
 
 void LastingEffect::decrementDuration() {
@@ -40,7 +40,7 @@ bool LastingEffect::isExpired() const {
 }
 
 
-bool LastingEffect::onEffectTaken(Unit*target, Effect* effect) {
+bool LastingEffect::onEffectTaken(Unit*target, std::shared_ptr<Effect> effect) {
     return true;
 }
 

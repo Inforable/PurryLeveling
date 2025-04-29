@@ -48,7 +48,7 @@
 //     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo);
 //     virtual void reset();
 //     virtual int onDamageTaken(Unit* caster, int damage) override;
-//     virtual bool onEffectTaken(Unit* caster, Effect* effect) override;
+//     virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) override;
 //     virtual void onTurnStart() override;
 //     virtual void onTurnEnd() override;
 // };

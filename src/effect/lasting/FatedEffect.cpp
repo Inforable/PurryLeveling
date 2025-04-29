@@ -11,9 +11,9 @@ FatedEffect::FatedEffect(std::string name, std::string description, int duration
 FatedEffect::~FatedEffect() {
 }
 
-bool FatedEffect::onEffectTaken(Unit* target, Effect* effect) {
+bool FatedEffect::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
     if (effect->getEffectTag() == EffectTag::DISPERSE) {
-        DisperseEffect* disperse = static_cast<DisperseEffect*>(effect);
+        std::shared_ptr<DisperseEffect> disperse = std::dynamic_pointer_cast<DisperseEffect>(effect);
         return !((disperse->getIsBuff() && this->isBuff) 
                 || 
                 (!disperse->getIsBuff() && !this->isBuff));

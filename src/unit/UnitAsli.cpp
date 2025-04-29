@@ -2,21 +2,21 @@
 // #include "effect/Effect.hpp"
 // #include <iostream>
 
-// Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) 
+// Unit::Unit() : name("Unknown"), level(1), currentHP(100), currentMP(50), activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) { return a->getPriority() > b->getPriority(); }) 
 // {
 //     baseStats = Stats();
 //     extraStats = Stats::zero();
 // }
 
 // Unit::Unit(std::string name, int level)
-//     : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); })
+//     : name(name), level(level), currentHP(100), currentMP(50),  activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) { return a->getPriority() > b->getPriority(); })
 // {
 //     baseStats = Stats(level);
 //     extraStats = Stats::zero();
 // }
 
 // Unit::Unit(std::string name, int level, const Stats& baseStats)
-//     : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](Effect* a, Effect* b) { return a->getPriority() > b->getPriority(); }) {}
+//     : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) { return a->getPriority() > b->getPriority(); }) {}
 
 // Unit::~Unit() {}
 
@@ -78,7 +78,7 @@
 //     clampMP();
 // }
 
-// void Unit::addEffect(LastingEffect* effect) {
+// void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
 //     activeEffects.push(effect);
 // }
 
@@ -137,7 +137,7 @@
 //     onTurnEnd();
 // }
 
-// bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+// bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
 //     auto copyQueue = activeEffects;
 //     while (!copyQueue.empty()) {
 //         auto eff = copyQueue.top();

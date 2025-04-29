@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <memory>
 #include "effect/Effect.hpp"
 
 class Unit; // forward declaration
@@ -27,8 +28,8 @@ class Skill {
     std::string name;
     int manaCost;
     int cooldown;
-    std::vector<std::pair<Effect*, int>> targetEffect; // Effect and probability (1-100)
-    std::vector<std::pair<Effect*, int>> casterEffect;
+    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect; // Effect and probability (1-100)
+    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect;
     TargetType targetType;
     SkillType skillType;
       
@@ -37,16 +38,16 @@ class Skill {
       Constructor for Skill
     */
     Skill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
-          std::vector<std::pair<Effect*, int>> targetEffect, 
-          std::vector<std::pair<Effect*, int>> casterEffect);
+          std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect, 
+          std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect);
     ~Skill();
 
     // Getters
     std::string getName() const;
     int getManaCost() const;
     int getCooldown() const;
-    std::vector<std::pair<Effect*, int>> getTargetEffect() const;
-    std::vector<std::pair<Effect*, int>> getCasterEffect() const;
+    std::vector<std::pair<std::shared_ptr<Effect>, int>> getTargetEffect() const;
+    std::vector<std::pair<std::shared_ptr<Effect>, int>> getCasterEffect() const;
     SkillType getSkillType() const;
     TargetType getTargetType() const;
 
@@ -57,7 +58,7 @@ class Skill {
     void setSkillType(SkillType);
     void setTargetType(TargetType);
 
-    void addCasterEffect(Effect*, float prob = 100.0f);
+    void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
 
     virtual void cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier);
 };

@@ -129,7 +129,7 @@ int Character::onDamageTaken(Unit* caster, int damage) {
     return this->Unit::onDamageTaken(caster, damage);
 }
 
-bool Character::onEffectTaken(Unit* target, Effect* effect) {
+bool Character::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
     // bool isTaken = equipped->getWeapon()->onEffectTaken(target, this, effect);
     // isTaken = equipped->getArmorBody()->onEffectTaken(target, this, effect);
     // isTaken = equipped->getArmorHead()->onEffectTaken(target, this, effect);

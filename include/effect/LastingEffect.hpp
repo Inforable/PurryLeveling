@@ -2,6 +2,7 @@
 
 #include "effect/Effect.hpp"
 
+
 class Unit;
 
 class LastingEffect : public Effect {
@@ -75,7 +76,7 @@ class LastingEffect : public Effect {
      * @param effect The incoming effect that is trying to apply.
      * @return true to allow the effect to be applied, false to deny it.
      */
-    virtual bool onEffectTaken(Unit* target, Effect* effect);
+    virtual bool onEffectTaken(Unit* target, std::shared_ptr<Effect> effect);
 
     /**
      * @brief Allows the effect to modify the heal amount a unit receives.
