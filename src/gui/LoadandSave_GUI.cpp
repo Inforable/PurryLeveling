@@ -122,7 +122,7 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         updateInfo();
                         inv_.printInventory();
                         shop_.printShop();
-                        db_.printItem();
+                        ItemDatabase::printItem();
                     }
                     else if (selected_ == SaveConfig)
                     {

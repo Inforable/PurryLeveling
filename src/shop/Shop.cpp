@@ -102,3 +102,11 @@ Item* Shop::getItem(const string& name) const {
     if (!hasItem(name)) return nullptr;
     return stockMap.at(name)->item;
 }
+
+vector<Item*> Shop::getAllItems() const {
+    vector<Item*> result;
+    for (const auto& [name, entry] : stockMap) {
+        result.push_back(entry->item);
+    }
+    return result;
+}

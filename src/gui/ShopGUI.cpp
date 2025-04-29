@@ -1,0 +1,71 @@
+#include "../../include/gui/ShopGUI.hpp"
+
+ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0) {
+    font.loadFromFile("assets/fonts/Silver.ttf");
+
+    titleText.setFont(font);
+    titleText.setString("Item Shop");
+    titleText.setCharacterSize(32);
+    titleText.setFillColor(sf::Color::White);
+    titleText.setPosition(50, 20);
+
+    updateDisplay();
+}
+
+void ShopGUI::updateDisplay() {
+    itemTexts.clear();
+    auto items = shop->getAllItems();
+    for (size_t i = 0; i < items.size(); ++i) {
+        sf::Text t;
+        t.setFont(font);
+        t.setCharacterSize(24);
+        t.setString(items[i]->getName());
+        t.setFillColor(i == selectedIndex ? sf::Color::Yellow : sf::Color::White);
+        t.setPosition(50, 80 + i * 30);
+        itemTexts.push_back(t);
+    }
+}
+
+void ShopGUI::handleInput(const sf::Event& event) {
+    if (event.type == sf::Event::KeyPressed) {
+        int maxIndex = shop->getAllItems().size() - 1;
+        if (event.key.code == sf::Keyboard::Down)
+            selectedIndex = std::min(selectedIndex + 1, maxIndex);
+        if (event.key.code == sf::Keyboard::Up)
+            selectedIndex = std::max(selectedIndex - 1, 0);
+        updateDisplay();
+    }
+}
+
+void ShopGUI::render(sf::RenderWindow& window) {
+    window.draw(titleText);
+    for (auto& t : itemTexts)
+        window.draw(t);
+}
+
+void ShopGUI::run(sf::RenderWindow& window) {
+    while (window.isOpen()) {
+        sf::Event event;
+        while (window.pollEvent(event)) {
+            if (event.type == sf::Event::Closed)
+                return;
+            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)
+                return;
+
+            handleInput(event);
+        }
+
+        window.clear(sf::Color::Black);
+        render(window);
+        window.display();
+    }
+}
+
+void runShop(sf::RenderWindow& window) {
+    ItemDatabase::loadItem("config/item.txt");
+    Shop shop;
+    shop.loadShop("config/shop.txt");
+
+    ShopGUI gui(&shop);
+    gui.run(window);
+}

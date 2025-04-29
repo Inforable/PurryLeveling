@@ -4,6 +4,7 @@
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
 #include "gui/LoadandSave_GUI.hpp"
+#include "gui/ShopGUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
