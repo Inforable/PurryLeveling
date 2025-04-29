@@ -3,7 +3,7 @@
 
 CritChanceEffect::CritChanceEffect(std::string name, std::string description,
     int duration, int bonusCrit, bool isStackable)
-    : LastingEffect(name, description, EffectTag::CRIT_CHANCE, duration, true, false, false),
+    : LastingEffect(name, description, EffectTag::CRIT_CHANCE, duration, true, true, false),
       bonusCritPerStack(bonusCrit), isStackable(isStackable) {}
 
 void CritChanceEffect::apply(Unit* caster, Unit* target) {

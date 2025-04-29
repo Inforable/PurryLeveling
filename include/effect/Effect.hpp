@@ -22,7 +22,10 @@ enum class EffectTag {
     CRIT_CHANCE,
     DECAY,
     SLEEP,
-    STUN
+    STUN,
+    BLIND,
+    IMMUNITY,
+    EXECUTE     //Punya Assassin
 };
 
 class Effect {

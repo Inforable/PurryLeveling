@@ -198,8 +198,8 @@ void Unit::setIdleOrigin(float ox, float oy) {
   idleAnim.sprite.setOrigin(ox, oy);
 }
 
-void Unit::onDisperseEffect(bool isPurify) {
-    auto copyQueue = activeEffects;
+void Unit::onEffectDisperse(bool isPurify) {
+    auto copyQueue = this->activeEffects;
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();
