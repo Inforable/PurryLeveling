@@ -32,14 +32,15 @@ class Skill {
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect;
     TargetType targetType;
     SkillType skillType;
+    bool isPhysical = true;
       
   public:
     /*
       Constructor for Skill
     */
-    Skill(std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
+    Skill(const std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
           std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect, 
-          std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect);
+          std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical = true);
     ~Skill();
 
     // Getters

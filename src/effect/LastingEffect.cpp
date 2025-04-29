@@ -15,7 +15,7 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
     std::cout << target->getName();
     std::cout << this->getName();
     // Apply the effect to the target unit
-    std::cout <<"masuk10" <<std::endl;
+    std::cout <<"masuk10" << std::endl;
     if (caster == nullptr || target == nullptr) {
         std::cerr << "ERROR: Caster or Target is null!" << std::endl;
         return;
@@ -59,6 +59,7 @@ void LastingEffect::onTurnEnd(Unit* target) {
     }
 }
 int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+    std::cout << "DEBUG LASTING" << std::endl;
     return damage;
 }
 

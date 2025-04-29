@@ -245,7 +245,9 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
 int Unit::onDamageTaken(Unit* caster, int damage) {
     for (auto& [name, eff] : activeEffects) {
         std::cout << eff->getName() << std::endl;
+        std::cout << "DEBUG BEFORE" << damage << std::endl;
         damage = eff->onDamageTaken(caster, this, damage);
+        std::cout << "DEBUG AFTER" << damage << std::endl;
     }
     setCurrentHP(currentHP - damage);
     battleManager->notifyDamageDealt(damage, this);
