@@ -1,0 +1,174 @@
+{
+    "mission3_intro": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, we've got another anomaly in the same region. We traced the energy back to an ancient structure, a massive tree-known as the *Dreaming Tree*. It's said to be the last remaining part of the *Seraphis Order's* relics. The energy readings are through the roof. It could hold the key to understanding all this corruption. Get there, and report your findings. But whatever you do-do not approach the core.",
+        "expression": {
+          "character": "noir",
+          "pose": "neutral"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Understood, I'll be careful.", "next": "mission3_landing" },
+          { "text": "The Dreaming Tree? What's that?", "next": "noir_response" },
+          { "text": "What's inside the core, and why shouldn't I approach it?", "next": "noir_response" }
+        ]
+      }
+    ],
+  
+    "noir_response": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "Ancient texts describe the Dreaming Tree as a bridge to a parallel dimension-a place where time and space distort. The core... is believed to be a point of power, but it's unpredictable. We can't risk it. Just collect the data and get out.",
+        "expression": {
+          "character": "noir",
+          "pose": "serious"
+        }
+      },
+      {
+        "type": "goto",
+        "next": "mission3_landing"
+      }
+    ],
+  
+    "mission3_landing": [
+      {
+        "speaker": "{player}",
+        "line": "That's it... The Dreaming Tree. The place feels alive. The air is thick, like something is stirring within. But... I'm not alone.",
+        "expression": {
+          "character": "player",
+          "pose": "neutral"
+        }
+      }
+    ],
+  
+    "mission3_mira_appearance": [
+      {
+        "speaker": "{partner} (weakly, waking up)",
+        "line": "Where... where am I? I remember... whispers... darkness... I saw you."
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Stay down, you're safe now." },
+          { "text": "What do you remember? What did you see?" },
+          { "text": "We need to get out of here, {partner}. The corruption is spreading." }
+        ]
+      }
+    ],
+  
+    "mission3_relic_interaction": [
+      {
+        "speaker": "{player}",
+        "line": "This... This root is glowing. It's different from the corruption we've seen. It feels... ancient, like it's holding something back.",
+        "expression": {
+          "character": "player",
+          "pose": "curious"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Touch the root." },
+          { "text": "Scan the root from a distance." },
+          { "text": "I'll leave it alone for now." }
+        ]
+      }
+    ],
+  
+    "mission3_combat": [
+      {
+        "speaker": "{player}",
+        "line": "The guardians were part of the Seraphis Order, but this corruption... it's twisted their purpose. They weren't here to protect; they were trying to stop something-maybe even the tree itself.",
+        "expression": {
+          "character": "player",
+          "pose": "curious"
+        }
+      }
+    ],
+  
+    "mission3_echo_memory": [
+      {
+        "speaker": "Echo Memory Projection",
+        "line": "We failed. The root must remain sealed. The Maw cannot awaken. Let the seed sleep..."
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "The Maw... again. So this tree is a prison?" },
+          { "text": "It's a seal? A prison for what?" }
+        ]
+      }
+    ],
+  
+    "mission3_anomaly_detected": [
+      {
+        "speaker": "{player}",
+        "line": "As I approach the core, I feel the energy pulsing even stronger. This is where everything connects. This is where the answers lie... or where it all ends.",
+        "expression": {
+          "character": "player",
+          "pose": "neutral"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Step into the light." },
+          { "text": "Try to scan the core before approaching." },
+          { "text": "I need to get out of here-now." }
+        ]
+      }
+    ],
+  
+    "mission3_boss_fight": [
+      {
+        "speaker": "The Root's Warden",
+        "line": "You should not have come. The Maw stirs. I will stop you from disturbing what should remain sealed!",
+        "expression": {
+          "character": "warden",
+          "pose": "angry"
+        }
+      },
+      {
+        "speaker": "{player}",
+        "line": "The Warden was right. The Maw is stirring. Whatever's sealed inside the tree... it's trying to break free. I need to report back before it's too late.",
+        "expression": {
+          "character": "player",
+          "pose": "serious"
+        }
+      }
+    ],
+  
+    "mission3_end_monologue": [
+      {
+        "speaker": "{player}",
+        "line": "The Warden was right. The Maw is stirring. Whatever's sealed inside the tree... it's trying to awaken. Time is running out.",
+        "expression": {
+          "character": "player",
+          "pose": "serious"
+        }
+      }
+    ],
+  
+    "mission3_end": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, report. What happened?",
+        "expression": {
+          "character": "noir",
+          "pose": "serious"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "The Maw is still inside the tree. It's trying to awaken-time is running out." },
+          { "text": "The Warden fought to stop me. The tree is a prison, and the Maw wants out." },
+          { "text": "This is bigger than we thought. The tree's energy is linked to the corruption everywhere." }
+        ]
+      }
+    ]
+  }
+  

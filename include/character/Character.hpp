@@ -2,40 +2,45 @@
 #define _CHARACTER_HPP
 
 #include "unit/Unit.hpp"
+#include "gui/Animation.hpp"
 #include "inventory/Inventory.hpp"
-#include "inventory/Equipment.hpp"
 #include <map>
 
-class Character : public Unit {
+class Character : public Unit
+{
 protected:
-  int exp;
-  int mastery;
-  int gold;
+    int exp;
+    int mastery;
+    int gold;
 
-  std::map<std::string, Skill*> skillTree;
-  Inventory* backpack;
-  Equipment* equipped;
+    std::map<std::string, Skill *> skillTree;
+    Inventory *backpack;
+    Animation idleAnim;
 
 public:
-  Character(std::string name);
-  virtual ~Character();
+    Character(std::string name);
+    virtual ~Character();
 
-  int getExp() const;
-  int getMastery() const;
-  int getGold() const;
+    int getExp() const;
+    int getMastery() const;
+    int getGold() const;
 
-  void addExp(int amount);
-  void addGold(int amount);
-  void spendGold(int amount);
-  void gainMastery(int amount);
+    void addExp(int amount);
+    void addGold(int amount);
+    void spendGold(int amount);
+    void gainMastery(int amount);
 
-  void unlockSkill(const std::string& skillName);
+    void unlockSkill(const std::string &skillName);
 
-  Inventory* getInventory() const;
-  Equipment* getEquipment() const;
+    Inventory *getInventory() const;
 
-  virtual void levelUp() = 0;
-  virtual void printStatus() const;
+    virtual void levelUp() = 0;
+    // virtual void printStatus() const;
+    void printStatus() const;
+
+    void attack(Unit *target) override;
+    void useSkill(Skill *skill, Unit *target) override;
+    void reset() override;
 };
 
 #endif
