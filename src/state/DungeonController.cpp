@@ -131,52 +131,6 @@ DungeonController::DungeonController(sf::RenderWindow &window,
         verticalDoorTex_.getSize().y / 2.f);
 
     //
-    // 3b) Load decoration textures
-    //
-    // constexpr unsigned TORCH_FRAMES = 4;
-    // constexpr float TORCH_FPS = 4.f;
-    // constexpr float TORCH_SCALE = 1.0f;
-    // auto torchFolder = Assets::getTorchPath(); // e.g. "assets/images/objects/torch"
-
-    // // positions in tile coords
-    // std::array<sf::Vector2f, 2> torchPos = {
-    //     sf::Vector2f(tileSize_.x * 9, tileSize_.y * 5),
-    //     sf::Vector2f(tileSize_.x * 11, tileSize_.y * 5)};
-
-    // for (auto &pos : torchPos)
-    // {
-    //     Animation a;
-    //     a.fps = TORCH_FPS;
-    //     a.loadFromFiles(torchFolder, "torch_", TORCH_FRAMES);
-    //     a.setScale(TORCH_SCALE);
-    //     a.setPosition(pos.x, pos.y);
-    //     torches_.push_back(std::move(a));
-    // }
-
-    decorations_ = std::make_unique<DecorationsManager>(
-        templateCols_, templateRows_,
-        tileSize_.x, tileSize_.y);
-
-    // define your 5 layouts (tile‐coords) and matching texture keys
-    decorations_->loadLayouts({/* layout #0: two torches */
-                               {{{9, 5}, {11, 5}}},
-                               /* layout #1: a little bone pile */
-                               {{{9, 5}, {11, 5}}},
-                               /* layout #2: a hanging flag */
-                               {{{12, 8}}},
-                               /* layout #4: scattered rubble */
-                               {{{10, 14}}}},
-                              {
-                                  "assets/images/objects/torch_1.png",  // your Assets key for torch
-                                  "assets/images/objects/flag_1.png",   // your key for bone sprite
-                                  "assets/images/objects/keys_1_1.png", // key for flag texture
-                                  "assets/images/objects/spiderweb.png" // key for rubble texture
-                              });
-
-    // generate the decorations for our starting chamber (0,0)
-    decorations_->generateForChamber(curChamber_.x, curChamber_.y);
-
-    //
     // 4) Torch shader (radius + falloff supplied, texture bound once)
     //
     if (!torchShader_.loadFromFile(Assets::getTorchFrag(), sf::Shader::Fragment))
@@ -192,6 +146,37 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     currentFloor_->printFloor();
     curChamber_ = {0, 0};
     currentFloor_->visitChamber(0, 0);
+
+    // 5) Decorator setup, in DungeonController::DungeonController
+    decorations_ = std::make_unique<DecorationsManager>(
+        templateCols_, templateRows_,
+        tileSize_.x, tileSize_.y);
+
+    // Here is where you *specify* the four layouts and their texture keys:
+    decorations_->loadLayouts({
+                                  {{9, 5}, {11, 5}}, // layout #0: tile coords for “torch”
+                                  {{9, 5}, {11, 5}}, // layout #1: tile coords for “flag”
+                                  {{12, 8}},         // layout #2: tile coords for “keys”
+                                  {{12, 8}, {8, 8}}  // layout #3: tile coords for “peaks”
+                              },
+                              {"torch", "flag", "keys", "peaks"});
+
+    // Now build chamberCombo_ to pick one of those 0..3 for each chamber...
+    std::vector<sf::Vector2i> coords;
+    for (int y = 0; y < currentFloor_->getHeight(); ++y)
+        for (int x = 0; x < currentFloor_->getWidth(); ++x)
+            if (currentFloor_->getChamber(x, y))
+                coords.emplace_back(x, y);
+
+    size_t C = decorations_->getComboCount(); // ==4
+    for (size_t i = 0; i < coords.size(); ++i)
+        chamberCombo_[coords[i]] = i % C;
+
+    // Finally generate the start‐room’s deco:
+    decorations_->generateForChamber(
+        curChamber_.x,
+        curChamber_.y,
+        chamberCombo_[curChamber_]);
 
     //
     // 6) Create hero & place off-center (room for mob/chest)
@@ -245,8 +230,7 @@ void DungeonController::run()
     {
         handleInput();
         float dt = clk.restart().asSeconds();
-        for (auto &anim : torches_)
-            anim.update(dt);
+        decorations_->update(dt);
         hero_->updateIdle(dt);
         for (auto &m : mobPool_)
             m->updateIdle(dt);
@@ -284,9 +268,10 @@ void DungeonController::handleInput()
             {
                 curChamber_ = {nx, ny};
                 currentFloor_->visitChamber(nx, ny);
-                decorations_->generateForChamber(nx, ny);
+                size_t combo = chamberCombo_[curChamber_];
+                decorations_->generateForChamber(nx, ny, combo);
                 auto *c = currentFloor_->getChamber(nx, ny);
-                
+
                 if (c)
                 {
                     std::cout
@@ -382,8 +367,7 @@ void DungeonController::drawBackground()
     for (auto &va : floorLayers_)
         sceneRT_.draw(va, &floorTex_);
 
-    if (decorations_)
-        decorations_->draw(sceneRT_);
+    decorations_->draw(sceneRT_);
 
     auto *r = currentFloor_->getChamber(curChamber_.x, curChamber_.y);
     if (r)
@@ -433,12 +417,14 @@ void DungeonController::drawBackground()
         }
         else if (t == 'C')
         {
+            constexpr float CHEST_SCALE = 1.0f;
+            chestSpr_.setScale(CHEST_SCALE, CHEST_SCALE);
             auto *ch = static_cast<ChestChamber *>(r);
             sf::Sprite &spr = ch->getIsOpened()
                                   ? chestOpenSpr_
                                   : chestSpr_;
             spr.setPosition(
-                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 0.5f, 0));
+                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 1.5f, 0));
             sceneRT_.draw(spr);
         }
         else if (t == 'R')

@@ -16,6 +16,17 @@
 #include "gui/Animation.hpp"
 #include "gui/DungeonDecorationsManager.hpp"
 
+class Vec2iLess
+{
+public:
+    bool operator()(const sf::Vector2i &a,
+                    const sf::Vector2i &b) const
+    {
+        // first by x, then by y
+        return (a.x < b.x) || (a.x == b.x && a.y < b.y);
+    }
+};
+
 class DungeonController
 {
 public:
@@ -90,4 +101,6 @@ private:
 
     sf::Texture horizontalDoorTex_, verticalDoorTex_;
     sf::Sprite horizontalDoorSpr_, verticalDoorSpr_;
+
+    std::map<sf::Vector2i, size_t, Vec2iLess> chamberCombo_;
 };

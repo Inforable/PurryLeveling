@@ -1,59 +1,63 @@
 // src/gui/DungeonDecorationsManager.cpp
 #include "gui/DungeonDecorationsManager.hpp"
 #include <stdexcept>
+#include <array>
 
-DecorationsManager::DecorationsManager(unsigned chamberCols,
-                                       unsigned chamberRows,
-                                       float tileW, float tileH)
-    : cols_(chamberCols), rows_(chamberRows), tileW_(tileW), tileH_(tileH), rng_(std::random_device{}())
+DecorationsManager::DecorationsManager(unsigned c, unsigned r, float w, float h)
+    : cols_(c), rows_(r), tileW_(w), tileH_(h), rng_(std::random_device{}())
 {
 }
 
 void DecorationsManager::loadLayouts(
     const std::vector<std::vector<sf::Vector2i>> &layouts,
-    const std::vector<std::string> &texturePaths)
+    const std::vector<std::string> &names)
 {
-    if (layouts.size() != texturePaths.size())
-        throw std::runtime_error("Layouts/texturePaths size mismatch");
-
+    if (layouts.size() != names.size())
+        throw std::runtime_error("Layouts/names size mismatch");
     layouts_.clear();
-    textures_.clear();
-
     for (size_t i = 0; i < layouts.size(); ++i)
-    {
-        Layout L;
-        L.positions = layouts[i];
-        L.texturePath = texturePaths[i];
-        layouts_.push_back(std::move(L));
-
-        sf::Texture tex;
-        if (!tex.loadFromFile(texturePaths[i]))
-            throw std::runtime_error("Cannot load decoration texture: " + texturePaths[i]);
-        tex.setSmooth(false);
-        textures_[texturePaths[i]] = std::move(tex);
-    }
+        layouts_.push_back({layouts[i], names[i]});
 }
 
-void DecorationsManager::generateForChamber(int chamberX, int chamberY)
+void DecorationsManager::generateForChamber(int cx, int cy)
 {
     if (layouts_.empty())
         return;
+    std::uniform_int_distribution<size_t> dist(0, combos_.size() - 1);
+    generateForChamber(cx, cy, dist(rng_));
+}
 
-    std::uniform_int_distribution<size_t> dist(0, layouts_.size() - 1);
-    size_t idx = dist(rng_);
+void DecorationsManager::generateForChamber(int cx, int cy, size_t comboIdx)
+{
+    if (layouts_.empty())
+        return;
+    comboIdx %= combos_.size();
+    activeDecos_.clear();
 
-    currentDecor_.clear();
-    for (auto const &pos : layouts_[idx].positions)
+    for (auto li : combos_[comboIdx])
     {
-        auto const &path = layouts_[idx].texturePath;
-        auto const &tex = textures_.at(path);
-        Decoration deco(tex, {float(pos.x), float(pos.y)}, tileW_, tileH_);
-        currentDecor_.push_back(std::move(deco));
+        auto &L = layouts_[li];
+        for (auto &p : L.pos)
+        {
+            activeDecos_.emplace_back(
+                "assets/images/objects/" + L.name,
+                L.name + "_",
+                4, 4.f,
+                sf::Vector2f(static_cast<float>(p.x),
+                             static_cast<float>(p.y)),
+                tileW_, tileH_);
+        }
     }
 }
 
-void DecorationsManager::draw(sf::RenderTarget &target) const
+void DecorationsManager::update(float dt)
 {
-    for (auto const &d : currentDecor_)
-        d.draw(target);
+    for (auto &d : activeDecos_)
+        d.update(dt);
+}
+
+void DecorationsManager::draw(sf::RenderTarget &rt)
+{
+    for (auto &d : activeDecos_)
+        d.draw(rt);
 }

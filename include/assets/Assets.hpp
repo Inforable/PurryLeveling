@@ -7,6 +7,14 @@ namespace Assets
     inline const std::string TORCH_PNG = "assets/images/objects/torch/";
     inline std::string getTorchPath() { return TORCH_PNG; }
 
+    // Flag
+    inline const std::string FLAG_PNG = "assets/images/objects/flag/";
+    inline std::string getFlagPath() { return FLAG_PNG; }
+
+    // Peaks
+    inline const std::string PEAKS_PNG = "assets/images/objects/peaks/";
+    inline std::string getPeaksPath() { return PEAKS_PNG; }
+
     // Chest
     inline const std::string CHEST_PNG = "assets/images/objects/chest.png";
     inline const std::string CHEST_OPEN_PNG = "assets/images/objects/chest_open.png";
