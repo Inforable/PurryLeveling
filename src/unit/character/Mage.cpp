@@ -37,15 +37,15 @@ void Mage::attack(Unit* target) {
     int damage = getEffectiveStats().getINT() / 2; // Mage basic attack bisa based on INT
     std::cout << name << " casts a small spell on " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->takeDamage(damage);
+    // target->takeDamage(damage);
 
     restoreMana(static_cast<int>(extraMana));
     std::cout << name << " restores " << extraMana << " mana from attacking!" << std::endl;
 }
 
-void Mage::takeDamage(int amount) {
-    Character::takeDamage(amount); // Mage pakai default damage dulu
-}
+// void Mage::takeDamage(int amount) {
+//     Character::takeDamage(amount); // Mage pakai default damage dulu
+// }
 
 void Mage::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     //useSkill(skillName, target, getEffectiveStats().getINT());

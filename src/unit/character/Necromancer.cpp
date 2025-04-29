@@ -42,7 +42,7 @@ void Necromancer::attack(Unit* target) {
     // Normal attack
     std::cout << name << " casts dark magic at " << target->getName()
               << " for " << baseDamage << " damage!" << std::endl;
-    target->takeDamage(baseDamage);
+    target->onDamageTaken(this, baseDamage);
 
     // Try to summon a minion
     float roll = static_cast<float>(rand()) / RAND_MAX;
@@ -55,7 +55,7 @@ void Necromancer::attack(Unit* target) {
     if (summon > 0) {
         int minionDamage = static_cast<int>(getEffectiveStats().getINT() * 0.3f * summon);
         std::cout << name << "'s minions deal " << minionDamage << " extra damage!" << std::endl;
-        target->takeDamage(minionDamage);
+        target->onDamageTaken(this, minionDamage);
     }
 }
 

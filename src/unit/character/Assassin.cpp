@@ -62,7 +62,7 @@ void Assassin::attack(Unit* target) {
 
     std::cout << name << " attacks " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->takeDamage(damage);
+    target->onDamageTaken(this, damage);
 }
 
 void Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
@@ -94,21 +94,21 @@ void Assassin::levelUp() {
     crit_multiplier = 1.0f + 3.0f * scaleAfter;
 }
 
-void Assassin::takeDamage(int amount) {
-    // float dodgeChance = getEffectiveStats().getDGC();       
-    // float agilityFactor = getEffectiveStats().getSPD() / 200.0f;
-    // float totalMissChance = dodgeChance + agilityFactor;
+// void Assassin::takeDamage(int amount) {
+//     // float dodgeChance = getEffectiveStats().getDGC();       
+//     // float agilityFactor = getEffectiveStats().getSPD() / 200.0f;
+//     // float totalMissChance = dodgeChance + agilityFactor;
 
-    // float roll = static_cast<float>(rand()) / RAND_MAX;
-    // if (roll < totalMissChance) {
-    //     std::cout << name << " dodged the attack!" << std::endl;
-    //     return;
-    // }
+//     // float roll = static_cast<float>(rand()) / RAND_MAX;
+//     // if (roll < totalMissChance) {
+//     //     std::cout << name << " dodged the attack!" << std::endl;
+//     //     return;
+//     // }
 
-    std::cout << name << " dodged the attack gracefully like a shadow!" << std::endl;
-    currentHP -= amount;
-    Unit::clampHP();
-}
+//     std::cout << name << " dodged the attack gracefully like a shadow!" << std::endl;
+//     currentHP -= amount;
+//     Unit::clampHP();
+// }
 
 void Assassin::setSkillTree() {
     std::cout << name << "'s skill tree is initialized.\n";

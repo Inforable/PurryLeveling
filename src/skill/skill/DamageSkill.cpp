@@ -29,7 +29,7 @@ void DamageSkill::cast(Unit* caster, std::vector<Unit*> targets, float casterDam
         } else {
             damage += damageMultiplier * caster->getEffectiveStats().getINT();
         }
-        target->takeDamage(damage); // Apply damage to the target
+        target->onDamageTaken(caster, damage); // Apply damage to the target
     }
 
     // Apply target effects

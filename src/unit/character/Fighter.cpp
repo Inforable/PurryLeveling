@@ -34,20 +34,20 @@ void Fighter::attack(Unit* target) {
     int damage = getEffectiveStats().getSTR();
     std::cout << name << " punches " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->takeDamage(damage);
+    target->onDamageTaken(this, damage);
 }
 
-void Fighter::takeDamage(int amount) {
-    float roll = static_cast<float>(rand()) / RAND_MAX;
-    if (roll < blockChance) {
-        std::cout << name << " blocked the attack!" << std::endl;
-        return;
-    }
+// void Fighter::takeDamage(int amount) {
+//     float roll = static_cast<float>(rand()) / RAND_MAX;
+//     if (roll < blockChance) {
+//         std::cout << name << " blocked the attack!" << std::endl;
+//         return;
+//     }
 
-    std::cout << name << " was hit for " << amount << " damage!" << std::endl;
-    currentHP -= amount;
-    clampHP();
-}
+//     std::cout << name << " was hit for " << amount << " damage!" << std::endl;
+//     currentHP -= amount;
+//     clampHP();
+// }
 
 void Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     Character::useSkill(skillName, target, 1);

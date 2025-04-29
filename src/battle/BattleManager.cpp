@@ -46,6 +46,12 @@ void BattleManager::notifyBattleEnded(bool won) {
     }
 }
 
+void BattleManager::notifyUnitDead(Unit* unit) {
+    for (BattleObserver* observer : observers) {
+        observer->onUnitDead(unit);
+    }
+}
+
 void BattleManager::startBattle() {
     for (auto unit : units) {
         unit->setBattleManager(this);

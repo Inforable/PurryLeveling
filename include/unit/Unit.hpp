@@ -80,11 +80,10 @@ public:
     Stats getEffectiveStats() const;
 
     // Efek
-    virtual void takeDamage(int amount);
+    // virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
     void setBattleManager(BattleManager* battleManager);
-
     void addEffect(LastingEffect* effect);
     void removeEffect(const std::string& effectName);
 
