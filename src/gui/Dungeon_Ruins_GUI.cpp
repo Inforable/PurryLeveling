@@ -7,6 +7,16 @@ void runRuins(sf::RenderWindow &window, char startRank)
     dc.run();
 }
 
+void runRuins(sf::RenderWindow& window, std::vector<ChamberBlueprint>& ruinsBp)
+{
+    Floor fixedFloor(1, 'C', ruinsBp);
+    DungeonController dc(window,
+                         std::move(fixedFloor),
+                         ruinsBp,
+                         "assets/map/ruins/template_21x15.tmx");
+    dc.run();
+}
+
 // src/gui/Dungeon_Ruins_GUI.cpp
 #include <SFML/Graphics.hpp>
 #include <tmxlite/Map.hpp>
@@ -31,13 +41,6 @@ void runRuins(sf::RenderWindow &window)
     torch.loadFromFile("src/gui/shaders/torch.frag", sf::Shader::Fragment);
     torch.setUniform("radius", 150.f);
     torch.setUniform("falloff", 100.f);
-
-    // 2) Dialogue intro (overlay on map)
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.startDialogue("mission1_intro");
 
     // 3) Load TMX map
     tmx::Map map;

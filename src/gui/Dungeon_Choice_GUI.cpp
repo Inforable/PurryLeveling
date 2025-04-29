@@ -6,8 +6,46 @@
 #include "gui/Dungeon_Choice_GUI.hpp"
 #include "state/DungeonController.hpp"
 
+static std::vector<ChamberBlueprint> m1Bp = {
+    // ——— Perimeter ring of empties ———
+    // left of entrance
+    { -1,  0, 'R', 0, 0, false, false, false, true },
+    // above entrance & drone
+    {  0, -1, 'S', 0, 0, false, true,  false, false },
+    {  1, -1, 'S', 0, 0, false, true,  false, false },
+    // above combat
+    {  2, -1, 'S', 0, 0, false, true,  false, false },
+    // above beacon
+    {  3, -1, 'S', 0, 0, false, true,  false, false },
+    {  4, -1, 'S', 0, 0, false, true,  false, false },
+
+    // below the path
+    { -1,  1, 'S',   0, 0, true,  false, false, false },
+    {  0,  1, 'S',   0, 0, true,  false, false, false },
+    // echo fragment branch sits here (we’ll override it next)
+    // other empties
+    {  3,  1, 'S',   0, 0, true,  false, false, false },
+    {  4,  1, 'S',   0, 0, true,  false, false, false },
+
+    // ——— Main corridor & branches ———
+    // Entrance
+    {  0,  0, 'E',  0, 0, true, false, true,  true   },
+    // Crashed drone event
+    {  1,  0, 'E',   1000, 0, false, false, true,  true },
+    // Combat
+    {  2,  0, 'M',   0, 0,        false, false, true,  true },
+    // Beacon / quest end
+    {  3,  0, 'E',   3000, 0, false, false, true,  true },
+    // Far right empty
+    {  4,  0, 'S',   0, 0,        false, false, true,  false },
+
+    // Echo fragment branch off combat
+    {  2,  1, 'E',   5000, 0, true, false, false, false }
+};
+
 // forward declarations
 void runRuins(sf::RenderWindow &window, char startRank);
+void runRuins(sf::RenderWindow& window, std::vector<ChamberBlueprint>& ruinsBp);
 void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
@@ -123,7 +161,7 @@ void runDungeonChoice(sf::RenderWindow &window)
     // font + theme items
     sf::Font font;
     font.loadFromFile("assets/fonts/Silver.ttf");
-    std::vector<std::string> themes = {"Ruins", "Forests", "Tundra", "Back"};
+    std::vector<std::string> themes = {"Quest", "Ruins", "Forests", "Tundra", "Back"};
     std::vector<sf::Text> texts;
     for (auto &s : themes)
     {
@@ -156,6 +194,9 @@ void runDungeonChoice(sf::RenderWindow &window)
                 {
                     if (sel == (int)themes.size() - 1)
                         return; // Back
+                    if (sel == 0)
+                        runRuins(window, m1Bp);
+                    else {
                     // choose rank
                     std::string rankStr = runRankChoice(window);
                     if (rankStr.empty())
@@ -164,12 +205,13 @@ void runDungeonChoice(sf::RenderWindow &window)
                     std::cout << "Theme=" << themes[sel] << "  Rank=" << rank << "\n";
                     // dispatch
                     std::string mapFile;
-                    if (sel == 0)
+                    if (sel == 1)
                         runRuins(window, rank);
-                    // else if (sel == 1)
-                        // runForests(window, rank);
                     // else if (sel == 2)
+                        // runForests(window, rank);
+                    // else if (sel == 3)
                         // runTundra(window, rank);
+                    }
                     window.setView(window.getDefaultView());
                 }
             }
