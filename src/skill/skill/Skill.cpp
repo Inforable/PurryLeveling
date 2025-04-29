@@ -38,13 +38,15 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplie
         std::cout << "Not enough mana to cast " << name << "!\n";
         return;
     }
-
+    std::cout << "masuk8" << std::endl;
     caster->setCurrentMP(caster->getCurrentMana() - manaCost);
 
     // Apply target effects
+    std::cout << "masuk9" << std::endl;
     for (Unit* target : targets) {
         for (const auto& effect : targetEffect) {
             effect.first->apply(caster, target);
+            std::cout << "masuk10" << std::endl;
         }
     }
 

@@ -130,12 +130,12 @@ int Character::onDamageTaken(Unit* caster, int damage) {
 }
 
 bool Character::onEffectTaken(Unit* target, Effect* effect) {
-    bool isTaken = equipped->getWeapon()->onEffectTaken(target, this, effect);
-    isTaken = equipped->getArmorBody()->onEffectTaken(target, this, effect);
-    isTaken = equipped->getArmorHead()->onEffectTaken(target, this, effect);
-    isTaken = equipped->getArmorFoot()->onEffectTaken(target, this, effect);
-    isTaken = equipped->getPendant()->onEffectTaken(target, this, effect);
-    isTaken = Unit::onEffectTaken(target, effect);
+    // bool isTaken = equipped->getWeapon()->onEffectTaken(target, this, effect);
+    // isTaken = equipped->getArmorBody()->onEffectTaken(target, this, effect);
+    // isTaken = equipped->getArmorHead()->onEffectTaken(target, this, effect);
+    // isTaken = equipped->getArmorFoot()->onEffectTaken(target, this, effect);
+    // isTaken = equipped->getPendant()->onEffectTaken(target, this, effect);
+    bool isTaken = Unit::onEffectTaken(target, effect);
     return isTaken;
 }
 

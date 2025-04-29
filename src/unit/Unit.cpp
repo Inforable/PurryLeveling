@@ -2,6 +2,7 @@
 #include "effect/Effect.hpp"
 #include "battle/BattleManager.hpp"
 #include <iostream>
+#include <exception>
 
 Unit::Unit() : name("Unknown"), level(1)
 {
@@ -156,12 +157,25 @@ void Unit::removeEffect(LastingEffect* effect) {
 
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    std::cout << skillName << " digunakan" << std::endl;
     for (Skill* skill : skillList) {
         if (skill->getName() == skillName) {
+            std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
-            if (dmgMult <= 0) skill->cast(this, targets, 0);
+            std::cout << "masuk2" << std::endl;
+            if (dmgMult <= 0) {
+                std::cout << "masuk3" << std::endl;
+                skill->cast(this, targets, 0);
+                std::cout << "masuk4" << std::endl;
+                if (battleManager) {
+                    this->battleManager->notifySkillUsed(skillName, this, targets[0]);
+                }
+                std::cout << "masuk5" << std::endl;
+            }          
             else {
+            std::cout << "masuk6" << std::endl;
             skill->cast(this, targets, dmgMult);
+            std::cout << "masuk7" << std::endl;
             }
             break;
         }
@@ -218,12 +232,13 @@ void Unit::onTurnEnd() {
 
 
 bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
+    std::cout <<"masuk11" <<std::endl;
     for (auto& [name, eff] : activeEffects) {
-        if (!eff->onEffectTaken(this, effect)) {
-            return false;
-        }
+        std::cout <<"masuk12" <<std::endl;
+            if (!eff->onEffectTaken(this, effect)) {
+                return false;
+            }
     }
-    effect->apply(caster, this);
     return true;
 }
 

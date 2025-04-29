@@ -1,5 +1,7 @@
 #include "effect/LastingEffect.hpp"
 #include "unit/Unit.hpp"
+#include <exception>
+#include <iostream>
 
 LastingEffect::LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable) 
     : Effect(name, description, effectTag, isPhysical, isBuff), duration(duration), remainingDuration(duration), isImmutable(isImmutable){
@@ -9,7 +11,15 @@ LastingEffect::~LastingEffect() {
 }
 
 void LastingEffect::apply(Unit* caster, Unit* target) {
+    std::cout << caster->getName();
+    std::cout << target->getName();
+    std::cout << this->getName();
     // Apply the effect to the target unit
+    std::cout <<"masuk10" <<std::endl;
+    if (caster == nullptr || target == nullptr) {
+        std::cerr << "ERROR: Caster or Target is null!" << std::endl;
+        return;
+    }
     if (target->onEffectTaken(caster, this)) {
         target->addEffect(this);
     }
