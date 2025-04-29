@@ -96,6 +96,8 @@ public:
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(Skill* skill);
     void removeSkill(const std::string& skillName);
+    virtual float computeMultiplier(Skill* skill);
+
     void resetTurnCount();
     virtual void advanceTurnCount(int add);
     

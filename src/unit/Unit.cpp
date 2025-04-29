@@ -137,15 +137,19 @@ void Unit::removeEffect(const std::string& effectName) {
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     for (Skill* skill : skillList) {
         if (skill->getName() == skillName) {
-            if (skill->get <= 0) skill->cast(this, targets, skill->getMultiplier());
+            if (computeMultiplier(skill) <= 0) skill->cast(this, targets, 0);
             else {
-            float dmgMult = computeOutgoingMultiplierForSkill();
+            float dmgMult = computeMultiplier(skill);
             skill->cast(this, targets, dmgMult);
             }
             break;
         }
     }
 }
+
+float Unit::computeMultiplier(Skill* skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
+     return 1.0f; }
 
 void Unit::addSkill(Skill* skill) {
     skillList.push_back(skill);
