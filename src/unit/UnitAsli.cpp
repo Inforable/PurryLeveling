@@ -96,7 +96,7 @@
 //     }
 // }
 
-// void Unit::addSkill(Skill* skill) {
+// void Unit::addSkill(std::shared_ptr<Skill> skill) {
 //     skillList.push_back(skill);
 // }
 

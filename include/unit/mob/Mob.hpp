@@ -5,13 +5,14 @@
 #include "item/Item.hpp"
 
 #include <vector>
+#include <memory>
 
 class Mob : public Unit
 {
 protected:
     int baseExpReward;
     int skillCount = 1;
-    std::vector<Skill*> skills;
+    std::vector<std::shared_ptr<Skill>> skills;
 public:
     Mob(std::string name, int level, int baseExp);
     virtual ~Mob();
@@ -19,7 +20,7 @@ public:
     void onDeath(Unit *killer);
     virtual void onTurnStart() override;
     int getExpReward() const;
-    Skill* getSkill(int index) const;
+    std::shared_ptr<Skill> getSkill(int index) const;
 
 };
 

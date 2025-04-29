@@ -28,7 +28,7 @@ protected:
     int level;
     int turnCount = 0;
     Tag tag = Tag::MINION;
-    std::vector<Skill *> skillList;
+    std::vector<std::shared_ptr<Skill>> skillList;
     
 
     Stats baseStats;
@@ -62,7 +62,7 @@ public:
     Tag getTag() const;
     bool getTargetable() const;
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
-    std::vector<Skill *> getSkills() const;
+    std::vector<std::shared_ptr<Skill>> getSkills() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
@@ -90,9 +90,9 @@ public:
     void removeEffect(std::shared_ptr<LastingEffect> effect);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
-    void addSkill(Skill* skill);
+    void addSkill(std::shared_ptr<Skill> skill);
     void removeSkill(const std::string& skillName);
-    virtual float computeMultiplier(Skill* skill);
+    virtual float computeMultiplier(std::shared_ptr<Skill> skill);
 
     void resetTurnCount();
     virtual void advanceTurnCount(int add);

@@ -2,7 +2,7 @@
 #include "unit/Unit.hpp"
 #include <iostream>
 
-Skill::Skill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
+Skill::Skill(std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
                std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
                std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect)
     : name(name), manaCost(manaCost), cooldown(cooldown), targetType(targetType), skillType(skillType),

@@ -131,8 +131,8 @@ void SkillTree::Reset() {
     }
 }
 
-void SkillTree::AddBranch(const std::string& id, Skill* root, Skill* upRoot,
-    Skill* childA, Skill* childB){
+void SkillTree::AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot,
+    std::shared_ptr<Skill> childA, std::shared_ptr<Skill> childB){
     SkillNode rootNode(id, 1, root);
     SkillNode upRootNode(id + ".1", 4, upRoot);
     SkillNode childANode(id + "A", 5, childA);

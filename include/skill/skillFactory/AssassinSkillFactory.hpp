@@ -9,27 +9,27 @@ class Assassin;
 
 class AssassinSkillFactory{
   public:
-    static Skill* CreatePassive();
-    static Skill* CreatePassive1();
-    static Skill* CreatePassiveA();
-    static Skill* CreatePassiveB();
+    static std::shared_ptr<Skill> CreatePassive();
+    static std::shared_ptr<Skill> CreatePassive1();
+    static std::shared_ptr<Skill> CreatePassiveA();
+    static std::shared_ptr<Skill> CreatePassiveB();
 
-    static Skill* CreateActive1();
-    static Skill* CreateActive11();
-    static Skill* CreateActive1A();
-    static Skill* CreateActive1B();
+    static std::shared_ptr<Skill> CreateActive1();
+    static std::shared_ptr<Skill> CreateActive11();
+    static std::shared_ptr<Skill> CreateActive1A();
+    static std::shared_ptr<Skill> CreateActive1B();
 
-    static Skill* CreateActive2();
-    static Skill* CreateActive21();
-    static Skill* CreateActive2A();
-    static Skill* CreateActive2B();
+    static std::shared_ptr<Skill> CreateActive2();
+    static std::shared_ptr<Skill> CreateActive21();
+    static std::shared_ptr<Skill> CreateActive2A();
+    static std::shared_ptr<Skill> CreateActive2B();
 
-    static Skill* CreateActive3();
-    static Skill* CreateActive31();
-    static Skill* CreateActive3A();
-    static Skill* CreateActive3B();
+    static std::shared_ptr<Skill> CreateActive3();
+    static std::shared_ptr<Skill> CreateActive31();
+    static std::shared_ptr<Skill> CreateActive3A();
+    static std::shared_ptr<Skill> CreateActive3B();
 
-    static Skill* CreateGodlike();
+    static std::shared_ptr<Skill> CreateGodlike();
 };
 
 #endif

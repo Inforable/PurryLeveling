@@ -27,7 +27,7 @@
 //     int level;
 //     int turnCount = 0;
 //     Tag tag = Tag::MINION;
-//     std::vector<Skill *> skillList;
+//     std::vector<std::shared_ptr<Skill>> skillList;
 
 //     Stats baseStats;
 //     Stats extraStats;
@@ -88,7 +88,7 @@
 //     void removeEffect(const std::string& effectName);
 
 //     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
-//     void addSkill(Skill* skill);
+//     void addSkill(std::shared_ptr<Skill> skill);
 //     void removeSkill(const std::string& skillName);
 //     void resetTurnCount();
 //     virtual void advanceTurnCount(int add);

@@ -1,74 +1,74 @@
 #include "skill/skillFactory/FighterSkillFactory.hpp"
 #include "memory"
 
-Skill* FighterSkillFactory::CreatePassive(){
+std::shared_ptr<Skill> FighterSkillFactory::CreatePassive(){
 
 }
 
-Skill* FighterSkillFactory::CreatePassive1(){
+std::shared_ptr<Skill> FighterSkillFactory::CreatePassive1(){
 
 }
 
-Skill* FighterSkillFactory::CreatePassiveA(){
+std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveA(){
 
 }
 
-Skill* FighterSkillFactory::CreatePassiveB(){
-
-}
-
-
-Skill* FighterSkillFactory::CreateActive1(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive11(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive1A(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive1B(){
+std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveB(){
 
 }
 
 
-Skill* FighterSkillFactory::CreateActive2(){
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive1(){
 
 }
 
-Skill* FighterSkillFactory::CreateActive21(){
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive11(){
 
 }
 
-Skill* FighterSkillFactory::CreateActive2A(){
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive1A(){
 
 }
 
-Skill* FighterSkillFactory::CreateActive2B(){
-
-}
-
-
-Skill* FighterSkillFactory::CreateActive3(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive31(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive3A(){
-
-}
-
-Skill* FighterSkillFactory::CreateActive3B(){
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive1B(){
 
 }
 
 
-Skill* FighterSkillFactory::CreateGodlike(){
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive2(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive21(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive2A(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive2B(){
+
+}
+
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive3(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive31(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive3A(){
+
+}
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateActive3B(){
+
+}
+
+
+std::shared_ptr<Skill> FighterSkillFactory::CreateGodlike(){
 
 }

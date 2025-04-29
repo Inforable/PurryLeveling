@@ -8,7 +8,7 @@
     // std::vector<std::string> prerequisites; // Skills needed before unlocking
     // std::vector<std::string> exclusions;    // Skills that become unavailable if chosen
     // std::string replacesSkill;              // ID of skill this replaces (if any)
-    // Skill* skillEffect;     // The actual effect/ability this node grants
+    // std::shared_ptr<Skill> skillEffect;     // The actual effect/ability this node grants
 
 // Constructor
 
@@ -17,7 +17,7 @@ SkillNode::SkillNode()
 SkillNode::SkillNode(const std::string& id, int masteryCost):
     id(id), masteryCost(masteryCost), isActive(false), skillEffect(nullptr){}
 
-SkillNode::SkillNode(const std::string& id, int masteryCost, Skill* skill):
+SkillNode::SkillNode(const std::string& id, int masteryCost, std::shared_ptr<Skill> skill):
     id(id), masteryCost(masteryCost), isActive(false), skillEffect(skill){}
 
 // Getter methods
@@ -44,7 +44,7 @@ const std::string& SkillNode::GetReplacesSkill() const {
     return replacesSkill;
 }
 
-Skill* SkillNode::GetSkillEffect() const{
+std::shared_ptr<Skill> SkillNode::GetSkillEffect() const{
     return skillEffect;
 }
 
@@ -62,7 +62,7 @@ void SkillNode::AddPrerequisite(const std::string& skillId){
 void SkillNode::AddExclusion(const std::string& skillId){
     exclusions.push_back(skillId);
 }
-void SkillNode::SetSkillEffect(Skill* effect){
+void SkillNode::SetSkillEffect(std::shared_ptr<Skill> effect){
     skillEffect = effect;
 }
 void SkillNode::SetMasteryCost(int mastery){

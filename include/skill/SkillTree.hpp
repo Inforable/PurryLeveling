@@ -43,8 +43,8 @@ public:
     std::vector<std::string> GetAvailableSkills() const;
     void Reset(); // Reset all unlocked skills
 
-    void AddBranch(const std::string& id, Skill* root, Skill* upRoot, 
-        Skill* childA, Skill* childB);
+    void AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot, 
+        std::shared_ptr<Skill> childA, std::shared_ptr<Skill> childB);
 };
 
 #endif

@@ -1,74 +1,74 @@
 #include "skill/skillFactory/BerserkerSkillFactory.hpp"
 #include "memory"
 
-Skill* BerserkerSkillFactory::CreatePassive(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive(){
 
 }
 
-Skill* BerserkerSkillFactory::CreatePassive1(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive1(){
 
 }
 
-Skill* BerserkerSkillFactory::CreatePassiveA(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveA(){
 
 }
 
-Skill* BerserkerSkillFactory::CreatePassiveB(){
-
-}
-
-
-Skill* BerserkerSkillFactory::CreateActive1(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive11(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive1A(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive1B(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveB(){
 
 }
 
 
-Skill* BerserkerSkillFactory::CreateActive2(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive1(){
 
 }
 
-Skill* BerserkerSkillFactory::CreateActive21(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive11(){
 
 }
 
-Skill* BerserkerSkillFactory::CreateActive2A(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive1A(){
 
 }
 
-Skill* BerserkerSkillFactory::CreateActive2B(){
-
-}
-
-
-Skill* BerserkerSkillFactory::CreateActive3(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive31(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive3A(){
-
-}
-
-Skill* BerserkerSkillFactory::CreateActive3B(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive1B(){
 
 }
 
 
-Skill* BerserkerSkillFactory::CreateGodlike(){
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive21(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2A(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2B(){
+
+}
+
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive31(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3A(){
+
+}
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3B(){
+
+}
+
+
+std::shared_ptr<Skill> BerserkerSkillFactory::CreateGodlike(){
 
 }

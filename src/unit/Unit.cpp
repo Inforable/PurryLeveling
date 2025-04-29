@@ -37,7 +37,7 @@ Unit::Unit(std::string name, int level, const Stats& baseStats)
 
 Unit::~Unit() {
     // // Delete all skills
-    // for (Skill* skill : skillList) {
+    // for (std::shared_ptr<Skill> skill : skillList) {
     //     delete skill;
     // }
     // skillList.clear();
@@ -68,7 +68,7 @@ std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
 }
 
 
-std::vector<Skill*> Unit::getSkills() const {
+std::vector<std::shared_ptr<Skill>> Unit::getSkills() const {
     return skillList;
 }
 
@@ -158,7 +158,7 @@ void Unit::removeEffect(std::shared_ptr<LastingEffect> effect) {
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     std::cout << skillName << " digunakan" << std::endl;
-    for (Skill* skill : skillList) {
+    for (std::shared_ptr<Skill> skill : skillList) {
         if (skill->getName() == skillName) {
             std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
@@ -182,11 +182,11 @@ void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     }
 }
 
-float Unit::computeMultiplier(Skill* skill) {
+float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
      return 1.0f; }
 
-void Unit::addSkill(Skill* skill) {
+void Unit::addSkill(std::shared_ptr<Skill> skill) {
     skillList.push_back(skill);
 }
 

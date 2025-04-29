@@ -115,7 +115,7 @@ void Assassin::setSkillTree() {
     // Future implementation
 }
 
-float Assassin::computeMultiplier(Skill* skill) {
+float Assassin::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
     if (RandomUtil::takeChance(crit_chance*100)) {
         // di sini remove apa buat reset stack?

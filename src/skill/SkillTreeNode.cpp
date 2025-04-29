@@ -1,11 +1,11 @@
 #include "skill/SkillTreeNode.hpp"
 
-SkillTreeNode::SkillTreeNode(Skill* skill)
+SkillTreeNode::SkillTreeNode(std::shared_ptr<Skill> skill)
     : skill(skill), unlocked(false) {}
 
 SkillTreeNode::~SkillTreeNode() {}
 
-Skill* SkillTreeNode::getSkill() const {
+std::shared_ptr<Skill> SkillTreeNode::getSkill() const {
     return skill;
 }
 

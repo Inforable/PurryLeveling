@@ -37,7 +37,7 @@ class Skill {
     /*
       Constructor for Skill
     */
-    Skill(std::string name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
+    Skill(std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
           std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect, 
           std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect);
     ~Skill();

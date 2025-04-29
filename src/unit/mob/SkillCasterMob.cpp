@@ -6,7 +6,7 @@
 
 // SkillCasterMob::~SkillCasterMob() {}
 
-// void SkillCasterMob::addSkill(Skill* skill) {
+// void SkillCasterMob::addSkill(std::shared_ptr<Skill> skill) {
 //   if (skills.size() < CREEP_MAX_SKILLS) {
 //     skills.push_back(skill);
 //   } else {
@@ -14,7 +14,7 @@
 //   }
 // }
 
-// Skill* SkillCasterMob::getSkill(int index) const {
+// std::shared_ptr<Skill> SkillCasterMob::getSkill(int index) const {
 //   if (index >= 0 && index < skills.size()) {
 //       return skills[index];
 //   }
@@ -26,7 +26,7 @@
 // }
 
 // void SkillCasterMob::castSkill(int index, Unit* target) {
-//   Skill* skill = getSkill(index);
+//   std::shared_ptr<Skill> skill = getSkill(index);
 //   if (skill) {
 //     skill->cast(this, target); // pastikan method Skill::cast ada dan menerima caster + target
 //     std::cout << name << " casts " << skill->getName()

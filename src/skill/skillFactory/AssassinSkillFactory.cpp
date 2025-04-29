@@ -10,49 +10,49 @@
 
 static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
 
-Skill* AssassinSkillFactory::CreatePassive() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight Effect", "+10% Crit Chance", -1, 10, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
-    return new Skill("Athena's Insight", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreatePassive1() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive1() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight II Effect", "+15% Crit Chance", -1, 15, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
-    return new Skill("Athena's Insight II", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight II", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreatePassiveA() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveA() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight III Effect", "+20% Crit Chance", -1, 20, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
-    return new Skill("Athena's Insight III", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight III", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreatePassiveB() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveB() {
     std::shared_ptr<CritChanceEffect> stackCrit = std::make_shared<CritChanceEffect>("Athena's Insight IV Effect", "+6% Crit Chance per turn", -1, 6, true);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {stackCrit, 100} };
 
-    return new Skill("Athena's Insight IV", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight IV", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive1() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1() {
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Viper's Kiss", "Poison 25% STR", 3, false, false, 25);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {poison, 100} };
 
-    return new Skill("Viper's Kiss", 10, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Viper's Kiss", 10, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive11() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive11() {
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Viper's Kiss II", "Poison 40% STR", 3, false, false, 40);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {poison, 100} };
 
-    return new Skill("Viper's Kiss II", 50, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Viper's Kiss II", 50, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive1A() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1A() {
     std::shared_ptr<SleepEffect> sleep =  std::make_shared<SleepEffect>("Slumberfang Sleep", "Sleep for 3 turns", 3, true, false);
     std::shared_ptr<VulnerableEffect> vulnerable = std::make_shared<VulnerableEffect>("Slumberfang Vulnerable", "+25% damage received", 3, false, 0.25);
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Slumberfang Poison", "Poison 40% STR", 3, false, false, 40);
@@ -63,10 +63,10 @@ Skill* AssassinSkillFactory::CreateActive1A() {
         {poison, 15}
     };
 
-    return new Skill("Slumberfang A", 100, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Slumberfang A", 100, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive1B() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B() {
     std::shared_ptr<SleepEffect> sleep = std::make_shared<SleepEffect>("Slumberfang Sleep", "Sleep for 3 turns", 3, true, false);
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Slumberfang Poison", "Poison 40% STR", 3, false, false, 40);
     std::shared_ptr<VulnerableEffect> vulnerable = std::make_shared<VulnerableEffect>("Slumberfang Vulnerable", "+25% damage received", 3, false, 0.25);
@@ -77,31 +77,31 @@ Skill* AssassinSkillFactory::CreateActive1B() {
         {vulnerable, 15}
     };
 
-    return new Skill("Slumberfang B", 100, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Slumberfang B", 100, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive3() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3() {
     std::shared_ptr<CritChanceEffect> critBuff = std::make_shared<CritChanceEffect>("Tyche's Blessing Buff", "+20% Crit Chance", 3, 20, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critBuff, 100} };
 
-    return new Skill("Tyche's Blessing", 100, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Tyche's Blessing", 100, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive31() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31() {
     std::shared_ptr<CritChanceEffect> critBuff = std::make_shared<CritChanceEffect>("Tyche's Blessing II Buff", "+40% Crit Chance", 3, 40, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critBuff, 100} };
 
-    return new Skill("Tyche's Blessing II", 100, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Tyche's Blessing II", 100, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive3A() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3A() {
     std::shared_ptr<BlindEffect> blind = std::make_shared<BlindEffect>("Nox Aeterna Blind", "Blind -20% hit chance", 2, 20);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {blind, 100} };
 
-    return new Skill("Nox Aeterna", 100, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Nox Aeterna", 100, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
 }
 
-Skill* AssassinSkillFactory::CreateActive3B() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B() {
   std::shared_ptr<SpecialExecuteEffect> execute =  std::make_shared<SpecialExecuteEffect>(
       "Coup de Grace Effect",
       "Deal 10% max HP damage if enemy is poisoned, asleep, and vulnerable.",
@@ -112,7 +112,7 @@ Skill* AssassinSkillFactory::CreateActive3B() {
       {execute, 100}
   };
 
-  return new Skill(
+  return std::make_shared<Skill>(
       "Coup de Grace",
       0,   // 0 Mana (special finisher skill)
       8,   // 8 turn cooldown
@@ -123,7 +123,7 @@ Skill* AssassinSkillFactory::CreateActive3B() {
   );
 }
 
-Skill* AssassinSkillFactory::CreateGodlike() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike() {
   std::shared_ptr<ImmunityEffect> stunImmune = std::make_shared<ImmunityEffect>(
       "Aegis Orta Stun Immunity",
       "Immune to stun effects.",
@@ -143,7 +143,7 @@ Skill* AssassinSkillFactory::CreateGodlike() {
       {sleepImmune, 100}
   };
 
-  return new Skill(
+  return std::make_shared<Skill>(
       "Aegis Orta",
       0,
       0,

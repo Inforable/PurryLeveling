@@ -6,16 +6,16 @@
 
 class SkillTreeNode {
 private:
-  Skill* skill;
+  std::shared_ptr<Skill> skill;
   std::vector<SkillTreeNode*> children;
   std::vector<SkillTreeNode*> parents;
   bool unlocked;
 
 public:
-  SkillTreeNode(Skill* skill);
+  SkillTreeNode(std::shared_ptr<Skill> skill);
   ~SkillTreeNode();
 
-  Skill* getSkill() const;
+  std::shared_ptr<Skill> getSkill() const;
   
   void addChild(SkillTreeNode* child);
   void addParent(SkillTreeNode* parent);
