@@ -27,6 +27,7 @@ int Unit::getCurrentHP() const { return currentHP; }
 int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
+Tag Unit::getTag() const { return tag; }
 
 void Unit::setCurrentHP(int hp) {
     currentHP = hp;
@@ -199,6 +200,23 @@ void Unit::onEffectDispersed(bool isPurify) {
 
 void Unit::setBattleManager(BattleManager* battleManager) {
     this->battleManager = battleManager;
+}
+
+std::vector<Unit*> Unit::getPlayerUnits() const {
+    if (battleManager) {
+        return battleManager->getPlayerUnits();
+    } else {
+        return {};
+    }
+}
+
+
+std::vector<Unit*> Unit::getMobUnits() const {
+    if (battleManager) {
+        return battleManager->getMobUnits();
+    } else {
+        return {};
+    }
 }
 // void Unit::initIdleFromSheet(const std::string& sheetPath,
 //                              int frameW, int frameH, int count,

@@ -83,7 +83,6 @@ public:
     // virtual void takeDamage(int amount);
     void heal(int amount);
     void restoreMana(int amount);
-    void setBattleManager(BattleManager* battleManager);
     void addEffect(LastingEffect* effect);
     void removeEffect(const std::string& effectName);
 
@@ -92,11 +91,16 @@ public:
     void removeSkill(const std::string& skillName);
     void resetTurnCount();
     virtual void advanceTurnCount(int add);
+    
+    //Battle
     virtual void onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
     virtual void onTurnEnd();
     virtual bool onEffectTaken(Unit* caster, Effect* effect);
     virtual void onEffectDispersed(bool isPurify);
+    void setBattleManager(BattleManager* battleManager);
+    std::vector<Unit*> getPlayerUnits() const;
+    std::vector<Unit*> getMobUnits() const;
     // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
 

@@ -3,10 +3,10 @@
 #include <iostream>
 
 
-BattleManager::BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits) 
-    : playerUnits(playerUnits), enemyUnits(enemyUnits) {
+BattleManager::BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> mobUnits) 
+    : playerUnits(playerUnits), mobUnits(mobUnits) {
     units.insert(units.end(), playerUnits.begin(), playerUnits.end());
-    units.insert(units.end(), enemyUnits.begin(), enemyUnits.end());
+    units.insert(units.end(), mobUnits.begin(), mobUnits.end());
 }
 void BattleManager::addObserver(BattleObserver* observer) {
     observers.push_back(observer);
@@ -91,7 +91,7 @@ bool BattleManager::isBattleOver() {
     });
 
     // Check if all units on the enemy's side are dead
-    bool allEnemyDead = std::all_of(enemyUnits.begin(), enemyUnits.end(), [](Unit* unit) {
+    bool allEnemyDead = std::all_of(mobUnits.begin(), mobUnits.end(), [](Unit* unit) {
         return unit->isDead();
     });
 
@@ -110,7 +110,7 @@ bool BattleManager::checkBattleOutcome() {
         battleOver = true; // Player has lost
         return false;
     }
-    if (enemyUnits.empty()) {
+    if (mobUnits.empty()) {
         battleOver = true; // Player has won
         return true;
     }
@@ -122,7 +122,7 @@ void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {
     if (isPlayerUnit) {
         playerUnits.push_back(character);
     } else {
-        enemyUnits.push_back(character);
+        mobUnits.push_back(character);
     }
 }
 

@@ -12,7 +12,7 @@ private:
     std::vector<BattleObserver*> observers; // List of observers subscribed to battle events
     std::vector<Unit*> units;
     std::vector<Unit*> playerUnits;         // Player-side units
-    std::vector<Unit*> enemyUnits;          // Enemy-side units
+    std::vector<Unit*> mobUnits;          // Enemy-side units
     Unit* currentUnit = nullptr;                     // Tracks whose turn it is
     bool battleOver = false;                // Battle end condition
     BattleManager() = default;
@@ -20,7 +20,7 @@ private:
     BattleManager& operator=(const BattleManager&) = delete; // Prevent assignment
     
 public:
-    BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> enemyUnits);
+    BattleManager(std::vector<Unit*> playerUnits, std::vector<Unit*> mobUnits);
 
     // Attach an observer to receive battle event notifications
     void addObserver(BattleObserver* observer);
@@ -69,6 +69,6 @@ public:
     // Get all units from the player's side
     const std::vector<Unit*>& getPlayerUnits() const { return playerUnits; }
 
-    // Get all units from the enemy's side
-    const std::vector<Unit*>& getEnemyUnits() const { return enemyUnits; }
+    // Get all units from the mob's side
+    const std::vector<Unit*>& getMobUnits() const { return mobUnits; }
 };
