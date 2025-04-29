@@ -14,6 +14,7 @@ public:
     ~EventChamber();
     void triggerEvent();
     int getEventID() const { return eventID; }
+    bool getIsTriggered() const { return isTriggered; }
     void visitChamber() override;
 };
 

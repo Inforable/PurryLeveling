@@ -30,6 +30,6 @@ void EventChamber::visitChamber(){
     if (isTriggered) cout << "You have entered an Event Chamber, but the event is already viewed." << endl;
     else {
         cout << "You have entered an Event Chamber!" << endl;
-        // triggerEvent();
+        //triggerEvent();
     }
 }

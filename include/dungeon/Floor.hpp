@@ -7,20 +7,12 @@
 #include "RegenChamber.hpp"
 #include "EventChamber.hpp"
 #include "util/EventManager.hpp"
+#include "ChamberBlueprint.hpp"
 using namespace std;
 #include <array>
 #define MAX_MAIN_CHAMBER_COUNT 7 // E = 1, D = 2, C = 3, B = 4, A = 5, S = 6
 #define CHEST_SPAWN_CHANCE 75
 #include <unordered_map>
-
-//chamber fixed data for msq
-struct ChamberBlueprint {
-    int x,y;
-    char type;
-    int eID;
-    int branchID;
-    bool up, down, left, right;
-};
 
 class Floor
 {
