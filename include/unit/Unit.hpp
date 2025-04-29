@@ -33,7 +33,7 @@ protected:
 
     Stats baseStats;
     Stats extraStats;
-    std::map<std::string,LastingEffect*> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
+    std::map<std::string, LastingEffect*> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](Effect* a, Effect* b) {
                     //return a->getPriority() > b->getPriority(); 
                     // })
 

@@ -79,22 +79,17 @@ void Character::attack(Unit* target) {
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR());
 }
 
-void Character::useSkill(const std::string& skillName, std::vector<Unit*> target, float extraInfo) {
-    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
-        if ((*it)->getName() == skillName) {
-            (*it)->cast(this, target, extraInfo);
-            break;
-        }
-    }
-}
 
 void Character::reset() {
     fullHeal();
     fullRestore();
-    while (!activeEffects.empty()) {
-    activeEffects.pop();
+    for (auto& [name, effect] : activeEffects) {
+        delete effect;
     }
+    activeEffects.clear();
+    skillList.clear();
 }
+
 
 void Character::levelUp() {
     exp -= level * 400;

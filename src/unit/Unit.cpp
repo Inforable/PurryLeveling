@@ -202,6 +202,13 @@ void Unit::onTurnStart() {
     }
 }
 
+void Unit::onTurnEnd() {
+    for (auto& [name, eff] : activeEffects) {
+        eff->onTurnEnd(this);
+    }
+}
+
+
 
 bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
     for (auto& [name, eff] : activeEffects) {
@@ -212,18 +219,6 @@ bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
     effect->apply(caster, this);
     return true;
 }
-
-
-bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
-    for (auto& [name, eff] : activeEffects) {
-        if (!eff->onEffectTaken(this, effect)) {
-            return false;
-        }
-    }
-    effect->apply(caster, this);
-    return true;
-}
-
 
 int Unit::onDamageTaken(Unit* caster, int damage) {
     for (auto& [name, eff] : activeEffects) {
