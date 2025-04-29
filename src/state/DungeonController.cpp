@@ -266,10 +266,21 @@ void DungeonController::handleInput()
             }
             if (nx != ox || ny != oy)
             {
+                // DECORATION ASSIGNMENT
                 curChamber_ = {nx, ny};
                 currentFloor_->visitChamber(nx, ny);
+
+                // only assign combo on *first* visit
+                if (chamberCombo_.find(curChamber_) == chamberCombo_.end())
+                {
+                    chamberCombo_[curChamber_] = nextDeco_;
+                    nextDeco_ = (nextDeco_ + 1) % decorations_->getComboCount();
+                }
+
+                // use that chamber’s combo
                 size_t combo = chamberCombo_[curChamber_];
                 decorations_->generateForChamber(nx, ny, combo);
+
                 auto *c = currentFloor_->getChamber(nx, ny);
 
                 if (c)
@@ -448,7 +459,7 @@ void DungeonController::drawBackground()
     auto winSz = window_.getSize();
     float mapPxW = float(templateCols_) * (tileSize_.x * 0.9f);
     float mapPxH = float(templateRows_) * tileSize_.y;
-    constexpr float EXTRA_ZOOM = 1.4f;
+    constexpr float EXTRA_ZOOM = 1.6f;
 
     float lightX = (h.x - mapPxW / 2.f) * (mapScaleX_ * EXTRA_ZOOM) + winSz.x / 2.f;
     float lightY = (h.y - mapPxH / 2.f) * (mapScaleY_ * EXTRA_ZOOM) + winSz.y / 2.f;

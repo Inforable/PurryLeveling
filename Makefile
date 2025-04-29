@@ -55,6 +55,7 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
     $(wildcard $(SRC_DIR)/mob/*.cpp)       \
     $(wildcard $(SRC_DIR)/state/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/shop/*.cpp)	   \
     $(wildcard $(SRC_DIR)/util/*.cpp)	   \
     $(wildcard $(SRC_DIR)/quest/*.cpp)     \
     $(wildcard $(SRC_DIR)/button/*.cpp)     \
@@ -104,6 +105,9 @@ $(OBJ_DIR)/skill/%.o: src/skill/%.cpp | directories
 $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/shop/%.o: src/shop/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
@@ -136,6 +140,7 @@ directories:
              $(OBJ_DIR)/effect \
              $(OBJ_DIR)/skill \
              $(OBJ_DIR)/item \
+             $(OBJ_DIR)/shop \
              $(OBJ_DIR)/util \
              $(OBJ_DIR)/quest \
              $(OBJ_DIR)/button \

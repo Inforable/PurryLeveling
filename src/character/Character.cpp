@@ -7,13 +7,11 @@ Character::Character(string name)
     : Unit(name, 1), exp(0), mastery(0), gold(0)
 {
     backpack = new Inventory();
-    equipped = new Equipment();
 }
 
 Character::~Character()
 {
     delete backpack;
-    delete equipped;
 }
 
 int Character::getExp() const
@@ -70,11 +68,6 @@ void Character::unlockSkill(const string &skillName)
 Inventory *Character::getInventory() const
 {
     return backpack;
-}
-
-Equipment *Character::getEquipment() const
-{
-    return equipped;
 }
 
 void Character::printStatus() const
