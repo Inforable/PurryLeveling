@@ -42,6 +42,7 @@ protected:
 
     int currentHP, currentMP;
     BattleManager* battleManager;
+    bool targetable = true;
 
 
 public:
@@ -62,12 +63,14 @@ public:
     int getMaxMana() const;
     int getTurnCount() const;
     Tag getTag() const;
+    bool getTargetable() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
     void setLevel(int lvl);
     void setName(const std::string& n);
     void setTag(const Tag& t);
+    void setTargetable(bool targetable);
 
     void fullHeal();
     void fullRestore();

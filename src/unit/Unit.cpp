@@ -36,6 +36,7 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
+bool Unit::getTargetable() const { return targetable; }
 
 void Unit::setCurrentHP(int hp) {
     currentHP = hp;
@@ -49,6 +50,7 @@ void Unit::setCurrentHP(int hp) {
 void Unit::setCurrentMP(int mp) { currentMP = mp; }
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string& n) { name = n; }
+void Unit::setTargetable(bool targetable) { targetable = targetable; }
 
 void Unit::fullHeal() { currentHP = getMaxHP(); }
 void Unit::fullRestore() { currentMP = getMaxMana(); }

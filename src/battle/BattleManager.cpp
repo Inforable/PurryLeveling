@@ -56,23 +56,13 @@ void BattleManager::startBattle() {
     for (auto unit : units) {
         unit->setBattleManager(this);
     }
-    // Start the battle loop
-    std::cout << "BATTLE DIMULAI" << std::endl;
         while (!battleOver) {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
-                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn dimulai" << std::endl;
                 notifyTurnStart(currentUnit);
-
-                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnStart();
-
-                std::cout << "Membroadcast ke " << observers.size() << " observers bahwa turn selesai" << std::endl;
-                
                 notifyTurnEnd(currentUnit);
-                
-                std::cout << "Unicast ke " << currentUnit->getName() << std::endl;
                 currentUnit->onTurnEnd();
             }
             // Check if the battle is over
@@ -122,7 +112,6 @@ void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {
 }
 
 void BattleManager::nextTurn() {
-    std::cout << "giliran selanjutnya!" << std::endl;
 
     // Reset the turn count for current unit to 0
     if (currentUnit) currentUnit->resetTurnCount();
@@ -141,7 +130,6 @@ void BattleManager::nextTurn() {
     }
 
     if (!nextUnit) {
-        std::cout << "Semua unit mati?? Battle harusnya selesai!" << std::endl;
         battleOver = true;
         return;
     }
@@ -155,7 +143,5 @@ void BattleManager::nextTurn() {
 
     // Set current unit to the next unit
     currentUnit = nextUnit;
-
-    std::cout << "Sekarang giliran " << currentUnit->getName() << "!" << std::endl;
 }
 
