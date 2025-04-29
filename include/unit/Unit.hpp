@@ -1,5 +1,4 @@
-#ifndef _UNIT_HPP
-#define _UNIT_HPP
+#pragma once
 
 #include <string>
 #include <vector>
@@ -66,6 +65,7 @@ public:
     int getTurnCount() const;
     Tag getTag() const;
     bool getTargetable() const;
+    std::vector<LastingEffect*> getEffects() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
@@ -125,5 +125,3 @@ public:
 //     void setIdleOrigin(float ox, float oy);
 //     sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
 };
-
-#endif

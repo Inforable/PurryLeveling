@@ -50,6 +50,15 @@ int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
 bool Unit::getTargetable() const { return targetable; }
+std::vector<LastingEffect*> Unit::getEffects() const { 
+    std::vector<LastingEffect*> result;
+    auto copyQueue = activeEffects;
+    while (!copyQueue.empty()) {
+        auto it = copyQueue.top();
+        copyQueue.pop();
+        result.push_back(it);
+    }
+}
 
 void Unit::setCurrentHP(int hp) {
     currentHP = hp;

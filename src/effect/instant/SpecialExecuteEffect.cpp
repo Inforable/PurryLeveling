@@ -21,6 +21,6 @@ void SpecialExecuteEffect::apply(Unit* caster, Unit* target) {
 
     if (hasPoison && hasSleep && hasVulnerable) {
         int finalDamage = target->getMaxHP() * damagePercent / 100;
-        target->takeDamage(finalDamage);
+        target->onDamageTaken(caster, finalDamage);
     }
 }
