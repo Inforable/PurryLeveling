@@ -19,7 +19,7 @@ sf::Texture &InventoryGUI::getIcon(const std::string &itemID)
         return it->second;
 
     auto &tex = iconCache_[itemID];
-    std::string path = "assets/images/item/" + itemID + ".png";
+    std::string path = "assets/item/" + itemID + ".png";
     if (!tex.loadFromFile(path))
         std::cerr << "Missing icon file: " << path << "\n";
     tex.setSmooth(false);
@@ -28,72 +28,89 @@ sf::Texture &InventoryGUI::getIcon(const std::string &itemID)
 
 void InventoryGUI::draw(sf::RenderTarget &window, const Inventory &inv)
 {
-    // dark overlay
+    // 1) darken
     sf::RectangleShape fade({float(window.getSize().x),
                              float(window.getSize().y)});
     fade.setFillColor({0, 0, 0, 180});
     window.draw(fade);
 
-    // center the slots grid
-    float px = (window.getSize().x - SLOT_COLS * TILE_W) * .5f;
-    float py = (window.getSize().y - SLOT_ROWS * TILE_H) * .5f;
-    sf::Vector2f origin(px, py);
+    // 2) center & scale slots grid
+    slotsSpr_.setScale(scale_, scale_);
+    float W = float(window.getSize().x),
+          H = float(window.getSize().y);
+    float ow = SLOT_COLS * TILE_W * scale_,
+          oh = SLOT_ROWS * TILE_H * scale_;
+    sf::Vector2f origin(
+        (W - ow) * 0.5f,
+        (H - oh) * 0.5f);
     slotsSpr_.setPosition(origin);
     window.draw(slotsSpr_);
 
-    // draw equipped items at fixed coords
+    // 3) draw equipped items
     struct Eq
     {
         const char *slot;
         int x, y;
     };
-    static const Eq equip[] = {
-        {"Pendant", 3, 3},
-        {"Weapon", 3, 4},
-        {"Head", 4, 3},
-        {"Body", 4, 4},
-        {"Foot", 4, 5},
-    };
-    for (auto &e : equip)
-    {
-        if (auto *it = inv.getEquipped(e.slot))
+    static const Eq EQPOS[] = {
+        {"PENDANT", 2, 2}, {"WEAPON", 2, 3}, {"ARMOR_HEAD", 3, 2}, {"ARMOR_BODY", 3, 3}, {"ARMOR_FOOT", 3, 4}};
+    // 3) draw equipped items
+    for (auto &e : EQPOS)
+        if (Item *it = inv.getEquipped(e.slot))
         {
             sf::Sprite icon(getIcon(it->getId()));
-            icon.setPosition(origin + sf::Vector2f(e.x * TILE_W, e.y * TILE_H));
+            // fit it into a TILE_W×TILE_H box * scale_:
+            auto tsz = icon.getTexture()->getSize();
+            float maxW = TILE_W * scale_;
+            float maxH = TILE_H * scale_;
+            float sx = maxW / float(tsz.x);
+            float sy = maxH / float(tsz.y);
+            float f = std::min(sx, sy);
+            icon.setScale(f, f);
+
+            icon.setPosition(
+                origin + sf::Vector2f(e.x * TILE_W * scale_,
+                                      e.y * TILE_H * scale_));
             window.draw(icon);
         }
-    }
 
-    // draw backpack in 8×4 area starting at row=7,col=3
+    // 4) draw backpack (8×4) starting at row7,col3
     for (int r = 0; r < Inventory::ROWS; ++r)
     {
         for (int c = 0; c < Inventory::COLS; ++c)
         {
-            auto *it = inv.getBackpackSlot(r, c);
-            int cnt = inv.getBackpackCount(r, c);
-            if (!it || cnt <= 0)
+            Item *it = inv.getBackpackSlot(r, c);
+            int count = inv.getBackpackCount(r, c);
+            if (!it || count <= 0)
                 continue;
-
             int idx = r * Inventory::COLS + c;
-            int row = 7 + idx / 8;
-            int col = 3 + idx % 8;
-
-            int left = cnt;
+            int row = 7 + idx / 8, col = 3 + idx % 8;
+            int left = count;
             while (left > 0)
             {
                 int drawAmt = std::min(left, 64);
                 sf::Sprite icon(getIcon(it->getId()));
-                icon.setPosition(origin + sf::Vector2f(col * TILE_W, row * TILE_H));
+                {
+                    auto texSz = icon.getTexture()->getSize();
+                    float maxW = TILE_W * scale_;
+                    float maxH = TILE_H * scale_;
+                    float sx = maxW / float(texSz.x);
+                    float sy = maxH / float(texSz.y);
+                    float f = std::min(sx, sy);
+                    icon.setScale(f, f);
+                }
+                icon.setPosition(origin + sf::Vector2f(col * TILE_W * scale_,
+                                                       row * TILE_H * scale_));
                 window.draw(icon);
 
                 sf::Text txt(std::to_string(drawAmt), font_, 12);
                 txt.setFillColor(sf::Color::White);
                 txt.setPosition(icon.getPosition());
+                txt.setCharacterSize(int(12 * scale_)); // scale text
                 window.draw(txt);
 
                 left -= drawAmt;
-                ++col;
-                if (col >= 3 + 8)
+                if (++col >= 3 + 8)
                 {
                     col = 3;
                     ++row;

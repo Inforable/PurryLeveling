@@ -254,6 +254,7 @@ void DungeonController::handleInput()
         // 1) Toggle inventory with I or icon click
         if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::I)
         {
+            std::cout << "I PRESSED" << std::endl;
             showInventory_ = !showInventory_;
             return;
         }

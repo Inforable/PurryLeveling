@@ -19,13 +19,14 @@ namespace gui
         static constexpr int SLOT_ROWS = 11;
         static constexpr int TILE_W = 16;
         static constexpr int TILE_H = 16;
+        float                   scale_    = 3.0f;
 
         sf::Texture slotsTex_;
         sf::Sprite slotsSpr_;
         sf::Font font_;
         std::map<std::string, sf::Texture> iconCache_;
 
-        // lazy‐load icon for itemID → assets/images/item/{itemID}.png
+        // lazy‐load icon for itemID → assets/item/{itemID}.png
         sf::Texture &getIcon(const std::string &itemID);
     };
 
