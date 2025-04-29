@@ -21,13 +21,21 @@ void CLIObserver::onTurnStart(Unit* unit) {
         std::cin >> choice;
         if (choice == 1) {
             std::vector<Unit*> targets = unit->getMobUnits();
-            std::cout << "== Select Target: ==" << std::endl;
+            std::cout << "== Select Target: " << std::endl;
             int i;
             for (i = 0; i < targets.size(); i++) {
                 std::cout << "[" << i+1 << "] " << targets.at(i)->getName() << std::endl;
             }
             std::cin >> choice;
             unit->attack(targets.at(choice-1));
+        }
+        if (choice == 2) {
+            std::cout << "== Select Skill: " << std::endl;
+            int size = unit->getSkills().size();
+            int i;
+            for (i = 0; i < size; i++) {
+                std::cout << "[" << i+1 << "] " << unit->getSkills().at(i)->getName() << std::endl;
+            }
         }
         // handle input: call battleManager->playerAction(choice, unit);
     }

@@ -50,6 +50,7 @@ int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
 bool Unit::getTargetable() const { return targetable; }
+
 std::vector<LastingEffect*> Unit::getEffects() const { 
     std::vector<LastingEffect*> result;
     auto copyQueue = activeEffects;
@@ -58,6 +59,10 @@ std::vector<LastingEffect*> Unit::getEffects() const {
         copyQueue.pop();
         result.push_back(it);
     }
+}
+
+std::vector<Skill*> Unit::getSkills() const {
+    return skillList;
 }
 
 void Unit::setCurrentHP(int hp) {

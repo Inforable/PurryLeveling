@@ -66,6 +66,7 @@ public:
     Tag getTag() const;
     bool getTargetable() const;
     std::vector<LastingEffect*> getEffects() const;
+    std::vector<Skill *> getSkills() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
