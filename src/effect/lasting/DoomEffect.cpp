@@ -2,8 +2,8 @@
 #include "unit/Unit.hpp"
 #include "effect/instant/InstantDeathEffect.hpp"
 
-DoomEffect::DoomEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable)
-: LastingEffect(name, description, EffectTag::DOOM, duration, isPhysical, isBuff, isImmutable)
+DoomEffect::DoomEffect(std::string name, std::string description, int duration, bool isImmutable)
+: LastingEffect(name, description, EffectTag::DOOM, duration, true, false, isImmutable)
 {
 
 }

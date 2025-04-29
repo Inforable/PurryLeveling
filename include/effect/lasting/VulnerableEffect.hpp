@@ -9,7 +9,7 @@ class VulnerableEffect : public LastingEffect {
 private:
     float multiplier; 
 public:
-    VulnerableEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, float multiplier);
+    VulnerableEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier);
     ~VulnerableEffect() override;
 
     int onDamageTaken(Unit* caster, Unit* target, int damage) override;

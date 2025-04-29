@@ -7,7 +7,7 @@
  */
 class DoomEffect : public LastingEffect {
 public:
-    DoomEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable);
+    DoomEffect(std::string name, std::string description, int duration, bool isImmutable);
     ~DoomEffect() override;
     void onTurnEnd(Unit* target) override;
 };

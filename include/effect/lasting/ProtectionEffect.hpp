@@ -3,13 +3,13 @@
 #include "effect/LastingEffect.hpp"
 
 /**
- * @brief Unit with this effect takes less damage
+ * @brief Unit with this effect takes less damage, whether is physical or magical
  */
 class ProtectionEffect : public LastingEffect {
 private:
     float multiplier; 
 public:
-    ProtectionEffect(std::string name, std::string description, int duration, bool isPhysical, bool isBuff, bool isImmutable, float multiplier);
+    ProtectionEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier);
     ~ProtectionEffect() override;
 
     int onDamageTaken(Unit* caster, Unit* target, int damage) override;
