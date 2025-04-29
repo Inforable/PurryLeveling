@@ -1,0 +1,74 @@
+{
+    "mission5_intro": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, we've traced the source of the corruption to an ancient underground sector—The Nexus Vault. We've detected strange energy signatures, even beyond the reach of our most advanced equipment. If you're going to stop this, you need to go down there and learn everything you can about the ancient civilization that sealed *The Maw*.",
+        "expression": {
+          "character": "noir",
+          "pose": "neutral"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Understood. I'm heading there now.", "next": "mission5_landing" },
+          { "text": "What happened to the civilization that sealed it?", "next": "noir_response" }
+        ]
+      }
+    ],
+  
+    "noir_response": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "From what we know, they were an advanced race—the Seraphis Order. They built the seal that holds The Maw. But something went wrong, and the order fell. No one's been able to decipher their true purpose. It's why we need you to find out.",
+        "expression": {
+          "character": "noir",
+          "pose": "serious"
+        }
+      },
+      {
+        "type": "goto",
+        "next": "mission5_landing"
+      }
+    ],
+  
+    "mission5_landing": [
+      {
+        "speaker": "{player}",
+        "line": "This is it. The Nexus Vault. I've never seen anything like it. The walls are covered in glyphs, ancient and unreadable. The air smells... old, heavy with power.",
+        "expression": {
+          "character": "player",
+          "pose": "neutral"
+        }
+      }
+    ],
+  
+    "mission5_combat": [
+      {
+        "speaker": "{player}",
+        "line": "These aren't just defenders—they're a warning. The Maw's influence is everywhere, trying to spread even here."
+      }
+    ],
+  
+    "mission5_echo_memory": [
+      {
+        "speaker": "Echo Memory Projection",
+        "line": "The Seraphis Order's final seal holds The Maw in a pocket dimension, but it is failing. The Maw seeks entry. It wants to consume everything. The only way to stop it is... by destroying the Seal. But beware—sealing it again may cost everything."
+      }
+    ],
+  
+    "mission5_end": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, report. Did you find anything useful? Are you ready to destroy the Seal?"
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "The Seal is weakening. I'll destroy it." },
+          { "text": "The risk is too great. We need another way." }
+        ]
+      }
+    ]
+  }
+  

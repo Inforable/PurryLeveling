@@ -1,0 +1,108 @@
+{
+    "mission1_intro": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "{player}, this is Commander Noir. You're clear to drop. Nabrith's surface is reading unstable. Something's wrong. No response from Recon Squad Theta. You're to find them and report immediately.",
+        "expression": {
+          "character": "noir",
+          "pose": "neutral"
+        }
+      },
+      {
+        "type": "choice",
+        "choices": [
+          { "text": "Copy that. In and out.", "next": "mission1_landing" },
+          { "text": "What kind of instability?", "next": "noir_response" },
+          { "text": "You're sending me in alone?", "next": "noir_response" }
+        ]
+      }
+    ],
+  
+    "noir_response": [
+      {
+        "speaker": "Commander Noir (Comms)",
+        "line": "Energy anomalies, maybe residual from the Oracle lattice. Whatever it is-it fried Theta's signal before they hit the dirt. Stay sharp. Something down there doesn't want to be found.",
+        "expression": {
+          "character": "noir",
+          "pose": "serious"
+        }
+      },
+      {
+        "type": "goto",
+        "next": "mission1_landing"
+      }
+    ],
+  
+    "mission1_landing": [
+      {
+        "speaker": "{player}",
+        "line": "No signs of Theta Squad. Just scorched roots and silence. Feels like this forest has been... breathing.",
+        "expression": {
+          "character": "player",
+          "pose": "neutral"
+        }
+      }
+    ],
+
+    "mission1_audio_log_wt-3": [
+        {
+            "speaker": "Audio Log - Warden Theta-3",
+            "line": "We saw something. It wasn't just corrupted lifeforms. It watched us. Whispered. Made Selene-she turned on us. I think-it's inisde her now-"
+        },
+        {
+            "type": "choice",
+            "choices": [
+                { "text": "Mental breakdown?"},
+                { "text": "Whatever it is.. it's sperading."},
+                { "text": "[Silence]"}
+            ]
+        }
+    ],
+
+    "mission1_post_combat": [
+        {
+            "speaker": "{player}",
+            "line": "Those weren't just mutated. Their cells were... reorganizing mid-combat. Like something was rewriting them.",
+            "expression": {
+              "character": "player",
+              "pose": "curious"
+            }
+        }
+    ],
+
+    "e-a1-1": [
+        {
+            "speaker": "Echo Memory Projection",
+            "line": "The seed must not awaken. Bind it. Forget it. Seal the lattice and erase the root."
+        },
+        {
+            "type": "choice",
+            "choices": [
+                { "text": "What the hell was that" },
+                { "text": "This isn't Warden tech. This is ancient" }
+            ]
+        }
+    ],
+
+    "mission1_end_monologue": [
+        {
+            "speaker": "{player}",
+            "line": "One of Theta's squad. No sign of the body... just a drag trail heading deeper. Guess I'm not done yet.",
+            "expression": {
+              "character": "player",
+              "pose": "neutral"
+            }
+        }
+    ],
+
+    "mission1_end": [
+        {
+            "speaker": "Commander Noir (Comms)",
+            "line": "Copy that. We've got your ping. Uploading mission details now. Whatever's down there-it's learning. Proceed with caution.",
+            "expression": {
+              "character": "noir",
+              "pose": "serious"
+            }
+        }
+    ]
+  }
