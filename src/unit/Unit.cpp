@@ -184,6 +184,7 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
         damage = eff->onDamageTaken(caster, this, damage);
     }
     setCurrentHP(currentHP - damage);
+    battleManager->notifyDamageDealt(damage, this);
     return damage;
 }
 

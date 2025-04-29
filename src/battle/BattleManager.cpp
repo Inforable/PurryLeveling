@@ -85,13 +85,24 @@ void BattleManager::startBattle() {
 }
 
 bool BattleManager::isBattleOver() {
-    // Check if all units on either side are defeated
-    if (playerUnits.empty() || enemyUnits.empty()) {
+    // Check if all units on the player's side are dead
+    bool allPlayerDead = std::all_of(playerUnits.begin(), playerUnits.end(), [](Unit* unit) {
+        return unit->isDead();
+    });
+
+    // Check if all units on the enemy's side are dead
+    bool allEnemyDead = std::all_of(enemyUnits.begin(), enemyUnits.end(), [](Unit* unit) {
+        return unit->isDead();
+    });
+
+    if (allPlayerDead || allEnemyDead) {
         battleOver = true; // Battle is over
         return true;
     }
+
     return false;
 }
+
 
 bool BattleManager::checkBattleOutcome() {
     // Check if all units on either side are defeated
