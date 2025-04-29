@@ -7,6 +7,7 @@
 #include "unit/mob/Mob.hpp"
 #include "unit/mob/SkeletonMob.hpp"
 #include "battle/BattleManager.hpp"
+#include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
 #include "effect/LastingEffect.hpp"
 
@@ -42,6 +43,9 @@ int main()
     std::vector<Unit*> players = {&assassin};
     std::vector<Unit*> enemies = {&skeleton, &skeleton2};
     BattleManager battleManager(players, enemies);
+    
+    CLIObserver cli;
+    battleManager.addObserver(&cli);
     battleManager.startBattle();
     return 0;
 }
