@@ -14,7 +14,6 @@
 
 int main()
 {
-    std::cout <<"HALO" << std::endl;
     // // Instantiate characters
     // // Fighter     fighter("Fighter");
     Assassin    assassin("Assassin", 75, 10, 10, nullptr, nullptr);

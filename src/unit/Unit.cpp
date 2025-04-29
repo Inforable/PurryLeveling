@@ -28,18 +28,18 @@ Unit::Unit(std::string name, int level, const Stats& baseStats)
 
 
 Unit::~Unit() {
-    // Delete all skills
-    for (Skill* skill : skillList) {
-        delete skill;
-    }
-    skillList.clear();
+    // // Delete all skills
+    // for (Skill* skill : skillList) {
+    //     delete skill;
+    // }
+    // skillList.clear();
 
-    // Delete all active effects
-    while (!activeEffects.empty()) {
-        LastingEffect* effect = activeEffects.top();
-        activeEffects.pop();
-        delete effect;
-    }
+    // // Delete all active effects
+    // while (!activeEffects.empty()) {
+    //     LastingEffect* effect = activeEffects.top();
+    //     activeEffects.pop();
+    //     delete effect;
+    // }
 }
 
 std::string Unit::getName() const { return name; }
@@ -184,7 +184,6 @@ bool Unit::onEffectTaken(Unit* caster, Effect* effect) {
 }
 
 void Unit::onTurnEnd() {
-    std::cout << "naurr" << std::endl;
     auto copyQueue = activeEffects;
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
@@ -194,12 +193,7 @@ void Unit::onTurnEnd() {
 }
 
 int Unit::onDamageTaken(Unit* caster, int damage) {
-    std::cout << "masuk sini ga" << std::endl;
     auto copyQueue = activeEffects;
-    if (!copyQueue.empty()) std::cout << "kok ga kosong jir" << std::endl;
-    else {
-        std::cout << "kosong bang anjay" << std::endl;
-    }
     while (!copyQueue.empty()) {
         auto eff = copyQueue.top();
         copyQueue.pop();

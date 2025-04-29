@@ -47,5 +47,5 @@ void CLIObserver::onBattleEnded(bool won) {
 }
 
 void CLIObserver::onUnitDead(Unit* unit) {
-    std::cout << unit->getName() << " has fallen!" << std::endl;
+    std::cout << unit->getName() << " is dead!" << std::endl;
 }

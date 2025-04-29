@@ -16,6 +16,5 @@ void Mob::onDeath(Unit* killer) {
 }
 
 void Mob::onTurnStart() {
-    std::cout << "ON TURN START" << std::endl;
     attack(battleManager->getPlayerUnits().at(0));
 }

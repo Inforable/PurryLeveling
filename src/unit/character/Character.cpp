@@ -24,9 +24,19 @@ Character::Character(std::string name, int level, int exp, int mastery, SkillTre
 }
 
 Character::~Character() {
-    delete skillTree;
-    delete backpack;
-    delete equipped;
+    // if (skillTree) {
+    //     delete skillTree;
+    //     skillTree = nullptr;
+    // }
+    // if (backpack) {
+    //     delete backpack;
+    //     backpack = nullptr;
+    // }
+    if (equipped) {
+        delete equipped;
+        equipped = nullptr;
+    }
+
 }
 
 
