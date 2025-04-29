@@ -103,4 +103,5 @@ private:
     sf::Sprite horizontalDoorSpr_, verticalDoorSpr_;
 
     std::map<sf::Vector2i, size_t, Vec2iLess> chamberCombo_;
+    size_t nextDeco_ = 0;
 };

@@ -1,0 +1,47 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include "item/ItemDatabase.hpp"
+#include "shop/Shop.hpp"
+#include "inventory/Inventory.hpp"
+#include "textbox/Textbox.hpp"
+#include <string>
+#include <vector>
+
+class LoadandSaveGUI
+{
+public:
+    LoadandSaveGUI(std::string &sharedConfigPath);
+    // Run the load/save screen; returns when user hits Back
+    void run(sf::RenderWindow &window);
+
+private:
+    enum Option
+    {
+        LoadConfig = 0,
+        SaveConfig = 1,
+        Back = 2
+    };
+    int selected_;
+    std::string &configPath_;
+    Textbox pathInput_;
+    bool editingPath_ = false;
+
+    // your existing models
+    ItemDatabase db_;
+    Shop shop_;
+    Inventory inv_;
+
+    // SFML UI
+    sf::Font font_;
+    sf::Text title_;
+    sf::Text info_;
+    std::vector<sf::Text> buttons_;
+    sf::Texture bgTex_;
+    sf::Sprite bgSpr_;
+
+    // Actions
+    void actionLoad();
+    void actionSave();
+    void updateInfo();
+    std::string pickDirectory();
+};

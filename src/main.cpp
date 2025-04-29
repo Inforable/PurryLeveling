@@ -5,9 +5,9 @@
 #include "character/Berserker.hpp"
 #include "character/Necromancer.hpp"
 #include "mob/Mob.hpp"
-#include "../include/item/ItemDatabase.hpp"
-#include "../include/shop/Shop.hpp"
-#include "../include/inventory/Inventory.hpp"
+#include "item/ItemDatabase.hpp"
+#include "shop/Shop.hpp"
+#include "inventory/Inventory.hpp"
 
 int main()
 {
@@ -35,6 +35,8 @@ int main()
     std::cout << "Level      : " << skeleton.getLevel() << "\n";
     std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
+    // ITEM
+    std::string configPath = "/home/wiweka/if2010-2425-tubes-1-zzz/config";
     ItemDatabase db;
     db.loadItem("config/item.txt");
     db.printItem();

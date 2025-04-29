@@ -3,6 +3,7 @@
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "gui/LoadandSave_GUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -11,6 +12,7 @@
 void runDungeonChoice(sf::RenderWindow &window);
 void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
+void runLoadandSave(sf::RenderWindow &win);
 
 // show vertical menu, return index or ‑1
 int showMenu(sf::RenderWindow &win,
@@ -19,6 +21,7 @@ int showMenu(sf::RenderWindow &win,
              const std::vector<std::string> &items)
 {
     const unsigned W = win.getSize().x;
+    const unsigned H = win.getSize().y;
     std::vector<sf::Text> texts;
     for (auto &s : items)
     {
@@ -26,10 +29,14 @@ int showMenu(sf::RenderWindow &win,
         t.setFillColor(sf::Color::White);
         texts.push_back(t);
     }
+    // center the whole menu block, then shift up a little
+    const float spacing = 100.f;
+    float blockHeight = spacing * (texts.size() - 1);
+    float startY = (H - blockHeight) / 2.f - 50.f; // -50 to nudge upward
     for (size_t i = 0; i < texts.size(); ++i)
     {
         float x = (W - texts[i].getGlobalBounds().width) * .5f;
-        float y = 200.f + i * 100.f;
+        float y = startY + i * spacing;
         texts[i].setPosition(x, y);
     }
 
@@ -70,6 +77,9 @@ int main()
     const unsigned W = 1080, H = 720;
     sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
+
+    // CONFIG PATH
+    std::string configPath;
 
     // load background (cover‑fit)
     sf::Texture bgTex;
@@ -115,12 +125,12 @@ int main()
 
     // 2) Main menu
     std::vector<std::string> menu = {
-        "ENTER DUNGEON", "SHOP", "TAVERN", "EXIT"};
+        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "EXIT"};
     while (window.isOpen())
     {
         window.setTitle("My Game");
         int choice = showMenu(window, bgSpr, font, menu);
-        if (choice < 0 || choice == 3)
+        if (choice < 0 || choice == 4)
             break;
 
         switch (choice)
@@ -134,6 +144,12 @@ int main()
         case 2:
             runTavern(window);
             break;
+        case 3:
+        {
+            LoadandSaveGUI gui(configPath);
+            gui.run(window);
+        }
+        break;
         default:
             break;
         }
