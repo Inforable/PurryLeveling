@@ -63,11 +63,7 @@ void Berserker::levelUp() {
 
 void Berserker::reset() {
     rageMultiplier = 1.0f;
-    while (!activeEffects.empty()) {
-        activeEffects.pop();
-    }
-    fullHeal();
-    fullRestore();
+    Character::reset();
 }
 
 void Berserker::setSkillTree() {

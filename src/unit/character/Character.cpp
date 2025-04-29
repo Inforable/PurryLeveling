@@ -84,7 +84,7 @@ void Character::reset() {
     fullHeal();
     fullRestore();
     for (auto& [name, effect] : activeEffects) {
-        delete effect;
+        effect->remove(this);
     }
     activeEffects.clear();
     skillList.clear();

@@ -151,9 +151,9 @@ void Unit::removeEffect(LastingEffect* effect) {
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     for (Skill* skill : skillList) {
         if (skill->getName() == skillName) {
-            if (computeMultiplier(skill) <= 0) skill->cast(this, targets, 0);
-            else {
             float dmgMult = computeMultiplier(skill);
+            if (dmgMult <= 0) skill->cast(this, targets, 0);
+            else {
             skill->cast(this, targets, dmgMult);
             }
             break;

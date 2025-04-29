@@ -50,8 +50,7 @@ void Fighter::attack(Unit* target) {
 // }
 
 void Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    Character::useSkill(skillName, target, 1);
-
+    Unit::useSkill(skillName, target);
     int str = getEffectiveStats().getSTR();
     heal(static_cast<int>(str * 0.25f));
     clampHP();

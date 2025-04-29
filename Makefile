@@ -49,6 +49,7 @@ CLI_SRC    := \
     $(wildcard $(SRC_DIR)/item/*.cpp)  \
     $(wildcard $(SRC_DIR)/battle/*.cpp)  \
     $(wildcard $(SRC_DIR)/dungeon/*.cpp)  \
+    $(wildcard $(SRC_DIR)/util/RandomHelper.cpp)  \
     
 
 SFML_SRC   := \

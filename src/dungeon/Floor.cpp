@@ -1,5 +1,5 @@
 #include "dungeon/Floor.hpp"
-#include "dungeon/rng.hpp"
+#include "util/RandomHelper.hpp"
 #include <iostream>
 #include <random>
 #include <ctime>
@@ -39,7 +39,7 @@ Floor::Floor(char rank)
         minBranchLength = 1;
         regenChamberCount = 2;
         chestChamberCount = 0;
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
@@ -51,11 +51,11 @@ Floor::Floor(char rank)
         minBranchLength = 1;
         regenChamberCount = 3;
         chestChamberCount = 0;
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
@@ -67,11 +67,11 @@ Floor::Floor(char rank)
         minBranchLength = 1;
         regenChamberCount = 3;
         chestChamberCount = 0;
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
@@ -83,11 +83,11 @@ Floor::Floor(char rank)
         minBranchLength = 1;
         regenChamberCount = 4;
         chestChamberCount = 0;
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
-        if (takeChance(CHEST_SPAWN_CHANCE))
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE))
         {
             chestChamberCount++;
         }
