@@ -3,7 +3,7 @@
 #include <cstdlib> // for rand()
 
 BlindEffect::BlindEffect(std::string name, std::string description, int duration, int missChanceIncrease)
-    : LastingEffect(name, description, EffectTag::BLIND, duration, false, false), missChanceIncrease(missChanceIncrease) {}
+    : LastingEffect(name, description, EffectTag::BLIND, duration, false, false, false), missChanceIncrease(missChanceIncrease) {}
 
 bool BlindEffect::onTurnStart(Unit* target) {
   if (remainingDuration > 0) {
