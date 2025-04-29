@@ -13,6 +13,7 @@
 
 map<string, Item*> ItemDatabase::itemMap;
 vector<string> ItemDatabase::itemOrderbyLine;
+map<string, Item*> ItemDatabase::itemNameMap;
 
 float ItemDatabase::getMultiplier(const string& rarity) {
     if (rarity == "E") return 1.0f;
@@ -74,6 +75,7 @@ void ItemDatabase::loadItem(const string& path) {
 
         if (item != nullptr) {
             itemMap[id] = item;
+            itemNameMap[name] = item;
             itemOrderbyLine.push_back(id);
         }
     }
@@ -83,6 +85,11 @@ void ItemDatabase::loadItem(const string& path) {
 
 Item* ItemDatabase::getItem(const string& id) {
     if (itemMap.count(id)) return itemMap[id];
+    return nullptr;
+}
+
+Item* ItemDatabase::getItemByName(const string& name) {
+    if (itemNameMap.count(name)) return itemNameMap[name];
     return nullptr;
 }
 
@@ -136,5 +143,6 @@ void ItemDatabase::clear() {
         delete pair.second;
     }
     itemMap.clear();
+    itemNameMap.clear();
     itemOrderbyLine.clear();
 }
