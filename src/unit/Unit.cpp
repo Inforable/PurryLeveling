@@ -27,7 +27,20 @@ Unit::Unit(std::string name, int level, const Stats& baseStats)
     : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50), activeEffects([](LastingEffect* a, LastingEffect* b) { return a->getPriority() > b->getPriority(); }) {}
 
 
-Unit::~Unit() {}
+Unit::~Unit() {
+    // Delete all skills
+    for (Skill* skill : skillList) {
+        delete skill;
+    }
+    skillList.clear();
+
+    // Delete all active effects
+    while (!activeEffects.empty()) {
+        LastingEffect* effect = activeEffects.top();
+        activeEffects.pop();
+        delete effect;
+    }
+}
 
 std::string Unit::getName() const { return name; }
 int Unit::getLevel() const { return level; }

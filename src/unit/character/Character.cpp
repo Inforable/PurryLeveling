@@ -23,10 +23,12 @@ Character::Character(std::string name, int level, int exp, int mastery, SkillTre
         this->tag = Tag::PLAYER;
 }
 
-Character::~Character()
-{
+Character::~Character() {
+    delete skillTree;
+    delete backpack;
     delete equipped;
 }
+
 
 int Character::getExp() const { return exp; }
 int Character::getMastery() const { return mastery; }
