@@ -32,6 +32,11 @@ Character::~Character()
     //     delete backpack;
     //     backpack = nullptr;
     // }
+    // if (equipped) {
+    //     delete equipped;
+    //     equipped = nullptr;
+    // }
+
 }
 
 int Character::getExp() const { return exp; }

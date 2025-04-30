@@ -13,14 +13,18 @@ std::shared_ptr<Effect> HPGainEffect::clone() const {
 }
 
 void HPGainEffect::apply(Unit* caster, Unit* target) {
-    if (target->onEffectTaken(caster,std::make_shared<HPGainEffect>(*this))) {
+    if (target->onEffectTaken(caster,clone())) {
         if (this->isHPBased) {
-            int targetMaxHP = target->getBaseStats().getHPM();
-            target->heal(targetMaxHP*percentage);
+            int targetMaxHP = target->getEffectiveStats().getHPM();
+            target->onHealTaken(caster, targetMaxHP*percentage);
         }
         else {
-            int casterINT = target->getBaseStats().getHPM();
-            target->heal(casterINT*percentage);
+            if (isPhysical) {
+                int casterSTR = target->getEffectiveStats().getSTR();
+                target->onHealTaken(target, casterSTR*percentage);
+            }
+            int casterINT = target->getEffectiveStats().getINT();
+            target->onHealTaken(caster, casterINT*percentage);
         }
     }
 }

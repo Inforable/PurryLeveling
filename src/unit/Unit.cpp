@@ -57,7 +57,7 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
-bool Unit::getTargetable() const { return targetable; }
+std::map<std::string, std::shared_ptr<LastingEffect>> Unit::getActiveEffects() const { return activeEffects; }
 
 std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const
 {
@@ -89,6 +89,7 @@ void Unit::setCurrentHP(int hp)
 void Unit::setCurrentMP(int mp) { currentMP = mp; }
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string &n) { name = n; }
+void Unit::setTag(const Tag& kind) { this->tag = kind; }
 void Unit::setTargetable(bool targetable) { targetable = targetable; }
 
 void Unit::fullHeal() { currentHP = getMaxHP(); }
@@ -205,11 +206,16 @@ void Unit::useSkill(const std::string &skillName, std::vector<Unit *> targets)
     }
 }
 
-float Unit::computeMultiplier(std::shared_ptr<Skill> skill)
-{
-    if (skill->getSkillType() != SkillType::DAMAGE_SKILL)
-        return 0;
-    return 1.0f;
+float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
+
+    float multiplier = 1.0f;
+
+    if (isHidden(*this)) {
+        multiplier *= 1.2f;
+    }
+
+    return multiplier;
 }
 
 void Unit::addSkill(std::shared_ptr<Skill> skill)
@@ -242,6 +248,7 @@ void Unit::resetTurnCount()
 void Unit::advanceTurnCount(int add)
 {
     this->turnCount += add;
+    std::cout << turnCount << std::endl;
 }
 
 void Unit::onTurnStart()
@@ -316,6 +323,23 @@ int Unit::onDamageTaken(Unit *caster, int damage)
     battleManager->notifyDamageDealt(damage, this);
     return damage;
 }
+
+int Unit::onHealTaken(Unit* caster, int healAmount) {
+    // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
+    for (auto& [name, eff] : activeEffects) {
+        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
+        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        healAmount = eff->onHealTaken(caster, this, healAmount);
+        // std::cout << "DEBUG AFTER " << damage << std::endl;
+    }
+    std::cout << "JUMLAH HP " << currentHP << std::endl;
+    setCurrentHP(currentHP + healAmount);
+    std::cout << "JUMLAH HP " << currentHP << std::endl;
+    battleManager->notifyHeal(this, healAmount);
+    return healAmount;
+}
+
+
 
 BattleManager *Unit::getBattleManager() { return battleManager; }
 

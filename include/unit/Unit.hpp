@@ -14,6 +14,7 @@
 #include "stats/Stats.hpp"
 #include "effect/LastingEffect.hpp"
 #include <queue>
+#include "UnitHelper.hpp"
 
 enum class Tag
 {
@@ -62,16 +63,16 @@ public:
     int getMaxMana() const;
     int getTurnCount() const;
     Tag getTag() const;
-    bool getTargetable() const;
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<std::shared_ptr<Skill>> getSkills() const;
-    BattleManager *getBattleManager();
+    BattleManager* getBattleManager();
+    std::map<std::string, std::shared_ptr<LastingEffect>> getActiveEffects() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
     void setLevel(int lvl);
-    void setName(const std::string &n);
-    void setTag(const Tag &t);
+    void setName(const std::string& n);
+    void setTag(const Tag& t);
     void setTargetable(bool targetable);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
@@ -105,6 +106,7 @@ public:
     // Battle
     virtual void onTurnStart();
     virtual int onDamageTaken(Unit *caster, int damage);
+    virtual int onHealTaken(Unit* caster, int healAmount);
     virtual void onTurnEnd();
     virtual bool onEffectTaken(Unit *caster, std::shared_ptr<Effect> effect);
     virtual void onEffectDispersed(bool isPurify);

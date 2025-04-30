@@ -7,6 +7,11 @@ SpeedUpEffect::SpeedUpEffect(std::string name, std::string description, int dura
 
 }
 
+SpeedUpEffect::SpeedUpEffect(int duration, float multiplier)
+        : LastingEffect("Speed Up", "Increases speed temporarily", 
+            EffectTag::SPEED_UP, duration, false, true, false),
+        multiplier(multiplier)
+    {}
 SpeedUpEffect::~SpeedUpEffect() {
 }
 

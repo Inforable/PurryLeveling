@@ -9,7 +9,7 @@ BossMob::BossMob(std::string name, int level, int baseExp, float threshold)
 BossMob::~BossMob() {}
 
 void BossMob::checkPhase() {
-  if (!enraged && getCurrentHP() < getMaxHP() / 2) {
+  if (!enraged && getCurrentHP() < getMaxHP()*rageThreshold) {
     enraged = true;
     whenEnraged();
   }
