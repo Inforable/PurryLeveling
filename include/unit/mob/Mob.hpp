@@ -3,6 +3,7 @@
 
 #include "unit/Unit.hpp"
 #include "item/Item.hpp"
+#include "util/RandomHelper.hpp"
 
 #include <vector>
 #include <memory>
