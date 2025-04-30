@@ -269,7 +269,59 @@ void DungeonController::handleInput()
         }
         // 2) If inventory is shown, skip dungeon input
         if (showInventory_)
-            continue;
+        {
+            // Close on Esc
+            if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Escape)
+            {
+                showInventory_ = false;
+                return;
+            }
+            // Click on an icon?
+            if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left)
+            {
+                sf::Vector2f ms(ev.mouseButton.x, ev.mouseButton.y);
+                inventoryGui_.draw(window_, inventory_); // ensure clickables_ is up to date
+                for (auto &cl : inventoryGui_.clickables_)
+                {
+                    if (cl.bounds.contains(ms))
+                    {
+                        // build choice list
+                        std::vector<std::string> opts;
+                        {
+                            std::string type = cl.item->getType();
+                            // pick the prompt key
+                            std::string prompt = (type == "Potion" ? "consume_prompt"
+                                                                   : (inventory_.getEquipped(cl.slot) == cl.item
+                                                                          ? "unequip_prompt"
+                                                                          : "equip_prompt"));
+
+                            dialogue_.startDialogue(prompt);
+                            while (dialogue_.isActive())
+                            {
+                                sf::Event e2;
+                                window_.pollEvent(e2);
+                                dialogue_.handleInput(e2);
+                                window_.clear();
+                                drawBackground();
+                                dialogue_.draw(window_);
+                                window_.display();
+                            }
+                            auto key = dialogue_.getCurrentKey();
+                            if (key == "equip_confirm")
+                                inventory_.equipItem(cl.slot, cl.item);
+                            if (key == "unequip_confirm")
+                                inventory_.unequipItem(cl.slot);
+                            if (key == "consume_confirm")
+                                continue;
+                            // inventory_.consumePotion(cl.item);
+                        }
+                        break;
+                    }
+                }
+                return;
+            }
+            continue; // swallow all other events while inventory is open
+        }
 
         if (ev.type == sf::Event::Closed)
         {

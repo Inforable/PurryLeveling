@@ -75,5 +75,82 @@
       "line": "You have already used this fountain.",
       "expression": {}
     }
+  ],
+
+  "equip_prompt": [
+    {
+      "speaker": "",
+      "line": "Equip {itemName} to {slot}?",
+      "expression": { "character": "", "pose": "" }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "Yes", "next": "equip_confirm" },
+        { "text": "No", "next": "cancel" }
+      ]
+    }
+  ],
+
+  "equip_confirm": [
+    {
+      "speaker": "",
+      "line": "{itemName} equipped.",
+      "expression": {}
+    }
+  ],
+
+  "unequip_prompt": [
+    {
+      "speaker": "",
+      "line": "Unequip {itemName} from {slot}?",
+      "expression": { "character": "", "pose": "" }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "Yes", "next": "unequip_confirm" },
+        { "text": "No", "next": "cancel" }
+      ]
+    }
+  ],
+
+  "unequip_confirm": [
+    {
+      "speaker": "",
+      "line": "Unequipped.",
+      "expression": {}
+    }
+  ],
+
+  "consume_prompt": [
+    {
+      "speaker": "",
+      "line": "Consume {itemName}?",
+      "expression": { "character": "", "pose": "" }
+    },
+    {
+      "type": "choice",
+      "choices": [
+        { "text": "Yes", "next": "consume_confirm" },
+        { "text": "No", "next": "cancel" }
+      ]
+    }
+  ],
+
+  "consume_confirm": [
+    {
+      "speaker": "",
+      "line": "Consumed.",
+      "expression": {}
+    }
+  ],
+
+  "cancel": [
+    {
+      "speaker": "",
+      "line": "Cancelled.",
+      "expression": {}
+    }
   ]
 }

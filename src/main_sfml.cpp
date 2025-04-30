@@ -37,7 +37,7 @@ int showMenu(sf::RenderWindow &win,
     // center the whole menu block, then shift up a little
     const float spacing = 100.f;
     float blockHeight = spacing * (texts.size() - 1);
-    float startY = (H - blockHeight) / 2.f - 50.f; // -50 to nudge upward
+    float startY = (H - blockHeight) / 2.f;
     for (size_t i = 0; i < texts.size(); ++i)
     {
         float x = (W - texts[i].getGlobalBounds().width) * .5f;
