@@ -49,8 +49,8 @@ bool LastingEffect::onEffectTaken(Unit*target, std::shared_ptr<Effect> effect) {
 }
 
 void LastingEffect::onEffectDispersed(Unit* target, bool isPurify) {
-    if (!isImmutable && !isBuff && isPurify) remove(target);
-    if (!isImmutable && isBuff && !isPurify) remove(target);
+    if (!isImmutable && !isBuff && isPurify) remainingDuration = 0;
+    if (!isImmutable && isBuff && !isPurify) remainingDuration = 0;
 }
 
 bool LastingEffect::onTurnStart(Unit* target) {

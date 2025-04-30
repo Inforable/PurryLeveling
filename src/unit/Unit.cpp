@@ -250,9 +250,11 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
     // std::cout <<"masuk11" <<std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout <<"masuk12" <<std::endl;
+        if (!eff->isExpired()) {
             if (!eff->onEffectTaken(this, effect)) {
                 return false;
             }
+        }
     }
     return true;
 }
@@ -303,6 +305,15 @@ BattleManager* Unit::getBattleManager() { return battleManager; }
 void Unit::onEffectDispersed(bool isPurify) {
     for (auto& [name, effect] : activeEffects) {
         effect->onEffectDispersed(this, isPurify);
+    }
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
+            it->second->remove(this);
+            battleManager->notifyEffectExpired(this, it->second);
+            it = activeEffects.erase(it); // erase dan lanjutkan iterasi
+        } else {
+            ++it;
+        }
     }
 }
 
