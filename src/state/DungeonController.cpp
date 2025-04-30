@@ -462,9 +462,10 @@ DungeonController::DungeonController(sf::RenderWindow& window,
 void DungeonController::run()
 {
     sf::Clock clk;
-    while (window_.isOpen())
+    while (window_.isOpen() && !exitRequested_)
     {
         handleInput();
+        if (exitRequested_) break;
         float dt = clk.restart().asSeconds();
         decorations_->update(dt);
         hero_->updateIdle(dt);
@@ -518,6 +519,14 @@ void DungeonController::handleInput()
                     ny--;
                 if (ev.key.code == sf::Keyboard::Down && room->getDown())
                     ny++;
+            }
+            if (room && room->hasExit())
+            {
+                if (ev.key.code == sf::Keyboard::Enter)
+                {
+                exitRequested_ = true;
+                return;
+                }
             }
             if (nx != ox || ny != oy)
             {

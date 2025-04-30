@@ -68,6 +68,7 @@ private:
     // Dynamic dungeon backend
     Dungeon dungeon_;
     Floor *currentFloor_ = nullptr;
+    bool exitRequested_ = false;
 
     // Hero
     std::vector<std::unique_ptr<Fighter>> party_;
