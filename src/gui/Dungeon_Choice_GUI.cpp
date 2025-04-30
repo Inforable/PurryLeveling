@@ -108,7 +108,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -149,10 +149,12 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
         texts[i].setPosition(x, y);
     }
 
-    if (!questMode) texts[0].setColor(sf::Color(86, 86, 86));
+    if (!questMode) texts[0].setFillColor(sf::Color(51, 51, 51, 255));
 
     int sel = (questMode) ? 0 : 1;
-    int mod =  (questMode) ? themes.size() : themes.size() - 1;
+    int minSel = questMode ? 0 : 1; 
+    int maxSel = questMode ? themes.size() - 1 : 4;
+    int range  = maxSel - minSel + 1;
     while (window.isOpen())
     {
         sf::Event ev;
@@ -162,10 +164,10 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
                 return;
             if (ev.type == sf::Event::KeyPressed)
             {
-                if (ev.key.code == sf::Keyboard::Up)
-                    sel = (sel + themes.size() - 1) % themes.size();
-                if (ev.key.code == sf::Keyboard::Down)
-                    sel = (sel + 1) % themes.size();
+                int delta = 0;
+                if (ev.key.code == sf::Keyboard::Up)   delta = -1;
+                if (ev.key.code == sf::Keyboard::Down) delta = +1;
+                if (delta != 0) sel = ( (sel - minSel + delta + range) % range ) + minSel;
                 if (ev.key.code == sf::Keyboard::Enter)
                 {
                     if (sel == (int)themes.size() - 1)
@@ -177,7 +179,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
                                                  std::move(fixedFloor),
                                                  m1Bp,
                                                  "assets/map/ruins/template_21x15.tmx",
-                                                 inv);
+                                                 inv, qm);
                             dc.run();
                         }
                     else {
@@ -193,7 +195,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
                     {
                         DungeonController dc(window, startRank,
                                              "assets/map/ruins/template_21x15.tmx",
-                                             inv);
+                                             inv, qm);
                         dc.run();
                     }
                     // else if (sel == 2)

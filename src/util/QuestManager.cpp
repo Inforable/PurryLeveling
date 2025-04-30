@@ -26,12 +26,13 @@ void QuestManager::acceptQuest(int questID) {
         q->setStatus(QuestStatus::Taken);
         cout << "Quest: " << q->getName() << " accepted!" << endl;
         if (onSelect_) onSelect_(questID);
+        lastSelectedQuest_ = questID;
     }
 }
 
 void QuestManager::completeQuest(int questID) {
     if (auto* q = findQuest(questID)) {
-        if (q->isAllObjectivesComplete())
+        // if (q->isAllObjectivesComplete())
             q->setStatus(QuestStatus::Completed);
     }
 }

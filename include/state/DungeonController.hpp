@@ -10,6 +10,7 @@
 #include "dungeon/ChamberBlueprint.hpp"
 #include "util/DialogueManager.hpp"
 #include "util/EventManager.hpp"
+#include "util/QuestManager.hpp"
 #include <memory>
 #include <vector>
 #include "character/Fighter.hpp"
@@ -36,13 +37,15 @@ public:
     DungeonController(sf::RenderWindow &window,
                       char startRank,
                       const std::string &tmxFile,
-                      Inventory &inv);
+                      Inventory &inv,
+                      QuestManager& qM_);
                       
     DungeonController(sf::RenderWindow &window,
                     Floor &&fixedFloor,
                     std::vector<ChamberBlueprint> const& blueprint,
                     const std::string &tmxFile,
-                    Inventory &inv);
+                    Inventory &inv,
+                    QuestManager& qM_);
     void run();
 
 private:

@@ -3,8 +3,8 @@
 
 using namespace std;
 
-EventManager::EventManager(DialogueManager* dm)
-    : dialogueManager(dm) {}
+EventManager::EventManager(DialogueManager* dm, QuestManager* qm)
+    : dialogueManager(dm), questManager(qm) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
     switch (eventID) {
@@ -13,18 +13,23 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             key = "mission1_intro";
             break;
         case 1: //Act 1 - Chapter 2 - Intro
+            file = "data/dialogue/act1/chapter2.json";
             key = "mission2_intro";
             break;
         case 2: //Act 1 - Chapter 3 - Intro
+            file = "data/dialogue/act1/chapter3.json";
             key = "mission3_intro";
             break;
         case 3: //Act 1 - Chapter 4 - Intro
+            file = "data/dialogue/act1/chapter4.json";
             key = "mission4_intro";
             break;
         case 4: //Act 1 - Chapter 5 - Intro
+            file = "data/dialogue/act1/chapter5.json";
             key = "mission5_intro";
             break;
         case 5: //Act 1 - Chapter 6 - Intro
+            file = "data/dialogue/act1/chapter6.json";
             key = "mission6_intro";
             break;
         case 1000: //Act 1 - Chapter 1 - Crashed Warden Drone
@@ -62,37 +67,46 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
         case 5000: //Act 1 - Chapter 1 - Mission End
             file = "data/dialogue/act1/chapter1.json";
             key = "mission1_end";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 5001: //Act 1 - Chapter 2 - Mission End
             key = "mission2_end";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 5002: //Act 1 - Chapter 3 - Mission End
             key = "mission3_end";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 5003: //Act 1 - Chapter 4 - Mission End
             key = "mission4_end";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 5004: //Act 1 - Chapter 5 - Mission End
             key = "mission5_end";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 7000: //Act 1 - Chapter 6 - Good End
             key = "good_ending";
+            completeQuest();
             //Quest Objective Complete
             break;
         case 7001: //Act 1 - Chapter 6 - Bad End
             key = "bad_ending";
+            completeQuest();
             //Quest Objective Complete
             break;
     }
 
     dialogueManager->loadDialogueFromFile(file);
     cout << file << endl;
-    dialogueManager->layout(window);
     dialogueManager->startDialogue(key);
+    dialogueManager->layout(window);
     cout << key << endl;
 }
+
+void EventManager::completeQuest() { questManager->completeQuest(questManager->getLastSelectedQuest()); cout << "Quest Completed: " << questManager->getLastSelectedQuest() << endl; }

@@ -5,6 +5,7 @@
 #include "mob/Mob.hpp"
 #include "assets/Assets.hpp"
 #include "util/DialogueManager.hpp"
+#include "util/QuestManager.hpp"
 
 #include <cstdlib>
 #include <ctime>
@@ -14,11 +15,12 @@
 DungeonController::DungeonController(sf::RenderWindow &window,
                                      char startRank,
                                      const std::string &tmxFile,
-                                     Inventory &inv)
+                                     Inventory &inv,
+                                     QuestManager& qM_)
     : window_(window),
       dungeon_(startRank),
       dialogue_(),
-      eventManager_(&dialogue_),
+      eventManager_(&dialogue_, &qM_),
       hud_(HUD::Mode::Dungeon),
       inventory_(inv)
 {
@@ -238,11 +240,12 @@ DungeonController::DungeonController(sf::RenderWindow& window,
                                      Floor &&fixedFloor, 
                                      std::vector<ChamberBlueprint> const& blueprint,
                                      const std::string& tmxFile,
-                                     Inventory &inv)
+                                     Inventory &inv,
+                                     QuestManager& qM_)
     : window_(window),
       dungeon_(),
       dialogue_(),
-      eventManager_(&dialogue_),
+      eventManager_(&dialogue_, &qM_),
       hud_(HUD::Mode::Dungeon),
       inventory_(inv)
 {

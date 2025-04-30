@@ -50,11 +50,11 @@ bool BlueprintManager::loadMissionBlueprint(int missionId,
 void BlueprintManager::loadAll() {
     // Example hard-coded mapping; adjust to your filenames
     if(loadMissionBlueprint(1, "data/blueprints/act1/chapter1.json")) cout << "Success Mission 1" << endl;
-    // loadMissionBlueprint(2, "data/blueprints/act1/chapter2.json");
-    // loadMissionBlueprint(3, "data/blueprints/act1/chapter3.json");
-    // loadMissionBlueprint(4, "data/blueprints/act1/chapter4.json");
-    // loadMissionBlueprint(5, "data/blueprints/act1/chapter5.json");
-    // loadMissionBlueprint(6, "data/blueprints/act1/chapter6.json");
+    if(loadMissionBlueprint(2, "data/blueprints/act1/chapter2.json")) cout << "Success Mission 2" << endl;
+    if(loadMissionBlueprint(3, "data/blueprints/act1/chapter3.json")) cout << "Success Mission 3" << endl;
+    if(loadMissionBlueprint(4, "data/blueprints/act1/chapter4.json")) cout << "Success Mission 4" << endl;
+    if(loadMissionBlueprint(5, "data/blueprints/act1/chapter5.json")) cout << "Success Mission 5" << endl;
+    if(loadMissionBlueprint(6, "data/blueprints/act1/chapter6.json")) cout << "Success Mission 6" << endl;
     // …and so on for each mission…
 }
 
