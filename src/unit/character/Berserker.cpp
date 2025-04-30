@@ -4,14 +4,18 @@
 
 Berserker::Berserker(const std::string& name)
     : Character(name) {
-    rageMultiplier = 1.0f;
+    rageMultiplier = 0.0f;
+    rageStack = 0;
+    maxStack = 20;
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
 Berserker::Berserker() : Character() {
-    rageMultiplier = 1.0f;
+    rageMultiplier = 0.0f;
+    rageStack = 0;
+    maxStack = 20;
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
@@ -19,7 +23,11 @@ Berserker::Berserker() : Character() {
 
 Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
-    rageMultiplier = 1.0f;
+    for (const auto& skill : skillList) {
+        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+            applyPassiveSkillEffect(skill->getName());
+        }
+    } rageStack = 0;
 
     float scale = Stats::getScale(level);
     int bonusSTR = static_cast<int>(60.0f * pow(scale, 1.5f)); // 0 → 60+
@@ -28,7 +36,28 @@ Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTre
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
-    //     100, 100, 6, 24, 24, 6.f, 125.f);
+    //     100, 100, 6, 24, 24, 6on.f, 125.f);
+}
+
+void Berserker::applyPassiveSkillEffect(std::string name) {    
+    if (name == "Crescendo") {
+        rageMultiplier = 0.01f;
+        maxStack = 20;
+    }
+    else if (name == "Crescendo II") {
+        rageMultiplier = 0.05f;
+        maxStack = 20;
+    }
+    else if (name == "Agitato") {
+        rageMultiplier = 0.05f;
+        maxStack = 30;
+        agitatoTriggered = false;
+    }
+    else if (name == "Pianoforte") {
+        rageMultiplier = 0.05f;
+        maxStack = 30;
+        ragePerAction = 2;
+    }
 }
 
 void Berserker::attack(Unit* target) {
@@ -37,13 +66,13 @@ void Berserker::attack(Unit* target) {
 
     std::cout << name << " attacks with rage for " << damage << " damage!" << std::endl;
     target->onDamageTaken(this, damage);
-    rageMultiplier += 0.1f; // build rage per action
+    if (rageStack < maxStack) rageStack += ragePerAction;
 }
 
 void Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " unleashes rage with skill: " << skillName << std::endl;
-    //useSkill(skillName, target, rageMultiplier);
-    rageMultiplier += 0.1f;
+    useSkill(skillName, target);
+    if (rageStack < maxStack) rageStack += ragePerAction;
 }
 
 void Berserker::levelUp() {
@@ -62,11 +91,16 @@ void Berserker::levelUp() {
 }
 
 void Berserker::reset() {
-    rageMultiplier = 1.0f;
+    rageStack = 0;
     Character::reset();
 }
 
 void Berserker::setSkillTree() {
     std::cout << name << "'s Berserker skill tree is initialized." << std::endl;
     // To be implemented
+}
+
+float Berserker::computeMultiplier(std::shared_ptr<Skill> skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
+    return Unit::computeMultiplier(skill) * (rageStack*rageMultiplier + 1);
 }

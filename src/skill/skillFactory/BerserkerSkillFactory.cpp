@@ -1,20 +1,51 @@
 #include "skill/skillFactory/BerserkerSkillFactory.hpp"
 #include "memory"
 
-std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive(){
+#include "BerserkerSkillFactory.hpp"
 
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive() {
+    return std::make_shared<Skill>(
+        "Crescendo",
+        "Each time I attack or use my active skills, gain one stack of rage. "
+        "Each rage adds 1% damage from my initial damage. Maximum stacks is 20 per battle. Rage cannot be dispersed!",
+        0,
+        SkillType::PASSIVE_SKILL,
+        0
+    );
 }
 
-std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive1(){
-
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive1() {
+    return std::make_shared<Skill>(
+        "Crescendo II",
+        "Each time I attack or use my active skills, gain one stack of rage. "
+        "Each rage adds 5% damage from my initial damage. Maximum stacks is 20 per battle. Rage cannot be dispersed!",
+        1,
+        SkillType::PASSIVE_SKILL,
+        0
+    );
 }
 
-std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveA(){
-
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveA() {
+    return std::make_shared<Skill>(
+        "Agitato",
+        "Each time I attack or use my active skills, gain one stack of rage. "
+        "Each rage adds 5% damage from my initial damage. If my HP drops below 30%, instantly gain 10 stacks. "
+        "Maximum stacks is 30 per battle. Rage cannot be dispersed!",
+        1,
+        SkillType::PASSIVE_SKILL,
+        0
+    );
 }
 
-std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveB(){
-
+std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassiveB() {
+    return std::make_shared<Skill>(
+        "Pianoforte",
+        "Each time I attack or use my active skills, gain two stack of rage. "
+        "Each rage adds 5% damage from my initial damage. Maximum stacks is 30 per battle. Rage cannot be dispersed!",
+        1,
+        SkillType::PASSIVE_SKILL,
+        0
+    );
 }
 
 

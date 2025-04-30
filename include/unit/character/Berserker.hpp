@@ -6,6 +6,10 @@
 class Berserker : public Character {
 private:
   float rageMultiplier; // Damage multiplier, naik selama pertarungan
+  int rageStack = 0;
+  int maxStack;
+  int ragePerAction = 1;
+  bool agitatoTriggered = false;
 
 public:
   Berserker(const std::string& name);
@@ -17,6 +21,9 @@ public:
   void levelUp() override;
   void reset() override;
   void setSkillTree() override;
+
+  float computeMultiplier(std::shared_ptr<Skill> skill) override;
+  void applyPassiveSkillEffect(std::string name);
 };
 
 #endif
