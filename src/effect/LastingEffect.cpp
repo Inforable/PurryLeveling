@@ -63,7 +63,6 @@ void LastingEffect::onTurnEnd(Unit* target) {
     }
 }
 int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
-    std::cout << "DEBUG LASTING" << std::endl;
     return damage;
 }
 

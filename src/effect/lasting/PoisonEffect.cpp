@@ -17,14 +17,14 @@ std::shared_ptr<Effect> PoisonEffect::clone() const {
 }
 
 void PoisonEffect::apply(Unit* caster, Unit* target) {
-    if (onEffectTaken(target, std::make_shared<PoisonEffect>(*this))) {
+    if (onEffectTaken(target, clone())) {
         if (isPhysical) {
             damage = caster->getEffectiveStats().getSTR()*damageMultiplier;
         } else {
             damage = caster->getEffectiveStats().getINT()*damageMultiplier;
         }
 
-        target->addEffect(std::make_shared<PoisonEffect>(*this));
+        target->addEffect(std::dynamic_pointer_cast<LastingEffect>(clone()));
     }
 }
 
