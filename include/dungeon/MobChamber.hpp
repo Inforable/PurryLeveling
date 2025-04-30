@@ -14,7 +14,7 @@ class MobChamber : public Chamber {
     MobChamber();
     MobChamber(int branchID);
 
-    MobChamber(bool up, bool down, bool right, bool left, int branchID = -1);
+    MobChamber(bool up, bool down, bool right, bool left, int branchID = -1, bool isExit = false);
 
     // Destructor
     ~MobChamber();

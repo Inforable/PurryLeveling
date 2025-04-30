@@ -2,8 +2,8 @@
 #include <iostream>
 using namespace std;
 
-Chamber::Chamber(char type, bool up, bool down, bool right, bool left, int branchID)
-    : type(type), isVisited(false), isRevealed(true), branchID(branchID), up(up), down(down), right(right), left(left) {}
+Chamber::Chamber(char type, bool up, bool down, bool right, bool left, int branchID, bool isExit)
+    : type(type), isVisited(false), isRevealed(true), branchID(branchID), up(up), down(down), right(right), left(left), isExit(isExit) {}
 
 Chamber::~Chamber() {}
 

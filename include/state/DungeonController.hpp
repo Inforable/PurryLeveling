@@ -7,7 +7,10 @@
 #include <tmxlite/TileLayer.hpp>
 #include "dungeon/Dungeon.hpp"
 #include "dungeon/Floor.hpp"
+#include "dungeon/ChamberBlueprint.hpp"
 #include "util/DialogueManager.hpp"
+#include "util/EventManager.hpp"
+#include "util/QuestManager.hpp"
 #include <memory>
 #include <vector>
 #include "unit/character/Fighter.hpp"
@@ -35,7 +38,15 @@ public:
     DungeonController(sf::RenderWindow &window,
                       char startRank,
                       const std::string &tmxFile,
-                      Inventory &inv);
+                      Inventory &inv,
+                      QuestManager& qM_);
+                      
+    DungeonController(sf::RenderWindow &window,
+                    Floor &&fixedFloor,
+                    std::vector<ChamberBlueprint> const& blueprint,
+                    const std::string &tmxFile,
+                    Inventory &inv,
+                    QuestManager& qM_);
     void run();
 
 private:
@@ -53,6 +64,7 @@ private:
     // Offscreen & shader
     sf::RenderWindow &window_;
     DialogueManager dialogue_;
+    EventManager eventManager_;
     sf::RenderTexture sceneRT_;
     sf::Shader torchShader_;
     HUD hud_;
@@ -60,6 +72,7 @@ private:
     // Dynamic dungeon backend
     Dungeon dungeon_;
     Floor *currentFloor_ = nullptr;
+    bool exitRequested_ = false;
 
     // Hero
     std::vector<std::unique_ptr<Character>> party_;

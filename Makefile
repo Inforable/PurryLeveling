@@ -5,7 +5,7 @@ TMX_LDFLAGS := -L$(TMX_LIBDIR) -ltmxlite -Wl,-rpath=$(TMX_LIBDIR)
 
 # Compiler settings
 CXX        := g++
-CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE)
+CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE) -g -O0
 
 # SFML flags
 SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system sfml-audio)

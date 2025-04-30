@@ -6,6 +6,9 @@
 #include "ChestChamber.hpp"
 #include "util/RandomHelper.hpp"
 #include "RegenChamber.hpp"
+#include "EventChamber.hpp"
+#include "util/EventManager.hpp"
+#include "ChamberBlueprint.hpp"
 using namespace std;
 #include <array>
 #define MAX_MAIN_CHAMBER_COUNT 7 // E = 1, D = 2, C = 3, B = 4, A = 5, S = 6
@@ -104,6 +107,13 @@ public:
     Arbitrary Floor
     */
     Floor(char rank, int mainChamberCount, int branchCount, int maxBranchLength, int minBranchLength);
+
+    /*
+    Main Quest Floor 
+
+    Uses Blueprint Instead of RNG
+    */
+    Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& blueprint);
 
     // Destructor
     ~Floor();

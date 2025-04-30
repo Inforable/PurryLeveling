@@ -4,10 +4,12 @@
 #include <vector>
 #include <string>
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "util/BlueprintManager.hpp"
 #include "state/DungeonController.hpp"
 
 // forward declarations
 void runRuins(sf::RenderWindow &window, char startRank);
+void runRuins(sf::RenderWindow& window, std::vector<ChamberBlueprint>& ruinsBp);
 void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
@@ -106,7 +108,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -119,11 +121,20 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
     bg.setScale(scale, scale);
     bg.setPosition((winSz.x - imgSz.x * scale) * .5f,
                    (winSz.y - imgSz.y * scale) * .5f);
+    
+    //load bp
+    std::vector<ChamberBlueprint> m1Bp;
+    bool questMode = false;
+    if (qID > 0)
+    {
+        m1Bp = BlueprintManager::instance().getBlueprint(qID);
+        questMode = true;
+    }
 
     // font + theme items
     sf::Font font;
     font.loadFromFile("assets/fonts/Silver.ttf");
-    std::vector<std::string> themes = {"Ruins", "Forests", "Tundra", "Back"};
+    std::vector<std::string> themes = {"Quest", "Ruins", "Forests", "Tundra", "Back"};
     std::vector<sf::Text> texts;
     for (auto &s : themes)
     {
@@ -138,7 +149,12 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
         texts[i].setPosition(x, y);
     }
 
-    int sel = 0;
+    if (!questMode) texts[0].setFillColor(sf::Color(51, 51, 51, 255));
+
+    int sel = (questMode) ? 0 : 1;
+    int minSel = questMode ? 0 : 1; 
+    int maxSel = questMode ? themes.size() - 1 : 4;
+    int range  = maxSel - minSel + 1;
     while (window.isOpen())
     {
         sf::Event ev;
@@ -148,14 +164,25 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
                 return;
             if (ev.type == sf::Event::KeyPressed)
             {
-                if (ev.key.code == sf::Keyboard::Up)
-                    sel = (sel + themes.size() - 1) % themes.size();
-                if (ev.key.code == sf::Keyboard::Down)
-                    sel = (sel + 1) % themes.size();
+                int delta = 0;
+                if (ev.key.code == sf::Keyboard::Up)   delta = -1;
+                if (ev.key.code == sf::Keyboard::Down) delta = +1;
+                if (delta != 0) sel = ( (sel - minSel + delta + range) % range ) + minSel;
                 if (ev.key.code == sf::Keyboard::Enter)
                 {
                     if (sel == (int)themes.size() - 1)
                         return; // Back
+                    if (sel == 0 && questMode)
+                        {
+                            Floor fixedFloor(1, 'C', m1Bp);
+                            DungeonController dc(window,
+                                                 std::move(fixedFloor),
+                                                 m1Bp,
+                                                 "assets/map/ruins/template_21x15.tmx",
+                                                 inv, qm);
+                            dc.run();
+                        }
+                    else {
                     // choose rank
                     std::string rankStr = runRankChoice(window, inv);
                     if (rankStr.empty())
@@ -164,17 +191,18 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
                     std::cout << "Theme=" << themes[sel] << "  Rank=" << startRank << "\n";
                     // dispatch
                     std::string mapFile;
-                    if (sel == 0)
+                    if (sel == 1)
                     {
                         DungeonController dc(window, startRank,
                                              "assets/map/ruins/template_21x15.tmx",
-                                             inv);
+                                             inv, qm);
                         dc.run();
                     }
-                    // else if (sel == 1)
-                    // runForests(window, rank);
                     // else if (sel == 2)
+                    // runForests(window, rank);
+                    // else if (sel == 3)
                     // runTundra(window, rank);
+                    }
                     window.setView(window.getDefaultView());
                 }
             }

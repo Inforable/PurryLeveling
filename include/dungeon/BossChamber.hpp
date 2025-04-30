@@ -11,7 +11,7 @@ public:
     // Constructor
     BossChamber();
 
-    BossChamber(bool up, bool down, bool right, bool left);
+    BossChamber(bool up, bool down, bool right, bool left, bool isExit = false);
 
     // Destructor
     ~BossChamber();
