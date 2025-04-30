@@ -1,21 +1,20 @@
 #pragma once
 
 #include "Unit.hpp"
-
-class HiddenEffect;
+#include "effect/lasting/HiddenEffect.hpp"
 
 template<typename T>
 bool hasEffect(const Unit& unit) {
     for (const auto& [key, eff] : unit.getActiveEffects()) {
-        if (dynamic_cast<T*>(eff.get())) return true;
+        if (std::dynamic_pointer_cast<T>(eff)) return true;
     }
     return false;
 }
 
 template<typename T>
-T* getEffect(const Unit& unit) {
+std::shared_ptr<T> getEffect(const Unit& unit) {
     for (const auto& [key, eff] : unit.getActiveEffects()) {
-        if (auto ptr = dynamic_cast<T*>(eff.get())) {
+        if (auto ptr = std::dynamic_pointer_cast<T>(eff)) {
             return ptr;
         }
     }

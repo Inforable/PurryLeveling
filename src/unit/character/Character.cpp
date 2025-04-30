@@ -7,19 +7,19 @@ using namespace std;
 int Character::gold = 0;
 
 Character::Character(): Unit(), exp(0), mastery(0) {
-    equipped = new Equipment();
+    // equipped = new Equipment();
     this->tag = Tag::PLAYER;
 }
 
 Character::Character(string name)
     : Unit(name, 1), exp(0), mastery(0)
 {
-    equipped = new Equipment();
+    // equipped = new Equipment();
     this->tag = Tag::PLAYER;
 }
 
 Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped){
+    : Unit(name, level), exp(exp), mastery(mastery) {//skillTree(skillTree), equipped(equipped){
         this->tag = Tag::PLAYER;
 }
 
@@ -32,10 +32,10 @@ Character::~Character() {
     //     delete backpack;
     //     backpack = nullptr;
     // }
-    if (equipped) {
-        delete equipped;
-        equipped = nullptr;
-    }
+    // if (equipped) {
+    //     delete equipped;
+    //     equipped = nullptr;
+    // }
 
 }
 
@@ -68,11 +68,11 @@ void Character::spendGold(int amount) {
 }
 
 Inventory* Character::getInventory() {
-    return backpack;
+    return nullptr;// backpack;
 }
 
 Equipment* Character::getEquipment() const {
-    return equipped;
+    return nullptr;//equipped;
 }
 
 void Character::attack(Unit* target) {

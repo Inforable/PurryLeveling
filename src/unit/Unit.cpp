@@ -57,6 +57,7 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
+std::map<std::string, std::shared_ptr<LastingEffect>> Unit::getActiveEffects() const { return activeEffects; }
 
 std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
     std::vector<std::shared_ptr<LastingEffect>> result;
@@ -216,7 +217,9 @@ void Unit::resetTurnCount() {
 }
 
 void Unit::advanceTurnCount(int add) {
+    std::cout << "DEBUG OAKSOD" << std::endl;
     this->turnCount += add;
+    std::cout << turnCount << std::endl;
 }
 
 void Unit::onTurnStart() {

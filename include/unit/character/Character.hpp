@@ -15,9 +15,9 @@ protected:
     int mastery;
     static int gold;
 
-    SkillTree *skillTree;
-    Inventory *backpack;
-    Equipment *equipped;
+    // SkillTree *skillTree;
+    // Inventory *backpack;
+    // Equipment *equipped;
 
 public:
     Character();

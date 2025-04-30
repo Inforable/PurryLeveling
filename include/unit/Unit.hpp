@@ -63,6 +63,7 @@ public:
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<std::shared_ptr<Skill>> getSkills() const;
     BattleManager* getBattleManager();
+    std::map<std::string, std::shared_ptr<LastingEffect>> getActiveEffects() const;
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);
