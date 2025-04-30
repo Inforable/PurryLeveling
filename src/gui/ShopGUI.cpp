@@ -21,16 +21,23 @@ ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0) {
 }
 
 void ShopGUI::updateDisplay() {
-    itemTexts.clear();
+    itemCards.clear();
     auto items = shop->getAllItems();
+
+    float startX = 80.f;
+    float startY = 100.f;
+    float cardWidth = 200.f;
+    float cardHeight = 120.f;
+    int columns = 4;
+    float spacing = 30.f;
+
     for (size_t i = 0; i < items.size(); ++i) {
-        sf::Text t;
-        t.setFont(font);
-        t.setCharacterSize(24);
-        t.setString(items[i]->getName());
-        t.setFillColor(i == selectedIndex ? sf::Color::Yellow : sf::Color::White);
-        t.setPosition(50, 80 + i * 30);
-        itemTexts.push_back(t);
+        Item* item = items[i];
+        ItemCardShop card(item, shop->getPrice(item->getId()), shop->getStock(item->getId()), &font);
+        card.setPosition(startX + (i % columns) * (cardWidth + spacing),
+                         startY + (i / columns) * (cardHeight + spacing));
+        card.setSelected(i == selectedIndex);
+        itemCards.push_back(card);
     }
 }
 
@@ -47,10 +54,10 @@ void ShopGUI::handleInput(const sf::Event& event) {
 
 void ShopGUI::render(sf::RenderWindow& window) {
     window.draw(bgSprite);
-    
+
     window.draw(titleText);
-    for (auto& t : itemTexts)
-        window.draw(t);
+    for (auto& card : itemCards)
+        card.draw(window);
 }
 
 void ShopGUI::run(sf::RenderWindow& window) {

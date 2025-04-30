@@ -4,14 +4,16 @@
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include "../shop/Shop.hpp"
+#include "ItemCardShop.hpp"
 
 using namespace std;
 
 class ShopGUI {
 private:
-    Shop* shop;  // Logika bisnis (list item & harga)
+    Shop* shop;  
     sf::Font font;
-    vector<sf::Text> itemTexts;
+    // vector<sf::Text> itemTexts;
+    vector<ItemCardShop> itemCards;
     sf::Text titleText;
     int selectedIndex;
     sf::Texture bgTexture;
