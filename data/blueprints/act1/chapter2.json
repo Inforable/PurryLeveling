@@ -1,0 +1,30 @@
+{
+    "mission": 2,
+    "rank": "C",
+    "rooms": [
+      { "x": -1, "y":  0, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": false, "right": true },
+      { "x":  0, "y": -1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": true,  "left": false, "right": false },
+      { "x":  1, "y": -1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": true,  "left": false, "right": false },
+      { "x":  2, "y": -1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": true,  "left": false, "right": false },
+      { "x":  3, "y": -1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": true,  "left": false, "right": true  },
+      { "x":  4, "y": -1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": true,  "right": false },
+      { "x":  4, "y":  0, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": true,  "right": false },
+      { "x":  4, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": true,  "right": false },
+      { "x":  3, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": true,  "down": false, "left": false, "right": true  },
+      { "x":  2, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": true,  "down": false, "left": true,  "right": false },
+      { "x":  1, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": true,  "down": false, "left": false, "right": false },
+      { "x":  0, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": true,  "down": false, "left": false, "right": false },
+      { "x": -1, "y":  1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": false, "right": false },
+  
+      { "x":  0, "y":  0, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": true,  "right": true  },
+
+      { "x":  1, "y":  0, "type": "E", "eID": 1001, "branchID": 0, "up": false, "down": false, "left": true,  "right": true  },
+
+      { "x":  2, "y":  0, "type": "M", "eID": 0,    "branchID": 0, "up": false, "down": false, "left": true,  "right": true  },
+
+      { "x":  3, "y":  0, "type": "E", "eID": 5001, "branchID": 0, "up": false, "down": false, "left": true,  "right": false },
+  
+      { "x":  2, "y": -1, "type": "E", "eID": 3001, "branchID": 1, "up": false, "down": true,  "left": false, "right": false }
+    ]
+  }
+  
