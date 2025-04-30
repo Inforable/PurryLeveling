@@ -25,6 +25,7 @@ void QuestManager::acceptQuest(int questID) {
     if (auto* q = findQuest(questID)) {
         q->setStatus(QuestStatus::Taken);
         cout << "Quest: " << q->getName() << " accepted!" << endl;
+        if (onSelect_) onSelect_(questID);
     }
 }
 
@@ -121,4 +122,12 @@ void QuestManager::drawDetails(sf::RenderWindow& window, const Quest& q, float x
     drawLine("Level: " + std::to_string(q.getLevel()));
     drawLine("Dungeon: " + q.getKey());
     drawLine("Desc: " + q.getDescription());
+}
+
+void QuestManager::setOnQuestSelected(QuestSelectCallback cb) {
+    onSelect_ = std::move(cb);
+}
+
+int QuestManager::getLastSelectedQuest() const {
+    return lastSelectedQuest_;
 }

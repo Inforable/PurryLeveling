@@ -38,7 +38,8 @@ bool BlueprintManager::loadMissionBlueprint(int missionId,
             r.value("up",        false),
             r.value("down",      false),
             r.value("left",      false),
-            r.value("right",     false)
+            r.value("right",     false),
+            r.value("isExit",     false)
         });
     }
 
