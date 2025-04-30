@@ -57,7 +57,6 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
-bool Unit::getTargetable() const { return targetable; }
 
 std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
     std::vector<std::shared_ptr<LastingEffect>> result;
@@ -84,7 +83,7 @@ void Unit::setCurrentHP(int hp) {
 void Unit::setCurrentMP(int mp) { currentMP = mp; }
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string& n) { name = n; }
-void Unit::setTargetable(bool targetable) { targetable = targetable; }
+void Unit::setTag(const Tag& kind) { this->tag = kind; }
 
 void Unit::fullHeal() { currentHP = getMaxHP(); }
 void Unit::fullRestore() { currentMP = getMaxMana(); }
@@ -184,8 +183,16 @@ void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
 }
 
 float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
-    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
-     return 1.0f; }
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
+
+    float multiplier = 1.0f;
+
+    if (isHidden(*this)) {
+        multiplier *= 1.2f;
+    }
+
+    return multiplier;
+}
 
 void Unit::addSkill(std::shared_ptr<Skill> skill) {
     skillList.push_back(skill);
