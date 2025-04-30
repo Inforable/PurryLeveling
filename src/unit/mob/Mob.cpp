@@ -15,6 +15,10 @@ void Mob::onDeath(Unit* killer) {
     std::cout << killer->getName();
 }
 
-void Mob::onTurnStart() {
-    attack(battleManager->getPlayerUnits().at(0));
+void Mob::attack(Unit* target) {
+    std::cout << "SERANG!!" << std::endl;
+    battleManager->notifyBasicAttack(this, target);
+    int damage = getEffectiveStats().getSTR();
+    damage = target->onDamageTaken(this, damage);
+
 }

@@ -1,5 +1,6 @@
 #include "unit/mob/SkeletonMob.hpp"
 #include "util/RandomHelper.hpp"
+#include "battle/BattleManager.hpp"
 #include "effect/lasting/VulnerableEffect.hpp"
 #include <iostream>
 
@@ -21,6 +22,7 @@ SkeletonMob::~SkeletonMob() {
 
 
 void SkeletonMob::onTurnStart() {
+    battleManager->notifyTurnStart(this);
     float action_choice = RandomUtil::getFloat(0,100);
     if (action_choice < 40) {
         // Gunakan skill pertama (40% chance)
@@ -45,11 +47,3 @@ void SkeletonMob::onTurnStart() {
     }
 }
 
-void SkeletonMob::attack(Unit* target) {
-    std::cout << "SERANG!!" << std::endl;
-    int damage = getEffectiveStats().getSTR() * 2; // Example damage calculation
-    int a = target->onDamageTaken(this, damage);
-    std::cout << name << " attacks " << target->getName()
-              << " for " << a << " damage!" << std::endl;
-
-}

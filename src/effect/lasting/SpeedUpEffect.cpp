@@ -33,5 +33,5 @@ void SpeedUpEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(std::make_shared<SpeedUpEffect>(*this));
+    target->removeEffect(this->getName());
 }

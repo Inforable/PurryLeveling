@@ -144,15 +144,15 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
 }
 
 
-void Unit::removeEffect(std::shared_ptr<LastingEffect> effect) {
-    if (!effect) return;
-
-    auto it = activeEffects.find(effect->getName());
-    if (it != activeEffects.end() && it->second == effect) {
-        // delete it->second;
-        activeEffects.erase(it);
+void Unit::removeEffect(const std::string& name) {
+    auto it = activeEffects.find(name);
+    if (it != activeEffects.end()) {
+        it = activeEffects.erase(it);
+    } else {
+        std::cout << "ga nemu boss: " << name << std::endl;
     }
 }
+
 
 
 
@@ -212,6 +212,15 @@ void Unit::advanceTurnCount(int add) {
 }
 
 void Unit::onTurnStart() {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
+            it->second->remove(this);
+            it = activeEffects.erase(it); // erase dan lanjutkan iterasi
+        } else {
+            ++it;
+        }
+    }
+
     bool takeTurn = true;
     for (auto& [name, effect] : activeEffects) {
         if (!effect->onTurnStart(this)) {
@@ -220,6 +229,7 @@ void Unit::onTurnStart() {
     }
     if (takeTurn) {
         std::cout << "I am doing my turn!" << std::endl;
+        battleManager->notifyTurnStart(this);
     }
 }
 
@@ -227,6 +237,7 @@ void Unit::onTurnEnd() {
     for (auto& [name, eff] : activeEffects) {
         eff->onTurnEnd(this);
     }
+    battleManager->notifyTurnEnd(this);
 }
 
 
@@ -245,7 +256,7 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
 int Unit::onDamageTaken(Unit* caster, int damage) {
     std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
-        std::cout << eff->getName() << std::endl;
+        std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
         std::cout << "DEBUG BEFORE " << damage << std::endl;
         damage = eff->onDamageTaken(caster, this, damage);
         std::cout << "DEBUG AFTER " << damage << std::endl;

@@ -52,6 +52,78 @@ void BattleManager::notifyUnitDead(Unit* unit) {
     }
 }
 
+void BattleManager::notifyEffectActivated(Unit* host, std::shared_ptr<Effect> effect) {
+    for (BattleObserver* observer : observers) {
+        observer->onEffectActivated(host, effect);
+    }
+}
+
+void BattleManager::notifyEffectApplied(Unit* host, std::shared_ptr<Effect> effect) {
+    for (BattleObserver* observer : observers) {
+        observer->onEffectApplied(host, effect);
+    }
+}
+
+void BattleManager::notifyBasicAttack(Unit* attacker, Unit* target) {
+    for (BattleObserver* observer : observers) {
+        observer->onBasicAttack(attacker, target);
+    }
+}
+
+void BattleManager::notifyMissedAttack(Unit* attacker, Unit* target) {
+    for (BattleObserver* observer : observers) {
+        observer->onMissedAttack(attacker, target);
+    }
+}
+
+void BattleManager::notifyCriticalHit(Unit* attacker, Unit* target, int damage) {
+    for (BattleObserver* observer : observers) {
+        observer->onCriticalHit(attacker, target, damage);
+    }
+}
+
+void BattleManager::notifyHeal(Unit* healer, Unit* target, int amount) {
+    for (BattleObserver* observer : observers) {
+        observer->onHeal(healer, target, amount);
+    }
+}
+
+void BattleManager::notifyEffectExpired(Unit* host, std::shared_ptr<Effect> effect) {
+    for (BattleObserver* observer : observers) {
+        observer->onEffectExpired(host, effect);
+    }
+}
+
+void BattleManager::notifyEffectResisted(Unit* target, std::shared_ptr<Effect> effect) {
+    for (BattleObserver* observer : observers) {
+        observer->onEffectResisted(target, effect);
+    }
+}
+
+void BattleManager::notifyManaChange(Unit* unit, int delta) {
+    for (BattleObserver* observer : observers) {
+        observer->onManaChange(unit, delta);
+    }
+}
+
+void BattleManager::notifyHPChange(Unit* unit, int delta) {
+    for (BattleObserver* observer : observers) {
+        observer->onHPChange(unit, delta);
+    }
+}
+
+void BattleManager::notifySummon(Unit* summoner, Unit* summon) {
+    for (BattleObserver* observer : observers) {
+        observer->onSummon(summoner, summon);
+    }
+}
+
+void BattleManager::notifyUnitRevived(Unit* unit) {
+    for (BattleObserver* observer : observers) {
+        observer->onUnitRevived(unit);
+    }
+}
+
 void BattleManager::startBattle() {
     for (auto unit : units) {
         unit->setBattleManager(this);
@@ -61,8 +133,6 @@ void BattleManager::startBattle() {
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
                 currentUnit->onTurnStart();
-                notifyTurnStart(currentUnit);
-                notifyTurnEnd(currentUnit);
                 currentUnit->onTurnEnd();
             }
             // Check if the battle is over

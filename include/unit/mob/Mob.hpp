@@ -16,11 +16,10 @@ protected:
 public:
     Mob(std::string name, int level, int baseExp);
     virtual ~Mob();
-    virtual void attack(Unit *target) = 0;
+    virtual void attack(Unit *target);
     void onDeath(Unit *killer);
-    virtual void onTurnStart() override;
+    virtual void onTurnStart() = 0;
     int getExpReward() const;
-    std::shared_ptr<Skill> getSkill(int index) const;
 
 };
 

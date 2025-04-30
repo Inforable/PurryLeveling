@@ -42,7 +42,6 @@ void CLIObserver::onTurnStart(Unit* unit) {
     }
 }
 
-
 void CLIObserver::onTurnEnd(Unit* currentTurnCharacter) {
     std::cout << "== Turn End: " << currentTurnCharacter->getName() << " ==" << std::endl;
 }
@@ -57,4 +56,63 @@ void CLIObserver::onBattleEnded(bool won) {
 
 void CLIObserver::onUnitDead(Unit* unit) {
     std::cout << unit->getName() << " is dead!" << std::endl;
+}
+
+void CLIObserver::onEffectActivated(Unit* host, std::shared_ptr<Effect> effect) {
+    std::cout << host->getName() << "'s effect activated: " << effect->getName() << std::endl;
+}
+
+void CLIObserver::onEffectApplied(Unit* host, std::shared_ptr<Effect> effect) {
+    std::cout << host->getName() << " is affected by: " << effect->getName() << std::endl;
+}
+
+void CLIObserver::onBasicAttack(Unit* attacker, Unit* target) {
+    std::cout << attacker->getName() << " attacks " << target->getName() << " with a basic attack!" << std::endl;
+}
+
+void CLIObserver::onMissedAttack(Unit* attacker, Unit* target) {
+    std::cout << attacker->getName() << "'s attack missed " << target->getName() << "!" << std::endl;
+}
+
+void CLIObserver::onCriticalHit(Unit* attacker, Unit* target, int damage) {
+    std::cout << "Critical hit! " << attacker->getName() << " dealt " << damage
+              << " to " << target->getName() << "!" << std::endl;
+}
+
+void CLIObserver::onHeal(Unit* healer, Unit* target, int amount) {
+    std::cout << healer->getName() << " healed " << target->getName() << " for " << amount << " HP." << std::endl;
+}
+
+void CLIObserver::onEffectExpired(Unit* host, std::shared_ptr<Effect> effect) {
+    std::cout << host->getName() << "'s effect expired: " << effect->getName() << std::endl;
+}
+
+void CLIObserver::onEffectResisted(Unit* target, std::shared_ptr<Effect> effect) {
+    std::cout << target->getName() << " resisted the effect: " << effect->getName() << std::endl;
+}
+
+void CLIObserver::onManaChange(Unit* unit, int delta) {
+    if (delta < 0)
+        std::cout << unit->getName() << " lost " << -delta << " MP." << std::endl;
+    else
+        std::cout << unit->getName() << " restored " << delta << " MP." << std::endl;
+}
+
+void CLIObserver::onHPChange(Unit* unit, int delta) {
+    if (delta < 0)
+        std::cout << unit->getName() << " lost " << -delta << " HP." << std::endl;
+    else
+        std::cout << unit->getName() << " recovered " << delta << " HP." << std::endl;
+}
+
+void CLIObserver::onSummon(Unit* summoner, Unit* summon) {
+    std::cout << summoner->getName() << " summoned " << summon->getName() << "!" << std::endl;
+}
+
+void CLIObserver::onUnitRevived(Unit* unit) {
+    std::cout << unit->getName() << " has been revived!" << std::endl;
+}
+
+void CLIObserver::onLogEvent(const std::string& message) {
+    std::cout << "[Log] " << message << std::endl;
 }

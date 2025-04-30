@@ -2,6 +2,7 @@
 #include "util/RandomHelper.hpp"
 #include "effect/lasting/DecayEffect.hpp"
 #include "effect/lasting/PoisonEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 UndeadMob::UndeadMob(const std::string& name, int level, int baseExp) : Mob(name, level, baseExp){
@@ -27,8 +28,8 @@ UndeadMob::~UndeadMob() {
     // }
 }
 
-
 void UndeadMob::onTurnStart() {
+    battleManager->notifyTurnStart(this);
     float action_choice = RandomUtil::getFloat(0,100);
     if ((action_choice < 20)) {
         // Gunakan skill pertama (20% chance)
@@ -51,13 +52,4 @@ void UndeadMob::onTurnStart() {
             this->attack(target);
         }
     }
-}
-
-void UndeadMob::attack(Unit* target) {
-    std::cout << "SERANG!!" << std::endl;
-    int damage = getEffectiveStats().getSTR() * 2; // Example damage calculation
-    int a = target->onDamageTaken(this, damage);
-    std::cout << name << " attacks " << target->getName()
-              << " for " << a << " damage!" << std::endl;
-
 }

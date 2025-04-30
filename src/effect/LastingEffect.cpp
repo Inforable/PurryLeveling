@@ -30,7 +30,7 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
 }
 
 void LastingEffect::remove(Unit* target) {
-    target->removeEffect(std::make_shared<LastingEffect>(*this));
+    // target->removeEffect(this->getName());
 }
 
 void LastingEffect::decrementDuration() {
@@ -58,9 +58,6 @@ bool LastingEffect::onTurnStart(Unit* target) {
 }
 void LastingEffect::onTurnEnd(Unit* target) {
     decrementDuration();
-    if (remainingDuration == 0) {
-        remove(target);
-    }
 }
 int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage;

@@ -49,6 +49,43 @@ public:
     // Notify observers when a new unit is dead
     void notifyUnitDead(Unit* deadUnit);
 
+    // Notify observers when an effect is activated
+    void notifyEffectActivated(Unit* host, std::shared_ptr<Effect> effect);
+
+    // Notify observers when an effect is succesfully applied
+    void notifyEffectApplied(Unit* host, std::shared_ptr<Effect> effect);
+
+    
+    // Notify observers when a basic attack is used
+    void notifyBasicAttack(Unit* attacker, Unit* target);
+
+    // Notify observers when an attack misses its target
+    void notifyMissedAttack(Unit* attacker, Unit* target);
+
+    // Notify observers when a critical hit occurs
+    void notifyCriticalHit(Unit* attacker, Unit* target, int damage);
+
+    // Notify observers when healing is applied
+    void notifyHeal(Unit* healer, Unit* target, int amount);
+
+    // Notify observers when an effect expires
+    void notifyEffectExpired(Unit* host, std::shared_ptr<Effect> effect);
+
+    // Notify observers when an effect is resisted
+    void notifyEffectResisted(Unit* target, std::shared_ptr<Effect> effect);
+
+    // Notify observers when mana changes
+    void notifyManaChange(Unit* unit, int delta);
+
+    // Notify observers when HP changes outside of direct damage or healing (e.g., regen)
+    void notifyHPChange(Unit* unit, int delta);
+
+    // Notify observers when a unit is summoned
+    void notifySummon(Unit* summoner, Unit* summon);
+
+    // Notify observers when a unit is revived
+    void notifyUnitRevived(Unit* unit);
+
     // Start the battle and initialize turn order
     void startBattle();
 

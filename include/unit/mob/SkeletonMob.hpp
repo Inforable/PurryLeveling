@@ -7,6 +7,5 @@ public:
     ~SkeletonMob();
 
     void onTurnStart() override;
-    void attack(Unit* target) override;
     
 };

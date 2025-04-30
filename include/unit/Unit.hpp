@@ -87,7 +87,7 @@ public:
     void heal(int amount);
     void restoreMana(int amount);
     void addEffect(std::shared_ptr<LastingEffect> effect);
-    void removeEffect(std::shared_ptr<LastingEffect> effect);
+    void removeEffect(const std::string& name);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(std::shared_ptr<Skill> skill);

@@ -17,6 +17,7 @@ public:
   virtual void attack(Unit* target) override;   // Double cast
   virtual void checkPhase();                    // Cek HP untuk enraged mode
   virtual void whenEnraged() = 0;
+  virtual void onTurnStart() override = 0;
   int onDamageTaken(Unit* caster, int damage) override;
 
   bool isEnraged() const;

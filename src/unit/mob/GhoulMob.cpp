@@ -1,6 +1,7 @@
 #include "unit/mob/GhoulMob.hpp"
 #include "util/RandomHelper.hpp"
 #include "effect/lasting/StunEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 
@@ -9,8 +10,7 @@ GhoulMob::GhoulMob(const std::string& name, int level, int baseExp) : Mob(name, 
     std::cout << "Undead dipanggil" << std::endl;
     std::shared_ptr<StunEffect> effect1 = std::make_shared<StunEffect>
     (
-        "Starry Night (Stun)", "Deals 50% damage and stuns a target for 2 turn",
-        2, false
+        "Starry Night (Stun)", "Deals 50% damage and stuns a target for 2 turn", 2, false
     );
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect1, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
@@ -26,6 +26,7 @@ GhoulMob::~GhoulMob() {
 
 
 void GhoulMob::onTurnStart() {
+    battleManager->notifyTurnStart(this);
     float action_choice = RandomUtil::getFloat(0,100);
     if ((action_choice < 35)) {
         // Gunakan skill pertama (35% chance)
@@ -48,13 +49,4 @@ void GhoulMob::onTurnStart() {
             this->attack(target);
         }
     }
-}
-
-void GhoulMob::attack(Unit* target) {
-    std::cout << "SERANG!!" << std::endl;
-    int damage = getEffectiveStats().getSTR() * 2; // Example damage calculation
-    int a = target->onDamageTaken(this, damage);
-    std::cout << name << " attacks " << target->getName()
-              << " for " << a << " damage!" << std::endl;
-
 }

@@ -20,6 +20,7 @@ class LastingEffect : public Effect {
     virtual std::shared_ptr<Effect> clone() const override;
 
     void decrementDuration();
+    int getRemainingDuration() { return remainingDuration; };
     bool isExpired() const;
     virtual void apply(Unit* caster, Unit* target);
     int getStack() { return stack; };

@@ -17,5 +17,6 @@ StunEffect::~StunEffect() {
 
 bool StunEffect::onTurnStart(Unit* target) {
     std::cout << "ORANG INI KENA STUN CIK" << std::endl;
+    std::cout << remainingDuration << std::endl;
     return false;
 }

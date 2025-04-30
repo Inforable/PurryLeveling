@@ -7,6 +7,5 @@ public:
     ~GhoulMob();
 
     void onTurnStart() override;
-    void attack(Unit* target) override;
     
 };

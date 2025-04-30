@@ -33,5 +33,5 @@ void SlowEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(std::make_shared<SlowEffect>(*this));
+    target->removeEffect(this->getName());
 }
