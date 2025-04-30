@@ -13,21 +13,21 @@ private:
     Shop* shop; // Buat ambil data dari config shop.txt
     sf::Font font;
     sf::Text titleText;
+    sf::Texture bgTexture;
+    sf::Sprite bgSprite;
 
     vector<string> categories = {"All", "Armor_Head", "Armor_Body", "Armor_Foot", "Weapon", "Potion", "Pendant"};
     int selectedCategoryIndex = 0;
     int selectedIndex = 0;
     int currentPage = 0;
-    const int itemsPerPage = 9;
+    const int itemsPerPage = 6;
 
     vector<sf::Text> categoryTexts;
+    vector<sf::FloatRect> categoryRects;
 
     // vector<sf::Text> itemTexts;
     map<string, vector<ItemCardShop>> groupedItems;
     vector<ItemCardShop> itemCards;
-
-    sf::Texture bgTexture;
-    sf::Sprite bgSprite;
 
     void updateDisplay();
     void updateSidebar();
