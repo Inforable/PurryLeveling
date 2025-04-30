@@ -15,6 +15,8 @@ public:
     // Is the dialog currently visible?
     bool isVisible() const;
 
+    bool isAccepted() const { return accepted; }
+
     // Handle mouse/click events; returns true if "Yes" was clicked
     void handleInput(const sf::Event& e);
 
@@ -25,6 +27,7 @@ public:
 
 private:
     bool visible;
+    bool accepted = false;
     sf::RectangleShape background;
     Textbox messageBox;
     Button yesButton;
