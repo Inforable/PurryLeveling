@@ -6,6 +6,9 @@
 #include "effect/lasting/BlindEffect.hpp"
 #include "effect/instant/SpecialExecuteEffect.hpp"
 #include "effect/lasting/ImmunityEffect.hpp"
+#include "effect/lasting/HiddenEffect.hpp"
+#include "effect/lasting/SpeedUpEffect.hpp"
+#include "effect/lasting/DodgeUpEffect.hpp"
 #include <vector>
 
 static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
@@ -79,6 +82,79 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B() {
 
     return std::make_shared<Skill>("Slumberfang B", 100, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
+
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2() {
+  auto skill = std::make_shared<Skill>(
+      "Phantom Veil",
+      "Hide for 3 turns. Lose 20% max mana each turn.",
+      1,
+      SkillType::DAMAGE_SKILL,
+      30
+  );
+
+  auto hidden = std::make_shared<HiddenEffect>(3, 0.2f); // 20% mana drain
+  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+    {hidden, 100},
+  };
+
+  return std::make_shared<Skill>("Phantom Veil", 100, 2, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+}
+
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21() {
+  auto hidden = std::make_shared<HiddenEffect>(3, 0.1f); // 10% mana drain
+  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+    {hidden, 100},
+  };
+
+  return std::make_shared<Skill>(
+      "Phantom Veil II",
+      100,
+      2,
+      TargetType::SELF,
+      SkillType::DAMAGE_SKILL,
+      emptyEffects, // empty targetEffects
+      casterEffects
+  );
+}
+
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A() {
+  auto hidden = std::make_shared<HiddenEffect>(3, 0.0f); // No mana drain
+  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+    {hidden, 100},
+  };
+
+  return std::make_shared<Skill>(
+      "Phantom Veil III",
+      100,
+      3,
+      TargetType::SELF,
+      SkillType::DAMAGE_SKILL,
+      emptyEffects,
+      casterEffects
+  );
+}
+
+
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B() {
+  auto speedUp = std::make_shared<SpeedUpEffect>(3, 3.0f);    // 3x speed
+  auto dodgeUp = std::make_shared<DodgeUpEffect>(3, 0.20f);   // +20% dodge
+
+  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+    {speedUp, 100},
+    {dodgeUp, 100},
+  };
+
+  return std::make_shared<Skill>(
+      "Zephyrus' Wind",
+      100,
+      4,
+      TargetType::SELF,
+      SkillType::EFFECT_SKILL,
+      emptyEffects,
+      casterEffects
+  );
+}
+
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3() {
     std::shared_ptr<CritChanceEffect> critBuff = std::make_shared<CritChanceEffect>("Tyche's Blessing Buff", "+20% Crit Chance", 3, 20, false);

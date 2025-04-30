@@ -14,6 +14,7 @@
 #include "stats/Stats.hpp"
 #include "effect/LastingEffect.hpp"
 #include <queue>
+#include "UnitHelper.hpp"
 
 enum class Tag {
     PLAYER,  // The unit is part of the player's team
@@ -39,7 +40,6 @@ protected:
 
     int currentHP, currentMP;
     BattleManager* battleManager;
-    bool targetable = true;
 
 
 public:
@@ -60,7 +60,6 @@ public:
     int getMaxMana() const;
     int getTurnCount() const;
     Tag getTag() const;
-    bool getTargetable() const;
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<std::shared_ptr<Skill>> getSkills() const;
     BattleManager* getBattleManager();
@@ -70,7 +69,6 @@ public:
     void setLevel(int lvl);
     void setName(const std::string& n);
     void setTag(const Tag& t);
-    void setTargetable(bool targetable);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 
