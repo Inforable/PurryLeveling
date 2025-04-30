@@ -1,11 +1,12 @@
 #include "effect/lasting/PoisonEffect.hpp"
 #include "unit/Unit.hpp"
+#include <iostream>
 
 
 PoisonEffect::PoisonEffect(std::string name, std::string description, 
     int duration, bool isPhysical, bool isImmutable, float damageMultiplier) : 
     LastingEffect(name, description, EffectTag::POISON, duration, isPhysical, false, isImmutable), 
-    damageMultiplier(damageMultiplier), damage(damage) {
+    damageMultiplier(damageMultiplier) {
 }
 
 PoisonEffect::~PoisonEffect() {
@@ -28,6 +29,6 @@ void PoisonEffect::apply(Unit* caster, Unit* target) {
 }
 
 bool PoisonEffect::onTurnStart(Unit* target) {
-    target->onDamageTaken(nullptr, damage);
+    std::cout << target->onDamageTaken(nullptr, damage) << std::endl;
     return true;
 }

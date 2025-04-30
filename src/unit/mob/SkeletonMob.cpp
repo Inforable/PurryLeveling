@@ -6,7 +6,7 @@
 SkeletonMob::SkeletonMob(const std::string& name, int level, int baseExp) : Mob(name, level, baseExp){
     std::cout << "Skeleton dipanggil" << std::endl;
     std::shared_ptr<VulnerableEffect> effect = std::make_shared<VulnerableEffect>("Bone Shard", "Deals 100% STR and leaves a target vulnerable (takes 50% more damage), lasts 2 turn"
-    , 3, false, 0.3);
+    , 3, false, 0.5);
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
     std::shared_ptr<Skill> skill = std::make_shared<Skill>("Bone Shard", 10, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect, casterEffect);
@@ -22,7 +22,7 @@ SkeletonMob::~SkeletonMob() {
 
 void SkeletonMob::onTurnStart() {
     float action_choice = RandomUtil::getFloat(0,100);
-    if (!(action_choice < 0)) {
+    if (action_choice < 40) {
         // Gunakan skill pertama (40% chance)
         auto skill = skillList.at(0);
         std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
@@ -30,12 +30,7 @@ void SkeletonMob::onTurnStart() {
             auto enemies = this->getPlayerUnits();
             if (!enemies.empty()) {
                 int target_index = RandomUtil::getInt(0, enemies.size() - 1);
-                std::cout << target_index << std::endl;
                 Unit* target = enemies[target_index];
-                if (target == nullptr) {
-                    std::cerr << "ERROR: Target is null!" << std::endl;
-                    return;
-                }
                 this->useSkill(skill->getName(), { target });
             }
         }
