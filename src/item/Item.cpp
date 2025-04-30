@@ -1,6 +1,17 @@
 #include "../../include/item/Item.hpp"
 
-Item::Item(std::string id, std::string name, std::string type, char rarity, int baseValue) : id(id), name(name), type(type), rarity(rarity), baseValue(baseValue) {}
+// FIXXXXXX
+Item::Item(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string> &effects)
+{
+    this->id = id;
+    this->name = name;
+    this->rarity = rarity;
+    this->baseValuePhysical = baseValuePhysical;
+    this->baseValueMagical = baseValueMagical;
+    this->finalValuePhysical = finalValuePhysical;
+    this->finalValueMagical = finalValueMagical;
+    this->effects = effects;
+}
 
 Item::~Item() {}
 
