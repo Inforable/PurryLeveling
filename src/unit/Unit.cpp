@@ -138,6 +138,7 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
     auto it = activeEffects.find(name);
     if (it != activeEffects.end()) {
         // delete it->second; // Prevent memory leak
+        it->second->remove(this);
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
@@ -215,11 +216,14 @@ void Unit::onTurnStart() {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
         if (it->second->isExpired()) {
             it->second->remove(this);
+            battleManager->notifyEffectExpired(this, it->second);
             it = activeEffects.erase(it); // erase dan lanjutkan iterasi
         } else {
             ++it;
         }
     }
+    std::cout << this->getEffectiveStats().getSTR() << std::endl;
+
 
     bool takeTurn = true;
     for (auto& [name, effect] : activeEffects) {
@@ -254,12 +258,12 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
 }
 
 int Unit::onDamageTaken(Unit* caster, int damage) {
-    std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
+    // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
-        std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
-        std::cout << "DEBUG BEFORE " << damage << std::endl;
+        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
+        // std::cout << "DEBUG BEFORE " << damage << std::endl;
         damage = eff->onDamageTaken(caster, this, damage);
-        std::cout << "DEBUG AFTER " << damage << std::endl;
+        // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
     setCurrentHP(currentHP - damage);
     battleManager->notifyDamageDealt(damage, this);

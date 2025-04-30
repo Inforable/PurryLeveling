@@ -71,6 +71,8 @@ public:
     void setName(const std::string& n);
     void setTag(const Tag& t);
     void setTargetable(bool targetable);
+    void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
+    void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 
     void fullHeal();
     void fullRestore();
