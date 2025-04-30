@@ -11,8 +11,8 @@ MobChamber::MobChamber(int branchID)
         this->setIsRevealed(false);
 }
 
-MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID)
-    : Chamber('M', up, down, right, left, branchID) {
+MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID, bool isExit)
+    : Chamber('M', up, down, right, left, branchID, isExit) {
 }
 // Destructor
 MobChamber::~MobChamber() {}

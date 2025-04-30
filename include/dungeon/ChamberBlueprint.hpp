@@ -7,6 +7,7 @@ struct ChamberBlueprint {
     int eID;
     int branchID;
     bool up, down, left, right;
+    bool isExit = false;
 };
 
 #endif

@@ -12,9 +12,10 @@ class Chamber {
         bool down;
         bool right;
         bool left;
+        bool isExit;
 
     public:
-        Chamber(char type, bool up, bool down, bool right, bool left, int branchID = -1);
+        Chamber(char type, bool up, bool down, bool right, bool left, int branchID = -1, bool isExit = false);
         virtual ~Chamber();
         char getType() const;
         
@@ -28,7 +29,7 @@ class Chamber {
         int getBranchID() const;
         bool getIsVisited();
         
-        
+        bool hasExit() const { return isExit; }
 
         void setType(char type);
         void setIsVisited(bool visited);
@@ -38,6 +39,7 @@ class Chamber {
         void setDown(bool value);
         void setRight(bool value);
         void setLeft(bool value);
+        void setExit(bool e) { isExit = e; }
         
         void reveal();
         virtual void visitChamber();

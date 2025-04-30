@@ -10,7 +10,7 @@ private:
     int eventID;
 public:
     EventChamber();
-    EventChamber(int eID, int branchID);
+    EventChamber(int eID, int branchID, bool isExit = false);
     ~EventChamber();
     void triggerEvent();
     int getEventID() const { return eventID; }

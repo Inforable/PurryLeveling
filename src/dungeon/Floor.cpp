@@ -134,6 +134,7 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
         if (b.down)  c->setDown(true);
         if (b.left)  c->setLeft(true);
         if (b.right) c->setRight(true);
+        if (b.isExit) c->setExit(true);
     }
 }
 
@@ -242,6 +243,7 @@ bool Floor::hasChamber(int x, int y) const
 
 void Floor::placeChamber(int x, int y, Chamber *chamber)
 {
+    if (chamber->getType() == 'B') chamber->setExit(true);
     chambers[x][y] = chamber;
 }
 
@@ -328,7 +330,7 @@ void Floor::generateChambers(char rank, int mainChamberCount, int branchCount, i
 
 void Floor::placeEntrance()
 {
-    placeChamber(0, 0, new Chamber('S', false, false, false, false, -1));
+    placeChamber(0, 0, new Chamber('S', false, false, false, false, -1, true));
 }
 
 int Floor::generateRandomDirection(int prevDir)

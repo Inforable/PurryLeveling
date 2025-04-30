@@ -8,8 +8,8 @@ EventChamber::EventChamber()
         this->setIsRevealed(false);
 }
 
-EventChamber::EventChamber(int eID, int branchID)
-    : Chamber('E', false, false, false, false, branchID), isTriggered(false), eventID(eID) {
+EventChamber::EventChamber(int eID, int branchID, bool isExit)
+    : Chamber('E', false, false, false, false, branchID, isExit), isTriggered(false), eventID(eID) {
         this->setIsRevealed(false);
 }
 
