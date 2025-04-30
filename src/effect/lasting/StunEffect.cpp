@@ -1,4 +1,5 @@
 #include "effect/lasting/StunEffect.hpp"
+#include <iostream>
 
 
 StunEffect::StunEffect(std::string name, std::string description, 
@@ -15,5 +16,6 @@ StunEffect::~StunEffect() {
 }
 
 bool StunEffect::onTurnStart(Unit* target) {
+    std::cout << "ORANG INI KENA STUN CIK" << std::endl;
     return false;
 }

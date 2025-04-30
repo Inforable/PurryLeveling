@@ -30,7 +30,7 @@ UndeadMob::~UndeadMob() {
 
 void UndeadMob::onTurnStart() {
     float action_choice = RandomUtil::getFloat(0,100);
-    if (!(action_choice < 20)) {
+    if ((action_choice < 20)) {
         // Gunakan skill pertama (20% chance)
         auto skill = skillList.at(0);
         std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;

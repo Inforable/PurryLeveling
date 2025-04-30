@@ -160,22 +160,22 @@ void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     std::cout << skillName << " digunakan" << std::endl;
     for (std::shared_ptr<Skill> skill : skillList) {
         if (skill->getName() == skillName) {
-            std::cout << "masuk" << std::endl;
+            //std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
-            std::cout << "masuk2" << std::endl;
+            // std::cout << "masuk2" << std::endl;
             if (dmgMult <= 0) {
-                std::cout << "masuk3" << std::endl;
+                // std::cout << "masuk3" << std::endl;
                 skill->cast(this, targets, 0);
-                std::cout << "masuk4" << std::endl;
+                // std::cout << "masuk4" << std::endl;
                 if (battleManager) {
                     this->battleManager->notifySkillUsed(skillName, this, targets[0]);
                 }
-                std::cout << "masuk5" << std::endl;
+                // std::cout << "masuk5" << std::endl;
             }          
             else {
-            std::cout << "masuk6" << std::endl;
+            // std::cout << "masuk6" << std::endl;
             skill->cast(this, targets, dmgMult);
-            std::cout << "masuk7" << std::endl;
+            // std::cout << "masuk7" << std::endl;
             }
             break;
         }
@@ -214,7 +214,7 @@ void Unit::advanceTurnCount(int add) {
 void Unit::onTurnStart() {
     bool takeTurn = true;
     for (auto& [name, effect] : activeEffects) {
-        if (effect->onTurnStart(this)) {
+        if (!effect->onTurnStart(this)) {
             takeTurn = false;
         }
     }
@@ -232,9 +232,9 @@ void Unit::onTurnEnd() {
 
 
 bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
-    std::cout <<"masuk11" <<std::endl;
+    // std::cout <<"masuk11" <<std::endl;
     for (auto& [name, eff] : activeEffects) {
-        std::cout <<"masuk12" <<std::endl;
+        // std::cout <<"masuk12" <<std::endl;
             if (!eff->onEffectTaken(this, effect)) {
                 return false;
             }

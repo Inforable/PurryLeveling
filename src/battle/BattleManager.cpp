@@ -60,8 +60,8 @@ void BattleManager::startBattle() {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
-                notifyTurnStart(currentUnit);
                 currentUnit->onTurnStart();
+                notifyTurnStart(currentUnit);
                 notifyTurnEnd(currentUnit);
                 currentUnit->onTurnEnd();
             }

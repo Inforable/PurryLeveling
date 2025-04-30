@@ -32,19 +32,19 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplie
         std::cout << "Not enough mana to cast " << name << "!\n";
         return;
     }
-    std::cout << "masuk8" << std::endl;
+    // std::cout << "masuk8" << std::endl;
     caster->setCurrentMP(caster->getCurrentMana() - manaCost);
 
     // Apply damage
     if (skillType == SkillType::DAMAGE_SKILL) { 
-    std::cout << "masuk21" << std::endl;
+    // std::cout << "masuk21" << std::endl;
         if (isPhysical) {
-            std::cout << "masuk22" << std::endl;
+            // std::cout << "masuk22" << std::endl;
             for (Unit* target : targets) {
-                std::cout << "masuk24" << std::endl;
+                // std::cout << "masuk24" << std::endl;
                 target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*damageMultiplier);
             }
-            std::cout << "masuk23" << std::endl;
+            // std::cout << "masuk23" << std::endl;
         }
         else {
             for (Unit* target : targets) {
@@ -53,21 +53,21 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplie
         }
     }   
     // Apply target effects
-    std::cout << "masuk9" << std::endl;
+    // std::cout << "masuk9" << std::endl;
     for (Unit* target : targets) {
-        std::cout << "999" << std::endl;
+        // std::cout << "999" << std::endl;
         
         for (const auto& effect : targetEffect) {
-            std::cout << "masuk sinii" << std::endl;
-            std::cout << effect.first->getName() << std::endl;
+            // std::cout << "masuk sinii" << std::endl;
+            // std::cout << effect.first->getName() << std::endl;
             effect.first->apply(caster, target);
-            std::cout << "masuk10pt2" << std::endl;
+            //std::cout << "masuk10pt2" << std::endl;
         }
     }
 
     // Apply caster effects
     for (const auto& effect : casterEffect) {
-        std::cout << "watdehel knp ke sini" << std::endl;
+        // std::cout << "watdehel knp ke sini" << std::endl;
         effect.first->apply(caster, caster);
   }
 }

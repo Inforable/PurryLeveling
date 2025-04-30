@@ -7,6 +7,7 @@
 #include "unit/mob/Mob.hpp"
 #include "unit/mob/SkeletonMob.hpp"
 #include "unit/mob/UndeadMob.hpp"
+#include "unit/mob/GhoulMob.hpp"
 #include "battle/BattleManager.hpp"
 #include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
@@ -25,6 +26,7 @@ int main()
     // Instantiate a mob
     SkeletonMob skeleton("riza", 1, 1);
     UndeadMob undead("kinan", 1, 1);
+    GhoulMob ghoul("bernadya", 1, 1);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
@@ -41,7 +43,7 @@ int main()
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
     std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&skeleton, &undead};
+    std::vector<Unit*> enemies = {&skeleton, &undead, &ghoul};
     BattleManager battleManager(players, enemies);
     
     CLIObserver cli;
