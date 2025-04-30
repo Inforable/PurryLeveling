@@ -84,6 +84,13 @@ class DialogueManager {
         void layout(const RenderWindow& win);
         void layoutChoiceBoxes();
         const std::string &getCurrentKey() const { return currentDialogueKey; }
+
+        // Speaker Box Resize
+        void resizeSpeaker(int size) { speakerBox.resize(size); }
+        // Dialogue Box Resize
+        void resizeBox(int size) { dialogueBox.resize(size); }
+        // Choice Box Resize
+        void resizeChoice(int size) { for(auto it = choiceBoxes.begin(); it != choiceBoxes.end(); ++it) it->resize(size);}
 };
 
 #endif
