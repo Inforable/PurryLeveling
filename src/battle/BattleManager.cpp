@@ -182,20 +182,20 @@ void BattleManager::addUnit(Unit* character, bool isPlayerUnit) {
 }
 
 void BattleManager::nextTurn() {
-    std::cout << "masuk1" << std::endl;
+    // std::cout << "masuk1" << std::endl;
     // Reset the turn count for current unit to 0
     if (currentUnit) currentUnit->resetTurnCount();
-    std::cout << "masuk2" << std::endl;
+    // std::cout << "masuk2" << std::endl;
 
     // Calculate ticks needed
     Unit* nextUnit = nullptr;
     float minTicksNeeded = 9999999.f;
     for (auto* unit : units) {
-        std::cout << "masuk3" << std::endl;
+        // std::cout << "masuk3" << std::endl;
         if (unit->isDead()) continue;
-        std::cout << "masuk4" << std::endl;
+        // std::cout << "masuk4" << std::endl;
         int spd = unit->getEffectiveStats().getSPD(); 
-        std::cout << "masuk5 " << spd << std::endl;
+        // std::cout << "masuk5 " << spd << std::endl;
         float ticksNeeded = static_cast<float>(100 - unit->getTurnCount()) / static_cast<float>(spd);
         if (ticksNeeded < minTicksNeeded) {
             minTicksNeeded = ticksNeeded;
@@ -207,30 +207,30 @@ void BattleManager::nextTurn() {
         battleOver = true;
         return;
     }
-    std::cout << "masuk6" << std::endl;
+    // std::cout << "masuk6" << std::endl;
     // Advance each unit's turn count
     for (auto* unit : units) {
-        std::cout << "masuk9" << std::endl;
+        // std::cout << "masuk9" << std::endl;
         if (unit->isDead()) continue;
-        std::cout << "masuk10" << std::endl;
+        // std::cout << "masuk10" << std::endl;
         int spd = unit->getEffectiveStats().getSPD();
-        std::cout << "masuk11 " << spd << std::endl;
-        std::cout << unit->getName() << std::endl;
-        if (!unit) std::cout << "hilang";
-        std::cout << "masuk11 " << minTicksNeeded << std::endl;
-        std::cout << "Stats for unit: " << unit->getName() << std::endl;
-        std::cout << "Before getSPD()" << std::endl;
-        std::cout << unit->getEffectiveStats().getSPD() << std::endl;
-        std::cout << "After getSPD()" << std::endl;
+        // // std::cout << "masuk11 " << spd << std::endl;
+        // // std::cout << unit->getName() << std::endl;
+        // // if (!unit) std::cout << "hilang";
+        // // std::cout << "masuk11 " << minTicksNeeded << std::endl;
+        // // std::cout << "Stats for unit: " << unit->getName() << std::endl;
+        // // std::cout << "Before getSPD()" << std::endl;
+        // // std::cout << unit->getEffectiveStats().getSPD() << std::endl;
+        // std::cout << "After getSPD()" << std::endl;
         
-        std::cout << "Before getTurnCount()" << std::endl;
+        // std::cout << "Before getTurnCount()" << std::endl;
         std::cout << unit->getTurnCount() << std::endl;
-        std::cout << "After getTurnCount()" << std::endl;
+        // std::cout << "After getTurnCount()" << std::endl;
         
         unit->advanceTurnCount(spd * minTicksNeeded);
-        std::cout << "masuk8" << std::endl;
+        // std::cout << "masuk8" << std::endl;
     }
-    std::cout << "masuk7" << std::endl;
+    // std::cout << "masuk7" << std::endl;
 
     // Set current unit to the next unit
     currentUnit = nextUnit;

@@ -81,7 +81,10 @@ void Unit::setCurrentHP(int hp) {
     }
     clampHP();
 }
-void Unit::setCurrentMP(int mp) { currentMP = mp; }
+void Unit::setCurrentMP(int mp) { 
+    currentMP = mp;
+    clampMP(); 
+}
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string& n) { name = n; }
 void Unit::setTag(const Tag& kind) { this->tag = kind; }
