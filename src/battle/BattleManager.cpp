@@ -82,9 +82,9 @@ void BattleManager::notifyCriticalHit(Unit* attacker, Unit* target, int damage) 
     }
 }
 
-void BattleManager::notifyHeal(Unit* healer, Unit* target, int amount) {
+void BattleManager::notifyHeal(Unit* target, int amount) {
     for (BattleObserver* observer : observers) {
-        observer->onHeal(healer, target, amount);
+        observer->onHeal(target, amount);
     }
 }
 

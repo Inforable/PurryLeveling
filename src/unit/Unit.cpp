@@ -282,6 +282,21 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     return damage;
 }
 
+int Unit::onHealTaken(Unit* caster, int healAmount) {
+    // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
+    for (auto& [name, eff] : activeEffects) {
+        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
+        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        healAmount = eff->onHealTaken(caster, this, healAmount);
+        // std::cout << "DEBUG AFTER " << damage << std::endl;
+    }
+    std::cout << "JUMLAH HP " << currentHP << std::endl;
+    setCurrentHP(currentHP + healAmount);
+    std::cout << "JUMLAH HP " << currentHP << std::endl;
+    battleManager->notifyHeal(this, healAmount);
+    return healAmount;
+}
+
 
 BattleManager* Unit::getBattleManager() { return battleManager; }
 // void Unit::initIdleFromSheet(const std::string& sheetPath,

@@ -30,7 +30,7 @@ int main()
     UndeadMob undead("kinan", 1, 1);
     GhoulMob ghoul("bernadya", 1, 1);
     SpiritMob spirit("farhan", 1, 1);
-    SergioMob sergio("jokowi", 10, 200);
+    SergioMob sergio("jokowi", 75, 200);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
