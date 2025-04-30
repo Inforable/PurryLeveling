@@ -94,7 +94,7 @@ void InventoryGUI::draw(sf::RenderTarget &window, const Inventory &inv)
                 continue;
 
             int idx = r * Inventory::COLS + c;
-            int row = 7 + idx / 8, col = 3 + idx % 8;
+            int row = 6 + idx / 8, col = 2 + idx % 8;
             int left = count;
             while (left > 0)
             {

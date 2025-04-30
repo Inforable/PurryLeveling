@@ -1,6 +1,7 @@
 // src/gui/LoadandSave_GUI.cpp
 #include "gui/LoadandSave_GUI.hpp"
 #include "textbox/Textbox.hpp"
+#include "util/DialogueManager.hpp"
 #include <SFML/Window/Clipboard.hpp>
 #include <fstream>
 #include <sstream>
@@ -9,33 +10,63 @@
 LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
                                ItemDatabase &db,
                                Shop &shop,
-                               Inventory &inv)
-    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv)
+                               Inventory &inv,
+                               sf::RenderWindow &win)
+    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv), win(win), selected_(LoadConfig) // initialize your selection
 {
+    const unsigned W = win.getSize().x;
+    const unsigned H = win.getSize().y;
+    const float centerY = H * 0.5f;
+
     font_.loadFromFile("assets/fonts/Silver.ttf");
 
+    // 1) BUILD your buttons_ vector
+    buttons_.clear();
+    const std::vector<std::string> labels = {"LOAD", "SAVE", "BACK"};
+    buttons_.reserve(labels.size());
+    for (auto &text : labels)
+    {
+        sf::Text t(text, font_, 48);
+        t.setFillColor(sf::Color::White);
+        buttons_.push_back(t);
+    }
+
+    // 2) TITLE
     title_.setFont(font_);
     title_.setString("LOAD / SAVE");
-    title_.setCharacterSize(32);
-    title_.setPosition(100, 50);
-
-    info_.setFont(font_);
-    info_.setCharacterSize(18);
-    info_.setPosition(100, 100);
-    updateInfo();
-
-    // setup path textbox *lowered* to avoid overlap
-    pathInput_.setFont(font_);
-    pathInput_.setPosition({100, 140});
-    pathInput_.setText(configPath_);
-
-    // buttons…
-    std::vector<std::string> names = {"LOAD", "SAVE", "BACK"};
-    for (int i = 0; i < 3; ++i)
+    title_.setCharacterSize(64);
     {
-        sf::Text t(names[i], font_, 24);
-        t.setPosition(100, 180 + i * 40);
-        buttons_.push_back(t);
+        auto b = title_.getGlobalBounds();
+        float x = (W - b.width) * 0.5f;
+        float y = centerY - 125.f;
+        title_.setPosition(x, y);
+    }
+
+    // 3) INFO
+    info_.setFont(font_);
+    info_.setCharacterSize(24);
+    updateInfo();
+    {
+        auto b = info_.getGlobalBounds();
+        float x = (W - b.width) * 0.5f;
+        float y = centerY - 50.f;
+        info_.setPosition(x, y);
+    }
+
+    // 4) TEXTBOX (manual tweak)
+    pathInput_.setFont(font_);
+    pathInput_.setText(configPath_);
+    pathInput_.setPosition({W * 0.5f - 175.f, centerY});
+
+    // 5) POSITION the buttons you just created
+    const float spacing = 40.f;
+    for (size_t i = 0; i < buttons_.size(); ++i)
+    {
+        auto &btn = buttons_[i];
+        auto b = btn.getGlobalBounds();
+        float x = (W - b.width) * 0.5f;
+        float y = centerY + 25.f + i * spacing;
+        btn.setPosition(x, y);
     }
 }
 

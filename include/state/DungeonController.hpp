@@ -11,6 +11,7 @@
 #include <memory>
 #include <vector>
 #include "character/Fighter.hpp"
+#include "character/Character.hpp"
 #include "mob/Mob.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
@@ -61,8 +62,8 @@ private:
     Floor *currentFloor_ = nullptr;
 
     // Hero
-    std::vector<std::unique_ptr<Fighter>> party_;
-    Fighter *hero_ = nullptr;
+    std::vector<std::unique_ptr<Character>> party_;
+    Character *hero_ = nullptr;
 
     // Mob pool & textures
     sf::Texture mobTex_;

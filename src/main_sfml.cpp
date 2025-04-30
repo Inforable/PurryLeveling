@@ -4,6 +4,7 @@
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
 #include "gui/LoadandSave_GUI.hpp"
+#include "gui/Gacha.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -37,7 +38,7 @@ int showMenu(sf::RenderWindow &win,
     // center the whole menu block, then shift up a little
     const float spacing = 100.f;
     float blockHeight = spacing * (texts.size() - 1);
-    float startY = (H - blockHeight) / 2.f;
+    float startY = (H - blockHeight) / 2.f - 50;
     for (size_t i = 0; i < texts.size(); ++i)
     {
         float x = (W - texts[i].getGlobalBounds().width) * .5f;
@@ -119,12 +120,12 @@ int main()
 
     // 2) Main menu
     std::vector<std::string> menu = {
-        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "EXIT"};
+        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
-        window.setTitle("My Game");
+        window.setTitle("ZZZ");
         int choice = showMenu(window, bgSpr, font, menu);
-        if (choice < 0 || choice == 4)
+        if (choice < 0 || choice == 5)
             break;
 
         switch (choice)
@@ -140,11 +141,17 @@ int main()
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
             gui.run(window);
             globalInv.printInventory();
             // globalShop.printShop();
             // globalItemDB.printItem();
+        }
+        break;
+        case 4:
+        {
+            GachaAnimation gacha(window);
+            gacha.run();
         }
         break;
         default:

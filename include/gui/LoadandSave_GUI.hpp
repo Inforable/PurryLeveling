@@ -12,7 +12,8 @@ class LoadandSaveGUI
 public:
     LoadandSaveGUI(std::string &sharedConfigPath, ItemDatabase &db_,
                    Shop &shop_,
-                   Inventory &inv_);
+                   Inventory &inv_,
+                   sf::RenderWindow &win);
     // Run the load/save screen; returns when user hits Back
     void run(sf::RenderWindow &window);
 
@@ -40,6 +41,7 @@ private:
     std::vector<sf::Text> buttons_;
     sf::Texture bgTex_;
     sf::Sprite bgSpr_;
+    sf::RenderWindow &win;
 
     // Actions
     void actionLoad();

@@ -307,10 +307,24 @@ void DungeonController::handleInput()
                                 window_.display();
                             }
                             auto key = dialogue_.getCurrentKey();
+                            std::string slotKey;
+                            if (type == "Weapon")
+                                slotKey = "WEAPON";
+                            else if (type == "Armor_Head")
+                                slotKey = "ARMOR_HEAD";
+                            else if (type == "Armor_Body")
+                                slotKey = "ARMOR_BODY";
+                            else if (type == "Armor_Foot")
+                                slotKey = "ARMOR_FOOT";
+                            else if (type == "Pendant")
+                                slotKey = "PENDANT";
+                            else if (type == "Potion")
+                                slotKey = ""; // n/a
+
                             if (key == "equip_confirm")
-                                inventory_.equipItem(cl.slot, cl.item);
+                                inventory_.equipItem(slotKey, cl.item);
                             if (key == "unequip_confirm")
-                                inventory_.unequipItem(cl.slot);
+                                inventory_.unequipItem(slotKey);
                             if (key == "consume_confirm")
                                 continue;
                             // inventory_.consumePotion(cl.item);

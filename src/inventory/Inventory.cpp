@@ -63,11 +63,25 @@ bool Inventory::removeItemFromBackpack(Item *item, int count)
     return false;
 }
 
-bool Inventory::equipItem(const string &slot, Item *item)
+bool Inventory::equipItem(const std::string &slot, Item *item)
 {
     if (item == nullptr)
         return false;
+
+    // Remember whatever was in that slot
+    Item *oldItem = nullptr;
+    auto it = equippedItems.find(slot);
+    if (it != equippedItems.end())
+    {
+        oldItem = it->second;
+        addItemToBackpack(oldItem, 1);
+    }
+
+    // Equip the new one
     equippedItems[slot] = item;
+    removeItemFromBackpack(item, 1);
+
+    // Return the displaced item (or nullptr)
     return true;
 }
 
@@ -76,7 +90,9 @@ bool Inventory::unequipItem(const string &slot)
     auto it = equippedItems.find(slot);
     if (it != equippedItems.end())
     {
+        Item *item = it->second;
         equippedItems.erase(it);
+        addItemToBackpack(item, 1);
         return true;
     }
     return false;
