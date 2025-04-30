@@ -50,7 +50,7 @@ int Item::getFinalValueMagical() const
     return finalValueMagical;
 }
 
-std::vector<std::shared_ptr<Effect>> Item::getEffects() const
+vector<string> Item::getEffects() const
 {
     return effects;
 }
@@ -59,10 +59,10 @@ int Item::onDamageTaken(Unit *caster, Unit *target, int damage)
 {
     return damage;
 }
-bool Item::onEffectTaken(Unit *caster, Unit *target, std::shared_ptr<Effect> effect)
-{
-    return true;
-}
+// bool Item::onEffectTaken(Unit *caster, Unit *target, std::shared_ptr<Effect> effect)
+// {
+//     return true;
+// }
 void Item::onTurnStart(Unit *target)
 {
     // Default implementation does nothing

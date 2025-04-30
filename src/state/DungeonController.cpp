@@ -1,7 +1,13 @@
 // src/state/DungeonController.cpp
 #include "state/DungeonController.hpp"
-#include "character/Fighter.hpp"
-#include "mob/Mob.hpp"
+#include "unit/character/Fighter.hpp"
+#include "unit/mob/Mob.hpp"
+#include "unit/mob/GhoulMob.hpp"
+#include "unit/mob/SkeletonMob.hpp"
+#include "unit/mob/SpiritMob.hpp"
+#include "unit/mob/UndeadMob.hpp"
+
+
 #include "assets/Assets.hpp"
 #include "util/DialogueManager.hpp"
 
@@ -197,18 +203,32 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     // 7) Instantiate mobPool_ by counting 'M'-chambers
     //
+    // 7) Instantiate mobPool_ by counting 'M'-chambers
     int mobCount = currentFloor_->getMobChamberCount();
-    std::vector<std::string> types = {"skeleton1", "skeleton2", "skull", "vampire"};
+    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "SpiritMob", "UndeadMob"};
     mobPool_.reserve(mobCount);
     for (int i = 0; i < mobCount; ++i)
     {
-        auto &nm = types[i % types.size()];
-        auto m = std::make_unique<Mob>(nm, 1, 0);
+        const std::string &nm = types[i % types.size()];
+        std::unique_ptr<Mob> m;
+
+        if (nm == "GhoulMob")
+            m = std::make_unique<GhoulMob>(nm, 1, 0);
+        else if (nm == "SkeletonMob")
+            m = std::make_unique<SkeletonMob>(nm, 1, 0);
+        else if (nm == "SpiritMob")
+            m = std::make_unique<SpiritMob>(nm, 1, 0);
+        else if (nm == "UndeadMob")
+            m = std::make_unique<UndeadMob>(nm, 1, 0);
+        else
+            continue;
+
         m->initIdleFromFiles(
             Assets::getMobIdleFolder(nm),
             Assets::getMobIdleBase(nm),
             /*count=*/4, /*fps=*/6.f, /*size=*/75.f);
-        // scale mob to match hero height
+
+        // Scale mob to match hero height
         auto hb = hero_->getIdleSprite().getLocalBounds();
         auto mb = m->getIdleSprite().getLocalBounds();
         float scale = hb.height / mb.height;

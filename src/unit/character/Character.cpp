@@ -6,24 +6,24 @@ using namespace std;
 // Static members definition
 int Character::gold = 0;
 
-Character::Character(): Unit(), exp(0), mastery(0) {
-    equipped = new Equipment();
+Character::Character() : Unit(), exp(0), mastery(0)
+{
     this->tag = Tag::PLAYER;
 }
 
 Character::Character(string name)
     : Unit(name, 1), exp(0), mastery(0)
 {
-    equipped = new Equipment();
     this->tag = Tag::PLAYER;
 }
 
-Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped){
-        this->tag = Tag::PLAYER;
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree) : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree)
+{
+    this->tag = Tag::PLAYER;
 }
 
-Character::~Character() {
+Character::~Character()
+{
     // if (skillTree) {
     //     delete skillTree;
     //     skillTree = nullptr;
@@ -32,66 +32,67 @@ Character::~Character() {
     //     delete backpack;
     //     backpack = nullptr;
     // }
-    if (equipped) {
-        delete equipped;
-        equipped = nullptr;
-    }
-
 }
-
 
 int Character::getExp() const { return exp; }
 int Character::getMastery() const { return mastery; }
 
-void Character::addExp(int amount) {
+void Character::addExp(int amount)
+{
     exp += amount;
 }
 
-void Character::gainMastery(int amount) {
+void Character::gainMastery(int amount)
+{
     mastery += amount;
 }
 
-int Character::getGold() {
+int Character::getGold()
+{
     return gold;
 }
 
-void Character::addGold(int amount) {
+void Character::addGold(int amount)
+{
     gold += amount;
 }
 
-void Character::spendGold(int amount) {
-    if (gold >= amount) {
+void Character::spendGold(int amount)
+{
+    if (gold >= amount)
+    {
         gold -= amount;
-    } else {
+    }
+    else
+    {
         cout << "Not enough gold!\n";
     }
 }
 
-Inventory* Character::getInventory() {
+Inventory *Character::getInventory()
+{
     return backpack;
 }
 
-Equipment* Character::getEquipment() const {
-    return equipped;
-}
-
-void Character::attack(Unit* target) {
+void Character::attack(Unit *target)
+{
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR());
 }
 
-
-void Character::reset() {
+void Character::reset()
+{
     fullHeal();
     fullRestore();
-    for (auto& [name, effect] : activeEffects) {
+    for (auto &[name, effect] : activeEffects)
+    {
         effect->remove(this);
     }
     activeEffects.clear();
     skillList.clear();
 }
 
-
-void Character::levelUp() {
+void Character::levelUp()
+{
     exp -= level * 400;
     level++;
     float scale = Stats::getScale(level);
@@ -106,21 +107,25 @@ void Character::levelUp() {
     baseStats.setWRD(static_cast<int>(40 * scale));
     baseStats.setHPR(static_cast<int>(21.0f + static_cast<float>(480 * scale2)));
     baseStats.setMPR(static_cast<int>(14.0f + static_cast<float>(486 * scale2)));
-    baseStats.setDGC((2.0f + 8.0f * scale) / 100.0f);  // convert to 0.0–1.0
+    baseStats.setDGC((2.0f + 8.0f * scale) / 100.0f); // convert to 0.0–1.0
 }
 
-void Character::tryLevelUp() {
-    while (exp >= level * 400) {
+void Character::tryLevelUp()
+{
+    while (exp >= level * 400)
+    {
         levelUp();
         std::cout << name << " leveled up to " << level << "!" << std::endl;
     }
 }
 
-void Character::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+void Character::useSkill(const std::string &skillName, std::vector<Unit *> targets)
+{
     Unit::useSkill(skillName, targets);
 }
 
-int Character::onDamageTaken(Unit* caster, int damage) {
+int Character::onDamageTaken(Unit *caster, int damage)
+{
     // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
@@ -129,7 +134,8 @@ int Character::onDamageTaken(Unit* caster, int damage) {
     return this->Unit::onDamageTaken(caster, damage);
 }
 
-bool Character::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
+bool Character::onEffectTaken(Unit *target, std::shared_ptr<Effect> effect)
+{
     // bool isTaken = equipped->getWeapon()->onEffectTaken(target, this, effect);
     // isTaken = equipped->getArmorBody()->onEffectTaken(target, this, effect);
     // isTaken = equipped->getArmorHead()->onEffectTaken(target, this, effect);
@@ -139,7 +145,8 @@ bool Character::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
     return isTaken;
 }
 
-void Character::onTurnEnd() {
+void Character::onTurnEnd()
+{
     // equipped->getWeapon()->onTurnEnd(this);
     // equipped->getArmorBody()->onTurnEnd(this);
     // equipped->getArmorHead()->onTurnEnd(this);
@@ -148,7 +155,8 @@ void Character::onTurnEnd() {
     Unit::onTurnEnd();
 }
 
-void Character::onTurnStart() {
+void Character::onTurnStart()
+{
     // equipped->getWeapon()->onTurnStart(this);
     // equipped->getArmorBody()->onTurnStart(this);
     // equipped->getArmorHead()->onTurnStart(this);

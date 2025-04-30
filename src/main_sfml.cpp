@@ -156,6 +156,10 @@ int main()
         "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
+        // 
+        // PROMPT PILIH CHARACTER DULU
+        // 
+        
         window.setTitle("ZZZ");
         int choice = showMenu(window, bgSpr, font, menu);
         if (choice < 0 || choice == 5)

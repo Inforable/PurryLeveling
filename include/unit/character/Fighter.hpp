@@ -8,6 +8,7 @@ class Fighter : public Character {
     float blockChance; // Chance to reduce damage to 0 when hit
   public:
     Fighter(const std::string& name);
+    Fighter(std::string name, int level, int exp, int mastery, SkillTree *skillTree);
     Fighter();
     void attack(Unit* target) override;
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;

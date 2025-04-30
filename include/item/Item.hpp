@@ -16,11 +16,11 @@ protected:
     int baseValueMagical;
     int finalValuePhysical;
     int finalValueMagical;
-    std::vector<std::shared_ptr<Effect>> effects;
+    vector<string> effects;
 
 public:
     // ctor
-    Item(std::string id, std::string name, std::string type, char rarity, int baseValue);
+    Item(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string> &effects);
 
     // dtor
     virtual ~Item();
@@ -32,9 +32,10 @@ public:
     int getBaseValueMagical() const;
     int getFinalValuePyhsical() const;
     int getFinalValueMagical() const;
-    std::vector<std::shared_ptr<Effect>> getEffects() const;
+    // std::vector<std::shared_ptr<Effect>> getEffects() const;
+    vector<string> getEffects() const;
     virtual int onDamageTaken(Unit *caster, Unit *target, int damage);
-    virtual bool onEffectTaken(Unit *caster, Unit *target, std::shared_ptr<Effect> effect);
+    // virtual bool onEffectTaken(Unit *caster, Unit *target, std::shared_ptr<Effect> effect);
     virtual void onTurnStart(Unit *target);
     virtual void onTurnEnd(Unit *target);
 

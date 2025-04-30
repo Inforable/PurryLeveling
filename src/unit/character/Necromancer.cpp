@@ -22,8 +22,7 @@ Necromancer::Necromancer() : Character() {
     //     21, 21, 4, 19, 19, 6.f, 125.f);
 }
 
-Necromancer::Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Character(name, level, exp, mastery, skillTree, equipped) {
+Necromancer::Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree) : Character(name, level, exp, mastery, skillTree) {
     
     float scale = Stats::getScale(level);
 

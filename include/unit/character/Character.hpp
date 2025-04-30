@@ -22,6 +22,8 @@ protected:
 public:
     Character();
     Character(std::string name);
+    Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree);
+
     virtual ~Character();
 
     int getExp() const;

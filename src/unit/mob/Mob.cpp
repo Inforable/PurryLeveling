@@ -1,5 +1,5 @@
 #include "unit/mob/Mob.hpp"
-#include "battle/battleManager.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 Mob::Mob(std::string name, int level, int baseExp)

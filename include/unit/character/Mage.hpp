@@ -10,6 +10,7 @@ private:
 
 public:
     Mage(const std::string& name);
+    Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree);
     Mage();
     void attack(Unit* target) override;
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
