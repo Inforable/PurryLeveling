@@ -10,22 +10,33 @@ using namespace std;
 
 class ShopGUI {
 private:
-    Shop* shop;  
+    Shop* shop; // Buat ambil data dari config shop.txt
     sf::Font font;
-    // vector<sf::Text> itemTexts;
-    vector<ItemCardShop> itemCards;
     sf::Text titleText;
-    int selectedIndex;
+
+    vector<string> categories = {"All", "Armor_Head", "Armor_Body", "Armor_Foot", "Weapon", "Potion", "Pendant"};
+    int selectedCategoryIndex = 0;
+    int selectedIndex = 0;
+    int currentPage = 0;
+    const int itemsPerPage = 9;
+
+    vector<sf::Text> categoryTexts;
+
+    // vector<sf::Text> itemTexts;
+    map<string, vector<ItemCardShop>> groupedItems;
+    vector<ItemCardShop> itemCards;
+
     sf::Texture bgTexture;
     sf::Sprite bgSprite;
 
     void updateDisplay();
+    void updateSidebar();
+    void renderSidebar(sf::RenderWindow& window);
 
 public:
     ShopGUI(Shop* shop);
-    void handleInput(const sf::Event& event);
+    void handleInput(const sf::Event& event, sf::RenderWindow& window);
     void render(sf::RenderWindow& window);
-
     void run(sf::RenderWindow& window);
 };
 
