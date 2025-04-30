@@ -12,8 +12,6 @@ private:
 public:
     Necromancer(const std::string& name);
     Necromancer();
-    Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped);
-
     void attack(Unit* target) override;
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;

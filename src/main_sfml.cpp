@@ -5,14 +5,18 @@
 #include "gui/Dungeon_Choice_GUI.hpp"
 #include "gui/LoadandSave_GUI.hpp"
 #include "gui/Gacha.hpp"
+#include "unit/character/Character.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
 
-// data
+// Config Data
 ItemDatabase globalItemDB;
 Shop globalShop;
 Inventory globalInv;
+
+// Character Party
+std::vector<std::unique_ptr<Character>> party_;
 
 // forward declarations
 void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
@@ -20,7 +24,9 @@ void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
 void runLoadandSave(sf::RenderWindow &win);
 
-// show vertical menu, return index or ‑1
+// 
+// MAIN MENU GUI HELPER
+// 
 int showMenu(sf::RenderWindow &win,
              sf::Sprite &bg,
              sf::Font &font,
@@ -87,7 +93,31 @@ int main()
     // CONFIG PATH
     std::string configPath;
 
-    // load background (cover‑fit)
+    //
+    // LOAD DEFAULT CONFIG
+    //
+    configPath = "assets/default_config";
+
+    globalItemDB.loadItem(configPath + "/item.txt");
+    globalShop.loadShop(configPath + "/shop.txt");
+
+    {
+        std::ifstream in1(configPath + "/backpack.txt");
+        globalInv.loadBackpack(in1, globalItemDB);
+    }
+    {
+        std::ifstream in2(configPath + "/equipment.txt");
+        globalInv.loadEquipment(in2, globalItemDB);
+    }
+
+    // DEBUG DEFAULT CONFIG
+    globalItemDB.printItem();
+    globalShop.printShop();
+    globalInv.printInventory();
+
+    // 
+    // LOAD BACKGROUND
+    // 
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/main-menu-bg.png"))
         return -1;
@@ -98,11 +128,12 @@ int main()
     bgSpr.setPosition((W - imgSz.x * scale) * .5f,
                       (H - imgSz.y * scale) * .5f);
 
-    // load font
+    // 
+    // LOAD FONT
+    // 
     sf::Font font;
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
-
 
     while (window.isOpen())
     {
@@ -118,7 +149,9 @@ int main()
         break;
     }
 
-    // 2) Main menu
+    // 
+    // MAIN MENU
+    // 
     std::vector<std::string> menu = {
         "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
@@ -143,7 +176,7 @@ int main()
         {
             LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
             gui.run(window);
-            globalInv.printInventory();
+            // globalInv.printInventory();
             // globalShop.printShop();
             // globalItemDB.printItem();
         }

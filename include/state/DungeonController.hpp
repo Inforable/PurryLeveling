@@ -10,9 +10,9 @@
 #include "util/DialogueManager.hpp"
 #include <memory>
 #include <vector>
-#include "character/Fighter.hpp"
-#include "character/Character.hpp"
-#include "mob/Mob.hpp"
+#include "unit/character/Fighter.hpp"
+#include "unit/character/Character.hpp"
+#include "unit/mob/Mob.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
 #include "gui/DungeonDecorationsManager.hpp"

@@ -17,10 +17,10 @@ OBJ_DIR    := obj
 BIN_DIR    := bin
 
 # Sources
-# CLI_SRC    := $(SRC_DIR)/main.cpp
-# SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
-# TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
-# DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
+CLI_SRC    := $(SRC_DIR)/main.cpp
+SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
+TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
+DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
 
 # Objects
 CLI_OBJ    := $(OBJ_DIR)/main.o
@@ -54,7 +54,6 @@ CLI_SRC    := \
 
 SFML_SRC   := \
     src/main_sfml.cpp          \
-    src/gui/Dungeon_Ruins_GUI.cpp \
     $(wildcard $(SRC_DIR)/character/*.cpp) \
     $(wildcard $(SRC_DIR)/unit/*.cpp)      \
     $(wildcard $(SRC_DIR)/inventory/*.cpp) \
@@ -172,7 +171,7 @@ directories:
              $(OBJ_DIR)/unit/stats \
 			 $(OBJ_DIR)/item \
 			 $(OBJ_DIR)/unit/mob \
-            $(OBJ_DIR)/battle \
+             $(OBJ_DIR)/battle \
              $(BIN_DIR)
 
 # Run

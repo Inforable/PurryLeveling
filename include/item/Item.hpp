@@ -20,13 +20,14 @@ protected:
 
 public:
     // ctor
-    Item(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string> &effects);
+    Item(std::string id, std::string name, std::string type, char rarity, int baseValue);
 
     // dtor
     virtual ~Item();
 
     std::string getId() const;
     std::string getName() const;
+    string getRarity() const;
     int getBaseValuePhysical() const;
     int getBaseValueMagical() const;
     int getFinalValuePyhsical() const;
