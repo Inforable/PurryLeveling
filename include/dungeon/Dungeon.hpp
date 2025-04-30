@@ -6,7 +6,7 @@
 #include "ChestChamber.hpp"
 #include "RegenChamber.hpp"
 #include "Floor.hpp"
-#include "rng.hpp"
+#include "util/RandomHelper.hpp"
 #include <unordered_map>
 using namespace std;
 #include <array>

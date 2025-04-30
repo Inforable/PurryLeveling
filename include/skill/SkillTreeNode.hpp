@@ -3,21 +3,30 @@
 
 #include "skill/Skill.hpp"
 #include <vector>
-#include <string>
 
 class SkillTreeNode {
-public:
-  Skill* skill;
-  std::vector<SkillTreeNode*> parents;
+private:
+  std::shared_ptr<Skill> skill;
   std::vector<SkillTreeNode*> children;
+  std::vector<SkillTreeNode*> parents;
   bool unlocked;
 
-  SkillTreeNode(Skill* skill);
+public:
+  SkillTreeNode(std::shared_ptr<Skill> skill);
+  ~SkillTreeNode();
 
-  bool canUnlock() const; // true jika semua parent sudah unlocked
-  void unlock();
+  std::shared_ptr<Skill> getSkill() const;
+  
   void addChild(SkillTreeNode* child);
   void addParent(SkillTreeNode* parent);
+
+  const std::vector<SkillTreeNode*>& getChildren() const;
+  const std::vector<SkillTreeNode*>& getParents() const;
+
+  bool canUnlock() const;
+  void unlock();
+  void setUnlocked(bool val);
+  bool isUnlocked() const;
 };
 
 #endif

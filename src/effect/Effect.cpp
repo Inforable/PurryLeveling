@@ -1,30 +1,28 @@
 #include "effect/Effect.hpp"
+#include "unit/Unit.hpp"
 
-Effect::Effect(std::string name, std::string description, int duration)
-  : name(name), description(description), duration(duration), remainingDuration(duration) {}
+Effect::Effect(std::string name, std::string description, EffectTag effectTag, bool isPhysical, bool isBuff) : name(name), description(description), effectTag(effectTag), isPhysical(isPhysical), isBuff(isBuff) {
+}
 
-Effect::~Effect() {}
+Effect::~Effect() {
+}
 
 std::string Effect::getName() const {
-  return name;
+    return name;
 }
 
 std::string Effect::getDescription() const {
-  return description;
+    return description;
 }
 
-int Effect::getDuration() const {
-  return duration;
+bool Effect::getIsPhysical() const {
+    return isPhysical;
 }
 
-int Effect::getRemainingDuration() const {
-  return remainingDuration;
+bool Effect::getIsBuff() const {
+    return isBuff;
 }
 
-void Effect::decrementDuration() {
-  if (remainingDuration > 0) --remainingDuration;
-}
-
-bool Effect::isExpired() const {
-  return remainingDuration <= 0;
+EffectTag Effect::getEffectTag() const {
+    return effectTag;
 }

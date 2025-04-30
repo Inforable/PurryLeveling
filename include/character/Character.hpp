@@ -13,7 +13,7 @@ protected:
     int mastery;
     int gold;
 
-    std::map<std::string, Skill *> skillTree;
+    std::map<std::string, std::shared_ptr<Skill>> skillTree;
     Inventory *backpack;
     Animation idleAnim;
 
@@ -39,7 +39,7 @@ public:
     void printStatus() const;
 
     void attack(Unit *target) override;
-    void useSkill(Skill *skill, Unit *target) override;
+    void useSkill(std::shared_ptr<Skill>skill, Unit *target) override;
     void reset() override;
 };
 

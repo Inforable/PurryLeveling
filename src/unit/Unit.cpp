@@ -1,139 +1,375 @@
 #include "unit/Unit.hpp"
 #include "effect/Effect.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
+#include <exception>
 
-using namespace std;
-
-Unit::Unit(string name, int level)
-    : name(name), level(level), currentHP(100), maxHP(100),
-      currentMana(50), maxMana(50), healthRegen(5), manaRegen(5),
-      attackDamage(10)
+Unit::Unit() : name("Unknown"), level(1)
 {
-    stats = {{"str", 0}, {"agi", 0}, {"int", 0}, {"dex", 0}, {"vit", 0}, {"lck", 0}};
+    baseStats = Stats();
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
+    extraStats = Stats::zero();
 }
 
-Unit::~Unit() {}
-
-string Unit::getName() const
+Unit::Unit(std::string name, int level)
+    : name(name), level(level)
 {
-    return name;
+    baseStats = Stats(level);
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
+    extraStats = Stats::zero();
 }
 
-int Unit::getLevel() const
+Unit::Unit(std::string name, int level, Tag tag)
+    : name(name), level(level), tag(tag)
 {
-    return level;
+    
+    baseStats = Stats(level);
+    currentHP = baseStats.getHPM();
+    currentMP = baseStats.getMPM();
+    extraStats = Stats::zero();
 }
 
-int Unit::getCurrentHP() const
-{
-    return currentHP;
+Unit::Unit(std::string name, int level, const Stats& baseStats)
+    : name(name), level(level), baseStats(baseStats), currentHP(100), currentMP(50) {}
+
+
+Unit::~Unit() {
+    // // Delete all skills
+    // for (std::shared_ptr<Skill> skill : skillList) {
+    //     delete skill;
+    // }
+    // skillList.clear();
+
+    // // Delete all active effects
+    // while (!activeEffects.empty()) {
+    //     std::shared_ptr<LastingEffect>ared_ptr<Effect> effect = activeEffects.top();
+    //     activeEffects.pop();
+    //     delete effect;
+    // }
 }
 
-int Unit::getMaxHP() const
-{
-    return maxHP;
+std::string Unit::getName() const { return name; }
+int Unit::getLevel() const { return level; }
+int Unit::getCurrentHP() const { return currentHP; }
+int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
+int Unit::getCurrentMana() const { return currentMP; }
+int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
+Tag Unit::getTag() const { return tag; }
+bool Unit::getTargetable() const { return targetable; }
+
+std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
+    std::vector<std::shared_ptr<LastingEffect>> result;
+    for (const auto& pair : activeEffects) {
+        result.push_back(pair.second);
+    }
+    return result;
 }
 
-int Unit::getCurrentMana() const
-{
-    return currentMana;
+
+std::vector<std::shared_ptr<Skill>> Unit::getSkills() const {
+    return skillList;
 }
 
-int Unit::getMaxMana() const
-{
-    return maxMana;
+void Unit::setCurrentHP(int hp) {
+    currentHP = hp;
+    if (isDead()) {
+        if (battleManager) {
+            battleManager->notifyUnitDead(this);
+        }
+    }
+    clampHP();
+}
+void Unit::setCurrentMP(int mp) { currentMP = mp; }
+void Unit::setLevel(int lvl) { level = lvl; }
+void Unit::setName(const std::string& n) { name = n; }
+void Unit::setTargetable(bool targetable) { targetable = targetable; }
+
+void Unit::fullHeal() { currentHP = getMaxHP(); }
+void Unit::fullRestore() { currentMP = getMaxMana(); }
+
+void Unit::clampHP() {
+    if (currentHP > getMaxHP()) currentHP = getMaxHP();
+    if (currentHP < 0) currentHP = 0;
 }
 
-void Unit::takeDamage(int amount)
-{
-    currentHP -= amount;
-    if (currentHP < 0)
-        currentHP = 0;
-    cout << name << " takes " << amount << " damage. (" << currentHP << "/" << maxHP << ")\n";
+void Unit::clampMP() {
+    if (currentMP > getMaxMana()) currentMP = getMaxMana();
+    if (currentMP < 0) currentMP = 0;
 }
 
-void Unit::heal(int amount)
-{
+bool Unit::isDead() const { return currentHP <= 0; }
+
+Stats Unit::getBaseStats() const { return baseStats; }
+Stats Unit::getExtraStats() const { return extraStats; }
+
+Stats Unit::getEffectiveStats() const {
+    return baseStats + extraStats;
+}
+
+// void Unit::takeDamage(int amount) {
+//     // float dodgeChance = getEffectiveStats().getDGC();       
+
+//     // float roll = static_cast<float>(rand()) / RAND_MAX;
+//     // if (roll < dodgeChance) {
+//     //     std::cout << name << " dodged the attack!" << std::endl;
+//     //     return;
+//     // }
+    
+//     std::cout << name << " is hit!" << std::endl;
+//     currentHP -= amount;
+//     clampHP();
+//     std::cout << currentHP << std::endl;
+// }
+
+void Unit::heal(int amount) {
     currentHP += amount;
-    if (currentHP > maxHP)
-        currentHP = maxHP;
-    cout << name << " heals " << amount << " HP. (" << currentHP << "/" << maxHP << ")\n";
+    clampHP();
 }
 
-void Unit::restoreMana(int amount)
-{
-    currentMana += amount;
-    if (currentMana > maxMana)
-        currentMana = maxMana;
-    cout << name << " restores " << amount << " Mana. (" << currentMana << "/" << maxMana << ")\n";
+void Unit::restoreMana(int amount) {
+    currentMP += amount;
+    clampMP();
 }
 
-void Unit::addSkill(Skill *skill)
-{
-    skills.push_back(skill);
-    cout << name << " learned skill: " << skill->getName() << "\n";
+void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
+    const std::string& name = effect->getName();
+    auto it = activeEffects.find(name);
+    if (it != activeEffects.end()) {
+        // delete it->second; // Prevent memory leak
+        it->second->remove(this);
+        activeEffects.erase(it);
+    }
+    activeEffects[name] = effect;
 }
 
-void Unit::removeSkill(const string &skillName)
-{
-    for (auto it = skills.begin(); it != skills.end(); ++it)
-    {
-        if ((*it)->getName() == skillName)
-        {
-            skills.erase(it);
-            cout << name << " forgot skill: " << skillName << "\n";
+
+void Unit::removeEffect(const std::string& name) {
+    auto it = activeEffects.find(name);
+    if (it != activeEffects.end()) {
+        it = activeEffects.erase(it);
+    } else {
+        std::cout << "ga nemu boss: " << name << std::endl;
+    }
+}
+
+
+
+
+void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    std::cout << skillName << " digunakan" << std::endl;
+    for (std::shared_ptr<Skill> skill : skillList) {
+        if (skill->getName() == skillName) {
+            //std::cout << "masuk" << std::endl;
+            float dmgMult = computeMultiplier(skill);
+            // std::cout << "masuk2" << std::endl;
+            if (dmgMult <= 0) {
+                // std::cout << "masuk3" << std::endl;
+                skill->cast(this, targets, 0);
+                // std::cout << "masuk4" << std::endl;
+                if (battleManager) {
+                    this->battleManager->notifySkillUsed(skillName, this, targets[0]);
+                }
+                // std::cout << "masuk5" << std::endl;
+            }          
+            else {
+            // std::cout << "masuk6" << std::endl;
+            skill->cast(this, targets, dmgMult);
+            // std::cout << "masuk7" << std::endl;
+            }
             break;
         }
     }
 }
 
-void Unit::addEffect(Effect *effect)
-{
-    activeEffects.push_back(effect);
-    effect->apply(this);
-    cout << name << " gains effect: " << effect->getName() << "\n";
+float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
+     return 1.0f; }
+
+void Unit::addSkill(std::shared_ptr<Skill> skill) {
+    skillList.push_back(skill);
 }
 
-void Unit::removeEffect(const string &effectName)
-{
-    for (auto it = activeEffects.begin(); it != activeEffects.end(); ++it)
-    {
-        if ((*it)->getName() == effectName)
-        {
-            (*it)->remove(this);
-            activeEffects.erase(it);
-            cout << name << " loses effect: " << effectName << "\n";
+void Unit::removeSkill(const std::string& skillName) {
+    for (auto it = skillList.begin(); it != skillList.end(); ++it) {
+        if ((*it)->getName() == skillName) {
+            //(*it)->remove(this);
+            skillList.erase(it);
             break;
         }
     }
 }
 
-void Unit::initIdleFromSheet(const std::string &sheetPath,
-                             int frameW, int frameH, int count,
-                             int subW, int subH,
-                             float fps, float displaySize)
-{
-    sf::Texture tex;
-    tex.loadFromFile(sheetPath);
-    tex.setSmooth(false);
-    idleAnim.fps = fps;
-    idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
-    float scale = displaySize / float(subH);
-    idleAnim.setScale(scale);
+int Unit::getTurnCount() const {
+    return turnCount;
+}
+void Unit::resetTurnCount() {
+    this->turnCount = 0;
 }
 
-void Unit::initIdleFromFiles(const std::string &folder,
-                             const std::string &baseName,
-                             int count,
-                             float fps,
-                             float displaySize)
-{
-    idleAnim.fps = fps;
-    idleAnim.loadFromFiles(folder, baseName, count);
-    float h = idleAnim.frames[0].getSize().y;
-    idleAnim.setScale(displaySize / float(h));
+void Unit::advanceTurnCount(int add) {
+    this->turnCount += add;
 }
 
-void Unit::setIdleOrigin(float ox, float oy) {
-  idleAnim.sprite.setOrigin(ox, oy);
+void Unit::onTurnStart() {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
+            it->second->remove(this);
+            battleManager->notifyEffectExpired(this, it->second);
+            it = activeEffects.erase(it); // erase dan lanjutkan iterasi
+        } else {
+            ++it;
+        }
+    }
+    std::cout << this->getEffectiveStats().getSTR() << std::endl;
+
+
+    bool takeTurn = true;
+    for (auto& [name, effect] : activeEffects) {
+        if (!effect->onTurnStart(this)) {
+            takeTurn = false;
+        }
+    }
+    if (takeTurn) {
+        std::cout << "I am doing my turn!" << std::endl;
+        battleManager->notifyTurnStart(this);
+    }
 }
+
+void Unit::onTurnEnd() {
+    for (auto& [name, eff] : activeEffects) {
+        eff->onTurnEnd(this);
+    }
+    battleManager->notifyTurnEnd(this);
+}
+
+
+
+bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
+    // std::cout <<"masuk11" <<std::endl;
+    for (auto& [name, eff] : activeEffects) {
+        // std::cout <<"masuk12" <<std::endl;
+        if (!eff->isExpired()) {
+            if (!eff->onEffectTaken(this, effect)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+int Unit::onDamageTaken(Unit* caster, int damage) {
+    // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
+    for (auto& [name, eff] : activeEffects) {
+        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
+        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        damage = eff->onDamageTaken(caster, this, damage);
+        // std::cout << "DEBUG AFTER " << damage << std::endl;
+    }
+    setCurrentHP(currentHP - damage);
+    battleManager->notifyDamageDealt(damage, this);
+    return damage;
+}
+
+
+BattleManager* Unit::getBattleManager() { return battleManager; }
+// void Unit::initIdleFromSheet(const std::string& sheetPath,
+//                              int frameW, int frameH, int count,
+//                              int subW, int subH,
+//                              float fps, float displaySize) {
+//     sf::Texture tex;
+//     tex.loadFromFile(sheetPath);
+//     tex.setSmooth(false);
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
+//     float scale = displaySize / float(subH);
+//     idleAnim.setScale(scale);
+// }
+
+// void Unit::initIdleFromFiles(const std::string& folder,
+//                              const std::string& baseName,
+//                              int count,
+//                              float fps,
+//                              float displaySize) {
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromFiles(folder, baseName, count);
+//     float h = idleAnim.frames[0].getSize().y;
+//     idleAnim.setScale(displaySize / float(h));
+// }
+
+// void Unit::setIdleOrigin(float ox, float oy) {
+//   idleAnim.sprite.setOrigin(ox, oy);
+// }
+
+void Unit::onEffectDispersed(bool isPurify) {
+    for (auto& [name, effect] : activeEffects) {
+        effect->onEffectDispersed(this, isPurify);
+    }
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
+            it->second->remove(this);
+            battleManager->notifyEffectExpired(this, it->second);
+            it = activeEffects.erase(it); // erase dan lanjutkan iterasi
+        } else {
+            ++it;
+        }
+    }
+}
+
+void Unit::setBattleManager(BattleManager* battleManager) {
+    this->battleManager = battleManager;
+}
+
+std::vector<Unit*> Unit::getPlayerUnits() const {
+    if (battleManager) {
+        return battleManager->getPlayerUnits();
+    } else {
+        return {};
+    }
+}
+
+
+std::vector<Unit*> Unit::getMobUnits() const {
+    if (battleManager) {
+        return battleManager->getMobUnits();
+    } else {
+        return {};
+    }
+}
+// void Unit::initIdleFromSheet(const std::string& sheetPath,
+//                              int frameW, int frameH, int count,
+//                              int subW, int subH,
+//                              float fps, float displaySize) {
+//     sf::Texture tex;
+//     tex.loadFromFile(sheetPath);
+//     tex.setSmooth(false);
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
+//     float scale = displaySize / float(subH);
+//     idleAnim.setScale(scale);
+// }
+
+// void Unit::initIdleFromFiles(const std::string& folder,
+//                              const std::string& baseName,
+//                              int count,
+//                              float fps,
+//                              float displaySize) {
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromFiles(folder, baseName, count);
+//     float h = idleAnim.frames[0].getSize().y;
+//     idleAnim.setScale(displaySize / float(h));
+// }
+
+// void Unit::setIdleOrigin(float ox, float oy) {
+//     idleAnim.sprite.setOrigin(ox, oy);
+// }
+
+// void Unit::onDisperseEffect(bool isPurify) {
+//     auto copyQueue = activeEffects;
+//     while (!copyQueue.empty()) {
+//         auto eff = copyQueue.top();
+//         copyQueue.pop();
+//         eff->onEffectDispersed(this, isPurify);
+//     }
+// }
