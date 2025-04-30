@@ -23,16 +23,14 @@ std::vector<std::unique_ptr<Character>> party_;
 // Quest Manager
 QuestManager qm;
 
-
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm);
 void runShop(sf::RenderWindow &win);
-int runTavern(sf::RenderWindow &win, QuestManager& qm);
-void runLoadandSave(sf::RenderWindow &win);
+int runTavern(sf::RenderWindow &win, QuestManager &qm);
 
-// 
+//
 // MAIN MENU GUI HELPER
-// 
+//
 int showMenu(sf::RenderWindow &win,
              sf::Sprite &bg,
              sf::Font &font,
@@ -100,37 +98,35 @@ int main()
     int qID = 0;
 
     // LOAD QUEST TODO: MAKE LOADER
-    qm.addQuest( Quest(1, "Chapter 1 - Dropzone Alpha",       "Forest", 1,
-        "Investigate the landing site and locate the missing Warden recon squad.",
-        {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
-        {"500 XP", "Rusty Sword"}) );
-    qm.addQuest( Quest(2, "Chapter 2 - Whispers in the Roots",        "Forest",    5,
-        "Follow anomalous readings deeper into the forest.",
-        {"Investigate the Relic", "Defeat the Guardians", "Investigate Signal Source", "Defeat Selene"},
-        {"750 XP", "80 Gold"}) );
-    qm.addQuest( Quest(3, "Chapter 3 - The Dreaming Tree",        "Forest",    10,
-        "Explore the overgrown ruin emitting a strange pulse.",
-        {"Interact with the Relic", "Defeat the Guardians", "Investigate the Anomaly", "Defeat Root's Warden"},
-        {"1000 XP", "120 Gold"}) );
-    qm.addQuest( Quest(4, "Chapter 4 - The Warden's Fall",        "Tundra",    15,
-        "Track the beacon from Commander Elan's last transmission.",
-        {"Find the Distress Signal", "Defeat Elan"},
-        {"1500 XP", "160 Gold"}) );
-    qm.addQuest( Quest(5, "Chapter 5 - Root of Contagion",        "Ruins",    20,
-        "Enter the sealed sector guarded by ancient energy.",
-        {"Reach the Nexus Vault", "Defeat the Guardians", "???"},
-        {"2250 XP", "250 Gold"}) );   
-    qm.addQuest( Quest(6, "Chapter 6 - Shattered Light",        "Ruins",    30,
-        "Confront the source of the corruption signal.",
-        {"Reach The Maw and Seal It", "Defeat Lars", "Seal the Maw"},
-        {"3000 XP", "1000 Gold"}) );  
-
-    // CONFIG PATH
-    std::string configPath;
+    qm.addQuest(Quest(1, "Chapter 1 - Dropzone Alpha", "Forest", 1,
+                      "Investigate the landing site and locate the missing Warden recon squad.",
+                      {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
+                      {"500 XP", "Rusty Sword"}));
+    qm.addQuest(Quest(2, "Chapter 2 - Whispers in the Roots", "Forest", 5,
+                      "Follow anomalous readings deeper into the forest.",
+                      {"Investigate the Relic", "Defeat the Guardians", "Investigate Signal Source", "Defeat Selene"},
+                      {"750 XP", "80 Gold"}));
+    qm.addQuest(Quest(3, "Chapter 3 - The Dreaming Tree", "Forest", 10,
+                      "Explore the overgrown ruin emitting a strange pulse.",
+                      {"Interact with the Relic", "Defeat the Guardians", "Investigate the Anomaly", "Defeat Root's Warden"},
+                      {"1000 XP", "120 Gold"}));
+    qm.addQuest(Quest(4, "Chapter 4 - The Warden's Fall", "Tundra", 15,
+                      "Track the beacon from Commander Elan's last transmission.",
+                      {"Find the Distress Signal", "Defeat Elan"},
+                      {"1500 XP", "160 Gold"}));
+    qm.addQuest(Quest(5, "Chapter 5 - Root of Contagion", "Ruins", 20,
+                      "Enter the sealed sector guarded by ancient energy.",
+                      {"Reach the Nexus Vault", "Defeat the Guardians", "???"},
+                      {"2250 XP", "250 Gold"}));
+    qm.addQuest(Quest(6, "Chapter 6 - Shattered Light", "Ruins", 30,
+                      "Confront the source of the corruption signal.",
+                      {"Reach The Maw and Seal It", "Defeat Lars", "Seal the Maw"},
+                      {"3000 XP", "1000 Gold"}));
 
     //
     // LOAD DEFAULT CONFIG
     //
+    std::string configPath;
     configPath = "assets/default_config";
 
     globalItemDB.loadItem(configPath + "/item.txt");
@@ -150,9 +146,9 @@ int main()
     globalShop.printShop();
     globalInv.printInventory();
 
-    // 
+    //
     // LOAD BACKGROUND
-    // 
+    //
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/main-menu-bg.png"))
         return -1;
@@ -163,9 +159,9 @@ int main()
     bgSpr.setPosition((W - imgSz.x * scale) * .5f,
                       (H - imgSz.y * scale) * .5f);
 
-    // 
+    //
     // LOAD FONT
-    // 
+    //
     sf::Font font;
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
@@ -187,18 +183,21 @@ int main()
         break;
     }
 
-    // 
+    //
     // MAIN MENU
-    // 
+    //
     std::vector<std::string> menu = {
         "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
-        // 
-        // PROMPT PILIH CHARACTER DULU
-        // 
-        
         window.setTitle("ZZZ");
+
+        //
+        // PROMPT PILIH CHARACTER DULU
+        //
+        
+
+
         int choice = showMenu(window, bgSpr, font, menu);
         if (choice < 0 || choice == 5)
             break;
