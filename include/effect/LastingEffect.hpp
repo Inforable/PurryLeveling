@@ -29,9 +29,10 @@ class LastingEffect : public Effect {
     /**
      * @brief Removes this effect from the target unit.
      * 
-     * This method is called when the effect duration ends, 
+     * This method is called when the effect is expired at the start of a unit's turn, 
      * is manually dispelled, or otherwise needs to be removed. 
-     * It should reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
+     * It should ONLY reverse any changes made to the target (e.g., revert stat changes, end visual indicators).
+     * Removal from unit's activeEffects HAS TO BE DONE by the unit itself at the start of its turn.
      * 
      * @param target The unit from which the effect is being removed.
      */

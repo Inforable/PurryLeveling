@@ -266,6 +266,8 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     return damage;
 }
 
+
+BattleManager* Unit::getBattleManager() { return battleManager; }
 // void Unit::initIdleFromSheet(const std::string& sheetPath,
 //                              int frameW, int frameH, int count,
 //                              int subW, int subH,

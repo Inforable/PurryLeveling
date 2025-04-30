@@ -63,6 +63,7 @@ public:
     bool getTargetable() const;
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<std::shared_ptr<Skill>> getSkills() const;
+    BattleManager* getBattleManager();
 
     void setCurrentHP(int hp);
     void setCurrentMP(int mp);

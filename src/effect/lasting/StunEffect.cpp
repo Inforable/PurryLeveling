@@ -1,4 +1,6 @@
 #include "effect/lasting/StunEffect.hpp"
+#include "unit/Unit.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 
@@ -16,7 +18,6 @@ StunEffect::~StunEffect() {
 }
 
 bool StunEffect::onTurnStart(Unit* target) {
-    std::cout << "ORANG INI KENA STUN CIK" << std::endl;
-    std::cout << remainingDuration << std::endl;
+    target->getBattleManager()->notifyEffectActivated(target, clone());
     return false;
 }
