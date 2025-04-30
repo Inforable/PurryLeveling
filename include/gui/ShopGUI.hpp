@@ -2,6 +2,7 @@
 #define SHOP_GUI_HPP
 
 #include <SFML/Graphics.hpp>
+#include <iostream>
 #include "../shop/Shop.hpp"
 
 using namespace std;
@@ -13,6 +14,8 @@ private:
     vector<sf::Text> itemTexts;
     sf::Text titleText;
     int selectedIndex;
+    sf::Texture bgTexture;
+    sf::Sprite bgSprite;
 
     void updateDisplay();
 

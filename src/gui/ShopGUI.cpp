@@ -3,6 +3,14 @@
 ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0) {
     font.loadFromFile("assets/fonts/Silver.ttf");
 
+    if (!bgTexture.loadFromFile("assets/shop/shop_bg.png")) {
+        cerr << "Gagal untuk memuat background shop" << endl;
+    }
+    bgSprite.setTexture(bgTexture);
+
+    auto bgSize = bgTexture.getSize();
+    bgSprite.setScale(1080.f / bgSize.x, 720.f / bgSize.y);
+
     titleText.setFont(font);
     titleText.setString("Item Shop");
     titleText.setCharacterSize(32);
@@ -38,6 +46,8 @@ void ShopGUI::handleInput(const sf::Event& event) {
 }
 
 void ShopGUI::render(sf::RenderWindow& window) {
+    window.draw(bgSprite);
+    
     window.draw(titleText);
     for (auto& t : itemTexts)
         window.draw(t);
