@@ -15,9 +15,9 @@ Shop globalShop;
 Inventory globalInv;
 
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID);
 void runShop(sf::RenderWindow &win);
-void runTavern(sf::RenderWindow &win);
+int runTavern(sf::RenderWindow &win);
 void runLoadandSave(sf::RenderWindow &win);
 
 // show vertical menu, return index or ‑1
@@ -84,6 +84,8 @@ int main()
     sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
 
+    // QUEST ID
+    int qID = 0;
     // CONFIG PATH
     std::string configPath;
 
@@ -133,13 +135,13 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv);
+            runDungeonChoice(window, globalInv, qID);
             break;
         case 1:
             runShop(window);
             break;
         case 2:
-            runTavern(window);
+            qID = runTavern(window);
             break;
         case 3:
         {

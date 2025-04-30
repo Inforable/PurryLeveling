@@ -4,16 +4,25 @@
 #include "util/QuestManager.hpp"
 
 // Called from main_sfml.cpp when user picks "TAVERN"
-void runTavern(sf::RenderWindow &window)
+int runTavern(sf::RenderWindow &window)
 {
     window.setTitle("Tavern");
+
+    QuestManager qm;
+    
+    int selectedQuest = 0;
+    qm.setOnQuestSelected([&](int qid){
+        selectedQuest = qid;
+        // force exit immediately
+        // window.close();
+        });
 
     // 1) Load placeholder image
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/tavern_placeholder.png"))
     {
         std::cerr << "Failed to load tavern placeholder\n";
-        return;
+        return selectedQuest;
     }
     sf::Sprite bg(bgTex);
 
@@ -39,7 +48,6 @@ void runTavern(sf::RenderWindow &window)
     back.setPosition(10.f, 10.f);
 
     // 4) Setup Quest Manager
-    QuestManager qm;
     qm.addQuest( Quest(1, "Chapter 1 - Dropzone Alpha",       "Forest", 1,
         "Investigate the landing site and locate the missing Warden recon squad.",
         {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
@@ -72,14 +80,14 @@ void runTavern(sf::RenderWindow &window)
         while (window.pollEvent(e))
         {
             if (e.type == sf::Event::Closed)
-                return; // go back to menu
+                return selectedQuest; // go back to menu
 
             if (e.type == sf::Event::MouseButtonPressed && e.mouseButton.button == sf::Mouse::Left)
             {
                 sf::Vector2f pos = window.mapPixelToCoords(
                     {e.mouseButton.x, e.mouseButton.y});
                 if (back.getGlobalBounds().contains(pos))
-                    return; // back to menu
+                    return selectedQuest; // back to menu
             }
 
             qm.handleInput(e, window);
@@ -93,4 +101,6 @@ void runTavern(sf::RenderWindow &window)
         qm.draw(window);
         window.display();
     }
+
+    return selectedQuest;
 }

@@ -108,7 +108,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -123,7 +123,13 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
                    (winSz.y - imgSz.y * scale) * .5f);
     
     //load bp
-    auto m1Bp = BlueprintManager::instance().getBlueprint(1);
+    std::vector<ChamberBlueprint> m1Bp;
+    bool questMode = false;
+    if (qID > 0)
+    {
+        m1Bp = BlueprintManager::instance().getBlueprint(qID);
+        questMode = true;
+    }
 
     // font + theme items
     sf::Font font;
@@ -143,7 +149,10 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
         texts[i].setPosition(x, y);
     }
 
-    int sel = 0;
+    if (!questMode) texts[0].setColor(sf::Color(86, 86, 86));
+
+    int sel = (questMode) ? 0 : 1;
+    int mod =  (questMode) ? themes.size() : themes.size() - 1;
     while (window.isOpen())
     {
         sf::Event ev;
@@ -161,7 +170,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
                 {
                     if (sel == (int)themes.size() - 1)
                         return; // Back
-                    if (sel == 0)
+                    if (sel == 0 && questMode)
                         {
                             Floor fixedFloor(1, 'C', m1Bp);
                             DungeonController dc(window,
