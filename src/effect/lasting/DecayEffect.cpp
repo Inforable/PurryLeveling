@@ -9,6 +9,10 @@ DecayEffect::DecayEffect(std::string name, std::string description, int duration
 DecayEffect::~DecayEffect() {
 }
 
+std::shared_ptr<Effect> DecayEffect::clone() const {
+    return std::make_shared<DecayEffect>(*this);
+}
+
 int DecayEffect::onHealTaken(Unit* caster, Unit* target, int healAmount) {
     return healAmount * (1-multiplier);
 }

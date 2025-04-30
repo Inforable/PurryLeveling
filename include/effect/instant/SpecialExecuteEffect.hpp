@@ -10,6 +10,7 @@ private:
 public:
     SpecialExecuteEffect(std::string name, std::string description, int damagePercent);
     ~SpecialExecuteEffect();
+    std::shared_ptr<Effect> clone() const override;
 
     void apply(Unit* caster, Unit* target) override;
 };

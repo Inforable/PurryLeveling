@@ -11,7 +11,7 @@ private:
 public:
   CritChanceEffect(std::string name, std::string description, 
   int duration, int bonusCrit, bool isStackable = false);
-
+  std::shared_ptr<Effect> clone() const;
   void apply(Unit* caster, Unit* target) override;
   void remove(Unit* target) override;
 

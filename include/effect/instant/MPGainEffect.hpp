@@ -10,5 +10,6 @@ class MPGainEffect : public Effect {
         MPGainEffect();
         MPGainEffect(std::string name, std::string description, int percentage, bool isMPBased = false);
         ~MPGainEffect() override;
+        std::shared_ptr<Effect> clone() const override;
         void apply(Unit* caster, Unit* target) override;
 };

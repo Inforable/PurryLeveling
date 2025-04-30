@@ -11,6 +11,10 @@ PoisonEffect::PoisonEffect(std::string name, std::string description,
 PoisonEffect::~PoisonEffect() {
 }
 
+std::shared_ptr<Effect> PoisonEffect::clone() const {
+    return std::make_shared<PoisonEffect>(*this);
+}
+
 void PoisonEffect::apply(Unit* caster, Unit* target) {
     if (onEffectTaken(target, std::make_shared<PoisonEffect>(*this))) {
         if (isPhysical) {

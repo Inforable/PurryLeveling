@@ -11,6 +11,10 @@ FatedEffect::FatedEffect(std::string name, std::string description, int duration
 FatedEffect::~FatedEffect() {
 }
 
+std::shared_ptr<Effect> FatedEffect::clone() const {
+    return std::make_shared<FatedEffect>(*this);
+}
+
 bool FatedEffect::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {
     if (effect->getEffectTag() == EffectTag::DISPERSE) {
         std::shared_ptr<DisperseEffect> disperse = std::dynamic_pointer_cast<DisperseEffect>(effect);

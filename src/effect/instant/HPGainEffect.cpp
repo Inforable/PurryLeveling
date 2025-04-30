@@ -8,6 +8,10 @@ HPGainEffect::HPGainEffect(std::string name, std::string description, bool isPhy
 
 HPGainEffect::~HPGainEffect() {}
 
+std::shared_ptr<Effect> HPGainEffect::clone() const {
+    return std::make_shared<HPGainEffect>(*this);
+}
+
 void HPGainEffect::apply(Unit* caster, Unit* target) {
     if (target->onEffectTaken(caster,std::make_shared<HPGainEffect>(*this))) {
         if (this->isHPBased) {

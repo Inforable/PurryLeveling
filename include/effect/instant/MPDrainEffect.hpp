@@ -11,6 +11,7 @@ class MPDrain : public Effect {
         MPDrain();
         MPDrain(std::string name, std::string description, int percentage, bool isMPBased = false);
         ~MPDrain() override;
+        std::shared_ptr<Effect> clone() const override;
         void apply(Unit* caster, Unit* target) override;
         int reduceMP(Unit* target);
 };

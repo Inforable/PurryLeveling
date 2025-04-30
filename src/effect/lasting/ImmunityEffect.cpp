@@ -4,10 +4,17 @@
 ImmunityEffect::ImmunityEffect(std::string name, std::string description, int duration, EffectTag immuneTo)
     : LastingEffect(name, description, EffectTag::IMMUNITY, duration, false, true, true), immuneTo(immuneTo) {}
 
+ImmunityEffect::~ImmunityEffect() {
+}
+
 void ImmunityEffect::apply(Unit* caster, Unit* target) {
 }
 
 void ImmunityEffect::remove(Unit* target) {
+}
+
+std::shared_ptr<Effect> ImmunityEffect::clone() const {
+    return std::make_shared<ImmunityEffect>(*this);
 }
 
 bool ImmunityEffect::onTurnStart(Unit* target) {

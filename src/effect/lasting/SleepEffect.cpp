@@ -10,6 +10,10 @@ SleepEffect::SleepEffect(std::string name, std::string description,
 SleepEffect::~SleepEffect() {
 }
 
+std::shared_ptr<Effect> SleepEffect::clone() const {
+    return std::make_shared<SleepEffect>(*this);
+}
+
 bool SleepEffect::onTurnStart(Unit* target) {
     return false;
 }

@@ -11,6 +11,6 @@ private:
 public:
     DecayEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier);
     ~DecayEffect() override;
-
+    std::shared_ptr<Effect> clone() const;
     int onHealTaken(Unit* caster, Unit* target, int damage) override;
 };

@@ -10,6 +10,10 @@ LastingEffect::LastingEffect(std::string name, std::string description, EffectTa
 LastingEffect::~LastingEffect() {
 }
 
+std::shared_ptr<Effect> LastingEffect::clone() const {
+    return std::make_shared<LastingEffect>(*this);
+}
+
 void LastingEffect::apply(Unit* caster, Unit* target) {
     std::cout << caster->getName();
     std::cout << target->getName();
@@ -20,8 +24,8 @@ void LastingEffect::apply(Unit* caster, Unit* target) {
         std::cerr << "ERROR: Caster or Target is null!" << std::endl;
         return;
     }
-    if (target->onEffectTaken(caster, std::make_shared<LastingEffect>(*this))) {
-        target->addEffect(std::make_shared<LastingEffect>(*this));
+    if (target->onEffectTaken(caster, clone())) {
+        target->addEffect(std::dynamic_pointer_cast<LastingEffect>(clone()));
     }
 }
 

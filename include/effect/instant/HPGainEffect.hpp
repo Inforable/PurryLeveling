@@ -9,6 +9,7 @@ class HPGainEffect : public Effect {
     public:
         HPGainEffect(std::string name, std::string description, bool isPhysical, bool isBuff, int percentage, bool isHPBased);
         ~HPGainEffect() override;
+        std::shared_ptr<Effect> clone() const override;
         void apply(Unit* caster, Unit* target) override;
 
 };

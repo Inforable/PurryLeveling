@@ -10,6 +10,10 @@ SpeedUpEffect::SpeedUpEffect(std::string name, std::string description, int dura
 SpeedUpEffect::~SpeedUpEffect() {
 }
 
+std::shared_ptr<Effect> SpeedUpEffect::clone() const {
+    return std::make_shared<SpeedUpEffect>(*this);
+}
+
 void SpeedUpEffect::apply(Unit* caster, Unit* target) {
     if (target->onEffectTaken(caster, std::make_shared<SpeedUpEffect>(*this))) {
         target->getExtraStats().setSPD

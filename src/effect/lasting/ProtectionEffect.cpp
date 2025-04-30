@@ -8,6 +8,10 @@ ProtectionEffect::ProtectionEffect(std::string name, std::string description, in
 ProtectionEffect::~ProtectionEffect() {
 }
 
+std::shared_ptr<Effect> ProtectionEffect::clone() const {
+    return std::make_shared<ProtectionEffect>(*this);
+}
+
 int ProtectionEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
     return damage * (1-multiplier);
 }

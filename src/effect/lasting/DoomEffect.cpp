@@ -9,6 +9,11 @@ DoomEffect::DoomEffect(std::string name, std::string description, int duration, 
 }
 DoomEffect::~DoomEffect() {
 }
+
+std::shared_ptr<Effect> DoomEffect::clone() const {
+    return std::make_shared<DoomEffect>(*this);
+}
+
 void DoomEffect::onTurnEnd(Unit* target) {
     decrementDuration();
     if (remainingDuration == 0) {

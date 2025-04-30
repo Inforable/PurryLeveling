@@ -11,6 +11,6 @@ private:
 public:
     ProtectionEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier);
     ~ProtectionEffect() override;
-
+    std::shared_ptr<Effect> clone() const;
     int onDamageTaken(Unit* caster, Unit* target, int damage) override;
 };

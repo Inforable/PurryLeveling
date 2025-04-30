@@ -11,6 +11,7 @@ private:
 public:
     SpeedUpEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier);
     ~SpeedUpEffect() override;
+    std::shared_ptr<Effect> clone() const;
     void apply(Unit* caster, Unit* target) override;
     void remove(Unit* target) override;
 };

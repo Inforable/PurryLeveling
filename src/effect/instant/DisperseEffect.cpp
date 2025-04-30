@@ -8,6 +8,10 @@ DisperseEffect::DisperseEffect(std::string name, std::string description, bool i
 DisperseEffect::~DisperseEffect() {
 }
 
+std::shared_ptr<Effect> DisperseEffect::clone() const {
+    return std::make_shared<DisperseEffect>(*this);
+}
+
 void DisperseEffect::apply(Unit* caster, Unit* target) {
     // Apply the disperse effect to the target unit
     if (target->onEffectTaken(target, std::make_shared<DisperseEffect>(*this))) {

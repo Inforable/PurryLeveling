@@ -5,6 +5,10 @@
 BlindEffect::BlindEffect(std::string name, std::string description, int duration, int missChanceIncrease)
     : LastingEffect(name, description, EffectTag::BLIND, duration, false, false, false), missChanceIncrease(missChanceIncrease) {}
 
+
+std::shared_ptr<Effect> BlindEffect::clone() const {
+  return std::make_shared<BlindEffect>(*this);
+}
 bool BlindEffect::onTurnStart(Unit* target) {
   if (remainingDuration > 0) {
     remainingDuration--;

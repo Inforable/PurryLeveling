@@ -7,6 +7,10 @@ StunEffect::StunEffect(std::string name, std::string description,
 {
 }
 
+std::shared_ptr<Effect> StunEffect::clone() const {
+    return std::make_shared<StunEffect>(*this);
+}
+
 StunEffect::~StunEffect() {
 }
 

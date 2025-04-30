@@ -14,6 +14,7 @@ class PoisonEffect : public LastingEffect {
         PoisonEffect(std::string name, std::string description, 
             int duration, bool isPhysical, bool isImmutable, float damageMultiplier);
         ~PoisonEffect();
+        std::shared_ptr<Effect> clone() const;
         void apply(Unit* caster, Unit* target) override;
         bool onTurnStart(Unit* target) override;
 };

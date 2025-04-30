@@ -8,6 +8,10 @@ InstantDeathEffect::~InstantDeathEffect()
 {
     
 }
+
+std::shared_ptr<Effect> InstantDeathEffect::clone() const {
+    return std::make_shared<InstantDeathEffect>(*this);
+}
 void InstantDeathEffect::apply(Unit* caster, Unit* target)
 {
     if (target->onEffectTaken(caster, std::make_shared<InstantDeathEffect>(*this))) {

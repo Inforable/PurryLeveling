@@ -9,5 +9,6 @@ class DoomEffect : public LastingEffect {
 public:
     DoomEffect(std::string name, std::string description, int duration, bool isImmutable);
     ~DoomEffect() override;
+    std::shared_ptr<Effect> clone() const;
     void onTurnEnd(Unit* target) override;
 };

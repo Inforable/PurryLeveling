@@ -11,6 +11,7 @@ private:
 public:
     SlowEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier);
     ~SlowEffect() override;
+    std::shared_ptr<Effect> clone() const;
     void apply(Unit* caster, Unit* target) override;
     void remove(Unit* target) override;
 };

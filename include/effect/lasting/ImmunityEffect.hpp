@@ -9,7 +9,8 @@ private:
 
 public:
     ImmunityEffect(std::string name, std::string description, int duration, EffectTag immuneTo);
-
+    ~ImmunityEffect();
+    std::shared_ptr<Effect> clone() const override;
     void apply(Unit* caster, Unit* target) override;
     void remove(Unit* target) override;
     bool onTurnStart(Unit* target) override;

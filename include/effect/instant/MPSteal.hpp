@@ -11,6 +11,7 @@ class MPSteal : public Effect {
         MPSteal();
         MPSteal(std::string name, std::string description, int percentage, bool isMPBased = false);
         ~MPSteal() override;
+        std::shared_ptr<Effect> clone() const override;
         void apply(Unit* caster, Unit* target) override;
         int reduceMP(Unit* target);
 };

@@ -6,6 +6,10 @@ SpecialExecuteEffect::SpecialExecuteEffect(std::string name, std::string descrip
 
 SpecialExecuteEffect::~SpecialExecuteEffect() {}
 
+std::shared_ptr<Effect> SpecialExecuteEffect::clone() const {
+    return std::make_shared<SpecialExecuteEffect>(*this);
+}
+
 void SpecialExecuteEffect::apply(Unit* caster, Unit* target) {
     if (!target) return;
 

@@ -11,5 +11,6 @@ class StunEffect : public LastingEffect {
         StunEffect(std::string name, std::string description, 
             int duration, bool isImmutable);
         ~StunEffect() override;
+        std::shared_ptr<Effect> clone() const;
         bool onTurnStart(Unit* target) override;
 };

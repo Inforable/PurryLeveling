@@ -10,6 +10,10 @@ SlowEffect::SlowEffect(std::string name, std::string description, int duration, 
 SlowEffect::~SlowEffect() {
 }
 
+std::shared_ptr<Effect> SlowEffect::clone() const {
+    return std::make_shared<SlowEffect>(*this);
+}
+
 void SlowEffect::apply(Unit* caster, Unit* target) {
     if (target->onEffectTaken(caster, std::make_shared<SlowEffect>(*this))) {
         target->getExtraStats().setSPD

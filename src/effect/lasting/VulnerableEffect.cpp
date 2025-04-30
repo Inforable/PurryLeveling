@@ -7,6 +7,10 @@ VulnerableEffect::VulnerableEffect(std::string name, std::string description, in
 
 }
 
+std::shared_ptr<Effect> VulnerableEffect::clone() const {
+    return std::make_shared<VulnerableEffect>(*this);
+}
+
 VulnerableEffect::~VulnerableEffect() {
 }
 

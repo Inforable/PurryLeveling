@@ -40,6 +40,7 @@ class Effect {
     public:
         Effect(std::string name, std::string description, EffectTag effectTag, bool isPhysical, bool isBuff);
         virtual ~Effect();
+        virtual std::shared_ptr<Effect> clone() const = 0;
 
         std::string getName() const;
         std::string getDescription() const;

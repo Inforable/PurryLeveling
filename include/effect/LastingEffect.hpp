@@ -15,7 +15,10 @@ class LastingEffect : public Effect {
 
     public:
     LastingEffect(std::string name, std::string description, EffectTag effectTag, int duration, bool isPhysical, bool isBuff, bool isImmutable);
-    ~LastingEffect() override;
+    virtual ~LastingEffect() override;
+
+    virtual std::shared_ptr<Effect> clone() const override;
+
     void decrementDuration();
     bool isExpired() const;
     virtual void apply(Unit* caster, Unit* target);

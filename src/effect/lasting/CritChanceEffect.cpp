@@ -18,6 +18,10 @@ void CritChanceEffect::remove(Unit* target) {
   stack = 1;
 }
 
+std::shared_ptr<Effect> CritChanceEffect::clone() const {
+  return std::make_shared<CritChanceEffect>(*this);
+}
+
 bool CritChanceEffect::onTurnStart(Unit* target) {
   if (remainingDuration > 0) {
     remainingDuration--;
