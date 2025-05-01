@@ -9,7 +9,7 @@
 
 // forward declarations
 void runRuins(sf::RenderWindow &window, char startRank);
-void runRuins(sf::RenderWindow& window, std::vector<ChamberBlueprint>& ruinsBp);
+void runRuins(sf::RenderWindow &window, std::vector<ChamberBlueprint> &ruinsBp);
 void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
@@ -106,7 +106,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm, sf::Font& font)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, sf::Font& font)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -119,8 +119,8 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
     bg.setScale(scale, scale);
     bg.setPosition((winSz.x - imgSz.x * scale) * .5f,
                    (winSz.y - imgSz.y * scale) * .5f);
-    
-    //load bp
+
+    // load bp
     std::vector<ChamberBlueprint> m1Bp;
     bool questMode = false;
     if (qID > 0)
@@ -145,12 +145,13 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
         texts[i].setPosition(x, y);
     }
 
-    if (!questMode) texts[0].setFillColor(sf::Color(51, 51, 51, 255));
+    if (!questMode)
+        texts[0].setFillColor(sf::Color(51, 51, 51, 255));
 
     int sel = (questMode) ? 0 : 1;
-    int minSel = questMode ? 0 : 1; 
+    int minSel = questMode ? 0 : 1;
     int maxSel = questMode ? themes.size() - 1 : 4;
-    int range  = maxSel - minSel + 1;
+    int range = maxSel - minSel + 1;
     while (window.isOpen())
     {
         sf::Event ev;
@@ -161,43 +162,47 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
             if (ev.type == sf::Event::KeyPressed)
             {
                 int delta = 0;
-                if (ev.key.code == sf::Keyboard::Up)   delta = -1;
-                if (ev.key.code == sf::Keyboard::Down) delta = +1;
-                if (delta != 0) sel = ( (sel - minSel + delta + range) % range ) + minSel;
+                if (ev.key.code == sf::Keyboard::Up)
+                    delta = -1;
+                if (ev.key.code == sf::Keyboard::Down)
+                    delta = +1;
+                if (delta != 0)
+                    sel = ((sel - minSel + delta + range) % range) + minSel;
                 if (ev.key.code == sf::Keyboard::Enter)
                 {
                     if (sel == (int)themes.size() - 1)
                         return; // Back
                     if (sel == 0 && questMode)
-                        {
-                            Floor fixedFloor(1, 'C', m1Bp);
-                            DungeonController dc(window,
-                                                 std::move(fixedFloor),
-                                                 m1Bp,
-                                                 "assets/map/ruins/template_21x15.tmx",
-                                                 inv, qm, font);
-                            dc.run();
-                        }
-                    else {
-                    // choose rank
-                    std::string rankStr = runRankChoice(window, inv, font);
-                    if (rankStr.empty())
-                        break;                   // user backed out
-                    char startRank = rankStr[0]; // take first character
-                    std::cout << "Theme=" << themes[sel] << "  Rank=" << startRank << "\n";
-                    // dispatch
-                    std::string mapFile;
-                    if (sel == 1)
                     {
-                        DungeonController dc(window, startRank,
+                        Floor fixedFloor(1, 'C', m1Bp);
+                        DungeonController dc(window,
+                                             std::move(fixedFloor),
+                                             m1Bp,
                                              "assets/map/ruins/template_21x15.tmx",
-                                             inv, qm, font);
+                                             inv, qm, party_, font);
                         dc.run();
                     }
-                    // else if (sel == 2)
-                    // runForests(window, rank);
-                    // else if (sel == 3)
-                    // runTundra(window, rank);
+                    else
+                    {
+                        // choose rank
+                        std::string rankStr = runRankChoice(window, inv, font);
+                        if (rankStr.empty())
+                            break;                   // user backed out
+                        char startRank = rankStr[0]; // take first character
+                        std::cout << "Theme=" << themes[sel] << "  Rank=" << startRank << "\n";
+                        // dispatch
+                        std::string mapFile;
+                        if (sel == 1)
+                        {
+                            DungeonController dc(window, startRank,
+                                                 "assets/map/ruins/template_21x15.tmx",
+                                                 inv, qm, party_, font);
+                            dc.run();
+                        }
+                        // else if (sel == 2)
+                        // runForests(window, rank);
+                        // else if (sel == 3)
+                        // runTundra(window, rank);
                     }
                     window.setView(window.getDefaultView());
                 }

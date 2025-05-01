@@ -8,6 +8,7 @@
 #include "gui/LoadandSave_GUI.hpp"
 #include "gui/Gacha.hpp"
 #include "unit/character/Character.hpp"
+#include "gui/CharacterChoiceGUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -197,8 +198,29 @@ int main()
         //
         // PROMPT PILIH CHARACTER DULU
         //
-        
+        // Prompt pilih karakter dulu, hanya jika party kosong
+        if (party_.empty())
+        {
+            std::string bgImage = "assets/images/background/character_choice.png";
+            CharacterChoiceGUI choiceGUI(window, bgImage);
+            std::unique_ptr<Character> chosen = choiceGUI.run();
+            if (chosen)
+            {
+                party_.push_back(std::move(chosen));
 
+                if (!party_.empty())
+                {
+                    Character *hero = party_[0].get();
+                    std::cout << "Hero selected: " << hero->getName() << "\n";
+                }
+            }
+            else
+            {
+                // prevent segfault by checking nullptr
+                std::cerr << "Character selection cancelled.\n";
+                continue;
+            }
+        }
 
         int choice = showMenu(window, bgSpr, font, menu);
         if (choice < 0 || choice == 5)
@@ -207,7 +229,7 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv, qID, qm, font);
+            runDungeonChoice(window, globalInv, qID, qm, party_);
             break;
         case 1:
             runShop(window, font);
