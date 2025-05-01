@@ -2,6 +2,8 @@
 #include <iostream>
 #include <cstdlib> // for rand()
 
+#include "effect/lasting/BlockBoostEffect.hpp"
+
 Fighter::Fighter(const std::string& name)
     : Character(name) {
     blockChance = 0.1f; // 10% block by default
@@ -21,13 +23,30 @@ Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* s
     : Character(name, level, exp, mastery, skillTree, equipped) {
 
     float scale = Stats::getScale(level);
+    for (const auto& skill : skillList) {
+        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+            applyPassiveSkillEffect(skill->getName());
+        }
+    }
 
-    blockChance = 0.1f + 0.2f * pow(scale, 1.2f);
+    // blockChance = 0.1f + 0.2f * pow(scale, 1.2f);
     baseStats.setBonusStats("STR", static_cast<int>(45.0f * pow(scale, 1.4f)));
     
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
+}
+void Fighter::applyPassiveSkillEffect(const std::string& name) {
+    if (name == "Signature") {
+        blockChance += 0.10f;
+    } else if (name == "Signature II") {
+        blockChance += 0.15f;
+    } else if (name == "Signature III") {
+        blockChance += 0.20f;
+    } else if (name == "Signature IV") {
+        blockStack = 0; // Initialize custom stack mechanic
+        passiveIVActive = true;
+    }
 }
 
 void Fighter::attack(Unit* target) {
@@ -75,4 +94,63 @@ void Fighter::levelUp() {
 void Fighter::setSkillTree() {
     std::cout << name << "'s Fighter skill tree is initialized." << std::endl;
     // Future implementation
+}
+
+void Fighter::onTurnStart() {
+    if (passiveIVActive) {
+        blockStack += 1;
+        blockChance = std::min(0.06f * blockStack, 1.0f); // +6% per stack
+        std::cout << name << " gains block stack (" << blockStack << ") → " << (blockChance * 100) << "% block\n";
+    }
+
+    Character::onTurnStart();
+}
+
+int Fighter::onDamageTaken(Unit* caster, int damage){
+    if (static_cast<float>(rand()) / RAND_MAX <= getTotalBlockChance()) {
+        std::cout << name << " blocks the attack!\n";
+        if (passiveIVActive) {
+            blockStack = 0;
+            blockChance = 0;
+        }
+        return Character::onDamageTaken(caster, damage * 0.5f); // block = reduce 50%
+    }
+    return Character::onDamageTaken(caster, damage);
+}
+float Fighter::computeMultiplier(std::shared_ptr<Skill> skill) {
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
+
+    std::string name = skill->getName();
+    float baseMult = 1.0f;
+
+    if (name == "Strike") baseMult = 2.0f;
+    else if (name == "Strike II") baseMult = 2.5f;
+    else if (name == "Imbalancing Strike") baseMult = 1.5f;
+    else if (name == "Exhausting Strike") {
+        int currentMP = getCurrentMana();
+        setCurrentMP(0); // MP drain logic
+        return static_cast<float>(currentMP) / getEffectiveStats().getSTR(); // custom scaling
+    }
+    else if (name == "Perseverance") {
+        float missingRatio = 1.0f - (float)getCurrentMana() / getMaxMana();
+        baseMult = 0.04f * (missingRatio * 10.0f); // 10% → 1.0 step
+        return baseMult;
+    }
+
+    // Apply possible status effects (e.g., StrengthenEffect)
+    for (auto& [key, eff] : activeEffects) {
+        baseMult = eff->modifyOutgoingMultiplier(this, baseMult);
+    }
+
+    return baseMult;
+}
+
+float Fighter::getTotalBlockChance() const {
+    float total = blockChance;
+    for (const auto& [key, eff] : activeEffects) {
+        if (auto boost = std::dynamic_pointer_cast<BlockBoostEffect>(eff)) {
+            total += boost->getBonusChance();
+        }
+    }
+    return std::min(total, 1.0f); // Clamp ke 100%
 }

@@ -25,6 +25,7 @@ class Assassin : public Character {
     void setCritMult(float mult);
 
     float computeMultiplier(std::shared_ptr<Skill> skill) override;
+    void applyPassiveSkillEffect(const std::string& name);
   };
 
 #endif

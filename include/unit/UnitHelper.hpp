@@ -3,6 +3,7 @@
 #include "Unit.hpp"
 
 class HiddenEffect;
+class TauntEffect;
 
 template<typename T>
 bool hasEffect(const Unit& unit) {
@@ -13,9 +14,9 @@ bool hasEffect(const Unit& unit) {
 }
 
 template<typename T>
-T* getEffect(const Unit& unit) {
+std::shared_ptr<T> getEffect(const Unit& unit) {
     for (const auto& [key, eff] : unit.getEffects()) {
-        if (auto ptr = dynamic_cast<T*>(eff)) {
+        if (auto ptr = std::dynamic_pointer_cast<T>(eff)) {
             return ptr;
         }
     }
@@ -24,4 +25,8 @@ T* getEffect(const Unit& unit) {
 
 inline bool isHidden(const Unit& unit) {
     return hasEffect<HiddenEffect>(unit);
+}
+
+inline bool isTaunting(const Unit& unit) {
+    return hasEffect<TauntEffect>(unit);
 }
