@@ -8,7 +8,7 @@ private:
     float multiplier; // Example: 0.3f for +30% damage
 
 public:
-    StrengthenEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier);
+    StrengthenEffect(std::string name, std::string description, int duration, bool isPhysical, bool isImmutable, float multiplier);
     ~StrengthenEffect() override;
     void apply(Unit* caster, Unit* target);
     void remove(Unit* target);

@@ -2,8 +2,8 @@
 #include "unit/Unit.hpp"
 #include <iostream>
 
-StrengthenEffect::StrengthenEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier)
-    : LastingEffect(name, description, EffectTag::STRENGTHEN, duration, true, true, isImmutable), multiplier(multiplier) {}
+StrengthenEffect::StrengthenEffect(std::string name, std::string description, int duration, bool isPhysical, bool isImmutable, float multiplier)
+    : LastingEffect(name, description, EffectTag::STRENGTHEN, duration, isPhysical, true, isImmutable), multiplier(multiplier) {}
 
 StrengthenEffect::~StrengthenEffect() {}
 
