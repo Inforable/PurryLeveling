@@ -63,7 +63,7 @@
       }
   ],
 
-  "mission2_post_combat": [
+  "mission2_combat_post": [
       {
           "speaker": "{player}",
           "line": "The guardians--were they protecting something, or keeping something locked away? They didn't even try to speak.",

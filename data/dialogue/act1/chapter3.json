@@ -78,7 +78,7 @@
       }
     ],
   
-    "mission3_combat": [
+    "mission3_combat_post": [
       {
         "speaker": "{player}",
         "line": "The guardians were part of the Seraphis Order, but this corruption... it's twisted their purpose. They weren't here to protect; they were trying to stop something-maybe even the tree itself.",
