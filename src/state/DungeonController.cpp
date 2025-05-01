@@ -668,10 +668,94 @@ void DungeonController::handleInput()
                 // MOB chamber?
                 if (c && c->getType() == 'M')
                 {
-                    currentMobIdx_ = nextMobIdx_;
-                    nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
-                    std::cout << "[Mob] idx=" << currentMobIdx_
-                              << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
+                    auto *cm = static_cast<EventChamber *>(c);
+                    if(!cm->getIsTriggered())
+                    {
+                        int eid = cm->getEventID();
+                        eventManager_.handleEvent(eid, window_);
+
+                        while (dialogue_.isActive())
+                        {
+                            window_.clear();
+                            drawBackground();
+                            dialogue_.draw(window_);
+                            window_.display();
+
+                            sf::Event e2;
+                            if (window_.pollEvent(e2))
+                                dialogue_.handleInput(e2);
+                        }
+                        
+                        // Combat Logic Here :>
+                        currentMobIdx_ = nextMobIdx_;
+                        nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
+                        std::cout << "[Mob] idx=" << currentMobIdx_
+                                << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
+
+                        eventManager_.handleEvent(eid, window_);
+
+                        while (dialogue_.isActive())
+                        {
+                            window_.clear();
+                            drawBackground();
+                            dialogue_.draw(window_);
+                            window_.display();
+
+                            sf::Event e2;
+                            if (window_.pollEvent(e2))
+                                dialogue_.handleInput(e2);
+                        }
+                    }
+                    currentFloor_->visitChamber(nx, ny);
+                    dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+                    dialogue_.layout(window_);
+                    continue;
+                }
+                // BOSS chamber?
+                if (c && c->getType() == 'B')
+                {
+                    auto *cm = static_cast<EventChamber *>(c);
+                    if(!cm->getIsTriggered())
+                    {
+                        int eid = cm->getEventID();
+                        eventManager_.handleEvent(eid, window_);
+
+                        while (dialogue_.isActive())
+                        {
+                            window_.clear();
+                            drawBackground();
+                            dialogue_.draw(window_);
+                            window_.display();
+
+                            sf::Event e2;
+                            if (window_.pollEvent(e2))
+                                dialogue_.handleInput(e2);
+                        }
+                        
+                        // Combat Logic Here :>
+
+
+                        // Change dialogue logic (only for final battle)
+                        if (true) eid == 7003;
+                        else eid == 7004;
+                        eventManager_.handleEvent(eid, window_);
+
+                        while (dialogue_.isActive())
+                        {
+                            window_.clear();
+                            drawBackground();
+                            dialogue_.draw(window_);
+                            window_.display();
+
+                            sf::Event e2;
+                            if (window_.pollEvent(e2))
+                                dialogue_.handleInput(e2);
+                        }
+                    }
+                    currentFloor_->visitChamber(nx, ny);
+                    dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+                    dialogue_.layout(window_);
+                    continue;
                 }
                 // CHEST chamber?
                 if (c && c->getType() == 'C')
