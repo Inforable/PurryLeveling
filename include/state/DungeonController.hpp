@@ -39,14 +39,16 @@ public:
                       char startRank,
                       const std::string &tmxFile,
                       Inventory &inv,
-                      QuestManager& qM_);
+                      QuestManager& qM_, 
+                      sf::Font& font);
                       
     DungeonController(sf::RenderWindow &window,
                     Floor &&fixedFloor,
                     std::vector<ChamberBlueprint> const& blueprint,
                     const std::string &tmxFile,
                     Inventory &inv,
-                    QuestManager& qM_);
+                    QuestManager& qM_,
+                    sf::Font& font);
     void run();
 
 private:

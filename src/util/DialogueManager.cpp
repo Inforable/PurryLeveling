@@ -2,16 +2,13 @@
 #include <fstream>
 #include <iostream>
 
-DialogueManager::DialogueManager()
+DialogueManager::DialogueManager(sf::Font& font)
     :   currentLineIndex(0),
         isDialogueActive(false),
         showingChoices(false),
         selectedChoiceIndex(0),
-        playerName("Player"), partnerName("Partner"), itemName("Item") {
-
-        if(!font.loadFromFile("assets/fonts/Silver.ttf")) {
-            cerr << "Error loading font" << endl;
-        }
+        playerName("Player"), partnerName("Partner"), itemName("Item"),
+        font(font) {
         
         setupTextboxes();
 }

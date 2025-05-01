@@ -45,7 +45,7 @@ class DialogueManager {
             {"{item}", itemName}
         };
 
-        Font font;
+        Font& font;
         Textbox speakerBox;
         Textbox dialogueBox;
         vector<Textbox> choiceBoxes;
@@ -63,7 +63,7 @@ class DialogueManager {
         void setupChoiceBoxes(const vector<DialogueChoice>& choices);
 
     public:
-        DialogueManager();
+        DialogueManager(sf::Font& font);
         
         bool loadDialogueFromFile(const string& filePath);
 

@@ -14,7 +14,7 @@ void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
 // pick a rank, horizontal layout + same bg, return rank or "" on Back/close
-static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
+static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::Font& font)
 {
     window.setTitle("Select Difficulty Rank");
 
@@ -31,8 +31,6 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
 
     // ranks
     std::vector<std::string> ranks = {"E", "D", "C", "B", "A", "S"};
-    sf::Font font;
-    font.loadFromFile("assets/fonts/Silver.ttf");
     std::vector<sf::Text> texts;
     for (auto &s : ranks)
     {
@@ -108,7 +106,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager& qm, sf::Font& font)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -132,8 +130,6 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
     }
 
     // font + theme items
-    sf::Font font;
-    font.loadFromFile("assets/fonts/Silver.ttf");
     std::vector<std::string> themes = {"Quest", "Ruins", "Forests", "Tundra", "Back"};
     std::vector<sf::Text> texts;
     for (auto &s : themes)
@@ -179,12 +175,12 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
                                                  std::move(fixedFloor),
                                                  m1Bp,
                                                  "assets/map/ruins/template_21x15.tmx",
-                                                 inv, qm);
+                                                 inv, qm, font);
                             dc.run();
                         }
                     else {
                     // choose rank
-                    std::string rankStr = runRankChoice(window, inv);
+                    std::string rankStr = runRankChoice(window, inv, font);
                     if (rankStr.empty())
                         break;                   // user backed out
                     char startRank = rankStr[0]; // take first character
@@ -195,7 +191,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
                     {
                         DungeonController dc(window, startRank,
                                              "assets/map/ruins/template_21x15.tmx",
-                                             inv, qm);
+                                             inv, qm, font);
                         dc.run();
                     }
                     // else if (sel == 2)

@@ -5,16 +5,13 @@
 
 using namespace gui;
 
-InventoryGUI::InventoryGUI()
-    : scale_(3.f) // 2× UI scale; adjust as needed
+InventoryGUI::InventoryGUI(sf::Font& font_)
+    : scale_(3.f), font_(font_) // 2× UI scale; adjust as needed
 {
     // 12×11 slot background
     if (!slotsTex_.loadFromFile("assets/images/ui/inventory-slot.png"))
         std::cerr << "Missing slots-12x11.png\n";
     slotsSpr_.setTexture(slotsTex_);
-
-    if (!font_.loadFromFile("assets/fonts/Silver.ttf"))
-        std::cerr << "Missing Silver.ttf\n";
 }
 
 sf::Texture &InventoryGUI::getIcon(const std::string &itemID)

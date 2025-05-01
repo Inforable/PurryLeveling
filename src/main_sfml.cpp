@@ -17,16 +17,15 @@ ItemDatabase globalItemDB;
 Shop globalShop;
 Inventory globalInv;
 
+
+
 // Character Party
 std::vector<std::unique_ptr<Character>> party_;
 
-// Quest Manager
-QuestManager qm;
-
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm);
-void runShop(sf::RenderWindow &win);
-int runTavern(sf::RenderWindow &win, QuestManager &qm);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm, sf::Font& font);
+void runShop(sf::RenderWindow &win, sf::Font& font);
+int runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font& font);
 
 //
 // MAIN MENU GUI HELPER
@@ -94,8 +93,18 @@ int main()
     sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
 
+    //
+    // LOAD FONT
+    //
+    sf::Font font;
+    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
+        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
+
     // QUEST ID
     int qID = 0;
+
+    // Quest Manager
+    QuestManager qm(font);
 
     // LOAD QUEST TODO: MAKE LOADER
     qm.addQuest(Quest(1, "Chapter 1 - Dropzone Alpha", "Forest", 1,
@@ -159,13 +168,6 @@ int main()
     bgSpr.setPosition((W - imgSz.x * scale) * .5f,
                       (H - imgSz.y * scale) * .5f);
 
-    //
-    // LOAD FONT
-    //
-    sf::Font font;
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
-
     // Instantiate BP
     BlueprintManager::instance().loadAll();
 
@@ -205,17 +207,17 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv, qID, qm);
+            runDungeonChoice(window, globalInv, qID, qm, font);
             break;
         case 1:
-            runShop(window);
+            runShop(window, font);
             break;
         case 2:
-            qID = runTavern(window, qm);
+            qID = runTavern(window, qm, font);
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window, font);
             gui.run(window);
             // globalInv.printInventory();
             // globalShop.printShop();
@@ -224,7 +226,7 @@ int main()
         break;
         case 4:
         {
-            GachaAnimation gacha(window);
+            GachaAnimation gacha(window, font);
             gacha.run();
         }
         break;

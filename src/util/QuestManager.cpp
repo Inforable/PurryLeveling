@@ -2,10 +2,8 @@
 #include "util/ConfirmationDialog.hpp"
 #include <iostream>
 
-QuestManager::QuestManager()
-    : hoveredIndex(-1), listOffsetY(0.f) {
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-        std::cerr << "Error loading font" << std::endl;
+QuestManager::QuestManager(sf::Font& font)
+    : hoveredIndex(-1), listOffsetY(0.f), font(font) {
     dialog = std::make_unique<ConfirmationDialog>(font);
 }
 

@@ -20,13 +20,15 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      char startRank,
                                      const std::string &tmxFile,
                                      Inventory &inv,
-                                     QuestManager &qM_)
+                                     QuestManager &qM_, 
+                                     sf::Font& font)
     : window_(window),
       dungeon_(startRank),
-      dialogue_(),
+      dialogue_(font),
       eventManager_(&dialogue_, &qM_),
-      hud_(HUD::Mode::Dungeon),
-      inventory_(inv)
+      hud_(HUD::Mode::Dungeon, font),
+      inventory_(inv),
+      inventoryGui_(font)
 {
     std::srand(unsigned(std::time(nullptr)));
 
@@ -259,13 +261,15 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      std::vector<ChamberBlueprint> const &blueprint,
                                      const std::string &tmxFile,
                                      Inventory &inv,
-                                     QuestManager &qM_)
+                                     QuestManager &qM_,
+                                     sf::Font& font)
     : window_(window),
       dungeon_(),
-      dialogue_(),
+      dialogue_(font),
       eventManager_(&dialogue_, &qM_),
-      hud_(HUD::Mode::Dungeon),
-      inventory_(inv)
+      hud_(HUD::Mode::Dungeon, font),
+      inventory_(inv),
+      inventoryGui_(font)
 {
     std::srand(unsigned(std::time(nullptr)));
 

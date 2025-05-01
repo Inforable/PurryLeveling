@@ -11,7 +11,7 @@
 
 class QuestManager {
 public:
-    QuestManager();
+    QuestManager(sf::Font& font);
 
     using QuestSelectCallback = std::function<void(int questId)>;
     void setOnQuestSelected(QuestSelectCallback cb);
@@ -30,7 +30,7 @@ private:
     std::vector<sf::FloatRect> entryBounds;
     int hoveredIndex;
 
-    sf::Font font;
+    sf::Font& font;
     float listOffsetY;
 
     QuestSelectCallback onSelect_;

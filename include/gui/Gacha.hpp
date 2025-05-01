@@ -11,14 +11,14 @@ class GachaAnimation
 {
 public:
     // Construct with your game window
-    GachaAnimation(sf::RenderWindow &window);
+    GachaAnimation(sf::RenderWindow &window, sf::Font& font_);
 
     // Run the pull animation and reveal
     void run();
 
 private:
     sf::RenderWindow &window_;
-    sf::Font font_;
+    sf::Font& font_;
     sf::VertexArray background_; // radial gradient backdrop
     sf::Text startButton_;
     sf::Text infoText_;

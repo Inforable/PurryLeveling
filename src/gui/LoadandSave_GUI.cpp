@@ -11,14 +11,13 @@ LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
                                ItemDatabase &db,
                                Shop &shop,
                                Inventory &inv,
-                               sf::RenderWindow &win)
-    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv), win(win), selected_(LoadConfig) // initialize your selection
+                               sf::RenderWindow &win,
+                               sf::Font& font_)
+    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv), win(win), selected_(LoadConfig), font_(font_) // initialize your selection
 {
     const unsigned W = win.getSize().x;
     const unsigned H = win.getSize().y;
     const float centerY = H * 0.5f;
-
-    font_.loadFromFile("assets/fonts/Silver.ttf");
 
     // 1) BUILD your buttons_ vector
     buttons_.clear();

@@ -4,7 +4,7 @@
 #include "util/QuestManager.hpp"
 
 // Called from main_sfml.cpp when user picks "TAVERN"
-int runTavern(sf::RenderWindow &window, QuestManager& qm)
+int runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font)
 {
     window.setTitle("Tavern");
 
@@ -36,11 +36,6 @@ int runTavern(sf::RenderWindow &window, QuestManager& qm)
     bg.setPosition(px, py);
 
     // 3) Back button
-    sf::Font font;
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-    {
-        std::cerr << "Failed to load font, using default\n";
-    }
     sf::Text back("< Back", font, 24);
     back.setFillColor(sf::Color::White);
     back.setPosition(10.f, 10.f);   
