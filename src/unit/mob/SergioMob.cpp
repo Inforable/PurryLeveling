@@ -8,7 +8,7 @@
 SergioMob::SergioMob(std::string name, int level, int baseExp)
     : BossMob(name, level, baseExp, 30) 
 {
-    std::cout << "Boss Sergi dipanggil" << std::endl;
+    std::cout << "Boss Sergio dipanggil" << std::endl;
     std::shared_ptr<HPStealEffect> effect1 = std::make_shared<HPStealEffect>
     (
         "Pinot Noir (HP Steal)", "Deals 50% INT, converts 100% damage dealt to HP Heal",

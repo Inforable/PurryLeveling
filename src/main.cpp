@@ -34,7 +34,7 @@ int main()
     SpiritMob spirit("farhan", 1, 0);
     SergioMob sergio("jokowi", 75, 0);
     BlastwickMob blastwick("prabowo", 5, 0);
-    DeathMob death("sisop", 70, 0);
+    DeathMob death("sisop", 75, 0);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
