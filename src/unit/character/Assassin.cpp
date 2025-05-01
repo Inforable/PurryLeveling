@@ -79,7 +79,7 @@ bool Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target)
     if (roll < crit_chance) {
         // useSkill(skillName, target, crit_multiplier);
         std::cout << name << " lands a critical hit!" << std::endl;
-        return;
+        return false;
     }
     return Unit::useSkill(skillName, target);
 }

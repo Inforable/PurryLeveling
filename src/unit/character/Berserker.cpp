@@ -73,14 +73,16 @@ bool Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target
     std::cout << name << " unleashes rage with skill: " << skillName << std::endl;
     Unit::useSkill(skillName, target);
 
-    if (skillName == "Crashout") rageStack = 0;
+    if (skillName == "Crashout") {
+        return true;
+    }
 
     else if (skillName == "Bloodletting") {
         int hpLoss = static_cast<int>(getMaxHP() * 0.05f);
         setCurrentHP(getCurrentHP() - hpLoss);
         rageStack = std::min(rageStack + 10, maxStack);
         std::cout << name << " sacrifices HP and gains rage!\n";
-        return;
+        return true;
     }
 
     else if (skillName == "Presto") {
@@ -89,14 +91,16 @@ bool Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target
                 skill->setCooldown(0);
             }
         }
-        return;
+        return true;
     }
     
     
     else if (rageStack < maxStack)  {
         rageStack += ragePerAction;
         rageStack = std::min(rageStack, maxStack);
+        return true;
     }
+    return false;
 }
 
 void Berserker::levelUp() {

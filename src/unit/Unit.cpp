@@ -167,7 +167,7 @@ bool Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
         if (skill->getName() == skillName) {
             if (getCurrentMana() < skill->getManaCost()) {
                 std::cout << "Not enough mana to cast " << name << "!\n";
-                return;
+                return false;
             }
             //std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
@@ -190,6 +190,7 @@ bool Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
         }
     }
     return true;
+}
 
 float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
@@ -262,6 +263,7 @@ void Unit::onTurnEnd() {
     }
     battleManager->notifyTurnEnd(this);
 }
+
 
 
 

@@ -17,7 +17,7 @@ public:
     bool useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;
     void setSkillTree() override;
-    virtual float computeMultiplier(std::shared_ptr<Skill> skill) override;
+    //virtual float computeMultiplier(std::shared_ptr<Skill> skill) override;
 };
 
 #endif
