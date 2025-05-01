@@ -6,16 +6,16 @@ class HiddenEffect;
 
 template<typename T>
 bool hasEffect(const Unit& unit) {
-    for (const auto& [key, eff] : unit.getActiveEffects()) {
-        if (dynamic_cast<T*>(eff.get())) return true;
+    for (const auto& [key, eff] : unit.getEffects()) {
+        if (dynamic_cast<T*>(eff)) return true;
     }
     return false;
 }
 
 template<typename T>
 T* getEffect(const Unit& unit) {
-    for (const auto& [key, eff] : unit.getActiveEffects()) {
-        if (auto ptr = dynamic_cast<T*>(eff.get())) {
+    for (const auto& [key, eff] : unit.getEffects()) {
+        if (auto ptr = dynamic_cast<T*>(eff)) {
             return ptr;
         }
     }

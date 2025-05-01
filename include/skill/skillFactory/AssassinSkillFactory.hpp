@@ -9,10 +9,10 @@ class Character;
 
 class AssassinSkillFactory{
   public:
-    static std::shared_ptr<Skill> CreatePassive(Character& owner);
-    static std::shared_ptr<Skill> CreatePassive1(Character& owner);
-    static std::shared_ptr<Skill> CreatePassiveA(Character& owner);
-    static std::shared_ptr<Skill> CreatePassiveB(Character& owner);
+    static std::shared_ptr<Skill> CreatePassive();
+    static std::shared_ptr<Skill> CreatePassive1();
+    static std::shared_ptr<Skill> CreatePassiveA();
+    static std::shared_ptr<Skill> CreatePassiveB();
 
     static std::shared_ptr<Skill> CreateActive1(Character& owner);
     static std::shared_ptr<Skill> CreateActive11(Character& owner);

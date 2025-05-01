@@ -25,3 +25,7 @@ int BlindEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
   }
   return damage;
 }
+
+float BlindEffect::modifyOutgoingMultiplier(Unit* caster, float baseMultiplier) const {
+  return baseMultiplier * 1.2;
+}

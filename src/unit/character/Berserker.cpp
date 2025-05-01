@@ -71,8 +71,32 @@ void Berserker::attack(Unit* target) {
 
 void Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " unleashes rage with skill: " << skillName << std::endl;
-    useSkill(skillName, target);
-    if (rageStack < maxStack) rageStack += ragePerAction;
+    Unit::useSkill(skillName, target);
+
+    if (skillName == "Crashout") rageStack = 0;
+
+    else if (skillName == "Bloodletting") {
+        int hpLoss = static_cast<int>(getMaxHP() * 0.05f);
+        setCurrentHP(getCurrentHP() - hpLoss);
+        rageStack = std::min(rageStack + 10, maxStack);
+        std::cout << name << " sacrifices HP and gains rage!\n";
+        return;
+    }
+
+    else if (skillName == "Presto") {
+        if (rageStack >= 18 && getCurrentHP() < 0.3f * getMaxHP()) {
+            for (auto& skill : skillList) {
+                skill->setCooldown(0);
+            }
+        }
+        return;
+    }
+    
+    
+    else if (rageStack < maxStack)  {
+        rageStack += ragePerAction;
+        rageStack = std::min(rageStack, maxStack);
+    }
 }
 
 void Berserker::levelUp() {
@@ -102,5 +126,21 @@ void Berserker::setSkillTree() {
 
 float Berserker::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
-    return Unit::computeMultiplier(skill) * (rageStack*rageMultiplier + 1);
+
+    std::string name = skill->getName();
+    float baseMult = 1.0f + rageStack * rageMultiplier;
+    float extMult = 0.0f;
+
+    if (name == "Crashout") {
+        extMult = 0.5 * rageStack;
+    }
+    else if (name == "Desperate Strike") {
+        float missingRatio = 1.0f - static_cast<float>(getCurrentHP()) / getMaxHP();
+        extMult = 0.3f * missingRatio * 100.0f; // 0.3 * %missingHP
+    }    
+    else if (name == "Great Strike") extMult = 1.0f;
+    else if (name == "Great Strike II") extMult = 2.0f;
+    else if (name == "Bash") extMult = 4.0f;
+
+    return baseMult * extMult * Unit::computeMultiplier(skill); // fallback
 }

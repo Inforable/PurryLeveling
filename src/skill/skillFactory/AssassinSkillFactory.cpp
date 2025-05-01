@@ -15,28 +15,28 @@
 
 static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive(Character& owner) {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight Effect", "+10% Crit Chance", -1, 10, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive1(Character& owner) {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive1() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight II Effect", "+15% Crit Chance", -1, 15, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight II", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveA(Character& owner) {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveA() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight III Effect", "+20% Crit Chance", -1, 20, false);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight III", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveB(Character& owner) {
+std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveB() {
     std::shared_ptr<CritChanceEffect> stackCrit = std::make_shared<CritChanceEffect>("Athena's Insight IV Effect", "+6% Crit Chance per turn", -1, 6, true);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {stackCrit, 100} };
 

@@ -29,6 +29,7 @@ enum class EffectTag {
     WEAKEN,
     HIDDEN,
     DODGE,
+    STRENGTHEN,
     EXECUTE     //Punya Assassin
 };
 

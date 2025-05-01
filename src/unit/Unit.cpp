@@ -187,10 +187,10 @@ float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
 
     float multiplier = 1.0f;
 
-    if (isHidden(*this)) {
-        multiplier *= 1.2f;
+    for (auto& [key, eff] : activeEffects) {
+        multiplier += eff->modifyOutgoingMultiplier(this, multiplier);
     }
-
+    
     return multiplier;
 }
 
