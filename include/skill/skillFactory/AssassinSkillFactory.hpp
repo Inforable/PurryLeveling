@@ -7,7 +7,7 @@
 
 class Character;
 
-class AssassinSkillFactory{
+class AssassinSkillFactory {
   public:
     static std::shared_ptr<Skill> CreatePassive();
     static std::shared_ptr<Skill> CreatePassive1();

@@ -17,7 +17,7 @@ class Fighter : public Character {
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;
     void setSkillTree() override;
-    void onTurnStart() override;
+    bool onTurnStart() override;
 
     void applyPassiveSkillEffect(const std::string& name);
     int onDamageTaken(Unit* caster, int damage) override;

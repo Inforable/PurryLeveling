@@ -13,7 +13,7 @@ FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
     std::shared_ptr<SlowEffect> effect1 = std::make_shared<SlowEffect>
     (
         "Hyperconsciousness (Slow)", "Slows a target by 30%",
-        2, false, false, 0.3
+        2, false, 0.3
     );
     std::shared_ptr<DisperseEffect> effect2 = std::make_shared<DisperseEffect>
     (

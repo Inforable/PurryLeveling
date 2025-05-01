@@ -4,7 +4,7 @@
 #include "effect/lasting/SpeedUpEffect.hpp"
 #include "memory"
 
-#include "BerserkerSkillFactory.hpp"
+#include "skill/skillFactory/BerserkerSkillFactory.hpp"
 
 static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
 
@@ -209,7 +209,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive31(Character& owner) {
 
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3A(Character& owner) {
   int manaCost = 100 + owner.getLevel() * 10;
-  auto speedUp = std::make_shared<SpeedUpEffect>("Inspire", "Speed is doubled", 5, false, 2.0f);
+  auto speedUp = std::make_shared<SpeedUpEffect>("Inspire", "Speed is doubled", 5, true, false, 2.0f);
   std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{speedUp, 100}};
 
   return std::make_shared<Skill>(

@@ -23,7 +23,13 @@ int main()
 {
     // // Instantiate characters
     // // Fighter     fighter("Fighter");
-    Assassin    assassin("syafiq", 75, 10, 10, nullptr, nullptr);
+    SkillTree sikil("Assassin", 100);
+    sikil.UnlockSkill("1");
+    sikil.UnlockSkill("1.1");
+    sikil.UnlockSkill("2");
+    sikil.UnlockSkill("3");
+    sikil.UnlockSkill("5");
+    Assassin    assassin("syafiq", 75, 10, 10, &sikil);
     // // Mage        mage("Mage");
     // // Berserker   berserker("Berserker");
     // // Necromancer necro("Necromancer");
