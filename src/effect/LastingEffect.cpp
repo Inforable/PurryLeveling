@@ -64,6 +64,10 @@ int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool is
     return damage;
 }
 
+int LastingEffect::onDamageGiven(Unit* caster, Unit* target, int damage, bool isPhysical) {
+    return damage;
+}
+
 int LastingEffect::onHealTaken(Unit* caster, Unit* target, int healAmount) {
     return healAmount;
 }

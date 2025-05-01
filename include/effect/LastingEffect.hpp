@@ -72,6 +72,19 @@ class LastingEffect : public Effect {
     virtual int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical);
 
     /**
+     * @brief Allows the effect to modify the damage a unit deals.
+     * 
+     * This method is called whenever the unit deals damage.
+     * The effect can adjust (increase, reduce, or nullify) the outgoing damage.
+     * 
+     * @param caster The unit causing the damage.
+     * @param target The unit receiving the damage.
+     * @param damage The original damage amount before modifications.
+     * @return The final damage amount after the effect's modification.
+     */
+    virtual int onDamageGiven(Unit* caster, Unit* target, int damage, bool isPhysical);
+
+    /**
      * @brief Allows the effect to control whether another effect can be applied to the unit.
      * 
      * This method is called when the unit is about to receive a new effect.

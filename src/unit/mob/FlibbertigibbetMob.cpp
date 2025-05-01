@@ -20,8 +20,8 @@ FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
         "Hyperconsciousness (Purify)", "Remove all debuff",
         false, true
     );
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect1 = {{effect1, 100}, {effect2, 100}};
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect1 = {};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> targetEffect1 = {{effect1, 100}, {effect2, 100}};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> casterEffect1 = {};
     std::shared_ptr<Skill> skill1 = std::make_shared<Skill>("Hyperconsciousness", Stats(level).getMPM()*0.05, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect1, casterEffect1);
     skillList.push_back(skill1);
     skillChance.push_back(30);
@@ -30,8 +30,8 @@ FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
     (
         "Trypanosomiasis (Disperse)", "Remove all buff", false, false
     );
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect2 = {{effect2, 100}};
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect2 = {};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> targetEffect2 = {{effect2, 100}};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> casterEffect2 = {};
     std::shared_ptr<Skill> skill2 = std::make_shared<Skill>("Trypanosomiasis", Stats(level).getMPM()*0.05, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect2, casterEffect2);
     skillList.push_back(skill2);
     skillChance.push_back(30);

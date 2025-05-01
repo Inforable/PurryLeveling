@@ -18,8 +18,8 @@ SpiritMob::SpiritMob(const std::string& name, int level, int baseExp) : Mob(name
         "Sheer Heart Attack (Disperse)", "Remove all enemy buff", false, false
     );
     
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect1, 100}, {effect2, 100}};
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> targetEffect = {{effect1, 100}, {effect2, 100}};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> casterEffect = {};
     
     std::shared_ptr<Skill> skill = std::make_shared<Skill>
     (
@@ -32,9 +32,6 @@ SpiritMob::SpiritMob(const std::string& name, int level, int baseExp) : Mob(name
 }
 
 SpiritMob::~SpiritMob() {
-    // for (auto skill : skillList) {
-    //     delete skill;
-    // }
 }
 
 
