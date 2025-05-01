@@ -2,15 +2,15 @@
     "mission": 1,
     "rank": "C",
     "rooms": [
-      { "x": 0, "y":  0, "type": "S", "eID": 0,    "branchID": -1, "up": false, "down":false, "left":true, "right":true, "isExit":true },
-      { "x":  -1, "y": 0, "type": "R", "eID": 0,    "branchID": 0, "up": false, "down":false,  "left":false, "right":true },
+      { "x": 0, "y":  0, "type": "S", "eID": -1,    "branchID": -1, "up": false, "down":false, "left":true, "right":true, "isExit":true },
+      { "x":  -1, "y": 0, "type": "R", "eID": -1,    "branchID": 0, "up": false, "down":false,  "left":false, "right":true },
       { "x":  1, "y": 0, "type": "E", "eID": 0,    "branchID": 0, "up": true, "down":true,  "left":true, "right":true },
-      { "x":  1, "y": -1, "type": "R", "eID": 0,    "branchID": 0, "up": false, "down":true,  "left":false, "right":true },
-      { "x":  1, "y": 1, "type": "S", "eID": 0,    "branchID": 0, "up": true, "down":false,  "left":false, "right":false },
+      { "x":  1, "y": -1, "type": "R", "eID": -1,    "branchID": 0, "up": false, "down":true,  "left":false, "right":true },
+      { "x":  1, "y": 1, "type": "S", "eID": -1,    "branchID": 0, "up": true, "down":false,  "left":false, "right":false },
       { "x":  2, "y": 0, "type": "E", "eID": 1000,    "branchID": 0, "up": true, "down":true,  "left":true, "right":false },
       { "x":  2, "y":  -1, "type": "E", "eID": 3000, "branchID": 0, "up": false,  "down":true, "left":true, "right":false },
-      { "x":  2, "y": 1, "type": "M", "eID": 0,    "branchID": 0, "up": true, "down":false,  "left":false, "right":true },
-      { "x":  3, "y": 1, "type": "S", "eID": 0,    "branchID": 0, "up": false, "down":false,  "left":true, "right":true },
+      { "x":  2, "y": 1, "type": "M", "eID": 5000,    "branchID": 0, "up": true, "down":false,  "left":false, "right":true },
+      { "x":  3, "y": 1, "type": "S", "eID": -1,    "branchID": 0, "up": false, "down":false,  "left":true, "right":true },
       { "x":  4, "y": 1, "type": "E", "eID": 5000,    "branchID": -1, "up": false, "down":false,  "left":true, "right":false, "isExit":true }
     ]
   }
