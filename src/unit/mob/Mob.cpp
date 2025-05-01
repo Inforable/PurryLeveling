@@ -19,6 +19,7 @@ bool Mob::onTurnStart() {
     if (!Unit::onTurnStart()) return false;
     // Roll untuk memilih apakah akan memakai skill
     float roll = RandomUtil::getFloat(0, action_number);
+    std::cout << "Roll" << roll << std::endl;
     float cumulative = 0.0f;
 
     for (auto& [skill, chance] : skills) {

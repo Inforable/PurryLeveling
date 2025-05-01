@@ -19,7 +19,7 @@ void HPStealEffect::apply(Unit* caster, Unit* target) {
     if (target->onEffectTaken(caster,clone())) {
         if (this->isPhysical) {
             int casterSTR = caster->getEffectiveStats().getSTR();
-            int damage = target->onDamageTaken(caster, casterSTR*damageMultiplier);
+            int damage = target->onDamageTaken(nullptr, casterSTR*damageMultiplier);
             caster->onHealTaken(caster, damage*healMultiplier);
         }
         else {

@@ -161,7 +161,6 @@ void Unit::removeEffect(const std::string& name) {
 
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
-    std::cout << skillName << " digunakan" << std::endl;
     for (std::shared_ptr<Skill> skill : skillList) {
         if (skill->getName() == skillName) {
             //std::cout << "masuk" << std::endl;

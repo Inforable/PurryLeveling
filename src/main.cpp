@@ -11,6 +11,7 @@
 #include "unit/mob/SpiritMob.hpp"
 #include "unit/mob/SergioMob.hpp"
 #include "unit/mob/BlastwickMob.hpp"
+#include "unit/mob/DeathMob.hpp"
 #include "battle/BattleManager.hpp"
 #include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
@@ -27,12 +28,13 @@ int main()
     // // Necromancer necro("Necromancer");
 
     // Instantiate a mob
-    SkeletonMob skeleton("riza", 1, 1);
-    UndeadMob undead("kinan", 1, 1);
-    GhoulMob ghoul("bernadya", 1, 1);
-    SpiritMob spirit("farhan", 1, 1);
-    SergioMob sergio("jokowi", 75, 200);
-    BlastwickMob blastwick("prabowo", 5, 200);
+    SkeletonMob skeleton("riza", 1, 0);
+    UndeadMob undead("kinan", 1, 0);
+    GhoulMob ghoul("bernadya", 1, 0);
+    SpiritMob spirit("farhan", 1, 0);
+    SergioMob sergio("jokowi", 75, 0);
+    BlastwickMob blastwick("prabowo", 5, 0);
+    DeathMob death("sisop", 70, 0);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
@@ -49,7 +51,7 @@ int main()
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
     std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&blastwick};
+    std::vector<Unit*> enemies = {&death, &blastwick};
     BattleManager battleManager(players, enemies);
     
     CLIObserver cli;
