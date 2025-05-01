@@ -1,36 +1,38 @@
 #include "skill/SkillTree.hpp"
 #include <fstream>
 #include <iostream>
+#include "skill/skillFactory/AssassinSkillFactory.hpp"
+#include "skill/skillFactory/MageSkillFactory.hpp"
+#include "skill/skillFactory/FighterSkillFactory.hpp"
+#include "skill/skillFactory/BerserkerSkillFactory.hpp"
+#include "skill/skillFactory/NecromancerSkillFactory.hpp"
 // Include any file loader you might use
 
 SkillTree::SkillTree(const std::string& characterClass, int initialPoints)
     : characterClass(characterClass), availablePoints(initialPoints) {
-    LoadSkills();
-    
+    // LoadSkills();  
 }
 
-void SkillTree::LoadSkills() {
-    nodes["1"] = SkillNode("1", 1, {}, {}, "");
-    nodes["1.1"] = SkillNode("1.1", 4, {"1"}, {}, "");
-    nodes["1A"] = SkillNode("1A", 5, {"1.1"}, {"1B"}, "1.1");
-    nodes["1B"] = SkillNode("1B", 5, {"1.1"}, {"1A"}, "1.1");
+SkillTree::SkillTree(const std::string& characterClass, Character& owner, int initialPoints)
+    : characterClass(characterClass), availablePoints(initialPoints) {
+    LoadSkills(owner);
+    UnlockSkill("1");
+}
 
-    nodes["2"] = SkillNode("2", 2, {"1"}, {}, "");
-    nodes["2.1"] = SkillNode("2.1", 4, {"2"}, {}, "");
-    nodes["2A"] = SkillNode("2A", 5, {"2.1"}, {"2B"}, "2.1");
-    nodes["2B"] = SkillNode("2B", 5, {"2.1"}, {"2A"}, "2.1");
-
-    nodes["3"] = SkillNode("3", 1, {"2"}, {}, "");
-    nodes["3.1"] = SkillNode("3.1", 4, {"3"}, {}, "");
-    nodes["3A"] = SkillNode("3A", 5, {"3.1"}, {"3B"}, "3.1");
-    nodes["3B"] = SkillNode("3B", 5, {"3.1"}, {"3A"}, "3.1");
-
-    nodes["4"] = SkillNode("4", 1, {"3"}, {}, "");
-    nodes["4.1"] = SkillNode("4.1", 4, {"4"}, {}, "");
-    nodes["4A"] = SkillNode("4A", 5, {"4.1"}, {"4B"}, "4.1");
-    nodes["4B"] = SkillNode("4B", 5, {"4.1"}, {"4A"}, "4.1");
-
-    nodes["5"] = SkillNode("5", 4, {"4"}, {}, "");
+void SkillTree::LoadSkills(Character& owner){
+    if (characterClass == "Assassin") {
+        BuildTree<SkillFactory<Assassin>>(owner);
+    } else if (characterClass == "Mage") {
+        BuildTree<SkillFactory<Mage>>(owner);
+    } else if (characterClass == "Fighter") {
+        BuildTree<SkillFactory<Fighter>>(owner);
+    } else if (characterClass == "Berserker") {
+        BuildTree<SkillFactory<Berserker>>(owner);
+    } else if (characterClass == "Necromancer") {
+        BuildTree<SkillFactory<Necromancer>>(owner);
+    } else {
+        throw std::invalid_argument("Unknown character class: " + characterClass);
+    }
 }
 
 bool SkillTree::UnlockSkill(const std::string& skillId) {
@@ -159,7 +161,7 @@ void SkillTree::Reset() {
 
 void SkillTree::AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot,
     std::shared_ptr<Skill> childA, std::shared_ptr<Skill> childB){
-    SkillNode rootNode(id, 1, root);
+    SkillNode rootNode(id, id == "1" ? 0 : 1, root);
     SkillNode upRootNode(id + ".1", 4, upRoot);
     SkillNode childANode(id + "A", 5, childA);
     childANode.AddExclusion(id + "B");

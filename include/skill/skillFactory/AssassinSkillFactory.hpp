@@ -7,6 +7,7 @@
 #include <memory>
 
 class Character;
+class Assassin;
 
 class AssassinSkillFactory{
   public:
