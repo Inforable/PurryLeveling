@@ -1,0 +1,100 @@
+[
+    {
+      "id": 1,
+      "title": "Chapter 1 - Dropzone Alpha",
+      "location": "Forest",
+      "level": 1,
+      "description": "Investigate the landing site and locate the missing Warden recon squad.",
+      "objectives": [
+        "Investigate Drone",
+        "Defeat the Enemies",
+        "Find Signal Beacon"
+      ],
+      "rewards": [
+        "500 XP",
+        "Rusty Sword"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Chapter 2 - Whispers in the Roots",
+      "location": "Forest",
+      "level": 5,
+      "description": "Follow anomalous readings deeper into the forest.",
+      "objectives": [
+        "Investigate the Relic",
+        "Defeat the Guardians",
+        "Investigate Signal Source",
+        "Defeat Selene"
+      ],
+      "rewards": [
+        "750 XP",
+        "80 Gold"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Chapter 3 - The Dreaming Tree",
+      "location": "Forest",
+      "level": 10,
+      "description": "Explore the overgrown ruin emitting a strange pulse.",
+      "objectives": [
+        "Interact with the Relic",
+        "Defeat the Guardians",
+        "Investigate the Anomaly",
+        "Defeat Root's Warden"
+      ],
+      "rewards": [
+        "1000 XP",
+        "120 Gold"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Chapter 4 - The Warden's Fall",
+      "location": "Tundra",
+      "level": 15,
+      "description": "Track the beacon from Commander Elan's last transmission.",
+      "objectives": [
+        "Find the Distress Signal",
+        "Defeat Elan"
+      ],
+      "rewards": [
+        "1500 XP",
+        "160 Gold"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Chapter 5 - Root of Contagion",
+      "location": "Ruins",
+      "level": 20,
+      "description": "Enter the sealed sector guarded by ancient energy.",
+      "objectives": [
+        "Reach the Nexus Vault",
+        "Defeat the Guardians",
+        "???"
+      ],
+      "rewards": [
+        "2250 XP",
+        "250 Gold"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Chapter 6 - Shattered Light",
+      "location": "Ruins",
+      "level": 30,
+      "description": "Confront the source of the corruption signal.",
+      "objectives": [
+        "Reach The Maw and Seal It",
+        "Defeat Lars",
+        "Seal the Maw"
+      ],
+      "rewards": [
+        "3000 XP",
+        "1000 Gold"
+      ]
+    }
+  ]
+  
