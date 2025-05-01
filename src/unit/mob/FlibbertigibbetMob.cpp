@@ -7,7 +7,7 @@
 #include <cstdlib> // for rand()
 
 FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
-    : BossMob(name, level, baseExp, 40) 
+    : BossMob(name, level, baseExp, 100) 
 {
     std::cout << "Boss Flibbertigibbet dipanggil" << std::endl;
     std::shared_ptr<SlowEffect> effect1 = std::make_shared<SlowEffect>
@@ -32,7 +32,7 @@ FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
     );
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect2 = {{effect2, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect2 = {};
-    std::shared_ptr<Skill> skill2 = std::make_shared<Skill>("Pinot Grigio", Stats(level).getMPM()*0.05, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect2, casterEffect2);
+    std::shared_ptr<Skill> skill2 = std::make_shared<Skill>("Trypanosomiasis", Stats(level).getMPM()*0.05, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect2, casterEffect2);
     skillList.push_back(skill2);
     skillChance.push_back(30);
 }
@@ -40,8 +40,10 @@ FlibbertigibbetMob::FlibbertigibbetMob(std::string name, int level, int baseExp)
 FlibbertigibbetMob::~FlibbertigibbetMob() {}
 
 void FlibbertigibbetMob::whenEnraged() {
+    std::cout<< "MASUK SINI MASEH" << std::endl;
     std::shared_ptr<DodgeUpEffect> effect1 = std::make_shared<DodgeUpEffect>
     (
-        "Neuromnemonics Surge (Dodge Up)", "Increases dodge chance by 70% for 10 turn", 70
+        10, 70
     );
+    effect1->apply(this, this);
 }

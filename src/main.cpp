@@ -12,6 +12,7 @@
 #include "unit/mob/SergioMob.hpp"
 #include "unit/mob/BlastwickMob.hpp"
 #include "unit/mob/DeathMob.hpp"
+#include "unit/mob/FlibbertigibbetMob.hpp"
 #include "battle/BattleManager.hpp"
 #include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
@@ -35,6 +36,7 @@ int main()
     SergioMob sergio("jokowi", 75, 0);
     BlastwickMob blastwick("prabowo", 5, 0);
     DeathMob death("sisop", 75, 0);
+    FlibbertigibbetMob filbert("dunkin", 75, 0);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
@@ -51,7 +53,7 @@ int main()
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
     std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&death};
+    std::vector<Unit*> enemies = {&filbert};
     BattleManager battleManager(players, enemies);
     
     CLIObserver cli;

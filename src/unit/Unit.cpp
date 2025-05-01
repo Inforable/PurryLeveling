@@ -1,6 +1,7 @@
 #include "unit/Unit.hpp"
 #include "effect/Effect.hpp"
 #include "battle/BattleManager.hpp"
+#include "util/RandomHelper.hpp"
 #include <iostream>
 #include <exception>
 
@@ -273,7 +274,15 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
     return true;
 }
 
+int Unit::dodgeAttempt(int damage) {
+    if (RandomUtil::getFloat(0,100) < getEffectiveStats().getDGC()) return 0;
+    return damage;
+}
+
 int Unit::onDamageTaken(Unit* caster, int damage) {
+    //dodge roll
+    damage = dodgeAttempt(damage);
+
     // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;

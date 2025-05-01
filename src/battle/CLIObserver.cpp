@@ -8,7 +8,12 @@ void CLIObserver::onSkillUsed(const std::string& skillName, Unit* user, Unit* ta
 }
 
 void CLIObserver::onDamageDealt(int damage, Unit* target) {
-    std::cout << target->getName() << " took " << damage << " damage!" << std::endl;
+    if (damage == 0) {
+        std::cout << target->getName() << " dodged an attack!" << std::endl;
+    }
+    else {
+        std::cout << target->getName() << " took " << damage << " damage!" << std::endl;
+    }
     std::cout << target->getCurrentHP() << " left!" << std::endl;
 }
 

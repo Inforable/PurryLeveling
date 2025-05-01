@@ -72,6 +72,7 @@ public:
     void setTag(const Tag& t);
     void setTurnCount(int turnCount);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
+    void modifyUnitDGC(int val) { this->extraStats.setDGC(val - this->getBaseStats().getDGC()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 
     void fullHeal();
@@ -91,6 +92,7 @@ public:
     void restoreMana(int amount);
     void addEffect(std::shared_ptr<LastingEffect> effect);
     void removeEffect(const std::string& name);
+    int dodgeAttempt(int damage);
 
     virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(std::shared_ptr<Skill> skill);

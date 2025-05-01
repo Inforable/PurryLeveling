@@ -17,6 +17,7 @@ void BossMob::checkPhase() {
 }
 
 int BossMob::onDamageTaken(Unit* caster, int damage) {
+  damage = dodgeAttempt(damage);
   for (auto& [name, eff] : activeEffects) {
     std::cout << eff->getName() << std::endl;
     damage = eff->onDamageTaken(caster, this, damage);

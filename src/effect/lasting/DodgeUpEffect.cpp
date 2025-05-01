@@ -1,4 +1,6 @@
 #include "effect/lasting/DodgeUpEffect.hpp"
+#include "battle/BattleManager.hpp"
+#include <iostream>
 #include "unit/Unit.hpp"
 
 DodgeUpEffect::DodgeUpEffect(int duration, float bonusDodge)
@@ -8,7 +10,9 @@ DodgeUpEffect::DodgeUpEffect(int duration, float bonusDodge)
 {}
 
 void DodgeUpEffect::apply(Unit* caster, Unit* target) {
-  target->getExtraStats().setDGC(target->getExtraStats().getDGC() + bonusDodge);
+  target->modifyUnitDGC(target->getExtraStats().getDGC() + bonusDodge);
+  target->getBattleManager()->notifyEffectApplied(caster, clone());
+  std::cout << target->getEffectiveStats().getDGC() << std::endl;
 }
 
 void DodgeUpEffect::remove(Unit* target) {
