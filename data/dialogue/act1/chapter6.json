@@ -2,7 +2,7 @@
     "mission6_intro": [
       {
         "speaker": "Commander Noir (Comms)",
-        "line": "{player}, we've traced the source to an even darker place—the **Chasm of Light**. A dimensional rift that's pulsing with corrupted energy. Reports say The Maw is attempting to breach through. You're the only one who can seal it now. Be careful, this is the final test.",
+        "line": "{player}, we've traced the source to an even darker place-the **Chasm of Light**. A dimensional rift that's pulsing with corrupted energy. Reports say The Maw is attempting to breach through. You're the only one who can seal it now. Be careful, this is the final test.",
         "expression": {
           "character": "noir",
           "pose": "neutral"
@@ -11,7 +11,7 @@
       {
         "type": "choice",
         "choices": [
-          { "text": "Understood, I'll stop it.", "next": "mission6_landing" },
+          { "text": "Understood, I'll stop it." },
           { "text": "What happens if I fail?", "next": "noir_response" }
         ]
       }
@@ -42,7 +42,7 @@
     "mission6_combat": [
       {
         "speaker": "{player}",
-        "line": "This wasn't Lars. This was something else—something born from the Maw's influence. This is bigger than I realized."
+        "line": "This wasn't Lars. This was something else-something born from the Maw's influence. This is bigger than I realized."
       }
     ],
   
@@ -76,7 +76,7 @@
       },
       {
         "speaker": "{player}",
-        "line": "{parnter}, what are you-"
+        "line": "{partner}, what are you-"
       },
       {
         "speaker": "{partner}",
@@ -158,7 +158,7 @@
     "good_ending": [
         {
           "speaker": "Commander Noir (Comms)",
-          "line": "Excellent work, {player}. You've done the impossible. The Maw's influence is sealed... and {partner}'s safe. We owe you everything. Now, we can rebuild. But there's still much to learn. This victory isn't just yours—it's the first step in pushing back the darkness."
+          "line": "Excellent work, {player}. You've done the impossible. The Maw's influence is sealed... and {partner}'s safe. We owe you everything. Now, we can rebuild. But there's still much to learn. This victory isn't just yours-it's the first step in pushing back the darkness."
         },
         {
           "speaker": "{partner} (Waking Up)",

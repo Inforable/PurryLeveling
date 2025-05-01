@@ -1,0 +1,38 @@
+{
+  "mission": 4,
+  "rank": "C",
+  "rooms": [
+    {
+      "x": -1, "y":  -1,
+      "type": "R", "eID": -1, "branchID": 0,
+      "up":   false,  "down": true, "left": false, "right": false
+    },
+    {
+      "x": -1, "y":  0,
+      "type": "S", "eID": -1, "branchID": 0,
+      "up":   true,  "down": false, "left": false, "right": false
+    },
+    {
+      "x": 0, "y":  0,
+      "type": "S", "eID":     -1, "branchID": 0,
+      "up":   false, "down": false, "left": true, "right": true,
+      "isExit": true
+    },
+    {
+      "x": 1, "y":  0,
+      "type": "E", "eID":     3, "branchID": 0,
+      "up":   true, "down": true, "left": true,  "right": false
+    },
+    {
+      "x": 1, "y":  -1,
+      "type": "M", "eID":  5005, "branchID": 0, 
+      "up":   false, "down": true, "left": false,  "right": false
+    },
+    {
+      "x": 1, "y":  1,
+      "type": "B", "eID":     5006, "branchID": 0,
+      "up":   true, "down": false, "left": false,  "right": false,
+      "isExit": true
+    }
+  ]
+}
