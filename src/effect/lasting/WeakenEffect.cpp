@@ -29,7 +29,6 @@ void WeakenEffect::apply(Unit* caster, Unit* target) {
         (
             target->getEffectiveStats().getINT()*(1-multiplier)
         );
-        target->getBattleManager()->notifyEffectApplied(target, clone());
         std::cout << target->getEffectiveStats().getSTR() << std::endl;
     }
 }

@@ -6,6 +6,6 @@ public:
     SpiritMob();
     ~SpiritMob();
 
-    void onTurnStart() override;
+    bool onTurnStart() override;
     
 };

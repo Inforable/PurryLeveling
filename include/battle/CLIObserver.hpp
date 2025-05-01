@@ -91,7 +91,7 @@ public:
      * @param target The unit being healed.
      * @param amount Amount of HP restored.
      */
-    void onHeal(Unit* healer, Unit* target, int amount) override;
+    void onHeal(Unit* target, int amount) override;
 
     /**
      * @brief Called when an effect expires from a unit.

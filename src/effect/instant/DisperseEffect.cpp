@@ -1,5 +1,6 @@
 #include "effect/instant/DisperseEffect.hpp"
 #include "unit/Unit.hpp"
+#include "battle/BattleManager.hpp"
 
 DisperseEffect::DisperseEffect(std::string name, std::string description, bool isPhysical, bool isBuff) : 
     Effect(name, description, EffectTag::DISPERSE, isPhysical, isBuff) {
@@ -16,6 +17,7 @@ void DisperseEffect::apply(Unit* caster, Unit* target) {
     // Apply the disperse effect to the target unit
     if (target->onEffectTaken(target, std::make_shared<DisperseEffect>(*this))) {
         target->onEffectDispersed(isBuff);
+        target->getBattleManager()->notifyEffectApplied(target, clone());
     }
     return;
     // Disperse the target unit's effects

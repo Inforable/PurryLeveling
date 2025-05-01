@@ -99,14 +99,15 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B(Character& owner) {
     return std::make_shared<Skill>("Slumberfang B", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
-  auto skill = std::make_shared<Skill>(
-      "Phantom Veil",
-      "Hide for 3 turns. Lose 20% max mana each turn.",
-      1,
-      SkillType::DAMAGE_SKILL,
-      30
-  );
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2() {
+//   auto skill = std::make_shared<Skill>(
+//       "Phantom Veil",
+//       "Hide for 3 turns. Lose 20% max mana each turn.",
+//       100,
+//       1,
+//       SkillType::DAMAGE_SKILL,
+//       30
+//   );
 
   auto hidden = std::make_shared<HiddenEffect>(3, 0.2f); // 20% mana drain
   std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {

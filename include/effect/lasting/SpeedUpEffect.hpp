@@ -9,6 +9,8 @@ class SpeedUpEffect : public LastingEffect {
 private:
     float multiplier; 
 public:
+
+    SpeedUpEffect(int duration, float multiplier);
     SpeedUpEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier);
     ~SpeedUpEffect() override;
     std::shared_ptr<Effect> clone() const;

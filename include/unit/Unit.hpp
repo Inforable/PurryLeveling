@@ -63,12 +63,14 @@ public:
     std::vector<std::shared_ptr<LastingEffect>> getEffects() const;
     std::vector<std::shared_ptr<Skill>> getSkills() const;
     BattleManager* getBattleManager();
+    std::map<std::string, std::shared_ptr<LastingEffect>> getActiveEffects() const;
 
-    void setCurrentHP(int hp);
+    virtual void setCurrentHP(int hp);
     void setCurrentMP(int mp);
     void setLevel(int lvl);
     void setName(const std::string& n);
     void setTag(const Tag& t);
+    void setTurnCount(int turnCount);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 
@@ -96,11 +98,12 @@ public:
     virtual float computeMultiplier(std::shared_ptr<Skill> skill);
 
     void resetTurnCount();
-    virtual void advanceTurnCount(int add);
+    void advanceTurnCount(int add);
     
     //Battle
-    virtual void onTurnStart();
+    virtual bool onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
+    virtual int onHealTaken(Unit* caster, int healAmount);
     virtual void onTurnEnd();
     virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect);
     virtual void onEffectDispersed(bool isPurify);

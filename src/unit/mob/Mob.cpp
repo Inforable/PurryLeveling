@@ -12,13 +12,92 @@ int Mob::getExpReward() const {
 }
 
 void Mob::onDeath(Unit* killer) {
-    std::cout << killer->getName();
+    battleManager->notifyUnitDead(this);
+}
+
+bool Mob::onTurnStart() {
+    if (!Unit::onTurnStart()) return false;
+    // Roll untuk memilih apakah akan memakai skill
+    float roll = RandomUtil::getFloat(0, action_number);
+    // std::cout << "Roll" << roll << std::endl;
+    float cumulative = 0.0f;
+
+    int i;
+    for (i = 0; i < skillCount; i++) {
+        float chance = skillChance.at(i);
+        auto& skill = skillList.at(i);
+        cumulative += chance;
+        if (roll <= cumulative && this->getCurrentMana() >= skill->getManaCost()) {
+            switch (skill->getTargetType()) {
+
+
+                case TargetType::SINGLE_ENEMY: {
+                    auto enemies = this->getPlayerUnits();
+                    if (!enemies.empty()) {
+                        int idx = RandomUtil::getInt(0, enemies.size() - 1);
+                        
+                        this->useSkill(skill->getName(), { enemies[idx] });
+                        return true;
+                    }
+                    break;
+                }
+
+
+                case TargetType::ALL_ENEMY: {
+                    auto enemies = this->getPlayerUnits();
+                    if (!enemies.empty()) {
+                        this->useSkill(skill->getName(), enemies);
+                        return true;
+                    }
+                    break;
+                }
+
+
+                case TargetType::SINGLE_ALLY: {
+                    auto allies = this->battleManager->getMobUnits();
+                    if (!allies.empty()) {
+                        int idx = RandomUtil::getInt(0, allies.size() - 1);
+                        this->useSkill(skill->getName(), { allies[idx] });
+                        return true;
+                    }
+                    break;
+                }
+
+
+                case TargetType::ALL_ALLY: {
+                    auto allies = this->battleManager->getMobUnits();
+                    if (!allies.empty()) {
+                        int idx = RandomUtil::getInt(0, allies.size() - 1);
+                        this->useSkill(skill->getName(), { allies[idx] });
+                        return true;
+                    }
+                    break;
+                }
+
+
+                case TargetType::SELF: {
+                    this->useSkill(skill->getName(), { this });
+                    return true;
+                }
+
+
+                default:
+                    break;
+            }
+        }
+    }
+
+    auto enemies = this->getPlayerUnits();
+    if (!enemies.empty()) {
+        int idx = RandomUtil::getInt(0, enemies.size() - 1);
+        this->attack(enemies[idx]);
+    }
+
+    return true;
 }
 
 void Mob::attack(Unit* target) {
-    std::cout << "SERANG!!" << std::endl;
     battleManager->notifyBasicAttack(this, target);
     int damage = getEffectiveStats().getSTR();
     damage = target->onDamageTaken(this, damage);
-
 }

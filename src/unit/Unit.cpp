@@ -57,6 +57,7 @@ int Unit::getMaxHP() const { return getEffectiveStats().getHPM(); }
 int Unit::getCurrentMana() const { return currentMP; }
 int Unit::getMaxMana() const { return getEffectiveStats().getMPM(); }
 Tag Unit::getTag() const { return tag; }
+std::map<std::string, std::shared_ptr<LastingEffect>> Unit::getActiveEffects() const { return activeEffects; }
 
 std::vector<std::shared_ptr<LastingEffect>> Unit::getEffects() const {
     std::vector<std::shared_ptr<LastingEffect>> result;
@@ -80,7 +81,10 @@ void Unit::setCurrentHP(int hp) {
     }
     clampHP();
 }
-void Unit::setCurrentMP(int mp) { currentMP = mp; }
+void Unit::setCurrentMP(int mp) { 
+    currentMP = mp;
+    clampMP(); 
+}
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string& n) { name = n; }
 void Unit::setTag(const Tag& kind) { this->tag = kind; }
@@ -141,6 +145,7 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
+    battleManager->notifyEffectApplied(this, effect);
 }
 
 
@@ -157,7 +162,6 @@ void Unit::removeEffect(const std::string& name) {
 
 
 void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
-    std::cout << skillName << " digunakan" << std::endl;
     for (std::shared_ptr<Skill> skill : skillList) {
         if (skill->getName() == skillName) {
             //std::cout << "masuk" << std::endl;
@@ -219,7 +223,13 @@ void Unit::advanceTurnCount(int add) {
     this->turnCount += add;
 }
 
-void Unit::onTurnStart() {
+void Unit::setTurnCount(int val) {
+    this->turnCount = val;
+    if (turnCount < 0) turnCount = 0;
+    if (turnCount > 100) turnCount = 100;
+}
+
+bool Unit::onTurnStart() {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
         if (it->second->isExpired()) {
             it->second->remove(this);
@@ -238,10 +248,7 @@ void Unit::onTurnStart() {
             takeTurn = false;
         }
     }
-    if (takeTurn) {
-        std::cout << "I am doing my turn!" << std::endl;
-        battleManager->notifyTurnStart(this);
-    }
+    return takeTurn;
 }
 
 void Unit::onTurnEnd() {
@@ -257,9 +264,11 @@ bool Unit::onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) {
     // std::cout <<"masuk11" <<std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout <<"masuk12" <<std::endl;
+        if (!eff->isExpired()) {
             if (!eff->onEffectTaken(this, effect)) {
                 return false;
             }
+        }
     }
     return true;
 }
@@ -275,6 +284,20 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     setCurrentHP(currentHP - damage);
     battleManager->notifyDamageDealt(damage, this);
     return damage;
+}
+
+int Unit::onHealTaken(Unit* caster, int healAmount) {
+    std::cout << "HEALER??? " << this->getName() << std::endl;
+    // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
+    for (auto& [name, eff] : activeEffects) {
+        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
+        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        healAmount = eff->onHealTaken(caster, this, healAmount);
+        // std::cout << "DEBUG AFTER " << damage << std::endl;
+    }
+    setCurrentHP(currentHP + healAmount);
+    battleManager->notifyHeal(this, healAmount);
+    return healAmount;
 }
 
 
@@ -310,6 +333,15 @@ BattleManager* Unit::getBattleManager() { return battleManager; }
 void Unit::onEffectDispersed(bool isPurify) {
     for (auto& [name, effect] : activeEffects) {
         effect->onEffectDispersed(this, isPurify);
+    }
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
+            it->second->remove(this);
+            battleManager->notifyEffectExpired(this, it->second);
+            it = activeEffects.erase(it); // erase dan lanjutkan iterasi
+        } else {
+            ++it;
+        }
     }
 }
 

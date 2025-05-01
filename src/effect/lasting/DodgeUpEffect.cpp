@@ -1,5 +1,5 @@
 #include "effect/lasting/DodgeUpEffect.hpp"
-#include "Unit.hpp"
+#include "unit/Unit.hpp"
 
 DodgeUpEffect::DodgeUpEffect(int duration, float bonusDodge)
     : LastingEffect("Dodge Up", "Increases dodge chance temporarily", 

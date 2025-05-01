@@ -32,6 +32,9 @@ enum class EffectTag {
     STRENGTHEN,
     BLOCK_BOOST,
     TAUNT,
+    HP_STEAL,
+    BASH,
+    IMMORTALITY,
     EXECUTE     //Punya Assassin
 };
 

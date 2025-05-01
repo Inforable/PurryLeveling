@@ -85,11 +85,10 @@ public:
 
     /**
      * @brief Triggered when healing is applied.
-     * @param healer The unit applying the heal.
      * @param target The unit receiving the heal.
      * @param amount The amount of HP restored.
      */
-    virtual void onHeal(Unit* healer, Unit* target, int amount) = 0;
+    virtual void onHeal(Unit* target, int amount) = 0;
 
     /**
      * @brief Triggered when an effect wears off.

@@ -44,6 +44,12 @@ void CLIObserver::onTurnStart(Unit* unit) {
 
 void CLIObserver::onTurnEnd(Unit* currentTurnCharacter) {
     std::cout << "== Turn End: " << currentTurnCharacter->getName() << " ==" << std::endl;
+    const auto& effects = currentTurnCharacter->getActiveEffects();
+    for (const auto& [effectName, effectPtr] : effects) {
+        std::cout << "- " << effectPtr->getName()
+                    << " (" << effectPtr->getRemainingDuration() << ")"
+                    << std::endl;
+    }
 }
 
 void CLIObserver::onBattleEnded(bool won) {
@@ -79,8 +85,8 @@ void CLIObserver::onCriticalHit(Unit* attacker, Unit* target, int damage) {
               << " to " << target->getName() << "!" << std::endl;
 }
 
-void CLIObserver::onHeal(Unit* healer, Unit* target, int amount) {
-    std::cout << healer->getName() << " healed " << target->getName() << " for " << amount << " HP." << std::endl;
+void CLIObserver::onHeal(Unit* target, int amount) {
+    std::cout << target->getName() << " healed for " << amount << " HP." << std::endl;
 }
 
 void CLIObserver::onEffectExpired(Unit* host, std::shared_ptr<Effect> effect) {

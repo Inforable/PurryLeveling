@@ -66,7 +66,7 @@ public:
     void notifyCriticalHit(Unit* attacker, Unit* target, int damage);
 
     // Notify observers when healing is applied
-    void notifyHeal(Unit* healer, Unit* target, int amount);
+    void notifyHeal(Unit* target, int amount);
 
     // Notify observers when an effect expires
     void notifyEffectExpired(Unit* host, std::shared_ptr<Effect> effect);

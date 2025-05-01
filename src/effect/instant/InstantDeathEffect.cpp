@@ -1,4 +1,5 @@
 #include "effect/instant/InstantDeathEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
 InstantDeathEffect::InstantDeathEffect() 
 : Effect("Instant Death", "Instant Death", EffectTag::INSTANT_DEATH, false, false)
@@ -14,8 +15,9 @@ std::shared_ptr<Effect> InstantDeathEffect::clone() const {
 }
 void InstantDeathEffect::apply(Unit* caster, Unit* target)
 {
-    if (target->onEffectTaken(caster, std::make_shared<InstantDeathEffect>(*this))) {
-        target->onDamageTaken(caster, target->getEffectiveStats().getHPM());
+    if (target->onEffectTaken(caster, clone())) {
+        target->getBattleManager()->notifyEffectApplied(target, clone());
+        target->setCurrentHP(0);
     }
 
     // TODO: ni blom bener, nanti tergantung kode Unitnya

@@ -1,4 +1,6 @@
 #include "effect/lasting/VulnerableEffect.hpp"
+#include "unit/Unit.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 VulnerableEffect::VulnerableEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier) 
@@ -15,6 +17,7 @@ VulnerableEffect::~VulnerableEffect() {
 }
 
 int VulnerableEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+    target->getBattleManager()->notifyEffectActivated(target, clone());
     std::cout << "DEBUG VULNERABLE" << multiplier << std::endl;
     return damage * (1+multiplier);
 }
