@@ -225,8 +225,8 @@ void BattleManager::nextTurn() {
         // // std::cout << unit->getEffectiveStats().getSPD() << std::endl;
         // std::cout << "After getSPD()" << std::endl;
         
-        std::cout << "Before getTurnCount()" << std::endl;
-        std::cout << unit->getTurnCount() << std::endl;
+        // std::cout << "Before getTurnCount()" << std::endl;
+        // std::cout << unit->getTurnCount() << std::endl;
         // std::cout << "After getTurnCount()" << std::endl;
         
         unit->advanceTurnCount(spd * minTicksNeeded);

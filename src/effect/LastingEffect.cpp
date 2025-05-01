@@ -1,4 +1,5 @@
 #include "effect/LastingEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
 #include <exception>
 #include <iostream>
@@ -15,9 +16,9 @@ std::shared_ptr<Effect> LastingEffect::clone() const {
 }
 
 void LastingEffect::apply(Unit* caster, Unit* target) {
-    std::cout << caster->getName();
-    std::cout << target->getName();
-    std::cout << this->getName();
+    // std::cout << caster->getName();
+    // std::cout << target->getName();
+    // std::cout << this->getName();
     // Apply the effect to the target unit
     // std::cout <<"masuk10" << std::endl;
     if (caster == nullptr || target == nullptr) {

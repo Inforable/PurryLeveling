@@ -27,7 +27,8 @@ SpiritMob::SpiritMob(const std::string& name, int level, int baseExp) : Mob(name
         TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, 
         targetEffect, casterEffect
     );
-    skills.push_back({skill,10});
+    skillList.push_back(skill);
+    skillChance.push_back(20);
 }
 
 SpiritMob::~SpiritMob() {

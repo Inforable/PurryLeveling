@@ -51,7 +51,7 @@ int main()
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
     std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&death, &blastwick};
+    std::vector<Unit*> enemies = {&death};
     BattleManager battleManager(players, enemies);
     
     CLIObserver cli;

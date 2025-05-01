@@ -145,6 +145,7 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
+    battleManager->notifyEffectApplied(this, effect);
 }
 
 

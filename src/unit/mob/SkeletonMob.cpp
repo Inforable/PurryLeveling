@@ -11,7 +11,8 @@ SkeletonMob::SkeletonMob(const std::string& name, int level, int baseExp) : Mob(
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
     std::shared_ptr<Skill> skill = std::make_shared<Skill>("Bone Shard", 10, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect, casterEffect);
-    skills.push_back({skill,40});
+    skillList.push_back(skill);
+    skillChance.push_back(40);
 }
 
 SkeletonMob::~SkeletonMob() {

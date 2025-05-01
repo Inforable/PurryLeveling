@@ -13,7 +13,7 @@ protected:
     float action_number = 100;
     int baseExpReward;
     int skillCount = 1;
-    std::vector<std::pair<std::shared_ptr<Skill>,float>> skills; //their skill and its chance
+    std::vector<float> skillChance; //each skill's chance
 public:
     Mob(std::string name, int level, int baseExp);
     virtual ~Mob();

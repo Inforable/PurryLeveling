@@ -15,7 +15,8 @@ GhoulMob::GhoulMob(const std::string& name, int level, int baseExp) : Mob(name, 
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect1, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
     std::shared_ptr<Skill> skill = std::make_shared<Skill>("Starry Night", 10, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect, casterEffect);
-    skills.push_back({skill, 35});
+    skillList.push_back(skill);
+    skillChance.push_back(35);
 }
 
 GhoulMob::~GhoulMob() {
