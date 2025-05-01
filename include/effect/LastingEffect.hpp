@@ -95,4 +95,13 @@ class LastingEffect : public Effect {
      * @return The final heal amount after the effect's modification.
      */
     virtual int onHealTaken(Unit* caster, Unit* target, int healAmount);
+
+/**
+     * @brief Modify the outgoing damage multiplier caused by the unit
+     * 
+     * @param caster The attacker
+     * @param baseMultiplier Multiplier before modification
+     * @return Modified multiplier
+     */
+    virtual float modifyOutgoingMultiplier(Unit* caster, float baseMultiplier) const;
 };

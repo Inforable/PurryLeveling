@@ -21,6 +21,7 @@ Character::Character(string name)
 Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
     : Unit(name, level), exp(exp), mastery(mastery) {//skillTree(skillTree), equipped(equipped){
         this->tag = Tag::PLAYER;
+        this->skillList = skillTree->GetAvailableSkills();
 }
 
 Character::~Character() {

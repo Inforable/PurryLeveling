@@ -1,4 +1,5 @@
 #include "unit/character/Assassin.hpp"
+#include "skill/skillFactory/AssassinSkillFactory.hpp"
 #include <iostream>
 #include "util/RandomHelper.hpp"
 
@@ -29,6 +30,12 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
 
+    for (const auto& skill : skillList) {
+        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+            applyPassiveSkillEffect(skill->getName());
+            break;
+        }
+    }
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
@@ -92,6 +99,13 @@ void Assassin::levelUp() {
     // Update crit stats
     crit_chance = (1.0f + 49.0f * scaleAfter) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scaleAfter;
+    
+    for (const auto& skill : skillList) {
+        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+            applyPassiveSkillEffect(skill->getName());
+            break;
+        }
+    }
 }
 
 // void Assassin::takeDamage(int amount) {
@@ -123,4 +137,16 @@ float Assassin::computeMultiplier(std::shared_ptr<Skill> skill) {
         return crit_multiplier;
     }
     return 1;
+}
+
+void Assassin::applyPassiveSkillEffect(const std::string& name){
+    if (name == "Athena's Insight") {
+        (AssassinSkillFactory::CreatePassive())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight II") {
+        (AssassinSkillFactory::CreatePassive1())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight III") {
+        (AssassinSkillFactory::CreatePassiveA())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight IV") {
+        (AssassinSkillFactory::CreatePassiveB())->cast(this, {}, 0);
+    }
 }

@@ -6,6 +6,9 @@
 class Fighter : public Character {
   private:
     float blockChance; // Chance to reduce damage to 0 when hit
+    int blockStack = 0;
+    bool passiveIVActive = false;
+
   public:
     Fighter(const std::string& name);
     Fighter();
@@ -14,6 +17,12 @@ class Fighter : public Character {
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;
     void setSkillTree() override;
+    void onTurnStart() override;
+
+    void applyPassiveSkillEffect(const std::string& name);
+    int onDamageTaken(Unit* caster, int damage) override;
+    float computeMultiplier(std::shared_ptr<Skill> skill) override;
+    float getTotalBlockChance() const;
 };
 
 #endif
