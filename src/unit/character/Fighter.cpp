@@ -53,7 +53,7 @@ void Fighter::attack(Unit* target) {
     int damage = getEffectiveStats().getSTR();
     std::cout << name << " punches " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage, isPhysical);
+    target->onDamageTaken(this, damage, true);
 }
 
 // void Fighter::takeDamage(int amount) {
@@ -114,7 +114,7 @@ int Fighter::onDamageTaken(Unit* caster, int damage, bool isPhysical){
             blockStack = 0;
             blockChance = 0;
         }
-        return Character::onDamageTaken(caster, damage * 0.5f); // block = reduce 50%
+        return Character::onDamageTaken(caster, damage * 0.5f, isPhysical); // block = reduce 50%
     }
     return Character::onDamageTaken(caster, damage, isPhysical);
 }
