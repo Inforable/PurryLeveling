@@ -559,11 +559,14 @@ void DungeonController::handleInput()
                         std::vector<std::string> opts;
                         {
                             std::string type = cl.item->getType();
+                            std::string iname = cl.item->getName();
                             // pick the prompt key
                             std::string prompt = (type == "Potion" ? "consume_prompt"
                                                                    : (inventory_.getEquipped(cl.slot) == cl.item
                                                                           ? "unequip_prompt"
                                                                           : "equip_prompt"));
+                            dialogue_.setItemName(iname);
+                            dialogue_.setItemSlot(type);
 
                             dialogue_.startDialogue(prompt);
                             while (dialogue_.isActive())
