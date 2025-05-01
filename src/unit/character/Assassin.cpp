@@ -30,13 +30,14 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
 
-    for (const auto& skill : skillList) {
-        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
-            std::cout << skill->getName() << std::endl;
-            applyPassiveSkillEffect(skill->getName());
-            break;
-        }
-    }
+    // for (const auto& skill : skillList) {
+    //     if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+    //         std::cout << skill->getName() << std::endl;
+    //         applyPassiveSkillEffect(skill->getName());
+    //         break;
+    //     }
+    // }
+
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
