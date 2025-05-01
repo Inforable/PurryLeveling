@@ -27,39 +27,59 @@ void Skill::addCasterEffect(std::shared_ptr<Effect> effect, float prob){
     casterEffect.push_back({effect, prob});
 }
 
-void Skill::cast(Unit* caster, std::vector<Unit*> targets, float multiplier) {
-    if (caster->getCurrentMana() < manaCost) {
-        std::cout << "Not enough mana to cast " << name << "!\n";
-        return;
-    }
-    caster->setCurrentMP(caster->getCurrentMana() - manaCost);
+/*
+ * @brief Only call this inside unit.useSkill()
+ */
+void Skill::cast(Unit* caster, std::vector<Unit*> targets, float multiplier)
+// multiplier dari computeMultiplier(buat crit/modifying effect), 
+// statMultiplier dari constructor(base multiplier. contoh: deals 50% INT -> statMultiplier = 0.5)
+{
+        if (caster->getCurrentMana() < manaCost) {
+                std::cout << "Not enough mana to cast " << name << "!\n";
+                return;
+        }
+        caster->setCurrentMP(caster->getCurrentMana() - manaCost);
 
-    // Apply damage
-    if (skillType == SkillType::DAMAGE_SKILL) { 
-        if (isPhysical) {
-            for (Unit* target : targets) {
-                applyEffects(caster, target, targetEffect);
-            }
+        // Apply damage
+        if (skillType == SkillType::DAMAGE_SKILL) 
+        { 
+                if (isPhysical) 
+                {
+                        for (Unit* target : targets) 
+                        {
+                                if (target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*multiplier*statMultiplier, isPhysical) > 0) 
+                                {
+                                    applyEffects(caster, target, targetEffect);
+                                }
+                        }
+                }
+                else {
+                        for (Unit* target : targets) 
+                        {
+                                if (target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*multiplier*statMultiplier, isPhysical) > 0) 
+                                {
+                                    applyEffects(caster, target, targetEffect);
+                                }
+                        }
+                }
         }
-        else {
-            for (Unit* target : targets) {
-                target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*multiplier*statMultiplier, isPhysical);
-            }
+        else 
+        {
+                for (Unit* target : targets) 
+                {
+                        applyEffects(caster, target, targetEffect);
+                }
         }
-    }
-    else {
-        for (Unit* target : targets) {
-            applyEffects(caster, target, targetEffect);
-        }
-    }
-    // Apply caster effects
-    applyEffects(caster, caster, casterEffect);
+        // Apply caster effects
+        applyEffects(caster, caster, casterEffect);
 }
 
-void Skill::applyEffects(Unit* caster, Unit* target, std::vector<std::pair<std::shared_ptr<Effect>, float>> effects) {
-    for (const auto& effect : effects) {
-        if (RandomUtil::getFloat(0,100) <= effect.second) {
-            effect.first->apply(caster, target);
+void Skill::applyEffects(Unit* caster, Unit* target, std::vector<std::pair<std::shared_ptr<Effect>, float>> effects) 
+{
+        for (const auto& effect : effects) 
+        {
+                if (RandomUtil::getFloat(0,100) <= effect.second) {
+                        effect.first->apply(caster, target);
+                }
         }
-    }
 }
