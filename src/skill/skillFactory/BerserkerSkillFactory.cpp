@@ -177,7 +177,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2B(Character& owner) {
 
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3(Character& owner) {
   int manaCost = 50 + owner.getLevel() * 5;
-  auto strengthen = std::make_shared<StrengthenEffect>("Warsong", "Deal 30% more damage", 3, false, 1.3f);
+  auto strengthen = std::make_shared<StrengthenEffect>("Warsong", "Deal 30% more damage", 3, true, false, 1.3f);
   std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{strengthen, 100}};
 
   return std::make_shared<Skill>(
@@ -193,7 +193,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3(Character& owner) {
 
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive31(Character& owner) {
   int manaCost = 100 + owner.getLevel() * 10;
-  auto strengthen = std::make_shared<StrengthenEffect>("Warsong II", "Deal 50% more damage", 3, false, 1.5f);
+  auto strengthen = std::make_shared<StrengthenEffect>("Warsong II", "Deal 50% more damage", 3, true, false, 1.5f);
   std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{strengthen, 100}};
 
   return std::make_shared<Skill>(

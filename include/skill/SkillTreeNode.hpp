@@ -1,32 +1,32 @@
-#ifndef _SKILL_TREE_NODE_HPP
-#define _SKILL_TREE_NODE_HPP
+// #ifndef _SKILL_TREE_NODE_HPP
+// #define _SKILL_TREE_NODE_HPP
 
-#include "skill/Skill.hpp"
-#include <vector>
+// #include "skill/Skill.hpp"
+// #include <vector>
 
-class SkillTreeNode {
-private:
-  std::shared_ptr<Skill> skill;
-  std::vector<SkillTreeNode*> children;
-  std::vector<SkillTreeNode*> parents;
-  bool unlocked;
+// class SkillTreeNode {
+// private:
+//   std::shared_ptr<Skill> skill;
+//   std::vector<SkillTreeNode*> children;
+//   std::vector<SkillTreeNode*> parents;
+//   bool unlocked;
 
-public:
-  SkillTreeNode(std::shared_ptr<Skill> skill);
-  ~SkillTreeNode();
+// public:
+//   SkillTreeNode(std::shared_ptr<Skill> skill);
+//   ~SkillTreeNode();
 
-  std::shared_ptr<Skill> getSkill() const;
+//   std::shared_ptr<Skill> getSkill() const;
   
-  void addChild(SkillTreeNode* child);
-  void addParent(SkillTreeNode* parent);
+//   void addChild(SkillTreeNode* child);
+//   void addParent(SkillTreeNode* parent);
 
-  const std::vector<SkillTreeNode*>& getChildren() const;
-  const std::vector<SkillTreeNode*>& getParents() const;
+//   const std::vector<SkillTreeNode*>& getChildren() const;
+//   const std::vector<SkillTreeNode*>& getParents() const;
 
-  bool canUnlock() const;
-  void unlock();
-  void setUnlocked(bool val);
-  bool isUnlocked() const;
-};
+//   bool canUnlock() const;
+//   void unlock();
+//   void setUnlocked(bool val);
+//   bool isUnlocked() const;
+// };
 
-#endif
+// #endif
