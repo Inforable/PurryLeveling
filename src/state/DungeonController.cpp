@@ -12,10 +12,12 @@
 
 DungeonController::DungeonController(sf::RenderWindow &window,
                                      char startRank,
-                                     const std::string &tmxFile)
+                                     const std::string &tmxFile,
+                                     Inventory &inv)
     : window_(window),
       dungeon_(startRank),
-      hud_(HUD::Mode::Dungeon)
+      hud_(HUD::Mode::Dungeon),
+      inventory_(inv)
 {
     std::srand(unsigned(std::time(nullptr)));
 
@@ -220,6 +222,12 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     dialogue_.layout(window_);
     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
 
+    // load little bag icon for toggling inventory
+    if (!invIconTex_.loadFromFile("assets/images/ui/inventory-icon.png"))
+        throw std::runtime_error("Missing inventory icon");
+    invIcon_.setTexture(invIconTex_);
+    invIcon_.setPosition(10.f, 10.f);
+
     step_ = tileSize_.x; // unused
 }
 
@@ -243,6 +251,92 @@ void DungeonController::handleInput()
     sf::Event ev;
     while (window_.pollEvent(ev))
     {
+        // 1) Toggle inventory with I or icon click
+        if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::I)
+        {
+            std::cout << "I PRESSED" << std::endl;
+            showInventory_ = !showInventory_;
+            return;
+        }
+        if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left)
+        {
+            sf::Vector2f p(ev.mouseButton.x, ev.mouseButton.y);
+            if (invIcon_.getGlobalBounds().contains(p))
+            {
+                showInventory_ = !showInventory_;
+                return;
+            }
+        }
+        // 2) If inventory is shown, skip dungeon input
+        if (showInventory_)
+        {
+            // Close on Esc
+            if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Escape)
+            {
+                showInventory_ = false;
+                return;
+            }
+            // Click on an icon?
+            if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left)
+            {
+                sf::Vector2f ms(ev.mouseButton.x, ev.mouseButton.y);
+                inventoryGui_.draw(window_, inventory_); // ensure clickables_ is up to date
+                for (auto &cl : inventoryGui_.clickables_)
+                {
+                    if (cl.bounds.contains(ms))
+                    {
+                        // build choice list
+                        std::vector<std::string> opts;
+                        {
+                            std::string type = cl.item->getType();
+                            // pick the prompt key
+                            std::string prompt = (type == "Potion" ? "consume_prompt"
+                                                                   : (inventory_.getEquipped(cl.slot) == cl.item
+                                                                          ? "unequip_prompt"
+                                                                          : "equip_prompt"));
+
+                            dialogue_.startDialogue(prompt);
+                            while (dialogue_.isActive())
+                            {
+                                sf::Event e2;
+                                window_.pollEvent(e2);
+                                dialogue_.handleInput(e2);
+                                window_.clear();
+                                drawBackground();
+                                dialogue_.draw(window_);
+                                window_.display();
+                            }
+                            auto key = dialogue_.getCurrentKey();
+                            std::string slotKey;
+                            if (type == "Weapon")
+                                slotKey = "WEAPON";
+                            else if (type == "Armor_Head")
+                                slotKey = "ARMOR_HEAD";
+                            else if (type == "Armor_Body")
+                                slotKey = "ARMOR_BODY";
+                            else if (type == "Armor_Foot")
+                                slotKey = "ARMOR_FOOT";
+                            else if (type == "Pendant")
+                                slotKey = "PENDANT";
+                            else if (type == "Potion")
+                                slotKey = ""; // n/a
+
+                            if (key == "equip_confirm")
+                                inventory_.equipItem(slotKey, cl.item);
+                            if (key == "unequip_confirm")
+                                inventory_.unequipItem(slotKey);
+                            if (key == "consume_confirm")
+                                continue;
+                            // inventory_.consumePotion(cl.item);
+                        }
+                        break;
+                    }
+                }
+                return;
+            }
+            continue; // swallow all other events while inventory is open
+        }
+
         if (ev.type == sf::Event::Closed)
         {
             window_.close();
@@ -485,6 +579,9 @@ void DungeonController::drawBackground()
 void DungeonController::renderScene()
 {
     drawBackground();
+    window_.draw(invIcon_);
+    if (showInventory_)
+        inventoryGui_.draw(window_, inventory_);
     window_.display();
 }
 

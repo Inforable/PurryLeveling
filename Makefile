@@ -8,8 +8,8 @@ CXX        := g++
 CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE)
 
 # SFML flags
-SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system)
-SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system)
+SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system sfml-audio)
+SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system sfml-audio)
 
 # Dirs
 SRC_DIR    := src

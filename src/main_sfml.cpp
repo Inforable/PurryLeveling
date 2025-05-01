@@ -4,13 +4,19 @@
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
 #include "gui/LoadandSave_GUI.hpp"
+#include "gui/Gacha.hpp"
 #include "gui/ShopGUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
 
+// data
+ItemDatabase globalItemDB;
+Shop globalShop;
+Inventory globalInv;
+
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
 void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
 void runLoadandSave(sf::RenderWindow &win);
@@ -33,7 +39,7 @@ int showMenu(sf::RenderWindow &win,
     // center the whole menu block, then shift up a little
     const float spacing = 100.f;
     float blockHeight = spacing * (texts.size() - 1);
-    float startY = (H - blockHeight) / 2.f - 50.f; // -50 to nudge upward
+    float startY = (H - blockHeight) / 2.f - 50;
     for (size_t i = 0; i < texts.size(); ++i)
     {
         float x = (W - texts[i].getGlobalBounds().width) * .5f;
@@ -98,13 +104,6 @@ int main()
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.setPartnerName("Matoi");
-    dm.startDialogue("mission1_intro");
 
     while (window.isOpen())
     {
@@ -113,10 +112,6 @@ int main()
         {
             if (e.type == sf::Event::Closed)
                 return 0;
-            if (e.type == sf::Event::Resized)
-                dm.layout(window);
-            else
-                dm.handleInput(e);
         }
         window.clear();
         window.draw(bgSpr);
@@ -126,18 +121,18 @@ int main()
 
     // 2) Main menu
     std::vector<std::string> menu = {
-        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "EXIT"};
+        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
-        window.setTitle("My Game");
+        window.setTitle("ZZZ");
         int choice = showMenu(window, bgSpr, font, menu);
-        if (choice < 0 || choice == 4)
+        if (choice < 0 || choice == 5)
             break;
 
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window);
+            runDungeonChoice(window, globalInv);
             break;
         case 1:
             runShop(window);
@@ -147,8 +142,17 @@ int main()
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
             gui.run(window);
+            globalInv.printInventory();
+            // globalShop.printShop();
+            // globalItemDB.printItem();
+        }
+        break;
+        case 4:
+        {
+            GachaAnimation gacha(window);
+            gacha.run();
         }
         break;
         default:

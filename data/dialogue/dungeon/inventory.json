@@ -1,0 +1,53 @@
+{
+    "equip_prompt": {
+      "lines":[
+        { "speaker":"", "line":"Equip {itemName} to {slot}?", "expression":{} }
+      ],
+      "choices":[
+        { "text":"Yes", "next":"equip_confirm" },
+        { "text":"No",  "next":"cancel" }
+      ]
+    },
+    "equip_confirm": {
+      "lines":[
+        { "speaker":"", "line":"{itemName} equipped.", "expression":{} }
+      ],
+      "choices":[]
+    },
+    "unequip_prompt": {
+      "lines":[
+        { "speaker":"", "line":"Unequip {itemName} from {slot}?", "expression":{} }
+      ],
+      "choices":[
+        { "text":"Yes", "next":"unequip_confirm" },
+        { "text":"No",  "next":"cancel" }
+      ]
+    },
+    "unequip_confirm": {
+      "lines":[
+        { "speaker":"", "line":"Unequipped.", "expression":{} }
+      ],
+      "choices":[]
+    },
+    "consume_prompt": {
+      "lines":[
+        { "speaker":"", "line":"Consume {itemName}?", "expression":{} }
+      ],
+      "choices":[
+        { "text":"Yes", "next":"consume_confirm" },
+        { "text":"No",  "next":"cancel" }
+      ]
+    },
+    "consume_confirm": {
+      "lines":[
+        { "speaker":"", "line":"Consumed.", "expression":{} }
+      ],
+      "choices":[]
+    },
+    "cancel": {
+      "lines":[
+        { "speaker":"", "line":"Cancelled.", "expression":{} }
+      ],
+      "choices":[]
+    }
+  }
