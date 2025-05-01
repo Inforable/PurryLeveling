@@ -99,7 +99,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B(Character& owner) {
     return std::make_shared<Skill>("Slumberfang B", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2() {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
 //   auto skill = std::make_shared<Skill>(
 //       "Phantom Veil",
 //       "Hide for 3 turns. Lose 20% max mana each turn.",
@@ -114,7 +114,11 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2() {
     {hidden, 100},
   };
 
-  return std::make_shared<Skill>("Phantom Veil", 0, 2, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+  int manaCost = dynamic_cast<Assassin*>(&owner) 
+    ? 50 + owner.getLevel() * 10
+    : 0;
+
+  return std::make_shared<Skill>("Phantom Veil", manaCost, 2, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
@@ -123,9 +127,13 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
     {hidden, 100},
   };
 
+  int manaCost = dynamic_cast<Assassin*>(&owner) 
+    ? 100 + owner.getLevel() * 10
+    : 0;
+
   return std::make_shared<Skill>(
       "Phantom Veil II",
-      100,
+      manaCost,
       0,
       TargetType::SELF,
       SkillType::DAMAGE_SKILL,
@@ -140,9 +148,13 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A(Character& owner) {
     {hidden, 100},
   };
 
+  int manaCost = dynamic_cast<Assassin*>(&owner) 
+    ? 100 + owner.getLevel() * 10
+    : 0;
+
   return std::make_shared<Skill>(
       "Phantom Veil III",
-      100,
+      manaCost,
       0,
       TargetType::SELF,
       SkillType::DAMAGE_SKILL,
@@ -167,8 +179,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B(Character& owner) {
 
   return std::make_shared<Skill>(
       "Zephyrus' Wind",
-      100,
       manaCost,
+      2,
       TargetType::SELF,
       SkillType::EFFECT_SKILL,
       emptyEffects,
@@ -202,8 +214,11 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31(Character& owner) {
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3A(Character& owner) {
     std::shared_ptr<BlindEffect> blind = std::make_shared<BlindEffect>("Nox Aeterna Blind", "Blind -20% hit chance", 2, 20);
     std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {blind, 100} };
+    int manaCost = dynamic_cast<Assassin*>(&owner) 
+    ? 150 + owner.getLevel() * 10
+    : 0;
 
-    return std::make_shared<Skill>("Nox Aeterna", 100, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Nox Aeterna", manaCost, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B(Character& owner) {
