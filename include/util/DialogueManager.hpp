@@ -69,6 +69,8 @@ class DialogueManager {
 
         void startDialogue(const string& dialogueKey);
 
+        bool hasDialogueKey(const string& dialogueKey) const { return dialogueData.contains(dialogueKey); }
+
         bool advanceDialogue();
         void selectChoice(int choiceIndex);
 

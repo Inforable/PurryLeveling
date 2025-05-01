@@ -7,6 +7,11 @@ EventManager::EventManager(DialogueManager* dm, QuestManager* qm)
     : dialogueManager(dm), questManager(qm) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
+    int& stage = triggerStage[eventID];
+    bool doPre = (stage == 0);
+    bool doPost = (stage == 1);
+    stage == std::min(stage + 1, 2);
+
     switch (eventID) {
         case 0: //Act 1 - Chapter 1 - Intro
             file = "data/dialogue/act1/chapter1.json";
@@ -33,7 +38,6 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             key = "mission6_intro";
             break;
         case 1000: //Act 1 - Chapter 1 - Crashed Warden Drone
-            file = "data/dialogue/act1/chapter1.json";
             key = "mission1_audio_log_wt-3";
             break;
         case 1001: //Act 1 - Chapter 2 - Distorted Relic
@@ -52,7 +56,6 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             key = "mission3_anomaly_detected";
             break;
         case 3000: //Act 1 - Chapter 1 - Echo Fragment 1
-            file = "data/dialogue/act1/chapter1.json";
             key = "e-a1-1";
             break;
         case 3001: //Act 1 - Chapter 2 - Echo Fragment 2
@@ -64,49 +67,93 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
         case 3003: //Act 1 - Chapter 5 - Echo Fragment 4
             key = "mission5_echo_memory";
             break;
-        case 5000: //Act 1 - Chapter 1 - Mission End
-            file = "data/dialogue/act1/chapter1.json";
+        case 5000: //Act 1 - Chapter 1 - Post Combat
+            key = "mission1_combat";
+            break;
+        case 5001: //Act 1 - Chapter 2 - Post Mob Combat
+            key = "mission2_combat";
+            break;
+        case 5002: //Act 1 - Chapter 2 - Mini Boss Fight
+            key = "mission2_mini_boss_fight";
+            if (stage == 1) completeQuest();
+            break;
+        case 5003: //Act 1 - Chapter 3 - Post Mob Combat
+            key = "mission3_combat";
+            break;
+        case 5004: //Act 1 - Chapter 3 - Boss Fight
+            key = "mission3_boss_fight";
+            break;
+        case 5005: //Act 1 - Chapter 4 - Pre Mob Combat
+            key = "mission4_combat";
+            break;
+        case 5006: //Act 1 - Chapter 4 - Boss Fight
+            key = "mission4_boss_fight";
+            if (stage == 1) completeQuest();
+            break;
+        case 5007: //Act 1 - Chapter 5 - Mob Fight
+            key = "mission5_combat";
+            break;
+        case 5008: //Act 1 - Chapter 6 - Mob Fight
+            key = "mission6_combat";
+            break;
+        case 5009: //Act 1 - Chapter 6 - Boss Fight
+            key = "mission6_boss_fight";
+            break;
+        case 5010: //Act 1 - Chapter 6 - ???
+            key = "mission6_???";
+            break;
+        case 7000: //Act 1 - Chapter 1 - End
             key = "mission1_end";
             completeQuest();
             //Quest Objective Complete
             break;
-        case 5001: //Act 1 - Chapter 2 - Mission End
-            key = "mission2_end";
-            completeQuest();
-            //Quest Objective Complete
-            break;
-        case 5002: //Act 1 - Chapter 3 - Mission End
+        case 7001: //Act 1 - Chapter 3 - End
             key = "mission3_end";
             completeQuest();
             //Quest Objective Complete
             break;
-        case 5003: //Act 1 - Chapter 4 - Mission End
-            key = "mission4_end";
-            completeQuest();
-            //Quest Objective Complete
-            break;
-        case 5004: //Act 1 - Chapter 5 - Mission End
+        case 7002: //Act 1 - Chapter 5 - End
             key = "mission5_end";
             completeQuest();
             //Quest Objective Complete
             break;
-        case 7000: //Act 1 - Chapter 6 - Good End
+        case 7003: //Act 1 - Chapter 6 - Good End
             key = "good_ending";
             completeQuest();
             //Quest Objective Complete
             break;
-        case 7001: //Act 1 - Chapter 6 - Bad End
+        case 7004: //Act1 - Chapter 6 - Bad End
             key = "bad_ending";
             completeQuest();
             //Quest Objective Complete
+            break;
+        default:
             break;
     }
 
     dialogueManager->loadDialogueFromFile(file);
     cout << file << endl;
-    dialogueManager->startDialogue(key);
-    dialogueManager->layout(window);
-    cout << key << endl;
+
+    std::string playKey;
+    if (doPre) {
+        // first try the pre-suffix, then fallback to the base
+        if      (dialogueManager->hasDialogueKey(key + "_pre"))
+            playKey = key + "_pre";
+        else if (dialogueManager->hasDialogueKey(key))
+            playKey = key;
+    }
+    else if (doPost) {
+        // only try the post-suffix; no fallback to base here
+        if (dialogueManager->hasDialogueKey(key + "_post"))
+            playKey = key + "_post";
+    }
+    // else (stage >= 2) → do nothing
+
+    // 5) If we found something, show it
+    if (!playKey.empty()) {
+        dialogueManager->startDialogue(playKey);
+        dialogueManager->layout(window);
+    }
 }
 
 void EventManager::completeQuest() { questManager->completeQuest(questManager->getLastSelectedQuest()); cout << "Quest Completed: " << questManager->getLastSelectedQuest() << endl; }
