@@ -38,11 +38,13 @@ class DialogueManager {
         string playerName;
         string partnerName;
         string itemName;
+        string itemSlot;
 
         unordered_map<string, string> replacements = {
             {"{player}", playerName},
             {"{partner}", partnerName},
-            {"{item}", itemName}
+            {"{itemName}", itemName},
+            {"{slot}", itemSlot}
         };
 
         Font& font;
@@ -81,6 +83,7 @@ class DialogueManager {
         void setPlayerName(const string& name);
         void setPartnerName(const string& name);
         void setItemName(const string& name);
+        void setItemSlot(const string& slot);
         bool isActive() const { return isDialogueActive; }
         bool hasChoices() const { return showingChoices; }
         void layout(const RenderWindow& win);
