@@ -5,7 +5,7 @@
 #include "skill/skill/Skill.hpp"
 #include "skill/SkillTree.hpp"
 #include "inventory/Inventory.hpp"
-#include "inventory/Equipment.hpp"
+// #include "equipment/Equipment.hpp"
 #include <map>
 
 class Character : public Unit
@@ -22,7 +22,7 @@ protected:
 public:
     Character();
     Character(std::string name);
-    Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped);
+    Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Inventory *equipped);
     virtual ~Character();
 
     int getExp() const;
@@ -40,9 +40,9 @@ public:
     static void spendGold(int amount);
 
     Inventory* getInventory();
-    Equipment* getEquipment() const;
+    // Equipment* getEquipment() const;
 
-    virtual void setSkillTree(bool isFromSave) = 0;
+    virtual void setSkillTree() = 0;
     void attack(Unit *target) override;
     virtual void reset();
     virtual int onDamageTaken(Unit* caster, int damage) override;

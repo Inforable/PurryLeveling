@@ -1,5 +1,10 @@
+// src/state/DungeonController.cpp
 #include "state/DungeonController.hpp"
 #include "character/Fighter.hpp"
+#include "mob/Mob.hpp"
+#include "assets/Assets.hpp"
+#include "util/DialogueManager.hpp"
+
 #include <cstdlib>
 #include <ctime>
 #include <iostream>
@@ -7,13 +12,17 @@
 
 DungeonController::DungeonController(sf::RenderWindow &window,
                                      char startRank,
-                                     const std::string &tmxFile)
-    : window_(window), dungeon_(startRank), hud_(HUD::Mode::Dungeon)
+                                     const std::string &tmxFile,
+                                     Inventory &inv)
+    : window_(window),
+      dungeon_(startRank),
+      hud_(HUD::Mode::Dungeon),
+      inventory_(inv)
 {
     std::srand(unsigned(std::time(nullptr)));
 
     //
-    // 1) Load the 21×15 template room
+    // 1) Load & bake the 21×15 template room
     //
     if (!map_.load(tmxFile))
         throw std::runtime_error("Failed to load template: " + tmxFile);
@@ -26,23 +35,23 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     firstGID_ = tileset.getFirstGID();
     auto tsz = map_.getTileSize();
     tileSize_ = {float(tsz.x), float(tsz.y)};
-    unsigned cols = floorTex_.getSize().x / tsz.x;
 
-    // Bake only the first layer
-    unsigned templateCols = 0, templateRows = 0;
+    // bake only the first tile‐layer into a VA
     for (auto &layerPtr : map_.getLayers())
     {
         if (layerPtr->getType() != tmx::Layer::Type::Tile)
             continue;
-
         auto const &TL = layerPtr->getLayerAs<tmx::TileLayer>();
         auto dims = TL.getSize();
-        templateCols = dims.x;
-        templateRows = dims.y;
+        templateCols_ = dims.x;
+        templateRows_ = dims.y;
         auto const &tiles = TL.getTiles();
 
         sf::VertexArray va(sf::Quads, dims.x * dims.y * 4);
+        unsigned cols = floorTex_.getSize().x / tsz.x;
+
         for (unsigned y = 0; y < dims.y; ++y)
+        {
             for (unsigned x = 0; x < dims.x; ++x)
             {
                 unsigned i = x + y * dims.x;
@@ -65,69 +74,161 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                 va[v + 2].texCoords = {tx + tileSize_.x, ty + tileSize_.y};
                 va[v + 3].texCoords = {tx, ty + tileSize_.y};
             }
+        }
 
         floorLayers_.push_back(std::move(va));
-        break; // only the first tile layer
+        break;
     }
 
     //
-    // 2) Compute the map → window scale
+    // 2) Compute map→window scale & allocate RT
     //
     auto winSz = window_.getSize();
-    float mapPxW = float(templateCols) * tileSize_.x;
-    float mapPxH = float(templateRows) * tileSize_.y;
+    float mapPxW = float(templateCols_) * tileSize_.x;
+    float mapPxH = float(templateRows_) * tileSize_.y;
     mapScaleX_ = float(winSz.x) / mapPxW;
     mapScaleY_ = float(winSz.y) / mapPxH;
-
-    //
-    // 3) Create offscreen buffer at *map* resolution
-    //
     sceneRT_.create(unsigned(mapPxW), unsigned(mapPxH));
 
     //
-    // 4) Load mob & chest textures
+    // 3) Load TEXTURES
     //
-    if (!mobTex_.loadFromFile("assets/images/unit/mob/mob.png"))
-        throw std::runtime_error("Missing mob.png");
-    if (!chestTex_.loadFromFile("assets/images/objects/chest.png"))
-        throw std::runtime_error("Missing chest.png");
-    mobTex_.setSmooth(false);
+    if (!chestTex_.loadFromFile(Assets::getChestPath()))
+        throw runtime_error("Missing " + Assets::getChestPath());
     chestTex_.setSmooth(false);
+    chestSpr_.setTexture(chestTex_);
+    chestSpr_.setOrigin(chestTex_.getSize().x / 2.f,
+                        chestTex_.getSize().y / 2.f);
+
+    // load open‐chest
+    if (!chestOpenTex_.loadFromFile(Assets::getChestOpenPath()))
+        throw runtime_error("Missing " + Assets::getChestOpenPath());
+    chestOpenTex_.setSmooth(false);
+    chestOpenSpr_.setTexture(chestOpenTex_);
+    chestOpenSpr_.setOrigin(chestOpenTex_.getSize().x / 2.f,
+                            chestOpenTex_.getSize().y / 2.f);
+
+    if (!regenTex_.loadFromFile(Assets::getRegenPath()))
+        throw std::runtime_error("Missing " + Assets::getRegenPath());
+    regenTex_.setSmooth(false);
+    regenSpr_.setTexture(regenTex_);
+    regenSpr_.setOrigin(regenTex_.getSize().x / 2.f, regenTex_.getSize().y / 2.f);
+
+    // load horizontal door
+    if (!horizontalDoorTex_.loadFromFile("assets/images/objects/horizontal_door.png"))
+        throw std::runtime_error("Missing horizontal_door.png");
+    horizontalDoorTex_.setSmooth(false);
+    horizontalDoorSpr_.setTexture(horizontalDoorTex_);
+    horizontalDoorSpr_.setOrigin(
+        horizontalDoorTex_.getSize().x / 2.f,
+        horizontalDoorTex_.getSize().y / 2.f);
+
+    // load vertical door
+    if (!verticalDoorTex_.loadFromFile("assets/images/objects/vertical_door.png"))
+        throw std::runtime_error("Missing vertical_door.png");
+    verticalDoorTex_.setSmooth(false);
+    verticalDoorSpr_.setTexture(verticalDoorTex_);
+    verticalDoorSpr_.setOrigin(
+        verticalDoorTex_.getSize().x / 2.f,
+        verticalDoorTex_.getSize().y / 2.f);
 
     //
-    // 5) Torch shader
+    // 4) Torch shader (radius + falloff supplied, texture bound once)
     //
-    if (!torchShader_.loadFromFile("src/gui/shaders/torch.frag", sf::Shader::Fragment))
+    if (!torchShader_.loadFromFile(Assets::getTorchFrag(), sf::Shader::Fragment))
         throw std::runtime_error("Failed to load torch shader");
     torchShader_.setUniform("radius", 100.f);
-    torchShader_.setUniform("falloff", 350.f);
+    torchShader_.setUniform("falloff", 400.f);
     torchShader_.setUniform("texture", sf::Shader::CurrentTexture);
 
     //
-    // 6) Build dynamic dungeon backend
+    // 5) Build dynamic backend & initial chamber
     //
     currentFloor_ = dungeon_.getFloor(dungeon_.getFloorNumber());
     currentFloor_->printFloor();
     curChamber_ = {0, 0};
     currentFloor_->visitChamber(0, 0);
 
+    // 5) Decorator setup, in DungeonController::DungeonController
+    decorations_ = std::make_unique<DecorationsManager>(
+        templateCols_, templateRows_,
+        tileSize_.x, tileSize_.y);
+
+    // Here is where you *specify* the four layouts and their texture keys:
+    decorations_->loadLayouts({
+                                  {{9, 5}, {11, 5}}, // layout #0: tile coords for “torch”
+                                  {{9, 5}, {11, 5}}, // layout #1: tile coords for “flag”
+                                  {{12, 8}},         // layout #2: tile coords for “keys”
+                                  {{12, 8}, {8, 8}}  // layout #3: tile coords for “peaks”
+                              },
+                              {"torch", "flag", "keys", "peaks"});
+
+    // Now build chamberCombo_ to pick one of those 0..3 for each chamber...
+    std::vector<sf::Vector2i> coords;
+    for (int y = 0; y < currentFloor_->getHeight(); ++y)
+        for (int x = 0; x < currentFloor_->getWidth(); ++x)
+            if (currentFloor_->getChamber(x, y))
+                coords.emplace_back(x, y);
+
+    size_t C = decorations_->getComboCount(); // ==4
+    for (size_t i = 0; i < coords.size(); ++i)
+        chamberCombo_[coords[i]] = i % C;
+
+    // Finally generate the start‐room’s deco:
+    decorations_->generateForChamber(
+        curChamber_.x,
+        curChamber_.y,
+        chamberCombo_[curChamber_]);
+
     //
-    // 7) Create hero and center it in map-space
+    // 6) Create hero & place off-center (room for mob/chest)
     //
     party_.push_back(std::make_unique<Fighter>("Hero"));
     hero_ = party_.back().get();
     hero_->initIdleFromSheet(
-        "assets/images/unit/character/fighter/Soldier-Idle.png",
+        Assets::getFighterIdlePath(),
         100, 100, 6, 24, 24, 6.f, 20.f);
     hud_.setUnit(hero_);
 
-    // center origin & position
     auto b = hero_->getIdleSprite().getLocalBounds();
     hero_->setIdleOrigin(b.width / 2.f, b.height / 2.f);
-    // hero_->setIdlePosition(mapPxW / 2.f, mapPxH / 2.f);
-    hero_->setIdlePosition(
-        mapPxW / 2.f - tileSize_.x,
-        mapPxH / 2.f);
+    hero_->setIdlePosition(mapPxW / 2.f - tileSize_.x, mapPxH / 2.f);
+
+    //
+    // 7) Instantiate mobPool_ by counting 'M'-chambers
+    //
+    int mobCount = currentFloor_->getMobChamberCount();
+    std::vector<std::string> types = {"skeleton1", "skeleton2", "skull", "vampire"};
+    mobPool_.reserve(mobCount);
+    for (int i = 0; i < mobCount; ++i)
+    {
+        auto &nm = types[i % types.size()];
+        auto m = std::make_unique<Mob>(nm, 1, 0);
+        m->initIdleFromFiles(
+            Assets::getMobIdleFolder(nm),
+            Assets::getMobIdleBase(nm),
+            /*count=*/4, /*fps=*/6.f, /*size=*/75.f);
+        // scale mob to match hero height
+        auto hb = hero_->getIdleSprite().getLocalBounds();
+        auto mb = m->getIdleSprite().getLocalBounds();
+        float scale = hb.height / mb.height;
+        m->setIdleScale(scale);
+        mobPool_.push_back(std::move(m));
+    }
+
+    //
+    // 8) Load dialogue JSON
+    //
+    dialogue_.layout(window_);
+    dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+
+    // load little bag icon for toggling inventory
+    if (!invIconTex_.loadFromFile("assets/images/ui/inventory-icon.png"))
+        throw std::runtime_error("Missing inventory icon");
+    invIcon_.setTexture(invIconTex_);
+    invIcon_.setPosition(10.f, 10.f);
+
+    step_ = tileSize_.x; // unused
 }
 
 void DungeonController::run()
@@ -137,7 +238,10 @@ void DungeonController::run()
     {
         handleInput();
         float dt = clk.restart().asSeconds();
+        decorations_->update(dt);
         hero_->updateIdle(dt);
+        for (auto &m : mobPool_)
+            m->updateIdle(dt);
         renderScene();
     }
 }
@@ -147,14 +251,102 @@ void DungeonController::handleInput()
     sf::Event ev;
     while (window_.pollEvent(ev))
     {
-        if (ev.type == sf::Event::Closed)
-            window_.close();
+        // 1) Toggle inventory with I or icon click
+        if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::I)
+        {
+            std::cout << "I PRESSED" << std::endl;
+            showInventory_ = !showInventory_;
+            return;
+        }
+        if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left)
+        {
+            sf::Vector2f p(ev.mouseButton.x, ev.mouseButton.y);
+            if (invIcon_.getGlobalBounds().contains(p))
+            {
+                showInventory_ = !showInventory_;
+                return;
+            }
+        }
+        // 2) If inventory is shown, skip dungeon input
+        if (showInventory_)
+        {
+            // Close on Esc
+            if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Escape)
+            {
+                showInventory_ = false;
+                return;
+            }
+            // Click on an icon?
+            if (ev.type == sf::Event::MouseButtonPressed && ev.mouseButton.button == sf::Mouse::Left)
+            {
+                sf::Vector2f ms(ev.mouseButton.x, ev.mouseButton.y);
+                inventoryGui_.draw(window_, inventory_); // ensure clickables_ is up to date
+                for (auto &cl : inventoryGui_.clickables_)
+                {
+                    if (cl.bounds.contains(ms))
+                    {
+                        // build choice list
+                        std::vector<std::string> opts;
+                        {
+                            std::string type = cl.item->getType();
+                            // pick the prompt key
+                            std::string prompt = (type == "Potion" ? "consume_prompt"
+                                                                   : (inventory_.getEquipped(cl.slot) == cl.item
+                                                                          ? "unequip_prompt"
+                                                                          : "equip_prompt"));
 
+                            dialogue_.startDialogue(prompt);
+                            while (dialogue_.isActive())
+                            {
+                                sf::Event e2;
+                                window_.pollEvent(e2);
+                                dialogue_.handleInput(e2);
+                                window_.clear();
+                                drawBackground();
+                                dialogue_.draw(window_);
+                                window_.display();
+                            }
+                            auto key = dialogue_.getCurrentKey();
+                            std::string slotKey;
+                            if (type == "Weapon")
+                                slotKey = "WEAPON";
+                            else if (type == "Armor_Head")
+                                slotKey = "ARMOR_HEAD";
+                            else if (type == "Armor_Body")
+                                slotKey = "ARMOR_BODY";
+                            else if (type == "Armor_Foot")
+                                slotKey = "ARMOR_FOOT";
+                            else if (type == "Pendant")
+                                slotKey = "PENDANT";
+                            else if (type == "Potion")
+                                slotKey = ""; // n/a
+
+                            if (key == "equip_confirm")
+                                inventory_.equipItem(slotKey, cl.item);
+                            if (key == "unequip_confirm")
+                                inventory_.unequipItem(slotKey);
+                            if (key == "consume_confirm")
+                                continue;
+                            // inventory_.consumePotion(cl.item);
+                        }
+                        break;
+                    }
+                }
+                return;
+            }
+            continue; // swallow all other events while inventory is open
+        }
+
+        if (ev.type == sf::Event::Closed)
+        {
+            window_.close();
+            return;
+        }
         if (ev.type == sf::Event::KeyPressed)
         {
             int ox = curChamber_.x, oy = curChamber_.y;
             int nx = ox, ny = oy;
-            Chamber *room = currentFloor_->getChamber(ox, oy);
+            auto room = currentFloor_->getChamber(ox, oy);
             if (room)
             {
                 if (ev.key.code == sf::Keyboard::Left && room->getLeft())
@@ -166,78 +358,231 @@ void DungeonController::handleInput()
                 if (ev.key.code == sf::Keyboard::Down && room->getDown())
                     ny++;
             }
-
             if (nx != ox || ny != oy)
             {
+                // DECORATION ASSIGNMENT
                 curChamber_ = {nx, ny};
                 currentFloor_->visitChamber(nx, ny);
 
+                // only assign combo on *first* visit
+                if (chamberCombo_.find(curChamber_) == chamberCombo_.end())
+                {
+                    chamberCombo_[curChamber_] = nextDeco_;
+                    nextDeco_ = (nextDeco_ + 1) % decorations_->getComboCount();
+                }
+
+                // use that chamber’s combo
+                size_t combo = chamberCombo_[curChamber_];
+                decorations_->generateForChamber(nx, ny, combo);
+
+                auto *c = currentFloor_->getChamber(nx, ny);
+
+                if (c)
+                {
+                    std::cout
+                        << "Chamber @(" << nx << "," << ny << ")\n"
+                        << "UP      =" << c->getUp() << "\n"
+                        << "DOWN    =" << c->getDown() << "\n"
+                        << "LEFT    =" << c->getLeft() << "\n"
+                        << "RIGHT   =" << c->getRight() << "\n";
+                }
+
+                // MOB chamber?
+                if (c && c->getType() == 'M')
+                {
+                    currentMobIdx_ = nextMobIdx_;
+                    nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
+                    std::cout << "[Mob] idx=" << currentMobIdx_
+                              << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
+                }
+                // CHEST chamber?
+                if (c && c->getType() == 'C')
+                {
+                    auto *ch = static_cast<ChestChamber *>(c);
+                    if (ch->getIsOpened())
+                    {
+                        dialogue_.startDialogue("chest_already_opened");
+                    }
+                    else
+                    {
+                        dialogue_.startDialogue("chest_prompt");
+                    }
+                    // show dialogue
+                    while (dialogue_.isActive())
+                    {
+                        sf::Event e2;
+                        window_.pollEvent(e2);
+                        dialogue_.handleInput(e2);
+                        window_.clear();
+                        drawBackground();
+                        dialogue_.draw(window_);
+                        window_.display();
+                    }
+                    // if we just opened it, call openChest()
+                    if (!ch->getIsOpened() && dialogue_.getCurrentKey() == "chest_opened")
+                        ch->openChest();
+
+                    currentFloor_->visitChamber(nx, ny);
+                    continue;
+                }
+
+                // REGEN chamber?
+                if (c && c->getType() == 'R')
+                {
+                    auto *rg = static_cast<RegenChamber *>(c);
+                    if (rg->getIsUsed())
+                    {
+                        dialogue_.startDialogue("regen_already_used");
+                    }
+                    else
+                    {
+                        dialogue_.startDialogue("regen_prompt");
+                    }
+                    while (dialogue_.isActive())
+                    {
+                        sf::Event e2;
+                        window_.pollEvent(e2);
+                        dialogue_.handleInput(e2);
+                        window_.clear();
+                        drawBackground();
+                        dialogue_.draw(window_);
+                        window_.display();
+                    }
+                    if (!rg->getIsUsed() && dialogue_.getCurrentKey() == "regen_used")
+                        rg->regenerate();
+
+                    currentFloor_->visitChamber(nx, ny);
+                    continue;
+                }
+
                 std::cout << "Rank=" << dungeon_.getRank()
-                          << "  Floor=" << dungeon_.getFloorNumber() << "\n";
-                std::cout << "Moved to chamber (" << nx << "," << ny << ")"
-                          << "  Type=" << currentFloor_->getChamber(nx, ny)->getType()
-                          << "\n";
+                          << " Floor=" << dungeon_.getFloorNumber() << "\n";
+                std::cout << "Moved to (" << nx << "," << ny << ") Type="
+                          << (c ? c->getType() : '?') << "\n";
                 currentFloor_->printFloorRevealed();
             }
         }
     }
 }
 
-void DungeonController::renderScene()
+void DungeonController::drawBackground()
 {
-    // 1) Draw floor into sceneRT_
+    // 1) Draw floor + dynamic objects + hero into sceneRT_
     sceneRT_.clear();
     for (auto &va : floorLayers_)
         sceneRT_.draw(va, &floorTex_);
 
-    // 2) Based on current chamber type, draw mob or chest
-    Chamber *here = currentFloor_->getChamber(curChamber_.x, curChamber_.y);
-    if (here)
+    decorations_->draw(sceneRT_);
+
+    auto *r = currentFloor_->getChamber(curChamber_.x, curChamber_.y);
+    if (r)
     {
-        sf::Sprite spr;
-        if (here->getType() == 'M')
+        // above?
+        if (!r->getUp())
         {
-            spr.setTexture(mobTex_);
-            spr.setOrigin(8.f, 8.f); // 16×16 → origin at center
-            // place to the RIGHT of hero
-            spr.setPosition(
-                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 0.5f, 0.f));
-            sceneRT_.draw(spr);
+            horizontalDoorSpr_.setPosition(
+                tileSize_.x * 10.5f, tileSize_.y * 5.f);
+            sceneRT_.draw(horizontalDoorSpr_);
         }
-        else if (here->getType() == 'C')
+        // below?
+        if (!r->getDown())
         {
-            spr.setTexture(chestTex_);
-            spr.setOrigin(8.f, 8.f);
-            // place to the LEFT of hero
-            spr.setPosition(
-                hero_->getIdlePosition() - sf::Vector2f(tileSize_.x * 0.5f, 0.f));
-            sceneRT_.draw(spr);
+            horizontalDoorSpr_.setPosition(
+                tileSize_.x * 10.5f, tileSize_.y * 10.0f);
+            sceneRT_.draw(horizontalDoorSpr_);
+        }
+        // right?
+        if (!r->getRight())
+        {
+            verticalDoorSpr_.setPosition(
+                tileSize_.x * 14.0f, tileSize_.y * 7.5f);
+            sceneRT_.draw(verticalDoorSpr_);
+        }
+        // left?
+        if (!r->getLeft())
+        {
+            verticalDoorSpr_.setPosition(
+                tileSize_.x * 7.f, tileSize_.y * 7.5f);
+            sceneRT_.draw(verticalDoorSpr_);
         }
     }
 
-    // 3) Draw hero on top
+    if (r)
+    {
+        char t = r->getType();
+        if (t == 'M' && !mobPool_.empty())
+        {
+            auto &m = mobPool_[currentMobIdx_];
+            constexpr float MOB_SCALE = 1.0f;
+            m->setIdleScale(MOB_SCALE);
+            m->setIdlePosition(
+                hero_->getIdlePosition().x + tileSize_.x * 1.5f,
+                hero_->getIdlePosition().y - tileSize_.y * 0.5f);
+            m->drawIdle(sceneRT_);
+        }
+        else if (t == 'C')
+        {
+            constexpr float CHEST_SCALE = 1.0f;
+            chestSpr_.setScale(CHEST_SCALE, CHEST_SCALE);
+            auto *ch = static_cast<ChestChamber *>(r);
+            sf::Sprite &spr = ch->getIsOpened()
+                                  ? chestOpenSpr_
+                                  : chestSpr_;
+            spr.setPosition(
+                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 1.5f, 0));
+            sceneRT_.draw(spr);
+        }
+        else if (t == 'R')
+        {
+            constexpr float REGEN_SCALE = 1.0f;
+            regenSpr_.setScale(REGEN_SCALE, REGEN_SCALE);
+            regenSpr_.setPosition(
+                hero_->getIdlePosition() + sf::Vector2f(tileSize_.x * 1.5f, 0));
+            sceneRT_.draw(regenSpr_);
+        }
+    }
+
     hero_->drawIdle(sceneRT_);
+    for (auto &anim : torches_)
+        anim.draw(sceneRT_);
     sceneRT_.display();
 
-    // 4) Tell torch where our hero is (in window coords)
-    auto h = hero_->getIdlePosition(); // map coords
-    sf::Glsl::Vec2 lightWindow{h.x * mapScaleX_, h.y * mapScaleY_};
-    torchShader_.setUniform("lightPos", lightWindow);
+    // 2) Torch‐shader: compute hero's window‐pixel pos exactly as before
+    auto h = hero_->getIdlePosition(); // map‐space coords
+    // convert to window‐pixels using the same center+scale logic as we draw the RT
+    auto winSz = window_.getSize();
+    float mapPxW = float(templateCols_) * (tileSize_.x * 0.9f);
+    float mapPxH = float(templateRows_) * tileSize_.y;
+    constexpr float EXTRA_ZOOM = 1.6f;
 
-    // 5) Composite out→screen, centered + scaled + extra zoom
+    float lightX = (h.x - mapPxW / 2.f) * (mapScaleX_ * EXTRA_ZOOM) + winSz.x / 2.f;
+    float lightY = (h.y - mapPxH / 2.f) * (mapScaleY_ * EXTRA_ZOOM) + winSz.y / 2.f;
+
+    torchShader_.setUniform("lightPos", sf::Glsl::Vec2{lightX, lightY});
+
+    // 3) Composite RT→window (centered + zoomed)
     window_.clear();
     window_.setView(window_.getDefaultView());
-    sf::Sprite out(sceneRT_.getTexture());
-    auto rtSz = sceneRT_.getTexture().getSize();
-    out.setOrigin(rtSz.x / 2.f, rtSz.y / 2.f);
-    auto winSz = window_.getSize();
-    out.setPosition(winSz.x / 2.f, winSz.y / 2.f);
-    constexpr float EXTRA_ZOOM = 1.4f;
-    out.setScale(mapScaleX_ * EXTRA_ZOOM, mapScaleY_ * EXTRA_ZOOM);
-    window_.draw(out, &torchShader_);
 
-    // 6) HUD
+    sf::Sprite out(sceneRT_.getTexture());
+    auto sz = sceneRT_.getTexture().getSize();
+    out.setOrigin(sz.x / 2.f, sz.y / 2.f);
+    auto ws = window_.getSize();
+    out.setPosition(ws.x / 2.f, ws.y / 2.f);
+    out.setScale(mapScaleX_ * EXTRA_ZOOM, mapScaleY_ * EXTRA_ZOOM);
+
+    window_.draw(out, &torchShader_);
     hud_.update();
     hud_.draw(window_);
+}
+
+void DungeonController::renderScene()
+{
+    drawBackground();
+    window_.draw(invIcon_);
+    if (showInventory_)
+        inventoryGui_.draw(window_, inventory_);
     window_.display();
 }
+
+void DungeonController::renderMinimap() {}

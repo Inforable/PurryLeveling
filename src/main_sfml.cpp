@@ -3,14 +3,22 @@
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "gui/LoadandSave_GUI.hpp"
+#include "gui/Gacha.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
 
+// data
+ItemDatabase globalItemDB;
+Shop globalShop;
+Inventory globalInv;
+
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
 void runShop(sf::RenderWindow &win);
 void runTavern(sf::RenderWindow &win);
+void runLoadandSave(sf::RenderWindow &win);
 
 // show vertical menu, return index or ‑1
 int showMenu(sf::RenderWindow &win,
@@ -19,6 +27,7 @@ int showMenu(sf::RenderWindow &win,
              const std::vector<std::string> &items)
 {
     const unsigned W = win.getSize().x;
+    const unsigned H = win.getSize().y;
     std::vector<sf::Text> texts;
     for (auto &s : items)
     {
@@ -26,10 +35,14 @@ int showMenu(sf::RenderWindow &win,
         t.setFillColor(sf::Color::White);
         texts.push_back(t);
     }
+    // center the whole menu block, then shift up a little
+    const float spacing = 100.f;
+    float blockHeight = spacing * (texts.size() - 1);
+    float startY = (H - blockHeight) / 2.f - 50;
     for (size_t i = 0; i < texts.size(); ++i)
     {
         float x = (W - texts[i].getGlobalBounds().width) * .5f;
-        float y = 200.f + i * 100.f;
+        float y = startY + i * spacing;
         texts[i].setPosition(x, y);
     }
 
@@ -71,6 +84,9 @@ int main()
     sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
 
+    // CONFIG PATH
+    std::string configPath;
+
     // load background (cover‑fit)
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/main-menu-bg.png"))
@@ -87,12 +103,6 @@ int main()
     if (!font.loadFromFile("assets/fonts/Silver.ttf"))
         font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // 1) Dialogue intro
-    DialogueManager dm;
-    dm.layout(window);
-    dm.loadDialogueFromFile("data/dialogue/act1/chapter1.json");
-    dm.setPlayerName("Ash");
-    dm.startDialogue("mission1_intro");
 
     while (window.isOpen())
     {
@@ -101,33 +111,27 @@ int main()
         {
             if (e.type == sf::Event::Closed)
                 return 0;
-            if (e.type == sf::Event::Resized)
-                dm.layout(window);
-            else
-                dm.handleInput(e);
         }
         window.clear();
         window.draw(bgSpr);
-        dm.draw(window);
         window.display();
-        if (dm.isActive())
-            break;
+        break;
     }
 
     // 2) Main menu
     std::vector<std::string> menu = {
-        "ENTER DUNGEON", "SHOP", "TAVERN", "EXIT"};
+        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
-        window.setTitle("My Game");
+        window.setTitle("ZZZ");
         int choice = showMenu(window, bgSpr, font, menu);
-        if (choice < 0 || choice == 3)
+        if (choice < 0 || choice == 5)
             break;
 
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window);
+            runDungeonChoice(window, globalInv);
             break;
         case 1:
             runShop(window);
@@ -135,6 +139,21 @@ int main()
         case 2:
             runTavern(window);
             break;
+        case 3:
+        {
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
+            gui.run(window);
+            globalInv.printInventory();
+            // globalShop.printShop();
+            // globalItemDB.printItem();
+        }
+        break;
+        case 4:
+        {
+            GachaAnimation gacha(window);
+            gacha.run();
+        }
+        break;
         default:
             break;
         }

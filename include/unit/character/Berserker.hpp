@@ -14,7 +14,7 @@ private:
 public:
   Berserker(const std::string& name);
   Berserker();
-  Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped);
+  Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped);
 
   void attack(Unit* target) override;
   void useSkill(const std::string& skillName, std::vector<Unit*> target) override;

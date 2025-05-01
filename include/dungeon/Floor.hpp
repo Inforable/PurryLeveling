@@ -9,7 +9,7 @@
 using namespace std;
 #include <array>
 #define MAX_MAIN_CHAMBER_COUNT 7 // E = 1, D = 2, C = 3, B = 4, A = 5, S = 6
-#define CHEST_SPAWN_CHANCE 10
+#define CHEST_SPAWN_CHANCE 75
 #include <unordered_map>
 
 class Floor
@@ -162,6 +162,8 @@ public:
 
     int getWidth() const;
     int getHeight() const;
+
+    int getMobChamberCount() const;
 };
 
 #endif

@@ -125,10 +125,7 @@ void Assassin::levelUp() {
 //     Unit::clampHP();
 // }
 
-void Assassin::setSkillTree(bool isFromSave) {
-    if (!isFromSave){
-        
-    }
+void Assassin::setSkillTree() {
 }
 
 float Assassin::computeMultiplier(std::shared_ptr<Skill> skill) {

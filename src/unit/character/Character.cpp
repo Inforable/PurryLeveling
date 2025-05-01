@@ -18,7 +18,7 @@ Character::Character(string name)
     this->tag = Tag::PLAYER;
 }
 
-Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
     : Unit(name, level), exp(exp), mastery(mastery) {//skillTree(skillTree), equipped(equipped){
         this->tag = Tag::PLAYER;
         this->skillList = skillTree->GetAvailableSkills();
@@ -72,9 +72,9 @@ Inventory* Character::getInventory() {
     return nullptr;// backpack;
 }
 
-Equipment* Character::getEquipment() const {
-    return nullptr;//equipped;
-}
+// Equipment* Character::getEquipment() const {
+//     return nullptr;//equipped;
+// }
 
 void Character::attack(Unit* target) {
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR());

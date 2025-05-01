@@ -1,43 +1,61 @@
 #include "item/Item.hpp"
+using namespace std;
 
-Item::Item(std::string id, std::string name, std::string type, char rarity, int baseValue)
-  : id(id), name(name), type(type), rarity(rarity), baseValue(baseValue) {}
+Item::Item(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<shared_ptr<Effect>>& effects) {
+  this->id = id;
+  this->name = name;
+  this->rarity = rarity;
+  this->baseValuePhysical = baseValuePhysical;
+  this->baseValueMagical = baseValueMagical;
+  this->finalValuePhysical = finalValuePhysical;
+  this->finalValueMagical = finalValueMagical;
+  this->effects = effects;
+}
 
 Item::~Item() {}
 
-std::string Item::getId() const {
+string Item::getId() const {
   return id;
 }
 
-std::string Item::getName() const {
+string Item::getName() const {
   return name;
 }
 
-std::string Item::getType() const {
-  return type;
-}
-
-char Item::getRarity() const {
+string Item::getRarity() const {
   return rarity;
 }
 
-int Item::getBaseValue() const {
-  return baseValue;
+int Item::getBaseValuePhysical() const {
+  return baseValuePhysical;
+}
+
+
+int Item::getBaseValueMagical() const {
+  return baseValueMagical;
+}
+
+int Item::getFinalValuePyhsical() const {
+  return finalValuePhysical;
+}
+
+int Item::getFinalValueMagical() const {
+  return finalValueMagical;
 }
 
 std::vector<std::shared_ptr<Effect>> Item::getEffects() const {
   return effects;
 }
 
-int Item::onDamageTaken(Unit* caster, Unit* target, int damage) {
-  return damage;
-}
-bool Item::onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect) {
-  return true;
-}
-void Item::onTurnStart(Unit* target) {
-  // Default implementation does nothing
-}
-void Item::onTurnEnd(Unit* target) {
-  // Default implementation does nothing
-}
+// int Item::onDamageTaken(Unit* caster, Unit* target, int damage) {
+//   return damage;
+// }
+// bool Item::onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect) {
+//   return true;
+// }
+// void Item::onTurnStart(Unit* target) {
+//   // Default implementation does nothing
+// }
+// void Item::onTurnEnd(Unit* target) {
+//   // Default implementation does nothing
+// }

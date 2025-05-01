@@ -8,8 +8,8 @@ CXX        := g++
 CXXFLAGS   := -Wall -Wextra -std=c++17 -Iinclude $(TMX_INCLUDE)
 
 # SFML flags
-SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system)
-SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system)
+SFML_CFLAGS:= $(shell pkg-config --cflags sfml-graphics sfml-window sfml-system sfml-audio)
+SFML_LIBS  := $(shell pkg-config --libs   sfml-graphics sfml-window sfml-system sfml-audio)
 
 # Dirs
 SRC_DIR    := src
@@ -64,7 +64,10 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/item/*.cpp)      \
     $(wildcard $(SRC_DIR)/mob/*.cpp)       \
     $(wildcard $(SRC_DIR)/state/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/shop/*.cpp)	   \
     $(wildcard $(SRC_DIR)/util/*.cpp)	   \
+    $(wildcard $(SRC_DIR)/quest/*.cpp)     \
+    $(wildcard $(SRC_DIR)/button/*.cpp)     \
     $(wildcard $(SRC_DIR)/textbox/*.cpp)	   \
     $(wildcard $(SRC_DIR)/gui/*.cpp)
 
@@ -114,6 +117,9 @@ $(OBJ_DIR)/stats/%.o: src/stats/%.cpp | directories
 $(OBJ_DIR)/item/%.o: src/item/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
+$(OBJ_DIR)/shop/%.o: src/shop/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 $(OBJ_DIR)/mob/%.o: src/mob/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
@@ -122,6 +128,12 @@ $(OBJ_DIR)/battle/%.o: src/battle/%.cpp | directories
 
 $(OBJ_DIR)/state/%.o: src/state/%.cpp | directories
 	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/quest/%.o: src/quest/%.cpp | directories
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/button/%.o: src/button/%.cpp | directories
+	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/gui/%.o: src/gui/%.cpp | directories
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -c $< -o $@
@@ -149,7 +161,10 @@ directories:
              $(OBJ_DIR)/skill/skill \
              $(OBJ_DIR)/skill/skillFactory \
              $(OBJ_DIR)/item \
+             $(OBJ_DIR)/shop \
              $(OBJ_DIR)/util \
+             $(OBJ_DIR)/quest \
+             $(OBJ_DIR)/button \
              $(OBJ_DIR)/textbox \
              $(OBJ_DIR)/state \
              $(OBJ_DIR)/gui \

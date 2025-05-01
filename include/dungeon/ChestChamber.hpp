@@ -13,6 +13,7 @@ public:
     ~ChestChamber();
     void openChest();
     void visitChamber() override;
+    bool getIsOpened();
 };
 
 #endif

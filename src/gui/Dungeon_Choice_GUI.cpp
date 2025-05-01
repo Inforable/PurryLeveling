@@ -12,7 +12,7 @@ void runForests(sf::RenderWindow &);
 void runTundra(sf::RenderWindow &);
 
 // pick a rank, horizontal layout + same bg, return rank or "" on Back/close
-static std::string runRankChoice(sf::RenderWindow &window)
+static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv)
 {
     window.setTitle("Select Difficulty Rank");
 
@@ -106,7 +106,7 @@ static std::string runRankChoice(sf::RenderWindow &window)
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -157,19 +157,24 @@ void runDungeonChoice(sf::RenderWindow &window)
                     if (sel == (int)themes.size() - 1)
                         return; // Back
                     // choose rank
-                    std::string rankStr = runRankChoice(window);
+                    std::string rankStr = runRankChoice(window, inv);
                     if (rankStr.empty())
-                        break;              // user backed out
-                    char rank = rankStr[0]; // take first character
-                    std::cout << "Theme=" << themes[sel] << "  Rank=" << rank << "\n";
+                        break;                   // user backed out
+                    char startRank = rankStr[0]; // take first character
+                    std::cout << "Theme=" << themes[sel] << "  Rank=" << startRank << "\n";
                     // dispatch
                     std::string mapFile;
                     if (sel == 0)
-                        runRuins(window, rank);
+                    {
+                        DungeonController dc(window, startRank,
+                                             "assets/map/ruins/template_21x15.tmx",
+                                             inv);
+                        dc.run();
+                    }
                     // else if (sel == 1)
-                        // runForests(window, rank);
+                    // runForests(window, rank);
                     // else if (sel == 2)
-                        // runTundra(window, rank);
+                    // runTundra(window, rank);
                     window.setView(window.getDefaultView());
                 }
             }
