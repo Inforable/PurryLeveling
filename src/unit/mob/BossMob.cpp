@@ -29,26 +29,26 @@ int BossMob::onDamageTaken(Unit* caster, int damage) {
   return damage;
 }
 
-void BossMob::attack(Unit* target) {
-  // checkPhase(); // Periksa apakah harus masuk mode marah
+// void BossMob::attack(Unit* target) {
+//   // checkPhase(); // Periksa apakah harus masuk mode marah
 
-  // int totalSkills = getSkillCount();
-  // if (totalSkills == 0) {
-  //     std::cerr << "[BossMob] No skills to cast!\n";
-  //     return;
-  // }
+//   // int totalSkills = getSkillCount();
+//   // if (totalSkills == 0) {
+//   //     std::cerr << "[BossMob] No skills to cast!\n";
+//   //     return;
+//   // }
 
-  // // Cast 2 skill, bisa random atau teratur
-  // int idx1 = rand() % totalSkills;
-  // int idx2 = rand() % totalSkills;
+//   // // Cast 2 skill, bisa random atau teratur
+//   // int idx1 = rand() % totalSkills;
+//   // int idx2 = rand() % totalSkills;
 
-  // while (totalSkills > 1 && idx2 == idx1) {
-  //     idx2 = rand() % totalSkills; // pastikan tidak sama
-  // }
+//   // while (totalSkills > 1 && idx2 == idx1) {
+//   //     idx2 = rand() % totalSkills; // pastikan tidak sama
+//   // }
 
-  // castSkill(idx1, target);
-  // castSkill(idx2, target);
-}
+//   // castSkill(idx1, target);
+//   // castSkill(idx2, target);
+// }
 
 bool BossMob::isEnraged() const {
   return enraged;

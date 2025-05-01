@@ -44,6 +44,12 @@ void CLIObserver::onTurnStart(Unit* unit) {
 
 void CLIObserver::onTurnEnd(Unit* currentTurnCharacter) {
     std::cout << "== Turn End: " << currentTurnCharacter->getName() << " ==" << std::endl;
+    const auto& effects = currentTurnCharacter->getActiveEffects();
+    for (const auto& [effectName, effectPtr] : effects) {
+        std::cout << "- " << effectPtr->getName()
+                    << " (" << effectPtr->getRemainingDuration() << ")"
+                    << std::endl;
+    }
 }
 
 void CLIObserver::onBattleEnded(bool won) {

@@ -220,12 +220,16 @@ void Unit::resetTurnCount() {
 }
 
 void Unit::advanceTurnCount(int add) {
-    std::cout << "DEBUG OAKSOD" << std::endl;
     this->turnCount += add;
-    std::cout << turnCount << std::endl;
 }
 
-void Unit::onTurnStart() {
+void Unit::setTurnCount(int val) {
+    this->turnCount = val;
+    if (turnCount < 0) turnCount = 0;
+    if (turnCount > 100) turnCount = 100;
+}
+
+bool Unit::onTurnStart() {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
         if (it->second->isExpired()) {
             it->second->remove(this);

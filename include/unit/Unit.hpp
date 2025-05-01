@@ -65,11 +65,12 @@ public:
     BattleManager* getBattleManager();
     std::map<std::string, std::shared_ptr<LastingEffect>> getActiveEffects() const;
 
-    void setCurrentHP(int hp);
+    virtual void setCurrentHP(int hp);
     void setCurrentMP(int mp);
     void setLevel(int lvl);
     void setName(const std::string& n);
     void setTag(const Tag& t);
+    void setTurnCount(int turnCount);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 

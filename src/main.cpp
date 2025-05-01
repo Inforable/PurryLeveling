@@ -10,6 +10,7 @@
 #include "unit/mob/GhoulMob.hpp"
 #include "unit/mob/SpiritMob.hpp"
 #include "unit/mob/SergioMob.hpp"
+#include "unit/mob/BlastwickMob.hpp"
 #include "battle/BattleManager.hpp"
 #include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
@@ -31,6 +32,7 @@ int main()
     GhoulMob ghoul("bernadya", 1, 1);
     SpiritMob spirit("farhan", 1, 1);
     SergioMob sergio("jokowi", 75, 200);
+    BlastwickMob blastwick("prabowo", 5, 200);
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
@@ -47,7 +49,7 @@ int main()
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
     std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&skeleton, &sergio};
+    std::vector<Unit*> enemies = {&ghoul};
     BattleManager battleManager(players, enemies);
     
     CLIObserver cli;

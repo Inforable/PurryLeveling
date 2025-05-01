@@ -21,8 +21,8 @@ SergioMob::SergioMob(std::string name, int level, int baseExp)
 
     std::shared_ptr<MPStealEffect> effect2 = std::make_shared<MPStealEffect>
     (
-        "Pinot Grigio (MP Steal)", "Reduce a target's MP by 50% INT, converts 100% MP reduced to MP Heal",
-        0.5, false
+        "Pinot Grigio (MP Steal)", "Reduce a target's MP by 100% INT, converts 100% MP reduced to MP Heal",
+        1, false
     );
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect2 = {{effect2, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect2 = {};
@@ -39,11 +39,9 @@ void SergioMob::whenEnraged() {
 void SergioMob::onTurnStart() {
     battleManager->notifyTurnStart(this);
     float action_choice = RandomUtil::getFloat(0,action_number);
-    std::cout << "AKSI" << action_choice << std::endl;
     if (action_choice < 20) {
         // Gunakan skill pertama (40% chance)
         auto skill = skillList.at(0);
-        std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
         if (skill->getTargetType() == TargetType::SINGLE_ENEMY) {
             auto enemies = this->getPlayerUnits();
             if (!enemies.empty()) {
@@ -52,9 +50,8 @@ void SergioMob::onTurnStart() {
                 this->useSkill(skill->getName(), { target });
             }
         }
-    } else if (action_choice <= 40) {
+    } else if (action_choice <= 25) {
         auto skill = skillList.at(1);
-        std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
         if (skill->getTargetType() == TargetType::SINGLE_ENEMY) {
             auto enemies = this->getPlayerUnits();
             if (!enemies.empty()) {
@@ -65,7 +62,6 @@ void SergioMob::onTurnStart() {
         } 
     }
     else {
-        // Gunakan attack (60% chance)
         auto enemies = this->getPlayerUnits();
         if (!enemies.empty()) {
             int target_index = RandomUtil::getInt(0, enemies.size() - 1);

@@ -7,8 +7,6 @@
 
 class SergioMob : public BossMob {
 protected:
-  bool enraged = false;
-  float rageThreshold; //0-1, % hp ngaktifin rage
   float action_number = 100;
 
 public:
