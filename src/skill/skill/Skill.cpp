@@ -4,9 +4,9 @@
 
 Skill::Skill(const std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
                std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
-               std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical)
+               std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical, float statMultiplier)
     : name(name), manaCost(manaCost), cooldown(cooldown), targetType(targetType), skillType(skillType),
-      targetEffect(targetEffect), casterEffect(casterEffect), isPhysical(isPhysical) {}
+      targetEffect(targetEffect), casterEffect(casterEffect), isPhysical(isPhysical), statMultiplier(statMultiplier) {}
 Skill::~Skill() {
 }
 std::string Skill::getName() const { return name; }
@@ -26,7 +26,7 @@ void Skill::addCasterEffect(std::shared_ptr<Effect> effect, float prob){
     casterEffect.push_back({effect, prob});
 }
 
-void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier) {
+void Skill::cast(Unit* caster, std::vector<Unit*> targets, float multiplier) {
     // Check if caster has enough mana
     if (caster->getCurrentMana() < manaCost) {
         std::cout << "Not enough mana to cast " << name << "!\n";
@@ -42,13 +42,13 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplie
             // std::cout << "masuk22" << std::endl;
             for (Unit* target : targets) {
                 // std::cout << "masuk24" << std::endl;
-                target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*damageMultiplier, isPhysical);
+                target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*multiplier*statMultiplier, isPhysical);
             }
             // std::cout << "masuk23" << std::endl;
         }
         else {
             for (Unit* target : targets) {
-                target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*damageMultiplier, isPhysical);
+                target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*multiplier*statMultiplier, isPhysical);
             }
         }
     }   

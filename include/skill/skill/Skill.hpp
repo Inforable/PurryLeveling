@@ -36,6 +36,7 @@ protected:
   TargetType targetType;
   SkillType skillType;
   bool isPhysical = true;
+  float statMultiplier = 1;
 
 public:
   /*
@@ -43,7 +44,7 @@ public:
   */
   Skill(const std::string &name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
         std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
-        std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical = true);
+        std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical = true, float statMultiplier = 1);
   ~Skill();
 
   // Getters
@@ -64,7 +65,7 @@ public:
 
   void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
 
-  virtual void cast(Unit *caster, std::vector<Unit *> targets, float damageMultiplier);
+  virtual void cast(Unit *caster, std::vector<Unit *> targets, float multiplier);
 };
 
 #endif
