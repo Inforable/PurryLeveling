@@ -20,7 +20,7 @@ class Fighter : public Character {
     bool onTurnStart() override;
 
     void applyPassiveSkillEffect(const std::string& name);
-    int onDamageTaken(Unit* caster, int damage) override;
+    int onDamageTaken(Unit* caster, int damage, bool isPhysical) override;
     float computeMultiplier(std::shared_ptr<Skill> skill) override;
     float getTotalBlockChance() const;
 };

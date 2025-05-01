@@ -77,7 +77,7 @@ Equipment* Character::getEquipment() const {
 }
 
 void Character::attack(Unit* target) {
-    int x = target->onDamageTaken(this, getEffectiveStats().getSTR());
+    int x = target->onDamageTaken(this, getEffectiveStats().getSTR(), true);
 }
 
 
@@ -121,13 +121,13 @@ bool Character::useSkill(const std::string& skillName, std::vector<Unit*> target
     return Unit::useSkill(skillName, targets);
 }
 
-int Character::onDamageTaken(Unit* caster, int damage) {
+int Character::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
     // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
     // damage = equipped->getPendant()->onDamageTaken(caster, this, damage);
-    return this->Unit::onDamageTaken(caster, damage);
+    return this->Unit::onDamageTaken(caster, damage, isPhysical);
 }
 
 bool Character::onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) {

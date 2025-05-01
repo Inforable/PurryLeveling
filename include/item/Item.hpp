@@ -24,7 +24,7 @@ public:
   char getRarity() const;
   int getBaseValue() const;
   std::vector<std::shared_ptr<Effect>> getEffects() const;
-  virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
+  virtual int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical);
   virtual bool onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect);
   virtual void onTurnStart(Unit* target);
   virtual void onTurnEnd(Unit* target);

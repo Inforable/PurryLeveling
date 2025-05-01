@@ -45,7 +45,7 @@ public:
     virtual void setSkillTree() = 0;
     void attack(Unit *target) override;
     virtual void reset();
-    virtual int onDamageTaken(Unit* caster, int damage) override;
+    virtual int onDamageTaken(Unit* caster, int damage, bool isPhysical) override;
     virtual bool useSkill(const std::string& skillName, std::vector<Unit*> target);
     virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) override;
     virtual bool onTurnStart() override;

@@ -17,6 +17,6 @@ std::shared_ptr<Effect> BurnEffect::clone() const {
 }
 
 bool BurnEffect::onTurnStart(Unit* target) {
-    std::cout << target->onDamageTaken(nullptr, target->getEffectiveStats().getHPM()*damageMultiplier) << std::endl;
+    std::cout << target->onDamageTaken(nullptr, target->getEffectiveStats().getHPM()*damageMultiplier, isPhysical) << std::endl;
     return true;
 }

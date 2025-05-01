@@ -29,7 +29,7 @@ std::vector<std::shared_ptr<Effect>> Item::getEffects() const {
   return effects;
 }
 
-int Item::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int Item::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
   return damage;
 }
 bool Item::onEffectTaken(Unit* caster, Unit* target, std::shared_ptr<Effect> effect) {

@@ -104,7 +104,7 @@ public:
     
     //Battle
     virtual bool onTurnStart();
-    virtual int onDamageTaken(Unit* caster, int damage);
+    virtual int onDamageTaken(Unit* caster, int damage, bool isPhysical);
     virtual int onHealTaken(Unit* caster, int healAmount);
     virtual void onTurnEnd();
     virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect);

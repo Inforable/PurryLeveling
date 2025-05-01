@@ -189,7 +189,7 @@ bool Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
             break;
         }
     }
-}
+    return true;
 
 float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;
@@ -283,7 +283,7 @@ int Unit::dodgeAttempt(int damage) {
     return damage;
 }
 
-int Unit::onDamageTaken(Unit* caster, int damage) {
+int Unit::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
     //dodge roll
     damage = dodgeAttempt(damage);
 
@@ -291,7 +291,7 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
         // std::cout << "DEBUG BEFORE " << damage << std::endl;
-        damage = eff->onDamageTaken(caster, this, damage);
+        damage = eff->onDamageTaken(caster, this, damage, isPhysical);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
     setCurrentHP(currentHP - damage);
@@ -304,7 +304,7 @@ int Unit::onHealTaken(Unit* caster, int healAmount) {
     // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
-        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        // std::cout << "DEBUG BEFORE " << damagFe << std::endl;
         healAmount = eff->onHealTaken(caster, this, healAmount);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }

@@ -42,13 +42,13 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplie
             // std::cout << "masuk22" << std::endl;
             for (Unit* target : targets) {
                 // std::cout << "masuk24" << std::endl;
-                target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*damageMultiplier);
+                target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*damageMultiplier, isPhysical);
             }
             // std::cout << "masuk23" << std::endl;
         }
         else {
             for (Unit* target : targets) {
-                target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*damageMultiplier);
+                target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*damageMultiplier, isPhysical);
             }
         }
     }   

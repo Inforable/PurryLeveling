@@ -65,7 +65,7 @@ void Berserker::attack(Unit* target) {
     int damage = static_cast<int>(baseDamage * rageMultiplier);
 
     std::cout << name << " attacks with rage for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, true);
     if (rageStack < maxStack) rageStack += ragePerAction;
 }
 

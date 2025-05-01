@@ -14,7 +14,7 @@ std::shared_ptr<Effect> ImmortalityEffect::clone() const {
 ImmortalityEffect::~ImmortalityEffect() {
 }
 
-int ImmortalityEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int ImmortalityEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     std::cout << "DEBUG IMMORTALITY" << std::endl;
     return 0;
 }

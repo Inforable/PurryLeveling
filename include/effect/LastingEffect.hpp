@@ -69,7 +69,7 @@ class LastingEffect : public Effect {
      * @param damage The original damage amount before modifications.
      * @return The final damage amount after the effect's modification.
      */
-    virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
+    virtual int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical);
 
     /**
      * @brief Allows the effect to control whether another effect can be applied to the unit.

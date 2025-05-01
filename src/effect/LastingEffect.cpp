@@ -60,7 +60,7 @@ bool LastingEffect::onTurnStart(Unit* target) {
 void LastingEffect::onTurnEnd(Unit* target) {
     decrementDuration();
 }
-int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     return damage;
 }
 

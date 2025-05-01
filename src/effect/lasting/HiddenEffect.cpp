@@ -23,7 +23,7 @@ bool HiddenEffect::onTurnStart(Unit* target) {
   return (isExpired() || expiredByAction);
 }
 
-int HiddenEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int HiddenEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
   return damage;
 }
 

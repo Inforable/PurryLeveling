@@ -99,5 +99,5 @@ bool Mob::onTurnStart() {
 void Mob::attack(Unit* target) {
     battleManager->notifyBasicAttack(this, target);
     int damage = getEffectiveStats().getSTR();
-    damage = target->onDamageTaken(this, damage);
+    damage = target->onDamageTaken(this, damage, true);
 }

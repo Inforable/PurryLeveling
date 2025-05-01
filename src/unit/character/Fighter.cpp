@@ -53,7 +53,7 @@ void Fighter::attack(Unit* target) {
     int damage = getEffectiveStats().getSTR();
     std::cout << name << " punches " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, isPhysical);
 }
 
 // void Fighter::takeDamage(int amount) {
@@ -107,7 +107,7 @@ bool Fighter::onTurnStart() {
     return Character::onTurnStart();
 }
 
-int Fighter::onDamageTaken(Unit* caster, int damage){
+int Fighter::onDamageTaken(Unit* caster, int damage, bool isPhysical){
     if (static_cast<float>(rand()) / RAND_MAX <= getTotalBlockChance()) {
         std::cout << name << " blocks the attack!\n";
         if (passiveIVActive) {
@@ -116,7 +116,7 @@ int Fighter::onDamageTaken(Unit* caster, int damage){
         }
         return Character::onDamageTaken(caster, damage * 0.5f); // block = reduce 50%
     }
-    return Character::onDamageTaken(caster, damage);
+    return Character::onDamageTaken(caster, damage, isPhysical);
 }
 float Fighter::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;

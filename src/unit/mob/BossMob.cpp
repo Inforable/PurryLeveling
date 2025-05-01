@@ -16,11 +16,11 @@ void BossMob::checkPhase() {
   }
 }
 
-int BossMob::onDamageTaken(Unit* caster, int damage) {
+int BossMob::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
   damage = dodgeAttempt(damage);
   for (auto& [name, eff] : activeEffects) {
     std::cout << eff->getName() << std::endl;
-    damage = eff->onDamageTaken(caster, this, damage);
+    damage = eff->onDamageTaken(caster, this, damage, true);
   }
   if (currentHP - damage < rageThreshold*this->getMaxHP()) {
     enraged = true;

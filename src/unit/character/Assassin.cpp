@@ -71,7 +71,7 @@ void Assassin::attack(Unit* target) {
 
     std::cout << name << " attacks " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, true);
 }
 
 bool Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
