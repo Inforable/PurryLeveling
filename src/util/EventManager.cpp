@@ -10,7 +10,7 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
     int& stage = triggerStage[eventID];
     bool doPre = (stage == 0);
     bool doPost = (stage == 1);
-    stage == std::min(stage + 1, 2);
+    stage = std::min(stage + 1, 2);
 
     switch (eventID) {
         case 0: //Act 1 - Chapter 1 - Intro
@@ -55,6 +55,9 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
         case 1005: //Act 1 - Chapter 3 - Anomaly Detected
             key = "mission3_anomaly_detected";
             break;
+        case 1006: //Act 1 - Chapter 6 - Landing
+            key = "mission6_landing";
+            break;
         case 3000: //Act 1 - Chapter 1 - Echo Fragment 1
             key = "e-a1-1";
             break;
@@ -68,38 +71,49 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             key = "mission5_echo_memory";
             break;
         case 5000: //Act 1 - Chapter 1 - Post Combat
+            file = "data/dialogue/act1/chapter1.json";
             key = "mission1_combat";
             break;
         case 5001: //Act 1 - Chapter 2 - Post Mob Combat
+            file = "data/dialogue/act1/chapter2.json";
             key = "mission2_combat";
             break;
         case 5002: //Act 1 - Chapter 2 - Mini Boss Fight
+            file = "data/dialogue/act1/chapter2.json";
             key = "mission2_mini_boss_fight";
             if (stage == 1) completeQuest();
             break;
         case 5003: //Act 1 - Chapter 3 - Post Mob Combat
+            file = "data/dialogue/act1/chapter3.json";
             key = "mission3_combat";
             break;
         case 5004: //Act 1 - Chapter 3 - Boss Fight
+            file = "data/dialogue/act1/chapter3.json";
             key = "mission3_boss_fight";
             break;
         case 5005: //Act 1 - Chapter 4 - Pre Mob Combat
+            file = "data/dialogue/act1/chapter4.json";
             key = "mission4_combat";
             break;
         case 5006: //Act 1 - Chapter 4 - Boss Fight
+            file = "data/dialogue/act1/chapter4.json";
             key = "mission4_boss_fight";
             if (stage == 1) completeQuest();
             break;
         case 5007: //Act 1 - Chapter 5 - Mob Fight
+            file = "data/dialogue/act1/chapter5.json";
             key = "mission5_combat";
             break;
         case 5008: //Act 1 - Chapter 6 - Mob Fight
+            file = "data/dialogue/act1/chapter6.json";
             key = "mission6_combat";
             break;
         case 5009: //Act 1 - Chapter 6 - Boss Fight
+            file = "data/dialogue/act1/chapter6.json";
             key = "mission6_boss_fight";
             break;
         case 5010: //Act 1 - Chapter 6 - ???
+            file = "data/dialogue/act1/chapter6.json";
             key = "mission6_???";
             break;
         case 7000: //Act 1 - Chapter 1 - End
@@ -118,11 +132,13 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             //Quest Objective Complete
             break;
         case 7003: //Act 1 - Chapter 6 - Good End
+            file = "data/dialogue/act1/chapter6.json";
             key = "good_ending";
             completeQuest();
             //Quest Objective Complete
             break;
         case 7004: //Act1 - Chapter 6 - Bad End
+            file = "data/dialogue/act1/chapter6.json";
             key = "bad_ending";
             completeQuest();
             //Quest Objective Complete
