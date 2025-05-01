@@ -75,15 +75,12 @@ bool Shop::hasItem(const string& name) const {
 }
 
 // Beli item
-bool Shop::buyItem(const string& name) {
+bool Shop::buyItem(const string& name, int quantity) {
     if (!hasItem(name)) return false;
-
-    ShopEntry* entry = stockMap.at(name);
-    if (entry->stock > 0) {
-        entry->stock--;
-        return true;
-    }
-    return false;
+    ShopEntry* entry = stockMap[name];
+    if (entry->stock < quantity) return false;
+    entry->stock -= quantity;
+    return true;
 }
 
 // Get harga item
@@ -110,4 +107,11 @@ vector<Item*> Shop::getAllItems() const {
         result.push_back(entry->item);
     }
     return result;
+}
+
+void Shop::copyShop(const Shop& other) {
+    clear();
+    for (const auto& [name, entry] : other.stockMap) {
+        stockMap[name] = new ShopEntry(entry->item, entry->price, entry->stock);
+    }
 }

@@ -23,15 +23,16 @@ private:
 public:
     Shop();
     ~Shop();
+    bool hasItem(const string& name) const;
 
     void loadShop(const string& path); 
     void printShop() const;            
-    bool hasItem(const string& name) const;
-    bool buyItem(const string& name);  // beli 1 item
+    bool buyItem(const string& name, int quantity = 1);
     int getPrice(const string& name) const;
     int getStock(const string& name) const;
     Item* getItem(const string& name) const;
     vector<Item*> getAllItems() const;
+    void copyShop(const Shop& other);
 
     void clear();
 };

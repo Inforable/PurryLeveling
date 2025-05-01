@@ -29,12 +29,31 @@ private:
     map<string, vector<ItemCardShop>> groupedItems;
     vector<ItemCardShop> itemCards;
 
+    sf::Text backText;
+    sf::FloatRect backBounds;
+    bool shouldExit = false;
+
+    int playerGold = 1000; // Nanti diganti sama uang player
+    sf::Text goldText;
+
+    sf::Text buyText;
+    sf::FloatRect buyBounds;
+    sf::Text notifText;
+    sf::Clock notifClock;
+    bool showNotif = false;
+
+    int buyQuantity = 1;
+    sf::Text quantityText;
+    sf::Text plusButton, minusButton;
+    sf::FloatRect plusBounds, minusBounds;
+
     void updateDisplay();
     void updateSidebar();
     void renderSidebar(sf::RenderWindow& window);
 
 public:
     ShopGUI(Shop* shop);
+    void Buy();
     void handleInput(const sf::Event& event, sf::RenderWindow& window);
     void render(sf::RenderWindow& window);
     void run(sf::RenderWindow& window);

@@ -134,10 +134,13 @@ int main()
         case 0:
             runDungeonChoice(window, globalInv);
             break;
-        case 1:
-            runShop(window, globalItemDB, globalShop);
+        case 1: {
+            Shop currentShop;
+            currentShop.copyShop(globalShop);
+            runShop(window, globalItemDB, currentShop);
             break;
-        case 2:
+        }
+        case 2 : 
             runTavern(window);
             break;
         case 3:

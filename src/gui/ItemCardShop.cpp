@@ -42,6 +42,19 @@ ItemCardShop::ItemCardShop(Item* item, int price, int stock, sf::Font* font)
     }
 }
 
+Item* ItemCardShop::getItem() const {
+    return item;
+}
+
+string ItemCardShop::getItemName() const {
+    return item->getName();
+}
+
+void ItemCardShop::updateStock(int newStock) {
+    stock = newStock;
+    stockText.setString("Stock: " + std::to_string(stock));
+}
+
 void ItemCardShop::setPosition(float x, float y) {
     box.setPosition(x, y);
     icon.setPosition(x + 10.f, y + 10.f);

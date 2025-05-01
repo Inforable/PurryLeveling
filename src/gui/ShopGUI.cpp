@@ -15,15 +15,63 @@ ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0), currentPage(0) {
     titleText.setCharacterSize(32);
     titleText.setFillColor(sf::Color::White);
     titleText.setPosition(50, 20);
+    
+    backText.setFont(font);
+    backText.setString("Back");
+    backText.setCharacterSize(24);
+    backText.setFillColor(sf::Color::White);
+    backText.setPosition(50.f, 660.f);
+    backBounds = backText.getGlobalBounds();
+
+    goldText.setFont(font);
+    goldText.setCharacterSize(20);
+    goldText.setFillColor(sf::Color::Yellow);
+    goldText.setPosition(850.f, 20.f);
+    goldText.setString("Gold: " + std::to_string(playerGold));
+
+    buyText.setFont(font);
+    buyText.setCharacterSize(24);
+    buyText.setFillColor(sf::Color::White);
+    buyText.setString("Buy");
+    buyText.setPosition(880.f, 620.f);
+    buyBounds = buyText.getGlobalBounds();
+
+    notifText.setFont(font);
+    notifText.setCharacterSize(20);
+    notifText.setFillColor(sf::Color::Green);
+    notifText.setPosition(400.f, 660.f); // notif muncul di bawah tengah
+
+    quantityText.setFont(font);
+    quantityText.setCharacterSize(20);
+    quantityText.setFillColor(sf::Color::White);
+    quantityText.setPosition(700.f, 660.f);
+
+    plusButton.setFont(font);
+    plusButton.setCharacterSize(24);
+    plusButton.setString("+");
+    plusButton.setPosition(750.f, 660.f);
+    plusButton.setFillColor(sf::Color::White);
+    plusBounds = plusButton.getGlobalBounds();
+
+    minusButton.setFont(font);
+    minusButton.setCharacterSize(24);
+    minusButton.setString("-");
+    minusButton.setPosition(670.f, 660.f);
+    minusButton.setFillColor(sf::Color::White);
+    minusBounds = minusButton.getGlobalBounds();
 
     // Group item berdasarkan kategori
-    for (auto& id : ItemDatabase::getItemOrderbyLine()) {
-        Item* item = ItemDatabase::getItem(id);
+    for (auto* item : shop->getAllItems()) {
         if (!item) continue;
-
+    
+        string name = item->getName();
         string type = item->getType();
-        groupedItems[type].emplace_back(item, shop->getPrice(id), shop->getStock(id), &font);
-        groupedItems["All"].emplace_back(item, shop->getPrice(id), shop->getStock(id), &font);
+    
+        int price = shop->getPrice(name);
+        int stock = shop->getStock(name);
+    
+        groupedItems[type].emplace_back(item, price, stock, &font);
+        groupedItems["All"].emplace_back(item, price, stock, &font);
     }
 
     updateSidebar();
@@ -71,9 +119,11 @@ void ShopGUI::updateDisplay() {
     for (int i = startIndex; i < endIndex; ++i) {
         float x = startX + ((i - startIndex) % columns) * (cardWidth + spacingX);
         float y = startY + ((i - startIndex) / columns) * (cardHeight + spacingY);
-        groupedItems[selectedCategory][i].setPosition(x, y);
-        groupedItems[selectedCategory][i].setSelected(i == selectedIndex);
-        itemCards.push_back(groupedItems[selectedCategory][i]);
+        auto& card = groupedItems[selectedCategory][i];
+        card.setPosition(x, y);
+        card.setSelected(i == selectedIndex);
+        card.updateStock(shop->getStock(card.getItemName()));
+        itemCards.push_back(card);
     }
 
     updateSidebar();
@@ -92,6 +142,34 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
                 updateDisplay();
                 return;
             }
+        }
+
+        if (backBounds.contains(mousePos)) {
+            shouldExit = true;
+            return;
+        }
+
+        if (buyBounds.contains(mousePos)) {
+            Buy();
+            return;
+        }
+
+        if (plusBounds.contains(mousePos)) {
+            const std::string& cat = categories[selectedCategoryIndex];
+            auto& items = groupedItems[cat];
+            int localIndex = selectedIndex - currentPage * itemsPerPage;
+            if (localIndex >= 0 && localIndex < (int)items.size()) {
+                int stock = shop->getStock(items[localIndex].getItemName());
+                if (buyQuantity < stock)
+                    buyQuantity++;
+            }
+            return;
+        }
+        
+        if (minusBounds.contains(mousePos)) {
+            if (buyQuantity > 1)
+                buyQuantity--;
+            return;
         }
 
         // Klik pada item card
@@ -145,10 +223,25 @@ void ShopGUI::render(sf::RenderWindow& window) {
     pageText.setFillColor(sf::Color::White);
     pageText.setPosition(880.f, 680.f);
     window.draw(pageText);
+    window.draw(backText);
+
+    window.draw(buyText);
+    if (showNotif && notifClock.getElapsedTime().asSeconds() < 2.f) {
+        window.draw(notifText);
+    } else {
+        showNotif = false;
+    }
+
+    window.draw(goldText);
+
+    quantityText.setString("x" + std::to_string(buyQuantity));
+    window.draw(quantityText);
+    window.draw(plusButton);
+    window.draw(minusButton);
 }
 
 void ShopGUI::run(sf::RenderWindow& window) {
-    while (window.isOpen()) {
+    while (window.isOpen() && !shouldExit) {
         sf::Event event;
         while (window.pollEvent(event)) {
             if (event.type == sf::Event::Closed)
@@ -168,4 +261,36 @@ void ShopGUI::run(sf::RenderWindow& window) {
 void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop) {
     ShopGUI gui(&shop);
     gui.run(window);
+}
+
+void ShopGUI::Buy() {
+    const std::string& selectedCategory = categories[selectedCategoryIndex];
+    auto& items = groupedItems[selectedCategory];
+
+    int localIndex = selectedIndex - currentPage * itemsPerPage;
+    if (localIndex < 0 || localIndex >= (int)items.size()) return;
+
+    ItemCardShop& card = items[localIndex];
+    std::string itemName = card.getItem()->getName();
+
+    int price = shop->getPrice(itemName) * buyQuantity;
+    int stock = shop->getStock(itemName);
+
+    if (price > playerGold) {
+        notifText.setString("Not enough gold!");
+        notifText.setFillColor(sf::Color::Red);
+    } else if (stock < buyQuantity) {
+        notifText.setString("Not enough stock!");
+        notifText.setFillColor(sf::Color::Red);
+    } else {
+        playerGold -= price;
+        shop->buyItem(itemName, buyQuantity);
+        notifText.setString("Bought x" + std::to_string(buyQuantity) + ": " + itemName);
+        notifText.setFillColor(sf::Color::Green);
+        goldText.setString("Gold: " + std::to_string(playerGold));
+        updateDisplay();
+    }
+
+    showNotif = true;
+    notifClock.restart();
 }

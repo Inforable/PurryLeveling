@@ -18,6 +18,9 @@ class ItemCardShop {
 
 public:
     ItemCardShop(Item* item, int price, int stock, sf::Font* font);
+    Item* getItem() const;
+    string getItemName() const;
+    void updateStock(int newStock);
     void setPosition(float x, float y);
     void setSelected(bool selected);
     void draw(sf::RenderWindow& window);
