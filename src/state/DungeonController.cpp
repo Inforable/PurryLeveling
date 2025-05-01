@@ -706,7 +706,7 @@ void DungeonController::handleInput()
                                 dialogue_.handleInput(e2);
                         }
                     }
-                    currentFloor_->visitChamber(nx, ny);
+                    //currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
                     continue;
@@ -736,8 +736,12 @@ void DungeonController::handleInput()
 
 
                         // Change dialogue logic (only for final battle)
-                        if (true) eid == 7003;
-                        else eid == 7004;
+                        if (eid == 5010)
+                        {
+                            if (true) eid = 7003;
+                            else eid = 7004;
+                        }
+
                         eventManager_.handleEvent(eid, window_);
 
                         while (dialogue_.isActive())
@@ -752,7 +756,6 @@ void DungeonController::handleInput()
                                 dialogue_.handleInput(e2);
                         }
                     }
-                    currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
                     continue;
