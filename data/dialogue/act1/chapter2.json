@@ -99,7 +99,7 @@
       }
   ],
 
-  "mission2_pre_mini_boss_fight": [
+  "mission2_mini_boss_fight_pre": [
       {
           "speaker": "Selene (Corrupted)",
           "line": "It's too late... the root calls. I tried... but they broke me. You will all fall... into the Maw.",
@@ -111,7 +111,7 @@
 
   ],
 
-  "mission2_end": [
+  "mission2_mini_boss_fight_post": [
       {
           "speaker": "{player}",
           "line": "Selene... she didn't stand a chance. Something about that rift... it's not just corrupting--it's changing people. I need to know more.",

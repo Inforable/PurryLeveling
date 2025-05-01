@@ -25,14 +25,10 @@
           "character": "noir",
           "pose": "serious"
         }
-      },
-      {
-        "type": "goto",
-        "next": "mission5_landing"
       }
     ],
   
-    "mission5_landing": [
+    "mission5_combat_pre": [
       {
         "speaker": "{player}",
         "line": "This is it. The Nexus Vault. I've never seen anything like it. The walls are covered in glyphs, ancient and unreadable. The air smells... old, heavy with power.",
@@ -43,7 +39,7 @@
       }
     ],
   
-    "mission5_combat": [
+    "mission5_combat_post": [
       {
         "speaker": "{player}",
         "line": "These aren't just defenders—they're a warning. The Maw's influence is everywhere, trying to spread even here."
