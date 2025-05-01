@@ -5,7 +5,5 @@ public:
     GhoulMob(const std::string& name, int level, int baseExp);
     GhoulMob();
     ~GhoulMob();
-
-    void onTurnStart() override;
     
 };

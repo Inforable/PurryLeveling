@@ -148,14 +148,12 @@ void Character::onTurnEnd() {
     Unit::onTurnEnd();
 }
 
-void Character::onTurnStart() {
+bool Character::onTurnStart() {
     // equipped->getWeapon()->onTurnStart(this);
     // equipped->getArmorBody()->onTurnStart(this);
     // equipped->getArmorHead()->onTurnStart(this);
     // equipped->getArmorFoot()->onTurnStart(this);
     // equipped->getPendant()->onTurnStart(this);
-    Unit::onTurnStart();
-
-    // KONTROL KARAKTER
-    // CLIControl();
+    bool takeTurn = Unit::onTurnStart();
+    return takeTurn;
 }

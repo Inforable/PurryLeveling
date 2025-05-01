@@ -98,10 +98,10 @@ public:
     virtual float computeMultiplier(std::shared_ptr<Skill> skill);
 
     void resetTurnCount();
-    virtual void advanceTurnCount(int add);
+    void advanceTurnCount(int add);
     
     //Battle
-    virtual void onTurnStart();
+    virtual bool onTurnStart();
     virtual int onDamageTaken(Unit* caster, int damage);
     virtual int onHealTaken(Unit* caster, int healAmount);
     virtual void onTurnEnd();

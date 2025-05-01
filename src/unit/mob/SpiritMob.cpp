@@ -27,7 +27,7 @@ SpiritMob::SpiritMob(const std::string& name, int level, int baseExp) : Mob(name
         TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, 
         targetEffect, casterEffect
     );
-    skillList.push_back(skill);
+    skills.push_back({skill,10});
 }
 
 SpiritMob::~SpiritMob() {
@@ -37,7 +37,7 @@ SpiritMob::~SpiritMob() {
 }
 
 
-void SpiritMob::onTurnStart() {
+bool SpiritMob::onTurnStart() {
     battleManager->notifyTurnStart(this);
     float action_choice = RandomUtil::getFloat(0,100);
     if (action_choice < 100) {

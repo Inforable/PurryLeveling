@@ -132,7 +132,9 @@ void BattleManager::startBattle() {
             // Advance next turn
             nextTurn(); // Advance the turn for the current unit
             if (currentUnit) {
-                currentUnit->onTurnStart();
+                if (currentUnit->onTurnStart()) {
+                    notifyTurnStart(currentUnit);
+                }
                 currentUnit->onTurnEnd();
             }
             // Check if the battle is over
@@ -223,7 +225,7 @@ void BattleManager::nextTurn() {
         // // std::cout << unit->getEffectiveStats().getSPD() << std::endl;
         // std::cout << "After getSPD()" << std::endl;
         
-        // std::cout << "Before getTurnCount()" << std::endl;
+        std::cout << "Before getTurnCount()" << std::endl;
         std::cout << unit->getTurnCount() << std::endl;
         // std::cout << "After getTurnCount()" << std::endl;
         

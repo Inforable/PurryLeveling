@@ -12,6 +12,5 @@ protected:
 public:
   SergioMob(std::string name, int level, int baseExp);
   ~SergioMob();
-  void whenEnraged();
-  void onTurnStart();
+  void whenEnraged() override;
 };

@@ -248,10 +248,7 @@ bool Unit::onTurnStart() {
             takeTurn = false;
         }
     }
-    if (takeTurn) {
-        std::cout << "I am doing my turn!" << std::endl;
-        battleManager->notifyTurnStart(this);
-    }
+    return takeTurn;
 }
 
 void Unit::onTurnEnd() {
@@ -290,6 +287,7 @@ int Unit::onDamageTaken(Unit* caster, int damage) {
 }
 
 int Unit::onHealTaken(Unit* caster, int healAmount) {
+    std::cout << "HEALER??? " << this->getName() << std::endl;
     // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
@@ -297,9 +295,7 @@ int Unit::onHealTaken(Unit* caster, int healAmount) {
         healAmount = eff->onHealTaken(caster, this, healAmount);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
-    std::cout << "JUMLAH HP " << currentHP << std::endl;
     setCurrentHP(currentHP + healAmount);
-    std::cout << "JUMLAH HP " << currentHP << std::endl;
     battleManager->notifyHeal(this, healAmount);
     return healAmount;
 }

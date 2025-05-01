@@ -19,7 +19,7 @@ UndeadMob::UndeadMob(const std::string& name, int level, int baseExp) : Mob(name
     std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect1, 100}, {effect2, 100}};
     std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
     std::shared_ptr<Skill> skill = std::make_shared<Skill>("Memento Mori", 10, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect, casterEffect);
-    skillList.push_back(skill);
+    skills.push_back({skill,20});
 }
 
 UndeadMob::~UndeadMob() {
@@ -28,28 +28,28 @@ UndeadMob::~UndeadMob() {
     // }
 }
 
-void UndeadMob::onTurnStart() {
-    battleManager->notifyTurnStart(this);
-    float action_choice = RandomUtil::getFloat(0,100);
-    if ((action_choice < 20)) {
-        // Gunakan skill pertama (20% chance)
-        auto skill = skillList.at(0);
-        std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
-        if (skill->getTargetType() == TargetType::SINGLE_ENEMY) {
-            auto enemies = this->getPlayerUnits();
-            if (!enemies.empty()) {
-                int target_index = RandomUtil::getInt(0, enemies.size() - 1);
-                Unit* target = enemies[target_index];
-                this->useSkill(skill->getName(), { target });
-            }
-        }
-    } else {
-        // Gunakan attack (60% chance)
-        auto enemies = this->getPlayerUnits();
-        if (!enemies.empty()) {
-            int target_index = RandomUtil::getInt(0, enemies.size() - 1);
-            Unit* target = enemies[target_index];
-            this->attack(target);
-        }
-    }
-}
+// bool UndeadMob::onTurnStart() {
+//     battleManager->notifyTurnStart(this);
+//     float action_choice = RandomUtil::getFloat(0,100);
+//     if ((action_choice < 20)) {
+//         // Gunakan skill pertama (20% chance)
+//         auto skill = skillList.at(0);
+//         std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
+//         if (skill->getTargetType() == TargetType::SINGLE_ENEMY) {
+//             auto enemies = this->getPlayerUnits();
+//             if (!enemies.empty()) {
+//                 int target_index = RandomUtil::getInt(0, enemies.size() - 1);
+//                 Unit* target = enemies[target_index];
+//                 this->useSkill(skill->getName(), { target });
+//             }
+//         }
+//     } else {
+//         // Gunakan attack (60% chance)
+//         auto enemies = this->getPlayerUnits();
+//         if (!enemies.empty()) {
+//             int target_index = RandomUtil::getInt(0, enemies.size() - 1);
+//             Unit* target = enemies[target_index];
+//             this->attack(target);
+//         }
+//     }
+// }

@@ -10,6 +10,5 @@ public:
   BlastwickMob(std::string name, int level, int baseExp);
   ~BlastwickMob();
   void whenEnraged() override;
-  void onTurnStart() override;
   void setCurrentHP(int hp) override;
 };

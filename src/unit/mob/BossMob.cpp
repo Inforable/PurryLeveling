@@ -4,8 +4,9 @@
 #include <cstdlib> // for rand()
 
 BossMob::BossMob(std::string name, int level, int baseExp, float threshold)
-    : Mob(name, level, baseExp), rageThreshold(threshold) {}
-
+    : Mob(name, level, baseExp), rageThreshold(threshold) {
+      skillCount = 2;
+}
 BossMob::~BossMob() {}
 
 void BossMob::checkPhase() {
