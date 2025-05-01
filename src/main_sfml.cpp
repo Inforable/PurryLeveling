@@ -229,7 +229,7 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv, qID, qm, party_);
+            runDungeonChoice(window, globalInv, qID, qm, party_, font);
             break;
         case 1:
             runShop(window, font);
