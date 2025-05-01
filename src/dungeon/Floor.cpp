@@ -123,7 +123,7 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
             case 'M': c = new MobChamber(b.branchID, b.eID);   break;
             case 'C': c = new ChestChamber(b.branchID); break;
             case 'R': c = new RegenChamber(b.branchID); break;
-            case 'B': c = new BossChamber(b.up, b.down, b.right, b.left, b.eID);       break;
+            case 'B': c = new BossChamber(b.up, b.down, b.left, b.right, b.branchID, b.eID);       break;
             case 'E': c = new EventChamber(b.eID, b.branchID); break;
             default:  c = new MobChamber(b.branchID);   break;
         }
@@ -134,7 +134,8 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
         if (b.left)  c->setLeft(true);
         if (b.right) c->setRight(true);
         if (b.isExit) c->setExit(true);
-        if (b.x != 0 && b.y != 0) c->setIsRevealed(false);
+        else c->setExit(false);
+        //if (b.x != 0 && b.y != 0) c->setIsRevealed(false);
     }
 }
 
@@ -243,7 +244,9 @@ bool Floor::hasChamber(int x, int y) const
 
 void Floor::placeChamber(int x, int y, Chamber *chamber)
 {
-    if (chamber->getType() == 'B') chamber->setExit(true);
+    if (chamber->getType() == 'B') {
+        chamber->setExit(true);
+    }
     chambers[x][y] = chamber;
 }
 
