@@ -4,7 +4,7 @@ using namespace std;
 
 Quest::Quest()
     : questID(0), questName("Quest"), dungeonKey(""), level(1),
-      description(""), objectives(), rewards(), status(QuestStatus::Available) {
+      description(""), objectives(), rewards(), status(QuestStatus::NotTaken) {
 }
 
 Quest::Quest(int qID,
@@ -15,7 +15,7 @@ Quest::Quest(int qID,
              const vector<string>& objs,
              const vector<string>& rwd)
     : questID(qID), questName(name), dungeonKey(key), level(lvl),
-      description(desc), objectives(objs), rewards(rwd), status(QuestStatus::Available) {
+      description(desc), objectives(objs), rewards(rwd), status(QuestStatus::NotTaken) {
     for (auto& o : objectives)
         objectiveProgress[o] = false;
 }

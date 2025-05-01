@@ -10,7 +10,9 @@ public:
     ConfirmationDialog(sf::Font& font);
 
     // Show the dialog with given message and track which questID is pending
-    void show(const std::string& message, int questID);
+    void show(const std::string& message, const int& questID);
+
+    void hide();
 
     // Is the dialog currently visible?
     bool isVisible() const;

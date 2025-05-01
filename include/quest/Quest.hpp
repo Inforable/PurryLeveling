@@ -5,7 +5,7 @@
 #include <vector>
 #include <unordered_map>
 
-enum class QuestStatus { Available, Taken, Active, Completed };
+enum class QuestStatus { Taken, NotTaken, Completed };
 
 class Quest {
 private:
@@ -18,6 +18,9 @@ private:
     std::vector<std::string> rewards;
     std::unordered_map<std::string, bool> objectiveProgress;
     QuestStatus status;
+
+    bool available = false;
+    bool everCompleted = false;
 
 public:
     Quest();
@@ -38,9 +41,13 @@ public:
     const std::vector<std::string>& getObjectives() const { return objectives; }
     const std::vector<std::string>& getRewards() const { return rewards; }
     QuestStatus getStatus() const { return status; }
+    bool hasEverCompleted() const { return everCompleted; }
+    bool isAvailable() const { return available; }
 
-    // status
+    // setter
     void setStatus(QuestStatus s) { status = s; }
+    void markEverCompleted()  { everCompleted = true; }
+    void makeAvailable() { available = true; }
 
     // objective tracking
     void updateObjective(const std::string& obj, bool complete) {

@@ -20,12 +20,17 @@ ConfirmationDialog::ConfirmationDialog(sf::Font& font)
     noButton.setSize({50.f, 30.f});
 }
 
-void ConfirmationDialog::show(const std::string& message, int questID) {
+void ConfirmationDialog::show(const std::string& message, const int& questID) {
     visible = true;
+    accepted = false;
     pendingQuestID = questID;
     messageBox.setText(message);
 
     // Center all elements in next draw call
+}
+
+void ConfirmationDialog::hide() {
+    visible   = false;
 }
 
 bool ConfirmationDialog::isVisible() const {
@@ -39,11 +44,13 @@ void ConfirmationDialog::handleInput(const sf::Event& e) {
         if (yesButton.isMouseOver(e)) {
             visible = false;
             accepted = true;
+            hide();
             // QuestManager will check pendingQuestID after dialog closes
         }
         else if (noButton.isMouseOver(e)) {
             visible = false;
             accepted = false;
+            hide();
         }
     }
 }

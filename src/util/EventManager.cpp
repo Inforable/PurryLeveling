@@ -147,28 +147,31 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             break;
     }
 
-    dialogueManager->loadDialogueFromFile(file);
-    cout << file << endl;
+    if (eventID > -1)
+    {
+        dialogueManager->loadDialogueFromFile(file);
+        cout << file << endl;
 
-    std::string playKey;
-    if (doPre) {
-        // first try the pre-suffix, then fallback to the base
-        if      (dialogueManager->hasDialogueKey(key + "_pre"))
-            playKey = key + "_pre";
-        else if (dialogueManager->hasDialogueKey(key))
-            playKey = key;
-    }
-    else if (doPost) {
-        // only try the post-suffix; no fallback to base here
-        if (dialogueManager->hasDialogueKey(key + "_post"))
-            playKey = key + "_post";
-    }
-    // else (stage >= 2) → do nothing
+        std::string playKey;
+        if (doPre) {
+            // first try the pre-suffix, then fallback to the base
+            if      (dialogueManager->hasDialogueKey(key + "_pre"))
+                playKey = key + "_pre";
+            else if (dialogueManager->hasDialogueKey(key))
+                playKey = key;
+        }
+        else if (doPost) {
+            // only try the post-suffix; no fallback to base here
+            if (dialogueManager->hasDialogueKey(key + "_post"))
+                playKey = key + "_post";
+        }
+        // else (stage >= 2) → do nothing
 
-    // 5) If we found something, show it
-    if (!playKey.empty()) {
-        dialogueManager->startDialogue(playKey);
-        dialogueManager->layout(window);
+        // 5) If we found something, show it
+        if (!playKey.empty()) {
+            dialogueManager->startDialogue(playKey);
+            dialogueManager->layout(window);
+        }
     }
 }
 

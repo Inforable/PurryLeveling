@@ -9,6 +9,7 @@
 #include "gui/Gacha.hpp"
 #include "unit/character/Character.hpp"
 #include "gui/CharacterChoiceGUI.hpp"
+#include "util/QuestLoader.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -24,9 +25,9 @@ Inventory globalInv;
 std::vector<std::unique_ptr<Character>> party_;
 
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm, sf::Font& font);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, sf::Font& font);
 void runShop(sf::RenderWindow &win, sf::Font& font);
-int runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font& font);
+void runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font& font, int &qID);
 
 //
 // MAIN MENU GUI HELPER
@@ -105,33 +106,19 @@ int main()
     int qID = 0;
 
     // Quest Manager
-    QuestManager qm(font);
+    QuestManager qm(font, qID);
 
-    // LOAD QUEST TODO: MAKE LOADER
-    qm.addQuest(Quest(1, "Chapter 1 - Dropzone Alpha", "Forest", 1,
-                      "Investigate the landing site and locate the missing Warden recon squad.",
-                      {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
-                      {"500 XP", "Rusty Sword"}));
-    qm.addQuest(Quest(2, "Chapter 2 - Whispers in the Roots", "Forest", 5,
-                      "Follow anomalous readings deeper into the forest.",
-                      {"Investigate the Relic", "Defeat the Guardians", "Investigate Signal Source", "Defeat Selene"},
-                      {"750 XP", "80 Gold"}));
-    qm.addQuest(Quest(3, "Chapter 3 - The Dreaming Tree", "Forest", 10,
-                      "Explore the overgrown ruin emitting a strange pulse.",
-                      {"Interact with the Relic", "Defeat the Guardians", "Investigate the Anomaly", "Defeat Root's Warden"},
-                      {"1000 XP", "120 Gold"}));
-    qm.addQuest(Quest(4, "Chapter 4 - The Warden's Fall", "Tundra", 15,
-                      "Track the beacon from Commander Elan's last transmission.",
-                      {"Find the Distress Signal", "Defeat Elan"},
-                      {"1500 XP", "160 Gold"}));
-    qm.addQuest(Quest(5, "Chapter 5 - Root of Contagion", "Ruins", 20,
-                      "Enter the sealed sector guarded by ancient energy.",
-                      {"Reach the Nexus Vault", "Defeat the Guardians", "???"},
-                      {"2250 XP", "250 Gold"}));
-    qm.addQuest(Quest(6, "Chapter 6 - Shattered Light", "Ruins", 30,
-                      "Confront the source of the corruption signal.",
-                      {"Reach The Maw and Seal It", "Defeat Lars", "Seal the Maw"},
-                      {"3000 XP", "1000 Gold"}));
+    // LOAD QUEST
+    try {
+        loadQuestsFromFile("data/quests/lists.json", qm);
+    }
+    catch (std::exception& e) {
+        std::cerr << "Error loading quests: " << e.what() << "\n";
+    }
+
+    // Make 1st Quest Available
+    Quest* q = qm.findQuest(1);
+    if (q->getID() == 1) q->makeAvailable();
 
     //
     // LOAD DEFAULT CONFIG
@@ -237,7 +224,7 @@ int main()
             runShop(window, font);
             break;
         case 2:
-            qID = runTavern(window, qm, font);
+            runTavern(window, qm, font, qID);
             break;
         case 3:
         {

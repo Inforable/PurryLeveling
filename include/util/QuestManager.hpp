@@ -11,16 +11,16 @@
 
 class QuestManager {
 public:
-    QuestManager(sf::Font& font);
+    QuestManager(sf::Font& font, int& qID);
 
     using QuestSelectCallback = std::function<void(int questId)>;
     void setOnQuestSelected(QuestSelectCallback cb);
-    int  getLastSelectedQuest() const;
+    int& getLastSelectedQuest();
 
     void addQuest(const Quest& q);
-    void acceptQuest(int questID);
-    void completeQuest(int questID);
-    Quest* findQuest(int questID);
+    void acceptQuest(int& questID);
+    void completeQuest(int& questID);
+    Quest* findQuest(const int& questID);
     void update(sf::RenderWindow& window);
     void handleInput(const sf::Event& event, sf::RenderWindow& window);
     void draw(sf::RenderWindow& window);
@@ -34,7 +34,7 @@ private:
     float listOffsetY;
 
     QuestSelectCallback onSelect_;
-    int lastSelectedQuest_ = -1;
+    int& lastSelectedQuest_;
 
     std::unique_ptr<ConfirmationDialog> dialog;
 
