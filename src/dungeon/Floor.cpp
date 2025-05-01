@@ -120,10 +120,10 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
         Chamber* c = nullptr;
         switch (b.type) {
             case 'S': c = new Chamber('S', b.up, b.down, b.left, b.right, b.branchID); break;
-            case 'M': c = new MobChamber(b.branchID);   break;
+            case 'M': c = new MobChamber(b.branchID, b.eID);   break;
             case 'C': c = new ChestChamber(b.branchID); break;
             case 'R': c = new RegenChamber(b.branchID); break;
-            case 'B': c = new BossChamber();            break;
+            case 'B': c = new BossChamber(b.up, b.down, b.right, b.left, b.eID);       break;
             case 'E': c = new EventChamber(b.eID, b.branchID); break;
             default:  c = new MobChamber(b.branchID);   break;
         }
@@ -134,6 +134,7 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
         if (b.left)  c->setLeft(true);
         if (b.right) c->setRight(true);
         if (b.isExit) c->setExit(true);
+        if (b.x != 0 && b.y != 0) c->setIsRevealed(false);
     }
 }
 
