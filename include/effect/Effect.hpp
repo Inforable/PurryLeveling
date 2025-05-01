@@ -36,6 +36,8 @@ enum class EffectTag {
     BASH,
     ENLIGHTENED,
     IMMORTALITY,
+    BURN,
+    MP_DAMAGE,
     EXECUTE     //Punya Assassin
 };
 

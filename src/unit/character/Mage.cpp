@@ -48,9 +48,6 @@ void Mage::attack(Unit* target) {
 // }
 
 bool Mage::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    //useSkill(skillName, target, getEffectiveStats().getINT());
-    SKIBIDI HAWK TUAH
-    restoreMana(static_cast<int>(extraMana * 0.5f));
 }
 
 void Mage::levelUp() {
