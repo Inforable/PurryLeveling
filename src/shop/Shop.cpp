@@ -27,6 +27,7 @@ void Shop::clear() {
 
 // Load dari shop.txt
 void Shop::loadShop(const string& path) {
+    clear();
     ifstream file(path);
     if (!file.is_open()) {
         cerr << "Gagal membuka file: " << path << endl;

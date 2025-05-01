@@ -40,4 +40,6 @@ public:
     void run(sf::RenderWindow& window);
 };
 
+void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop);
+
 #endif

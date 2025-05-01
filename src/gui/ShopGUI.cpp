@@ -165,11 +165,7 @@ void ShopGUI::run(sf::RenderWindow& window) {
     }
 }
 
-void runShop(sf::RenderWindow& window) {
-    ItemDatabase::loadItem("config/item.txt");
-    Shop shop;
-    shop.loadShop("config/shop.txt");
-
+void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop) {
     ShopGUI gui(&shop);
     gui.run(window);
 }

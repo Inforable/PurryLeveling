@@ -135,7 +135,7 @@ int main()
             runDungeonChoice(window, globalInv);
             break;
         case 1:
-            runShop(window);
+            runShop(window, globalItemDB, globalShop);
             break;
         case 2:
             runTavern(window);
