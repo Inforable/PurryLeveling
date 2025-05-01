@@ -247,7 +247,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B(Character& owner) {
   );
 }
 
-std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike(Character& owner) {
+std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike() {
   std::shared_ptr<ImmunityEffect> stunImmune = std::make_shared<ImmunityEffect>(
       "Aegis Orta Stun Immunity",
       "Immune to stun effects.",

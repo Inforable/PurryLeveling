@@ -20,6 +20,19 @@ SkillNode::SkillNode(const std::string& id, int masteryCost):
 SkillNode::SkillNode(const std::string& id, int masteryCost, std::shared_ptr<Skill> skill):
     id(id), masteryCost(masteryCost), isActive(false), skillEffect(skill){}
 
+SkillNode::SkillNode(const std::string& id, int cost,
+        const std::vector<std::string>& prereq,
+        const std::vector<std::string>& excl,
+        const std::string& replaces)
+      : id(id),
+        masteryCost(cost),
+        prerequisites(prereq),
+        exclusions(excl),
+        replacesSkill(replaces),
+        isActive(false),
+        skillEffect(nullptr)
+      {}
+
 // Getter methods
 const std::string& SkillNode::GetId() const{
     return id;

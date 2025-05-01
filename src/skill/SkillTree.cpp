@@ -6,16 +6,31 @@
 SkillTree::SkillTree(const std::string& characterClass, int initialPoints)
     : characterClass(characterClass), availablePoints(initialPoints) {
     LoadSkills();
+    
 }
 
 void SkillTree::LoadSkills() {
-    // This would load from a data file based on characterClass
-    // For example:
-    // std::string filename = "data/skills/" + characterClass + "_skills.json";
-    // LoadSkillsFromFile(filename);
-    
-    // For now, let's just have a placeholder
-    std::cout << "Loading skills for " << characterClass << std::endl;
+    nodes["1"] = SkillNode("1", 1, {}, {}, "");
+    nodes["1.1"] = SkillNode("1.1", 4, {"1"}, {}, "");
+    nodes["1A"] = SkillNode("1A", 5, {"1.1"}, {"1B"}, "1.1");
+    nodes["1B"] = SkillNode("1B", 5, {"1.1"}, {"1A"}, "1.1");
+
+    nodes["2"] = SkillNode("2", 2, {"1"}, {}, "");
+    nodes["2.1"] = SkillNode("2.1", 4, {"2"}, {}, "");
+    nodes["2A"] = SkillNode("2A", 5, {"2.1"}, {"2B"}, "2.1");
+    nodes["2B"] = SkillNode("2B", 5, {"2.1"}, {"2A"}, "2.1");
+
+    nodes["3"] = SkillNode("3", 1, {"2"}, {}, "");
+    nodes["3.1"] = SkillNode("3.1", 4, {"3"}, {}, "");
+    nodes["3A"] = SkillNode("3A", 5, {"3.1"}, {"3B"}, "3.1");
+    nodes["3B"] = SkillNode("3B", 5, {"3.1"}, {"3A"}, "3.1");
+
+    nodes["4"] = SkillNode("4", 1, {"3"}, {}, "");
+    nodes["4.1"] = SkillNode("4.1", 4, {"4"}, {}, "");
+    nodes["4A"] = SkillNode("4A", 5, {"4.1"}, {"4B"}, "4.1");
+    nodes["4B"] = SkillNode("4B", 5, {"4.1"}, {"4A"}, "4.1");
+
+    nodes["5"] = SkillNode("5", 4, {"4"}, {}, "");
 }
 
 bool SkillTree::UnlockSkill(const std::string& skillId) {

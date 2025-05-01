@@ -1,5 +1,6 @@
 #include "unit/character/Assassin.hpp"
 #include "skill/skillFactory/AssassinSkillFactory.hpp"
+#include "skill/skillNode.hpp"
 #include <iostream>
 #include "util/RandomHelper.hpp"
 
@@ -124,9 +125,10 @@ void Assassin::levelUp() {
 //     Unit::clampHP();
 // }
 
-void Assassin::setSkillTree() {
-    std::cout << name << "'s skill tree is initialized.\n";
-    // Future implementation
+void Assassin::setSkillTree(bool isFromSave) {
+    if (!isFromSave){
+        
+    }
 }
 
 float Assassin::computeMultiplier(std::shared_ptr<Skill> skill) {

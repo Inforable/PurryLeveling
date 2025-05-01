@@ -1,0 +1,23 @@
+[
+  { "id": "1", "masteryCost": 1, "prerequisites": [], "exclusions": [], "replacesSkill": "" },
+  { "id": "1.1", "masteryCost": 4, "prerequisites": ["1"], "exclusions": [], "replacesSkill": "" },
+  { "id": "1A", "masteryCost": 5, "prerequisites": ["1.1"], "exclusions": ["1B"], "replacesSkill": "1.1" },
+  { "id": "1B", "masteryCost": 5, "prerequisites": ["1.1"], "exclusions": ["1A"], "replacesSkill": "1.1" },
+
+  { "id": "2", "masteryCost": 2, "prerequisites": ["1"], "exclusions": [], "replacesSkill": "" },
+  { "id": "2.1", "masteryCost": 4, "prerequisites": ["2"], "exclusions": [], "replacesSkill": "" },
+  { "id": "2A", "masteryCost": 5, "prerequisites": ["2.1"], "exclusions": ["2B"], "replacesSkill": "2.1" },
+  { "id": "2B", "masteryCost": 5, "prerequisites": ["2.1"], "exclusions": ["2A"], "replacesSkill": "2.1" },
+
+  { "id": "3", "masteryCost": 1, "prerequisites": ["2"], "exclusions": [], "replacesSkill": "" },
+  { "id": "3.1", "masteryCost": 4, "prerequisites": ["3"], "exclusions": [], "replacesSkill": "" },
+  { "id": "3A", "masteryCost": 5, "prerequisites": ["3.1"], "exclusions": ["3B"], "replacesSkill": "3.1" },
+  { "id": "3B", "masteryCost": 5, "prerequisites": ["3.1"], "exclusions": ["3A"], "replacesSkill": "3.1" },
+
+  { "id": "4", "masteryCost": 1, "prerequisites": ["3"], "exclusions": [], "replacesSkill": "" },
+  { "id": "4.1", "masteryCost": 4, "prerequisites": ["4"], "exclusions": [], "replacesSkill": "" },
+  { "id": "4A", "masteryCost": 5, "prerequisites": ["4.1"], "exclusions": ["4A"], "replacesSkill": "4.1" },
+  { "id": "4B", "masteryCost": 5, "prerequisites": ["4.1"], "exclusions": ["4B"], "replacesSkill": "4.1" },
+
+  { "id": "5", "masteryCost": 4, "prerequisites": ["4"], "exclusions": [], "replacesSkill": "" }
+]

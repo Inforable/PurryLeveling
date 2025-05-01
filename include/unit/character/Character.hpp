@@ -42,7 +42,7 @@ public:
     Inventory* getInventory();
     Equipment* getEquipment() const;
 
-    virtual void setSkillTree() = 0;
+    virtual void setSkillTree(bool isFromSave) = 0;
     void attack(Unit *target) override;
     virtual void reset();
     virtual int onDamageTaken(Unit* caster, int damage) override;

@@ -22,6 +22,11 @@ class SkillNode {
     SkillNode();
     SkillNode(const std::string& id, int masteryCost);
     SkillNode(const std::string& id, int masteryCost, std::shared_ptr<Skill> skill);
+    SkillNode(const std::string& id, int cost,
+      const std::vector<std::string>& prereq,
+      const std::vector<std::string>& excl,
+      const std::string& replaces);
+
 
     // Getter methods
     const std::string& GetId() const;

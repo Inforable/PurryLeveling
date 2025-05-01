@@ -16,7 +16,7 @@ class Assassin : public Character {
     void attack(Unit* target) override;
     void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;
-    void setSkillTree() override;
+    void setSkillTree(bool isFromSave) override;
 
     float getCritChance() const;
     void setCritChance(float chance);

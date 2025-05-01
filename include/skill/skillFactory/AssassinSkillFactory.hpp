@@ -3,7 +3,8 @@
 
 #include "skill/skill/Skill.hpp"
 #include "effect/lasting/CritChanceEffect.hpp"
-#include "memory"
+#include "skill/skillFactory/SkillFactory.hpp"
+#include <memory>
 
 class Character;
 
@@ -29,7 +30,37 @@ class AssassinSkillFactory{
     static std::shared_ptr<Skill> CreateActive3A(Character& owner);
     static std::shared_ptr<Skill> CreateActive3B(Character& owner);
 
-    static std::shared_ptr<Skill> CreateGodlike(Character& owner);
+    static std::shared_ptr<Skill> CreateGodlike();
+};
+
+template <>
+class SkillFactory<Assassin> {
+public:
+  static std::shared_ptr<Skill> create(const std::string& id, Character& owner) {
+    if (id == "1")    return AssassinSkillFactory::CreatePassive();
+    if (id == "1.1")  return AssassinSkillFactory::CreatePassive1();
+    if (id == "1A")   return AssassinSkillFactory::CreatePassiveA();
+    if (id == "1B")   return AssassinSkillFactory::CreatePassiveB();
+
+    if (id == "2")    return AssassinSkillFactory::CreateActive1(owner);
+    if (id == "2.1")  return AssassinSkillFactory::CreateActive11(owner);
+    if (id == "2A")   return AssassinSkillFactory::CreateActive1A(owner);
+    if (id == "2B")   return AssassinSkillFactory::CreateActive1B(owner);
+
+    if (id == "3")    return AssassinSkillFactory::CreateActive2(owner);
+    if (id == "3.1")  return AssassinSkillFactory::CreateActive21(owner);
+    if (id == "3A")   return AssassinSkillFactory::CreateActive2A(owner);
+    if (id == "3B")   return AssassinSkillFactory::CreateActive2B(owner);
+
+    if (id == "4")    return AssassinSkillFactory::CreateActive3(owner);
+    if (id == "4.1")  return AssassinSkillFactory::CreateActive31(owner);
+    if (id == "4A")   return AssassinSkillFactory::CreateActive3A(owner);
+    if (id == "4B")   return AssassinSkillFactory::CreateActive3B(owner);
+
+    if (id == "5")    return AssassinSkillFactory::CreateGodlike();
+
+    throw std::invalid_argument("Unknown skill ID for Assassin: " + id);
+  }
 };
 
 #endif

@@ -3,8 +3,10 @@
 
 #include "skill/skill/Skill.hpp"
 #include "unit/character/Character.hpp"
+#include "skill/skillFactory/SkillFactory.hpp"
 #include <memory>
 
+class Berserker;
 class BerserkerSkillFactory {
 public:
   // Passive skills (do not require owner context)
@@ -30,6 +32,36 @@ public:
   static std::shared_ptr<Skill> CreateActive3B(Character& owner);
 
   static std::shared_ptr<Skill> CreateGodlike();
+};
+
+template <>
+class SkillFactory<Berserker> {
+public:
+  static std::shared_ptr<Skill> create(const std::string& id, Character& owner) {
+    if (id == "1")    return BerserkerSkillFactory::CreatePassive();
+    if (id == "1.1")  return BerserkerSkillFactory::CreatePassive1();
+    if (id == "1A")   return BerserkerSkillFactory::CreatePassiveA();
+    if (id == "1B")   return BerserkerSkillFactory::CreatePassiveB();
+
+    if (id == "2")    return BerserkerSkillFactory::CreateActive1(owner);
+    if (id == "2.1")  return BerserkerSkillFactory::CreateActive11(owner);
+    if (id == "2A")   return BerserkerSkillFactory::CreateActive1A(owner);
+    if (id == "2B")   return BerserkerSkillFactory::CreateActive1B(owner);
+
+    if (id == "3")    return BerserkerSkillFactory::CreateActive2(owner);
+    if (id == "3.1")  return BerserkerSkillFactory::CreateActive21(owner);
+    if (id == "3A")   return BerserkerSkillFactory::CreateActive2A(owner);
+    if (id == "3B")   return BerserkerSkillFactory::CreateActive2B(owner);
+
+    if (id == "4")    return BerserkerSkillFactory::CreateActive3(owner);
+    if (id == "4.1")  return BerserkerSkillFactory::CreateActive31(owner);
+    if (id == "4A")   return BerserkerSkillFactory::CreateActive3A(owner);
+    if (id == "4B")   return BerserkerSkillFactory::CreateActive3B(owner);
+
+    if (id == "5")    return BerserkerSkillFactory::CreateGodlike();
+
+    throw std::invalid_argument("Unknown skill ID for Berserker: " + id);
+  }
 };
 
 #endif
