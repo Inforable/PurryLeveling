@@ -7,12 +7,7 @@
 #include "util/BlueprintManager.hpp"
 #include "state/DungeonController.hpp"
 
-// forward declarations
-void runRuins(sf::RenderWindow &window, char startRank);
-void runRuins(sf::RenderWindow &window, std::vector<ChamberBlueprint> &ruinsBp);
-void runForests(sf::RenderWindow &);
-void runTundra(sf::RenderWindow &);
-
+static const sf::Color Grey {128,128,128,255};
 // pick a rank, horizontal layout + same bg, return rank or "" on Back/close
 static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::Font& font)
 {
@@ -106,7 +101,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, sf::Font& font)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, sf::Font& font)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -135,7 +130,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
     for (auto &s : themes)
     {
         sf::Text t(s, font, 48);
-        t.setFillColor(sf::Color::White);
+        t.setFillColor(s == "Quest" ? Grey : sf::Color::White);
         texts.push_back(t);
     }
     for (size_t i = 0; i < texts.size(); ++i)
@@ -145,9 +140,6 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
         texts[i].setPosition(x, y);
     }
 
-    if (!questMode)
-        texts[0].setFillColor(sf::Color(51, 51, 51, 255));
-
     int sel = (questMode) ? 0 : 1;
     int minSel = questMode ? 0 : 1;
     int maxSel = questMode ? themes.size() - 1 : 4;
@@ -155,6 +147,12 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
     while (window.isOpen())
     {
         sf::Event ev;
+        if (qID < 1) 
+        {
+            questMode = false;
+            range = 4;
+            minSel = 1;
+        }
         while (window.pollEvent(ev))
         {
             if (ev.type == sf::Event::Closed)
@@ -212,7 +210,13 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int qID, QuestMa
         window.draw(bg);
         for (size_t i = 0; i < texts.size(); ++i)
         {
-            texts[i].setFillColor(i == sel ? sf::Color::Yellow : sf::Color::White);
+            sf::Color c = (i == sel)
+                ? sf::Color::Yellow
+                : (!questMode && i == 0
+                    ? Grey
+                    : sf::Color::White);
+    
+            texts[i].setFillColor(c);
             window.draw(texts[i]);
         }
         window.display();

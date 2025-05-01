@@ -4,13 +4,13 @@
 #include "util/QuestManager.hpp"
 
 // Called from main_sfml.cpp when user picks "TAVERN"
-int runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font)
+void runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font, int &qID)
 {
     window.setTitle("Tavern");
 
-    int selectedQuest = qm.getLastSelectedQuest();
+    qID = qm.getLastSelectedQuest();
     qm.setOnQuestSelected([&](int qid){
-        selectedQuest = qid;
+        qID = qid;
         // force exit immediately
         // window.close();
         });
@@ -20,7 +20,7 @@ int runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font)
     if (!bgTex.loadFromFile("assets/images/background/tavern_placeholder.png"))
     {
         std::cerr << "Failed to load tavern placeholder\n";
-        return selectedQuest;
+        return;
     }
     sf::Sprite bg(bgTex);
 
@@ -47,14 +47,14 @@ int runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font)
         while (window.pollEvent(e))
         {
             if (e.type == sf::Event::Closed)
-                return selectedQuest; // go back to menu
+                return; // go back to menu
 
             if (e.type == sf::Event::MouseButtonPressed && e.mouseButton.button == sf::Mouse::Left)
             {
                 sf::Vector2f pos = window.mapPixelToCoords(
                     {e.mouseButton.x, e.mouseButton.y});
                 if (back.getGlobalBounds().contains(pos))
-                    return selectedQuest; // back to menu
+                    return; // back to menu
             }
 
             qm.handleInput(e, window);
@@ -68,6 +68,4 @@ int runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font)
         qm.draw(window);
         window.display();
     }
-
-    return selectedQuest;
 }
