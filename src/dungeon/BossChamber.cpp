@@ -4,13 +4,11 @@
 BossChamber::BossChamber()
     : MobChamber(false, false, false, false, -1), isCleared(false) { // Initialize as a Boss chamber with no doors by default
         this->setType('B');
-        this->setIsRevealed(false);
 }
 
-BossChamber::BossChamber(bool up, bool down, bool right, bool left, bool isExit)
-    : MobChamber(up, down, right, left, -1, isExit), isCleared(false) {
+BossChamber::BossChamber(bool up, bool down, bool right, bool left, int eventID, bool isExit)
+    : MobChamber(up, down, right, left, -1, eventID, isExit), isCleared(false) {
         this->setType('B');
-        this->setIsRevealed(false);
 }
 
 BossChamber::~BossChamber() {}
