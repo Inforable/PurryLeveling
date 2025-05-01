@@ -224,8 +224,10 @@ int main()
 
         int choice = showMenu(window, bgSpr, font, menu);
         if (choice < 0 || choice == 5)
+        {
+            party_.clear();
             break;
-
+        }
         switch (choice)
         {
         case 0:
