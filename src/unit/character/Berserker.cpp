@@ -69,7 +69,7 @@ void Berserker::attack(Unit* target) {
     if (rageStack < maxStack) rageStack += ragePerAction;
 }
 
-void Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+bool Berserker::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " unleashes rage with skill: " << skillName << std::endl;
     Unit::useSkill(skillName, target);
 

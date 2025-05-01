@@ -68,11 +68,12 @@ void Fighter::attack(Unit* target) {
 //     clampHP();
 // }
 
-void Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    Unit::useSkill(skillName, target);
+bool Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+    if (!Unit::useSkill(skillName, target)) return false;
     int str = getEffectiveStats().getSTR();
     heal(static_cast<int>(str * 0.25f));
     clampHP();
+    return true;
     // std::cout << name << " recovers " << healAmount << " HP from inner strength!" << std::endl;
 }
 

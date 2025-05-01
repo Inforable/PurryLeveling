@@ -117,8 +117,8 @@ void Character::tryLevelUp() {
     }
 }
 
-void Character::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
-    Unit::useSkill(skillName, targets);
+bool Character::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    return Unit::useSkill(skillName, targets);
 }
 
 int Character::onDamageTaken(Unit* caster, int damage) {

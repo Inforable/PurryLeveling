@@ -42,7 +42,7 @@ public:
     void printStatus() const;
 
     void attack(Unit *target) override;
-    void useSkill(std::shared_ptr<Skill>skill, Unit *target) override;
+    bool useSkill(std::shared_ptr<Skill>skill, Unit *target) override;
     void reset() override;
 };
 

@@ -162,9 +162,13 @@ void Unit::removeEffect(const std::string& name) {
 
 
 
-void Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+bool Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
     for (std::shared_ptr<Skill> skill : skillList) {
         if (skill->getName() == skillName) {
+            if (getCurrentMana() < skill->getManaCost()) {
+                std::cout << "Not enough mana to cast " << name << "!\n";
+                return;
+            }
             //std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
             // std::cout << "masuk2" << std::endl;

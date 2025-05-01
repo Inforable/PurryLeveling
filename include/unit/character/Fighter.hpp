@@ -14,7 +14,7 @@ class Fighter : public Character {
     Fighter();
     Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped);
     void attack(Unit* target) override;
-    void useSkill(const std::string& skillName, std::vector<Unit*> target) override;
+    bool useSkill(const std::string& skillName, std::vector<Unit*> target) override;
     void levelUp() override;
     void setSkillTree() override;
     bool onTurnStart() override;

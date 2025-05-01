@@ -94,7 +94,7 @@ public:
     void removeEffect(const std::string& name);
     int dodgeAttempt(int damage);
 
-    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
+    virtual bool useSkill(const std::string& skillName, std::vector<Unit*> target);
     void addSkill(std::shared_ptr<Skill> skill);
     void removeSkill(const std::string& skillName);
     virtual float computeMultiplier(std::shared_ptr<Skill> skill);

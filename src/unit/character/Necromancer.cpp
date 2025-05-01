@@ -59,7 +59,7 @@ void Necromancer::attack(Unit* target) {
     }
 }
 
-void Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+bool Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " uses forbidden magic: " << skillName << "!" << std::endl;
 
     int INT = getEffectiveStats().getINT();
