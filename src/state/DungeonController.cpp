@@ -437,11 +437,11 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     // 6) Create hero & place off-center (room for mob/chest)
     //
-    party_.push_back(std::make_unique<Fighter>("Hero"));
     hero_ = party_.back().get();
-    hero_->initIdleFromSheet(
-        Assets::getFighterIdlePath(),
-        100, 100, 6, 24, 24, 6.f, 20.f);
+    // hero_->initIdleFromSheet(
+        // Assets::getFighterIdlePath(),
+        // 100, 100, 6, 24, 24, 6.f, 20.f);
+    hero_->setIdleScale(0.9f);
     hud_.setUnit(hero_);
 
     auto b = hero_->getIdleSprite().getLocalBounds();
