@@ -138,7 +138,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A() {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B() {
   auto speedUp = std::make_shared<SpeedUpEffect>(3, 3.0f);    // 3x speed
-  auto dodgeUp = std::make_shared<DodgeUpEffect>(3, 0.20f);   // +20% dodge
+  auto dodgeUp = std::make_shared<DodgeUpEffect>(3, 20.0f);   // +20% dodge
 
   std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
     {speedUp, 100},

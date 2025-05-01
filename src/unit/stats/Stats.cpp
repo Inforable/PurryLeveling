@@ -27,7 +27,7 @@ Stats::Stats(int level) : Stats() {
     HPR = 21 + static_cast<int>(480 * scale * scale); // 21 → 501
     MPR = 14 + static_cast<int>(486 * scale * scale); // 14 → 500
 
-    DGC = (2 + (scale * 8)) / 100.0f;
+    DGC = static_cast<int>(2 + (scale * 8));
 }
 
 // // Copy constructor
