@@ -46,27 +46,27 @@ void CharacterChoiceGUI::createCandidates()
 
     {
         auto fighter = std::make_unique<Fighter>("Syafiq");
-        fighter->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 75.f);
+        fighter->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 24.f);
         addCandidate(std::move(fighter));
     }
     {
         auto assassin = std::make_unique<Assassin>("Riko");
-        assassin->initIdleFromSheet("assets/images/unit/character/assassin/Assassin-Idle.png", 32, 32, 10, 32, 32, 8.f, 75.f);
+        assassin->initIdleFromSheet("assets/images/unit/character/assassin/2assin_idle.png", 64, 64, 3, 64, 64, 8.f, 32.f);
         addCandidate(std::move(assassin));
     }
     {
         auto mage = std::make_unique<Mage>("Nau");
-        mage->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 75.f);
+        mage->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 24.f);
         addCandidate(std::move(mage));
     }
     {
         auto berserker = std::make_unique<Berserker>("Fayadh");
-        berserker->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 75.f);
+        berserker->initIdleFromSheet("assets/images/unit/character/berserker/berserker_idle.png", 102, 102, 5, 102, 102, 6.f, 32.f);
         addCandidate(std::move(berserker));
     }
     {
         auto necro = std::make_unique<Necromancer>("Weka");
-        necro->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 75.f);
+        necro->initIdleFromSheet("assets/images/unit/character/necromancer/niggamancer_idle.png", 64, 64, 5, 64, 64, 6.f, 32.f);
         addCandidate(std::move(necro));
     }
 }
@@ -81,12 +81,13 @@ void CharacterChoiceGUI::updateLayout()
 
     for (size_t i = 0; i < candidates_.size(); ++i)
     {
+        auto o_scale = candidates_[i]->getIdleScale();
         auto &sprite = candidates_[i]->getIdleSprite();
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setOrigin(bounds.width / 2.f, bounds.height / 2.f);
-
         float scale = (static_cast<int>(i) == selectedIndex_) ? 3.5f : 2.0f;
-        sprite.setScale(scale, scale);
+
+        sprite.setScale(scale * o_scale.x, scale * o_scale.y);
 
         float x = startX + i * spacing;
         float y = yPos;

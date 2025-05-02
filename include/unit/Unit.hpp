@@ -141,4 +141,6 @@ public:
     sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
     void setIdleOrigin(float ox, float oy);
     sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
+
+    sf::Vector2f getIdleScale() const { return idleAnim.getScale(); }
 };

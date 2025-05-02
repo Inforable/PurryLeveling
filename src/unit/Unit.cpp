@@ -455,6 +455,7 @@ void Unit::initIdleFromSheet(const std::string &sheetPath,
     idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
     float scale = displaySize / float(subH);
     idleAnim.setScale(scale);
+    idleAnim.setOrigScale(scale);
 }
 
 void Unit::initIdleFromFiles(const std::string &folder,

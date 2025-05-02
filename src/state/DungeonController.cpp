@@ -994,6 +994,7 @@ void DungeonController::drawBackground()
     }
 
     hero_->drawIdle(sceneRT_);
+    hero_->setIdleScale(hero_->getIdleScale().x);
     for (auto &anim : torches_)
         anim.draw(sceneRT_);
     sceneRT_.display();

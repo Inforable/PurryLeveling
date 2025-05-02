@@ -11,6 +11,8 @@ public:
     float fps = 6.f;
     float elapsed = 0.f;
 
+    sf::Vector2f baseScale;
+
     // load individual PNGs: folder + base name + index + extension
     void loadFromFiles(const std::string &folder,
                        const std::string &base,
@@ -52,7 +54,10 @@ public:
     }
 
     void setScale(float s) { sprite.setScale(s, s); }
+    void setOrigScale(float s) { baseScale = {s, s}; }
     void setPosition(float x, float y) { sprite.setPosition(x, y); }
+
+    sf::Vector2f getScale() const { return baseScale; }
 
     void update(float dt)
     {
