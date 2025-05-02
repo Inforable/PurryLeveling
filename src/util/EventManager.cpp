@@ -184,9 +184,21 @@ void EventManager::createPartner() {
 }
 
 void EventManager::partnerJoined(sf::RenderWindow& window) {
-    if (!partnerEverCreated) createPartner(); //only called once
+    if (!partner) createPartner(); //only called once
 
-    party.push_back(std::move(partner));
+    if (partner) {
+        bool already_in_party = std::any_of(
+            party.begin(), party.end(),
+            [&](auto const& member){
+                return member.get() == partner.get();
+            }
+        );
+
+        if (!already_in_party) { //only put into party if partner isn't in the party yet
+            party.push_back(std::move(partner));
+        }
+    }
+    
     dialogueManager->loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
     dialogueManager->startDialogue("matoi_joined");
     dialogueManager->layout(window);
