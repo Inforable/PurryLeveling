@@ -68,7 +68,7 @@ int main()
     // std::cout << "Level      : " << skeleton.getLevel() << "\n";
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
-    std::vector<Unit*> players = {&minion};
+    std::vector<Unit*> players = {&assassin};
     std::vector<Unit*> enemies = {&blastwick};
     BattleManager battleManager(players, enemies);
     CLIObserver cli;
@@ -76,47 +76,7 @@ int main()
     blastwick.setBattleManager(&battleManager);
     filbert.setBattleManager(&battleManager);
     DaybreakEffect().apply(&blastwick, &blastwick);
-    battleManager.startBattle();    
-    // ITEM
-    std::string configPath = "/home/wiweka/if2010-2425-tubes-1-zzz/config";
-    ItemDatabase db;
-    db.loadItem("config/item.txt");
-    db.printItem();
-    cout << endl;
-
-    Shop s;
-    s.loadShop("config/shop.txt");
-    s.printShop();
-    cout << endl;
-
-    db.clear();
-    s.clear();
-  
-    // load shop
-    Shop sh;
-    sh.loadShop("config/shop.txt"); 
-    sh.printShop();
-    // load inventory
-    Inventory inventory;
-    ifstream inFile("config/backpack.txt");
-    inventory.loadBackpack(inFile);
-    ifstream inFileEquip("config/equipment.txt");
-    inventory.loadEquipment(inFileEquip);
-    cout << "\n=== Loaded Inventory ===\n";
-    inventory.printInventory();
-    // add item to backpack
-    Item* item1 = ItemDatabase::getItem("EXC");
-    inventory.addItemToBackpack(item1, 10);
-    Item* item2 = ItemDatabase::getItem("DRA");
-    inventory.addItemToBackpack(item2, 5);
-    // save inventory
-    ofstream invFile("config/backpack.txt");
-    inventory.saveBackpack(invFile);
-    invFile.close();
-    ofstream equipFile("config/equipment.txt");
-    inventory.saveEquipment(equipFile);
-    equipFile.close();
-    inventory.printInventory();
+    battleManager.startBattle();
 
     return 0;
 }

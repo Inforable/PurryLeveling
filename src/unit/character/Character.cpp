@@ -17,10 +17,11 @@ Character::Character(string name)
     this->tag = Tag::PLAYER;
 }
 
-Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree), equipped(equipped){
-        this->tag = Tag::PLAYER;
-        this->skillList = skillTree->GetAvailableSkills();
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree)
+    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree)
+{
+    this->tag = Tag::PLAYER;
+    this->skillList = skillTree->GetAvailableSkills();
 }
 
 Character::~Character()
@@ -37,7 +38,6 @@ Character::~Character()
     //     delete equipped;
     //     equipped = nullptr;
     // }
-
 }
 
 int Character::getExp() const { return exp; }
@@ -80,7 +80,8 @@ Inventory *Character::getInventory()
     return backpack;
 }
 
-void Character::attack(Unit* target) {
+void Character::attack(Unit *target)
+{
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR(), true);
 }
 
@@ -124,11 +125,13 @@ void Character::tryLevelUp()
     }
 }
 
-bool Character::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+bool Character::useSkill(const std::string &skillName, std::vector<Unit *> targets)
+{
     return Unit::useSkill(skillName, targets);
 }
 
-int Character::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
+int Character::onDamageTaken(Unit *caster, int damage, bool isPhysical)
+{
     // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
@@ -158,7 +161,8 @@ void Character::onTurnEnd()
     Unit::onTurnEnd();
 }
 
-bool Character::onTurnStart() {
+bool Character::onTurnStart()
+{
     // equipped->getWeapon()->onTurnStart(this);
     // equipped->getArmorBody()->onTurnStart(this);
     // equipped->getArmorHead()->onTurnStart(this);

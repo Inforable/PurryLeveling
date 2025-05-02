@@ -17,22 +17,6 @@ OBJ_DIR    := obj
 BIN_DIR    := bin
 
 # Sources
-CLI_SRC    := $(SRC_DIR)/main.cpp
-SFML_SRC   := $(SRC_DIR)/main_sfml.cpp
-TEXTBOX_SRC := $(SRC_DIR)/textbox/Textbox.cpp
-DIALOGUE_SRC := $(SRC_DIR)/util/DialogueManager.cpp
-
-# Objects
-CLI_OBJ    := $(OBJ_DIR)/main.o
-TEXTBOX_OBJ := $(OBJ_DIR)/Textbox.o
-DIALOGUE_OBJ := $(OBJ_DIR)/DialogueManager.o
-SFML_OBJ   := $(OBJ_DIR)/main_sfml.o $(TEXTBOX_OBJ) $(DIALOGUE_OBJ)
-
-# Binaries
-CLI_BIN    := $(BIN_DIR)/game
-SFML_BIN   := $(BIN_DIR)/game-sfml
-
-# Sources
 CLI_SRC    := \
     $(SRC_DIR)/main.cpp \
     $(wildcard $(SRC_DIR)/unit/*.cpp)      \
@@ -49,11 +33,10 @@ CLI_SRC    := \
     $(wildcard $(SRC_DIR)/item/*.cpp)  \
     $(wildcard $(SRC_DIR)/battle/*.cpp)  \
     $(wildcard $(SRC_DIR)/dungeon/*.cpp)  \
-    $(wildcard $(SRC_DIR)/util/RandomHelper.cpp)  \
-    
+    $(wildcard $(SRC_DIR)/util/RandomHelper.cpp)
 
 SFML_SRC   := \
-    src/main_sfml.cpp          						\
+    $(SRC_DIR)/main_sfml.cpp          						\
     $(wildcard $(SRC_DIR)/battle/*.cpp)				\
     $(wildcard $(SRC_DIR)/button/*.cpp)				\
     $(wildcard $(SRC_DIR)/dungeon/*.cpp)			\
@@ -75,35 +58,32 @@ SFML_SRC   := \
     $(wildcard $(SRC_DIR)/unit/character/*.cpp)		\
     $(wildcard $(SRC_DIR)/unit/mob/*.cpp)			\
     $(wildcard $(SRC_DIR)/unit/stats/*.cpp)			\
-    $(wildcard $(SRC_DIR)/util/*.cpp)				\
-
+    $(wildcard $(SRC_DIR)/util/*.cpp)
 
 # Objects
 CLI_OBJ    := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(CLI_SRC))
 SFML_OBJ   := $(patsubst src/%.cpp,$(OBJ_DIR)/%.o,$(SFML_SRC))
 
-$(OBJ_DIR)/%.o: src/%.cpp | directories
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) -Iinclude -c $< -o $@
+# Binaries
+CLI_BIN    := $(BIN_DIR)/game
+SFML_BIN   := $(BIN_DIR)/game-sfml
 
-$(BIN_DIR)/game-sfml: $(SFML_OBJ)
-	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
-
-.PHONY: all cli sfml run run_sfml clean directories
-
+# Default target
 all: directories cli sfml
 
 # CLI build
 cli: $(CLI_BIN)
+
 $(CLI_BIN): $(CLI_OBJ)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
 
 # SFML GUI build
 sfml: directories $(SFML_BIN)
+
 $(SFML_BIN): $(SFML_OBJ)
 	$(CXX) $(CXXFLAGS) $(SFML_CFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
 
 # Create directories
-# Create dirs
 directories:
 	mkdir -p $(OBJ_DIR) 					\
              $(OBJ_DIR)/battle				\
@@ -128,7 +108,7 @@ directories:
              $(OBJ_DIR)/util				\
              $(BIN_DIR)
 
-# Run
+# Run shortcuts
 run: cli
 	./$(CLI_BIN)
 

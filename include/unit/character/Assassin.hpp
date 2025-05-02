@@ -12,7 +12,7 @@ private:
 public:
     Assassin(const std::string &name);
     Assassin();
-    Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree = nullptr = nullptr);
+    Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree = nullptr);
 
     void attack(Unit *target) override;
     bool useSkill(const std::string &skillName, std::vector<Unit *> target) override;

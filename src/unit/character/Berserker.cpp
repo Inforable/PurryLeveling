@@ -21,8 +21,8 @@ Berserker::Berserker() : Character() {
     //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
-Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
-    : Character(name, level, exp, mastery, skillTree, equipped) {
+Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTree* skillTree)
+    : Character(name, level, exp, mastery, skillTree) {
     for (const auto& skill : skillList) {
         if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
             applyPassiveSkillEffect(skill->getName());
