@@ -108,7 +108,7 @@
       },
       {
         "speaker": "{player}",
-        "line": "He shot his remaining power to {partner}, and now they're gone."
+        "line": "He shot his remaining power to {partner}, and now she's gone."
       },
       {
         "speaker": "Commander Noir (Comms)",
@@ -116,7 +116,7 @@
       },
       {
         "speaker": "{player}",
-        "line": "No, I'll go after them."
+        "line": "No, I'll go after her."
       },
       {
         "speaker": "Commander Noir (Comms)",
