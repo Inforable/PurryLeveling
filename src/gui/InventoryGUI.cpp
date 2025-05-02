@@ -6,7 +6,7 @@
 using namespace gui;
 
 InventoryGUI::InventoryGUI(sf::Font& font_)
-    : scale_(3.f), font_(font_) // 2× UI scale; adjust as needed
+    : scale_(3.f), font_(font_)
 {
     // 12×11 slot background
     if (!slotsTex_.loadFromFile("assets/images/ui/inventory-slot.png"))
