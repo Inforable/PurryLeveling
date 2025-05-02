@@ -39,17 +39,18 @@ public:
     static void addGold(int amount);
     static void spendGold(int amount);
 
-    Inventory* getInventory();
+    Inventory *getInventory();
 
     virtual void setSkillTree() = 0;
 
     void attack(Unit *target) override;
-    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
+    virtual void reset();
+    virtual int onDamageTaken(Unit *caster, int damage, bool isPhysical) override;
+    virtual bool useSkill(const std::string &skillName, std::vector<Unit *> target);
+    virtual void useSkill(const std::string &skillName, std::vector<Unit *> target);
+    virtual bool onEffectTaken(Unit *caster, std::shared_ptr<Effect> effect) override;
 
-    virtual int onDamageTaken(Unit* caster, int damage) override;
-    virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect) override;
-
-    virtual void onTurnStart() override;
+    virtual bool onTurnStart() override;
     virtual void onTurnEnd() override;
 
     virtual void reset();

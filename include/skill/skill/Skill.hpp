@@ -7,7 +7,8 @@
 #include "effect/Effect.hpp"
 
 class Unit; // forward declaration
-enum class TargetType {
+enum class TargetType
+{
   SINGLE_ENEMY,
   ALL_ENEMY,
   SINGLE_ALLY,
@@ -17,51 +18,55 @@ enum class TargetType {
   SELF
 };
 
-enum class SkillType {
+enum class SkillType
+{
   DAMAGE_SKILL,
   EFFECT_SKILL,
   PASSIVE_SKILL
 };
 
-class Skill {
-  protected:
-    std::string name;
-    int manaCost;
-    int cooldown;
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect; // Effect and probability (1-100)
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect;
-    TargetType targetType;
-    SkillType skillType;
-    bool isPhysical = true;
-      
-  public:
-    /*
-      Constructor for Skill
-    */
-    Skill(const std::string& name, int manaCost, int cooldown, TargetType targetType, SkillType skillType, 
-          std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect, 
-          std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical = true);
-    ~Skill();
+class Skill
+{
+protected:
+  std::string name;
+  int manaCost;
+  int cooldown;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect; // Effect and probability (1-100)
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect;
+  TargetType targetType;
+  SkillType skillType;
+  bool isPhysical = true;
+  float statMultiplier = 1;
 
-    // Getters
-    std::string getName() const;
-    int getManaCost() const;
-    int getCooldown() const;
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> getTargetEffect() const;
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> getCasterEffect() const;
-    SkillType getSkillType() const;
-    TargetType getTargetType() const;
+public:
+  /*
+    Constructor for Skill
+  */
+  Skill(const std::string &name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect,
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, bool isPhysical = true, float statMultiplier = 1);
+  ~Skill();
 
-    // Setters
-    void setName(std::string name);
-    void setManaCost(int manaCost);
-    void setCooldown(int cooldown);
-    void setSkillType(SkillType);
-    void setTargetType(TargetType);
+  // Getters
+  std::string getName() const;
+  int getManaCost() const;
+  int getCooldown() const;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> getTargetEffect() const;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> getCasterEffect() const;
+  SkillType getSkillType() const;
+  TargetType getTargetType() const;
 
-    void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
+  // Setters
+  void setName(std::string name);
+  void setManaCost(int manaCost);
+  void setCooldown(int cooldown);
+  void setSkillType(SkillType);
+  void setTargetType(TargetType);
 
-    virtual void cast(Unit* caster, std::vector<Unit*> targets, float damageMultiplier);
+  void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
+
+  virtual void cast(Unit *caster, std::vector<Unit *> targets, float multiplier);
+  void applyEffects(Unit *caster, Unit* target, std::vector<std::pair<std::shared_ptr<Effect>, float>> effects);
 };
 
 #endif

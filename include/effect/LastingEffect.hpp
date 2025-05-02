@@ -69,7 +69,20 @@ class LastingEffect : public Effect {
      * @param damage The original damage amount before modifications.
      * @return The final damage amount after the effect's modification.
      */
-    virtual int onDamageTaken(Unit* caster, Unit* target, int damage);
+    virtual int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical);
+
+    /**
+     * @brief Allows the effect to modify the damage a unit deals.
+     * 
+     * This method is called whenever the unit deals damage.
+     * The effect can adjust (increase, reduce, or nullify) the outgoing damage.
+     * 
+     * @param caster The unit causing the damage.
+     * @param target The unit receiving the damage.
+     * @param damage The original damage amount before modifications.
+     * @return The final damage amount after the effect's modification.
+     */
+    virtual int onDamageGiven(Unit* caster, Unit* target, int damage, bool isPhysical);
 
     /**
      * @brief Allows the effect to control whether another effect can be applied to the unit.
@@ -95,4 +108,21 @@ class LastingEffect : public Effect {
      * @return The final heal amount after the effect's modification.
      */
     virtual int onHealTaken(Unit* caster, Unit* target, int healAmount);
+
+/**
+     * @brief Modify the outgoing damage multiplier caused by the unit
+     * 
+     * @param caster The attacker
+     * @param baseMultiplier Multiplier before modification
+     * @return Modified multiplier
+     */
+    virtual float modifyOutgoingMultiplier(Unit* caster, float baseMultiplier) const;
+
+    /**
+     * @brief Called on successful skill hit
+     * 
+     * @param caster The attacker
+     * @param target The target
+     */
+    virtual void onSuccessfulSkillHit(Unit* caster, Unit* target);
 };

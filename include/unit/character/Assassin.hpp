@@ -12,10 +12,10 @@ private:
 public:
     Assassin(const std::string &name);
     Assassin();
-    Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree);
+    Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree = nullptr = nullptr);
 
     void attack(Unit *target) override;
-    void useSkill(const std::string &skillName, std::vector<Unit *> target) override;
+    bool useSkill(const std::string &skillName, std::vector<Unit *> target) override;
     void levelUp() override;
     void setSkillTree() override;
 
@@ -26,6 +26,7 @@ public:
     void setCritMult(float mult);
 
     float computeMultiplier(std::shared_ptr<Skill> skill) override;
+    void applyPassiveSkillEffect(const std::string &name);
 };
 
 #endif

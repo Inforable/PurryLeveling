@@ -1,4 +1,5 @@
 #include "effect/LastingEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
 #include <exception>
 #include <iostream>
@@ -15,9 +16,9 @@ std::shared_ptr<Effect> LastingEffect::clone() const {
 }
 
 void LastingEffect::apply(Unit* caster, Unit* target) {
-    std::cout << caster->getName();
-    std::cout << target->getName();
-    std::cout << this->getName();
+    // std::cout << caster->getName();
+    // std::cout << target->getName();
+    // std::cout << this->getName();
     // Apply the effect to the target unit
     // std::cout <<"masuk10" << std::endl;
     if (caster == nullptr || target == nullptr) {
@@ -59,12 +60,21 @@ bool LastingEffect::onTurnStart(Unit* target) {
 void LastingEffect::onTurnEnd(Unit* target) {
     decrementDuration();
 }
-int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int LastingEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
+    return damage;
+}
+
+int LastingEffect::onDamageGiven(Unit* caster, Unit* target, int damage, bool isPhysical) {
     return damage;
 }
 
 int LastingEffect::onHealTaken(Unit* caster, Unit* target, int healAmount) {
-
-
     return healAmount;
+}
+
+float LastingEffect::modifyOutgoingMultiplier(Unit* caster, float mult) const {
+    return mult;
+}
+
+void LastingEffect::onSuccessfulSkillHit(Unit* caster, Unit* target) {
 }

@@ -40,7 +40,8 @@ public:
     const std::string& GetCharacterClass() const;
     
     // Utility methods
-    std::vector<std::string> GetAvailableSkills() const;
+    std::vector<std::string> GetAvailableSkillsName() const;
+    std::vector<std::shared_ptr<Skill>> GetAvailableSkills() const;
     void Reset(); // Reset all unlocked skills
 
     void AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot, 

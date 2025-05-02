@@ -1,8 +1,8 @@
 #include "effect/instant/HPGainEffect.hpp"
 #include "unit/Unit.hpp"
 
-HPGainEffect::HPGainEffect(std::string name, std::string description, bool isPhysical, bool isBuff, int percentage, bool isHPBased = false) :
-    Effect(name, description, EffectTag::HP_GAIN, isPhysical, isBuff), percentage(percentage), isHPBased(isHPBased)
+HPGainEffect::HPGainEffect(std::string name, std::string description, int percentage, bool isHPBased = false) :
+    Effect(name, description, EffectTag::HP_GAIN, false, true), percentage(percentage), isHPBased(isHPBased)
 {
 }
 

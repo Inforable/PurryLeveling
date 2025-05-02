@@ -29,7 +29,19 @@ enum class EffectTag {
     WEAKEN,
     HIDDEN,
     DODGE,
+    STRENGTHEN,
+    BLOCK_BOOST,
+    TAUNT,
     HP_STEAL,
+    BASH,
+    ENLIGHTENED,
+    IMMORTALITY,
+    BURN,
+    MP_DAMAGE,
+    SOLAR_ECLIPSE,
+    LUNAR_ECLIPSE,
+    DAYBREAK,
+    NIGHTFALL,
     EXECUTE     //Punya Assassin
 };
 

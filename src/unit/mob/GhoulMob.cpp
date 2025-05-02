@@ -12,41 +12,13 @@ GhoulMob::GhoulMob(const std::string& name, int level, int baseExp) : Mob(name, 
     (
         "Starry Night (Stun)", "Deals 50% damage and stuns a target for 2 turn", 2, false
     );
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> targetEffect = {{effect1, 100}};
-    std::vector<std::pair<std::shared_ptr<Effect>,int>> casterEffect = {};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> targetEffect = {{effect1, 100}};
+    std::vector<std::pair<std::shared_ptr<Effect>,float>> casterEffect = {};
     std::shared_ptr<Skill> skill = std::make_shared<Skill>("Starry Night", 10, 0, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffect, casterEffect);
     skillList.push_back(skill);
+    skillChance.push_back(35);
 }
 
 GhoulMob::~GhoulMob() {
-    // for (auto skill : skillList) {
-    //     delete skill;
-    // }
 }
 
-
-void GhoulMob::onTurnStart() {
-    battleManager->notifyTurnStart(this);
-    float action_choice = RandomUtil::getFloat(0,100);
-    if ((action_choice < 35)) {
-        // Gunakan skill pertama (35% chance)
-        auto skill = skillList.at(0);
-        std::cout << "TargetType skill: " << static_cast<int>(skill->getTargetType()) << std::endl;
-        if (skill->getTargetType() == TargetType::SINGLE_ENEMY) {
-            auto enemies = this->getPlayerUnits();
-            if (!enemies.empty()) {
-                int target_index = RandomUtil::getInt(0, enemies.size() - 1);
-                Unit* target = enemies[target_index];
-                this->useSkill(skill->getName(), { target });
-            }
-        }
-    } else {
-        // Gunakan attack (60% chance)
-        auto enemies = this->getPlayerUnits();
-        if (!enemies.empty()) {
-            int target_index = RandomUtil::getInt(0, enemies.size() - 1);
-            Unit* target = enemies[target_index];
-            this->attack(target);
-        }
-    }
-}

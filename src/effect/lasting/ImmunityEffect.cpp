@@ -27,7 +27,7 @@ bool ImmunityEffect::onTurnStart(Unit* target) {
 void ImmunityEffect::onTurnEnd(Unit* target) {
 }
 
-int ImmunityEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int ImmunityEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     return damage;
 }
 

@@ -1,7 +1,8 @@
 #include "unit/character/Assassin.hpp"
+#include "skill/skillFactory/AssassinSkillFactory.hpp"
+#include "skill/SkillTree.hpp"
 #include <iostream>
 #include "util/RandomHelper.hpp"
-
 Assassin::Assassin(const std::string &name)
     : Character(name)
 {
@@ -30,6 +31,14 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
+
+    // for (const auto& skill : skillList) {
+    //     if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+    //         std::cout << skill->getName() << std::endl;
+    //         applyPassiveSkillEffect(skill->getName());
+    //         break;
+    //     }
+    // }
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
@@ -70,19 +79,18 @@ void Assassin::attack(Unit *target)
 
     std::cout << name << " attacks " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, true);
 }
 
-void Assassin::useSkill(const std::string &skillName, std::vector<Unit *> target)
-{
+bool Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     float roll = static_cast<float>(rand()) / RAND_MAX;
     if (roll < crit_chance)
     {
         // useSkill(skillName, target, crit_multiplier);
         std::cout << name << " lands a critical hit!" << std::endl;
-        return;
+        return false;
     }
-    Unit::useSkill(skillName, target);
+    return Unit::useSkill(skillName, target);
 }
 
 void Assassin::levelUp()
@@ -103,6 +111,13 @@ void Assassin::levelUp()
     // Update crit stats
     crit_chance = (1.0f + 49.0f * scaleAfter) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scaleAfter;
+    
+    for (const auto& skill : skillList) {
+        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+            applyPassiveSkillEffect(skill->getName());
+            break;
+        }
+    }
 }
 
 // void Assassin::takeDamage(int amount) {
@@ -138,4 +153,16 @@ float Assassin::computeMultiplier(std::shared_ptr<Skill> skill)
         return crit_multiplier;
     }
     return 1;
+}
+
+void Assassin::applyPassiveSkillEffect(const std::string& name){
+    if (name == "Athena's Insight") {
+        (AssassinSkillFactory::CreatePassive())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight II") {
+        (AssassinSkillFactory::CreatePassive1())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight III") {
+        (AssassinSkillFactory::CreatePassiveA())->cast(this, {}, 0);
+    } else if (name == "Athena's Insight IV") {
+        (AssassinSkillFactory::CreatePassiveB())->cast(this, {}, 0);
+    }
 }

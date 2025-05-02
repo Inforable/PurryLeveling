@@ -1,6 +1,7 @@
 #include "unit/Unit.hpp"
 #include "effect/Effect.hpp"
 #include "battle/BattleManager.hpp"
+#include "util/RandomHelper.hpp"
 #include <iostream>
 #include <exception>
 
@@ -86,7 +87,10 @@ void Unit::setCurrentHP(int hp)
     }
     clampHP();
 }
-void Unit::setCurrentMP(int mp) { currentMP = mp; }
+void Unit::setCurrentMP(int mp) { 
+    currentMP = mp;
+    clampMP(); 
+}
 void Unit::setLevel(int lvl) { level = lvl; }
 void Unit::setName(const std::string &n) { name = n; }
 void Unit::setTag(const Tag& kind) { this->tag = kind; }
@@ -159,6 +163,9 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect)
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
+    std::cout << getName() << std::endl;
+    std::cout << effect->getName();
+    if (battleManager != nullptr) battleManager->notifyEffectApplied(this, effect);
 }
 
 void Unit::removeEffect(const std::string &name)
@@ -174,36 +181,37 @@ void Unit::removeEffect(const std::string &name)
     }
 }
 
-void Unit::useSkill(const std::string &skillName, std::vector<Unit *> targets)
-{
-    std::cout << skillName << " digunakan" << std::endl;
-    for (std::shared_ptr<Skill> skill : skillList)
-    {
-        if (skill->getName() == skillName)
-        {
-            // std::cout << "masuk" << std::endl;
+
+
+
+bool Unit::useSkill(const std::string& skillName, std::vector<Unit*> targets) {
+    for (std::shared_ptr<Skill> skill : skillList) {
+        if (skill->getName() == skillName) {
+            if (getCurrentMana() < skill->getManaCost()) {
+                std::cout << "Not enough mana to cast " << name << "!\n";
+                return false;
+            }
+            //std::cout << "masuk" << std::endl;
             float dmgMult = computeMultiplier(skill);
             // std::cout << "masuk2" << std::endl;
-            if (dmgMult <= 0)
-            {
+            if (dmgMult <= 0) {
                 // std::cout << "masuk3" << std::endl;
                 skill->cast(this, targets, 0);
                 // std::cout << "masuk4" << std::endl;
-                if (battleManager)
-                {
+                if (battleManager) {
                     this->battleManager->notifySkillUsed(skillName, this, targets[0]);
                 }
                 // std::cout << "masuk5" << std::endl;
-            }
-            else
-            {
-                // std::cout << "masuk6" << std::endl;
-                skill->cast(this, targets, dmgMult);
-                // std::cout << "masuk7" << std::endl;
+            }          
+            else {
+            // std::cout << "masuk6" << std::endl;
+            skill->cast(this, targets, dmgMult);
+            // std::cout << "masuk7" << std::endl;
             }
             break;
         }
     }
+    return true;
 }
 
 float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
@@ -211,10 +219,10 @@ float Unit::computeMultiplier(std::shared_ptr<Skill> skill) {
 
     float multiplier = 1.0f;
 
-    if (isHidden(*this)) {
-        multiplier *= 1.2f;
+    for (auto& [key, eff] : activeEffects) {
+        multiplier += eff->modifyOutgoingMultiplier(this, multiplier);
     }
-
+    
     return multiplier;
 }
 
@@ -245,20 +253,21 @@ void Unit::resetTurnCount()
     this->turnCount = 0;
 }
 
-void Unit::advanceTurnCount(int add)
-{
+void Unit::advanceTurnCount(int add) {
     this->turnCount += add;
-    std::cout << turnCount << std::endl;
 }
 
-void Unit::onTurnStart()
-{
-    for (auto it = activeEffects.begin(); it != activeEffects.end();)
-    {
-        if (it->second->isExpired())
-        {
+void Unit::setTurnCount(int val) {
+    this->turnCount = val;
+    if (turnCount < 0) turnCount = 0;
+    if (turnCount > 100) turnCount = 100;
+}
+
+bool Unit::onTurnStart() {
+    for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
+        if (it->second->isExpired()) {
             it->second->remove(this);
-            battleManager->notifyEffectExpired(this, it->second);
+            if (battleManager) battleManager->notifyEffectExpired(this, it->second);
             it = activeEffects.erase(it); // erase dan lanjutkan iterasi
         }
         else
@@ -276,11 +285,7 @@ void Unit::onTurnStart()
             takeTurn = false;
         }
     }
-    if (takeTurn)
-    {
-        std::cout << "I am doing my turn!" << std::endl;
-        battleManager->notifyTurnStart(this);
-    }
+    return takeTurn;
 }
 
 void Unit::onTurnEnd()
@@ -291,6 +296,8 @@ void Unit::onTurnEnd()
     }
     battleManager->notifyTurnEnd(this);
 }
+
+
 
 bool Unit::onEffectTaken(Unit *caster, std::shared_ptr<Effect> effect)
 {
@@ -309,14 +316,22 @@ bool Unit::onEffectTaken(Unit *caster, std::shared_ptr<Effect> effect)
     return true;
 }
 
-int Unit::onDamageTaken(Unit *caster, int damage)
-{
+int Unit::dodgeAttempt(int damage) {
+    if (RandomUtil::getFloat(0,100) < getEffectiveStats().getDGC()) return 0;
+    return damage;
+}
+
+int Unit::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
+    //dodge roll
+    damage = dodgeAttempt(damage);
+
     // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto &[name, eff] : activeEffects)
     {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
         // std::cout << "DEBUG BEFORE " << damage << std::endl;
-        damage = eff->onDamageTaken(caster, this, damage);
+        std::cout << "DAMAGE: " << damage << std::endl;
+        damage = eff->onDamageTaken(caster, this, damage, isPhysical);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
     setCurrentHP(currentHP - damage);
@@ -324,29 +339,64 @@ int Unit::onDamageTaken(Unit *caster, int damage)
     return damage;
 }
 
+int Unit::onDamageGiven(Unit* caster, int damage, bool isPhysical) {
+    for (auto& [name, eff] : activeEffects) {
+        damage = eff->onDamageTaken(caster, this, damage, isPhysical);
+    }
+    return damage;
+}
+
 int Unit::onHealTaken(Unit* caster, int healAmount) {
+    std::cout << "HEALER??? " << this->getName() << std::endl;
     // std::cout << "DEBUG effect count " << activeEffects.size() << std::endl;
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
-        // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        // std::cout << "DEBUG BEFORE " << damagFe << std::endl;
         healAmount = eff->onHealTaken(caster, this, healAmount);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
-    std::cout << "JUMLAH HP " << currentHP << std::endl;
     setCurrentHP(currentHP + healAmount);
-    std::cout << "JUMLAH HP " << currentHP << std::endl;
     battleManager->notifyHeal(this, healAmount);
     return healAmount;
 }
 
+void Unit::onSuccessfulSkillHit(Unit* target) {
+    for (auto& [name, eff] : activeEffects) {
+        eff->onSuccessfulSkillHit(this, target);
+    }
+}
 
+BattleManager* Unit::getBattleManager() { return battleManager; }
+// void Unit::initIdleFromSheet(const std::string& sheetPath,
+//                              int frameW, int frameH, int count,
+//                              int subW, int subH,
+//                              float fps, float displaySize) {
+//     sf::Texture tex;
+//     tex.loadFromFile(sheetPath);
+//     tex.setSmooth(false);
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromSheet(tex, frameW, frameH, count, subW, subH);
+//     float scale = displaySize / float(subH);
+//     idleAnim.setScale(scale);
+// }
 
-BattleManager *Unit::getBattleManager() { return battleManager; }
+// void Unit::initIdleFromFiles(const std::string& folder,
+//                              const std::string& baseName,
+//                              int count,
+//                              float fps,
+//                              float displaySize) {
+//     idleAnim.fps = fps;
+//     idleAnim.loadFromFiles(folder, baseName, count);
+//     float h = idleAnim.frames[0].getSize().y;
+//     idleAnim.setScale(displaySize / float(h));
+// }
 
-void Unit::onEffectDispersed(bool isPurify)
-{
-    for (auto &[name, effect] : activeEffects)
-    {
+// void Unit::setIdleOrigin(float ox, float oy) {
+//   idleAnim.sprite.setOrigin(ox, oy);
+// }
+
+void Unit::onEffectDispersed(bool isPurify) {
+    for (auto& [name, effect] : activeEffects) {
         effect->onEffectDispersed(this, isPurify);
     }
     for (auto it = activeEffects.begin(); it != activeEffects.end();)
@@ -354,7 +404,7 @@ void Unit::onEffectDispersed(bool isPurify)
         if (it->second->isExpired())
         {
             it->second->remove(this);
-            battleManager->notifyEffectExpired(this, it->second);
+            if (battleManager) battleManager->notifyEffectExpired(this, it->second);
             it = activeEffects.erase(it); // erase dan lanjutkan iterasi
         }
         else

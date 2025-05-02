@@ -4,7 +4,7 @@
 
 class DodgeUpEffect : public LastingEffect {
 private:
-  float bonusDodge;
+  float bonusDodge; //0-100 (%)
 
 public:
   DodgeUpEffect(int duration, float bonusDodge);
