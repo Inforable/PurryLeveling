@@ -171,8 +171,8 @@
         {
           "type": "choice",
           "choices": [
-            { "text": "It wasn't just me. You helped, {partner}.", "next": "good_ending_conclusion" },
-            { "text": "We did it together. No more darkness.", "next": "good_ending_conclusion" }
+            { "text": "It wasn't just me. You helped, {partner}." },
+            { "text": "We did it together. No more darkness." }
           ]
         },
         {
