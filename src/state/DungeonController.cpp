@@ -709,6 +709,7 @@ void DungeonController::handleInput()
                             sf::Event e2;
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
+                        cm->triggerEvent();
                         }
                     }
                     //currentFloor_->visitChamber(nx, ny);
@@ -787,6 +788,7 @@ void DungeonController::handleInput()
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
                         }
+                        cm->triggerEvent();
                     }
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);

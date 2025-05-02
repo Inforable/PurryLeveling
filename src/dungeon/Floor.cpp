@@ -135,7 +135,6 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
         if (b.right) c->setRight(true);
         if (b.isExit) c->setExit(true);
         else c->setExit(false);
-        //if (b.x != 0 && b.y != 0) c->setIsRevealed(false);
     }
 }
 
@@ -247,6 +246,7 @@ void Floor::placeChamber(int x, int y, Chamber *chamber)
     if (chamber->getType() == 'B') {
         chamber->setExit(true);
     }
+    if (x != 0 && y != 0) chamber->setIsRevealed(false);
     chambers[x][y] = chamber;
 }
 
