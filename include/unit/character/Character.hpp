@@ -16,13 +16,13 @@ protected:
     static int gold;
 
     // SkillTree *skillTree;
-    // Inventory *backpack;
+    Inventory *inventory;
     // Equipment *equipped;
 
 public:
     Character();
     Character(std::string name);
-    Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Inventory *equipped);
+    Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Inventory *inventory);
     virtual ~Character();
 
     int getExp() const;
@@ -34,6 +34,7 @@ public:
     int getMastery() const;
 
     void gainMastery(int amount);
+    void useMastery(int amount);
 
     static int getGold();
     static void addGold(int amount);

@@ -18,10 +18,10 @@ Character::Character(string name)
     this->tag = Tag::PLAYER;
 }
 
-Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
-    : Unit(name, level), exp(exp), mastery(mastery) {//skillTree(skillTree), equipped(equipped){
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* inventory)
+    : Unit(name, level), exp(exp), mastery(mastery), inventory(inventory) {//skillTree(skillTree), equipped(equipped){
         this->tag = Tag::PLAYER;
-        this->skillList = skillTree->GetAvailableSkills();
+        this->skillList = skillTree->GetAvailableSkills(*this);
 }
 
 Character::~Character() {
@@ -52,6 +52,10 @@ void Character::gainMastery(int amount) {
     mastery += amount;
 }
 
+void Character::gainMastery(int amount) {
+    mastery -= amount;
+}
+
 int Character::getGold() {
     return gold;
 }
@@ -69,7 +73,7 @@ void Character::spendGold(int amount) {
 }
 
 Inventory* Character::getInventory() {
-    return nullptr;// backpack;
+    return inventory;
 }
 
 // Equipment* Character::getEquipment() const {

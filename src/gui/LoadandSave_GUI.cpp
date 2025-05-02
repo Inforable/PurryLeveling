@@ -10,9 +10,10 @@
 LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
                                ItemDatabase &db,
                                Shop &shop,
-                               Inventory &inv,
+                               /*Inventory &inv,*/
+                               std::vector<Character> &chara,
                                sf::RenderWindow &win)
-    : configPath_(sharedConfigPath), db_(db), shop_(shop), inv_(inv), win(win), selected_(LoadConfig) // initialize your selection
+    : configPath_(sharedConfigPath), db_(db), shop_(shop), /*inv_(inv),*/ win(win), char_(chara), selected_(LoadConfig) // initialize your selection
 {
     const unsigned W = win.getSize().x;
     const unsigned H = win.getSize().y;
@@ -90,10 +91,12 @@ void LoadandSaveGUI::actionSave()
     if (configPath_.empty())
         return;
     std::ofstream out1(configPath_ + "/backpack.txt");
-    inv_.saveBackpack(out1);
-    std::ofstream out2(configPath_ + "/equipment.txt");
-    inv_.saveEquipment(out2);
-    std::ofstream out3(configPath_ + "/item.txt");
+    (char_[0].getInventory())->.saveBackpack(out1);
+    std::ofstream out2(configPath_ + "/equipment1.txt");
+    (char_[0].getInventory())->.saveEquipment(out2);
+    std::ofstream out3(configPath_ + "/equipment2.txt");
+    (char_[1].getInventory())->.saveEquipment(out3);
+    std::ofstream out4(configPath_ + "/item.txt");
     updateInfo();
 }
 
@@ -147,11 +150,15 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         shop_.loadShop(configPath_ + "/shop.txt");
                         {
                             std::ifstream in1(configPath_ + "/backpack.txt");
-                            inv_.loadBackpack(in1, db_);
+                            (char_[0].getInventory())->loadBackpack(in1, db_);
                         }
                         {
-                            std::ifstream in2(configPath_ + "/equipment.txt");
-                            inv_.loadEquipment(in2, db_);
+                            std::ifstream in2(configPath_ + "/equipment1.txt");
+                            (char_[0].getInventory())->loadEquipment(in2, db_);
+                        }
+                        {
+                            std::ifstream in2(configPath_ + "/equipment2.txt");
+                            (char_[1].getInventory())->loadEquipment(in2, db_);
                         }
                         updateInfo();
                     }
@@ -162,11 +169,15 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         std::filesystem::create_directories(saveFolder);
                         {
                             std::ofstream out1(saveFolder + "/backpack.txt");
-                            inv_.saveBackpack(out1);
+                            (char_[0].getInventory())->saveBackpack(out1);
                         }
                         {
-                            std::ofstream out2(saveFolder + "/equipment.txt");
-                            inv_.saveEquipment(out2);
+                            std::ofstream out2(saveFolder + "/equipment1.txt");
+                            (char_[0].getInventory())->saveEquipment(out2);
+                        }
+                        {
+                            std::ofstream out3(saveFolder + "/equipment1.txt");
+                            (char_[1].getInventory())->saveEquipment(out3);
                         }
                         info_.setString("Saved to: " + saveFolder);
                     }

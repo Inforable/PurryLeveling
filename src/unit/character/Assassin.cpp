@@ -22,7 +22,7 @@ Assassin::Assassin()
     //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
-Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Equipment *equipped)
+Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Inventory *equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
 
     float scale = Stats::getScale(level);

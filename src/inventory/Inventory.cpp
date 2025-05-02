@@ -1,6 +1,10 @@
 #include "../../include/inventory/Inventory.hpp"
 #include <iostream>
+#include <fstream>
+#include <sstream>
 #include <iomanip>
+
+using namespace std;
 
 const std::vector<std::string> Inventory::EQUIP_SLOTS = {
     "WEAPON",
@@ -140,7 +144,7 @@ bool Inventory::isFull() const
     return true;
 }
 
-void Inventory::saveBackpack(ofstream &outFile) const
+void Inventory::saveBackpack(std::ofstream &outFile) const
 {
     for (int row = 0; row < ROWS; ++row)
     {
@@ -155,7 +159,7 @@ void Inventory::saveBackpack(ofstream &outFile) const
     }
 }
 
-void Inventory::loadBackpack(ifstream &inFile, ItemDatabase &db)
+void Inventory::loadBackpack(std::ifstream &inFile, ItemDatabase &db)
 {
     string itemID;
     int row, col, stackCount;

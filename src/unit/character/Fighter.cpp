@@ -19,7 +19,7 @@ Fighter::Fighter() : Character() {
     //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
-Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
+Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
 
     float scale = Stats::getScale(level);
@@ -96,14 +96,14 @@ void Fighter::setSkillTree() {
     // Future implementation
 }
 
-void Fighter::onTurnStart() {
+bool Fighter::onTurnStart() {
     if (passiveIVActive) {
         blockStack += 1;
         blockChance = std::min(0.06f * blockStack, 1.0f); // +6% per stack
         std::cout << name << " gains block stack (" << blockStack << ") → " << (blockChance * 100) << "% block\n";
     }
 
-    Character::onTurnStart();
+    return Character::onTurnStart();
 }
 
 int Fighter::onDamageTaken(Unit* caster, int damage){

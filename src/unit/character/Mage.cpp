@@ -20,7 +20,7 @@ Mage::Mage() : Character() {
     //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
-Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Equipment* equipped)
+Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
     
     float scale = Stats::getScale(level);

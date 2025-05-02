@@ -1,6 +1,8 @@
 #include "skill/SkillTree.hpp"
 #include <fstream>
+#include <sstream>
 #include <iostream>
+#include "unit/character/Character.hpp"
 #include "skill/skillFactory/AssassinSkillFactory.hpp"
 #include "skill/skillFactory/MageSkillFactory.hpp"
 #include "skill/skillFactory/FighterSkillFactory.hpp"
@@ -8,15 +10,15 @@
 #include "skill/skillFactory/NecromancerSkillFactory.hpp"
 // Include any file loader you might use
 
-SkillTree::SkillTree(const std::string& characterClass, int initialPoints)
-    : characterClass(characterClass), availablePoints(initialPoints) {
+SkillTree::SkillTree(const std::string& characterClass)
+    : characterClass(characterClass) {
     // LoadSkills();  
 }
 
-SkillTree::SkillTree(const std::string& characterClass, Character& owner, int initialPoints)
-    : characterClass(characterClass), availablePoints(initialPoints) {
+SkillTree::SkillTree(const std::string& characterClass, Character& owner)
+    : characterClass(characterClass) {
     LoadSkills(owner);
-    UnlockSkill("1");
+    UnlockSkill("1", owner);
 }
 
 void SkillTree::LoadSkills(Character& owner){
@@ -35,9 +37,9 @@ void SkillTree::LoadSkills(Character& owner){
     }
 }
 
-bool SkillTree::UnlockSkill(const std::string& skillId) {
+bool SkillTree::UnlockSkill(const std::string& skillId, Character& owner) {
     // Check if skill can be unlocked
-    if (!CanUnlockSkill(skillId)) {
+    if (!CanUnlockSkill(skillId, owner)) {
         return false;
     }
     
@@ -47,7 +49,7 @@ bool SkillTree::UnlockSkill(const std::string& skillId) {
     }
     
     // Deduct points
-    availablePoints -= node->GetMasteryCost();
+    owner.useMastery(node->GetMasteryCost());
     
     // Handle replacements (e.g., 1.1 replaces 1)
     const std::string& replacesId = node->GetReplacesSkill();
@@ -79,7 +81,7 @@ bool SkillTree::IsSkillUnlocked(const std::string& skillId) const {
     return unlockedSkills.find(skillId) != unlockedSkills.end();
 }
 
-bool SkillTree::CanUnlockSkill(const std::string& skillId) const {
+bool SkillTree::CanUnlockSkill(const std::string& skillId, const Character& owner) const {
     const auto* node = GetSkillNode(skillId);
     if (!node) {
         return false;
@@ -91,7 +93,7 @@ bool SkillTree::CanUnlockSkill(const std::string& skillId) const {
     }
     
     // Check if player has enough points
-    if (!HasEnoughPoints(skillId)) {
+    if (!HasEnoughPoints(skillId, owner)) {
         return false;
     }
     
@@ -113,39 +115,31 @@ const SkillNode* SkillTree::GetSkillNode(const std::string& skillId) const {
     return (it != nodes.end()) ? &(it->second) : nullptr;
 }
 
-int SkillTree::GetAvailablePoints() const {
-    return availablePoints;
-}
-
-void SkillTree::AddPoints(int points) {
-    availablePoints += points;
-}
-
-bool SkillTree::HasEnoughPoints(const std::string& skillId) const {
+bool SkillTree::HasEnoughPoints(const std::string& skillId, const Character& owner) const {
     const auto* node = GetSkillNode(skillId);
-    return node && availablePoints >= node->GetMasteryCost();
+    return node && (owner.getMastery() >= node->GetMasteryCost());
 }
 
 const std::string& SkillTree::GetCharacterClass() const {
     return characterClass;
 }
 
-std::vector<std::string> SkillTree::GetAvailableSkillsName() const {
+std::vector<std::string> SkillTree::GetAvailableSkillsName(Character& owner) const {
     std::vector<std::string> availableSkills;
     for (const auto& pair : nodes) {
         const std::string& skillId = pair.first;
-        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId)) {
+        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId, owner)) {
             availableSkills.push_back(skillId);
         }
     }
     return availableSkills;
 }
 
-std::vector<std::shared_ptr<Skill>> SkillTree::GetAvailableSkills() const {
+std::vector<std::shared_ptr<Skill>> SkillTree::GetAvailableSkills(const Character& owner) const {
     std::vector<std::shared_ptr<Skill>> availableSkills;
     for (const auto& pair : nodes) {
         const std::string& skillId = pair.first;
-        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId)) {
+        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId, owner)) {
             availableSkills.push_back(pair.second.GetSkillEffect());
         }
     }
@@ -190,4 +184,44 @@ void SkillTree::AddBranch(const std::string& id, std::shared_ptr<Skill> root, st
     AddSkillNode(upRootNode);
     AddSkillNode(childANode);
     AddSkillNode(childBNode);
+}
+
+void SkillTree::SaveSkillTree(std::ofstream& out) const {
+    out << "[SkillTree]\n";
+    out << "class " << characterClass << "\n";
+    out << "unlocked";
+    for (const auto& id : unlockedSkills) {
+        out << " " << id;
+    }
+}
+
+void SkillTree::LoadSkillTree(std::ifstream& in) {
+    unlockedSkills.clear();
+
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.empty() || line[0] == '[') break;  // end of SkillTree section
+        std::istringstream iss(line);
+        std::string key;
+        iss >> key;
+
+        if (key == "class") {
+            iss >> characterClass;
+        } else if (key == "unlocked") {
+            std::string id;
+            while (iss >> id) {
+                if (!nodes.count(id)) {
+                    std::cerr << "[SkillTree] Warning: unknown skill ID '" << id << "' in save file.\n";
+                    continue;
+                }
+                unlockedSkills.insert(id);
+                nodes[id].SetActive(true);
+        
+                const std::string& replaced = nodes[id].GetReplacesSkill();
+                if (!replaced.empty()) {
+                    unlockedSkills.erase(replaced);
+                }
+            }        
+        }
+    }
 }

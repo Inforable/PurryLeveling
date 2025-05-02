@@ -11,9 +11,9 @@
 class Inventory
 {
 private:
-    vector<vector<Item *>> backpackSlots;    // 2D vector for backpack slots
-    vector<vector<int>> backpackStackCounts; // 2D vector for stack counts
-    map<string, Item *> equippedItems;       // Map for equipped items
+    static std::vector<std::vector<Item *>> backpackSlots;    // 2D vector for backpack slots
+    std::vector<std::vector<int>> backpackStackCounts; // 2D vector for stack counts
+    std::map<std::string, Item *> equippedItems;       // Map for equipped items
     static const std::vector<std::string> EQUIP_SLOTS;
 
 public:
@@ -28,8 +28,8 @@ public:
     bool removeItemFromBackpack(Item *item, int count = 1);
 
     // Equip and Unequip Items
-    bool equipItem(const string &slot, Item *item);
-    bool unequipItem(const string &slot);
+    bool equipItem(const std::string &slot, Item *item);
+    bool unequipItem(const std::string &slot);
 
     // Print Inventory
     void printInventory() const;
@@ -38,10 +38,10 @@ public:
     bool isFull() const;
 
     // Save/Load
-    void saveBackpack(ofstream &outFile) const;
-    void loadBackpack(ifstream &inFile, ItemDatabase &db);
-    void saveEquipment(ofstream &outFile) const;
-    void loadEquipment(ifstream &inFile, ItemDatabase &db);
+    void saveBackpack(std::ofstream &outFile) const;
+    void loadBackpack(std::ifstream &inFile, ItemDatabase &db);
+    void saveEquipment(std::ofstream &outFile) const;
+    void loadEquipment(std::ifstream &inFile, ItemDatabase &db);
 
     Item *getBackpackSlot(int row, int col) const
     {

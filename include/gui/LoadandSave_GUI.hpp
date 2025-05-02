@@ -3,6 +3,7 @@
 #include "item/ItemDatabase.hpp"
 #include "shop/Shop.hpp"
 #include "inventory/Inventory.hpp"
+#include "unit/character/Character.hpp"
 #include "textbox/Textbox.hpp"
 #include <string>
 #include <vector>
@@ -12,7 +13,7 @@ class LoadandSaveGUI
 public:
     LoadandSaveGUI(std::string &sharedConfigPath, ItemDatabase &db_,
                    Shop &shop_,
-                   Inventory &inv_,
+                   /*Inventory &inv_,*/ std::vector<Character> &chara,
                    sf::RenderWindow &win);
     // Run the load/save screen; returns when user hits Back
     void run(sf::RenderWindow &window);
@@ -33,6 +34,7 @@ private:
     ItemDatabase &db_;
     Shop &shop_;
     Inventory &inv_;
+    std::vector<Character> &char_;
 
     // SFML UI
     sf::Font font_;

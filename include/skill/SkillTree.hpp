@@ -3,6 +3,7 @@
 
 #include "skill/SkillNode.hpp"
 #include "skill/skillFactory/SkillFactory.hpp"
+#include <fstream>
 #include <unordered_map>
 #include <unordered_set>
 #include <string>
@@ -14,12 +15,11 @@ private:
     std::string characterClass;
     std::unordered_map<std::string, SkillNode> nodes;
     std::unordered_set<std::string> unlockedSkills;
-    int availablePoints;
 
 public:
     // Constructor takes character class to load appropriate skill data
-    SkillTree(const std::string& characterClass, int initialPoints = 0);
-    SkillTree(const std::string& characterClass, Character& owner, int initialPoints = 0);
+    SkillTree(const std::string& characterClass);
+    SkillTree(const std::string& characterClass, Character& owner);
     
     // Load skills for the specific class
     template<typename Factory>
@@ -58,9 +58,9 @@ public:
     void LoadSkills(Character& owner);
 
     // Skill tree operations
-    bool UnlockSkill(const std::string& skillId);
+    bool UnlockSkill(const std::string& skillId, Character& owner);
     bool IsSkillUnlocked(const std::string& skillId) const;
-    bool CanUnlockSkill(const std::string& skillId) const;
+    bool CanUnlockSkill(const std::string& skillId, const Character& owner) const;
     
     // Node management
     void AddSkillNode(const SkillNode& node);
@@ -68,16 +68,14 @@ public:
     const SkillNode* GetSkillNode(const std::string& skillId) const;
     
     // Points management
-    int GetAvailablePoints() const;
-    void AddPoints(int points);
-    bool HasEnoughPoints(const std::string& skillId) const;
+    bool HasEnoughPoints(const std::string& skillId, const Character& owner) const;
     
     // Character class
     const std::string& GetCharacterClass() const;
     
     // Utility methods
-    std::vector<std::string> GetAvailableSkillsName() const;
-    std::vector<std::shared_ptr<Skill>> GetAvailableSkills() const;
+    std::vector<std::string> GetAvailableSkillsName(Character& owner) const;
+    std::vector<std::shared_ptr<Skill>> GetAvailableSkills(const Character& owner) const;
     void Reset(); // Reset all unlocked skills
 
 
@@ -105,6 +103,10 @@ public:
      */
     void AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot, 
         std::shared_ptr<Skill> childA, std::shared_ptr<Skill> childB);
+
+    void SaveSkillTree(std::ofstream& out) const;
+
+    void LoadSkillTree(std::ifstream& in);
 };
 
 #endif
