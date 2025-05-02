@@ -41,7 +41,7 @@ void Necromancer::attack(Unit* target) {
     // Normal attack
     std::cout << name << " casts dark magic at " << target->getName()
               << " for " << baseDamage << " damage!" << std::endl;
-    target->onDamageTaken(this, baseDamage);
+    target->onDamageTaken(this, baseDamage, true);
 
     // Try to summon a minion
     float roll = static_cast<float>(rand()) / RAND_MAX;
@@ -54,11 +54,11 @@ void Necromancer::attack(Unit* target) {
     if (summon > 0) {
         int minionDamage = static_cast<int>(getEffectiveStats().getINT() * 0.3f * summon);
         std::cout << name << "'s minions deal " << minionDamage << " extra damage!" << std::endl;
-        target->onDamageTaken(this, minionDamage);
+        target->onDamageTaken(this, minionDamage, true);
     }
 }
 
-void Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+bool Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " uses forbidden magic: " << skillName << "!" << std::endl;
 
     int INT = getEffectiveStats().getINT();

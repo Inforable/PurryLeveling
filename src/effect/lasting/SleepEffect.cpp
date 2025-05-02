@@ -1,4 +1,6 @@
 #include "effect/lasting/SleepEffect.hpp"
+#include "battle/BattleManager.hpp"
+#include "unit/Unit.hpp"
 
 
 SleepEffect::SleepEffect(std::string name, std::string description, 
@@ -15,12 +17,14 @@ std::shared_ptr<Effect> SleepEffect::clone() const {
 }
 
 bool SleepEffect::onTurnStart(Unit* target) {
+    target->getBattleManager()->notifyEffectActivated(target, clone());
     return false;
 }
 
-int SleepEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int SleepEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     if (caster != nullptr) {
-        remove(target);
+        // remove(target);
+        remainingDuration = 0;
     }
     return damage;
 }

@@ -22,8 +22,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      Inventory &inv,
                                      QuestManager &qM_,
                                      std::vector<std::unique_ptr<Character>> &party_,
-                                     std::unique_ptr<Character>& partner_, 
-                                     sf::Font& font)
+                                     std::unique_ptr<Character> &partner_,
+                                     sf::Font &font)
     : window_(window),
       dungeon_(startRank),
       dialogue_(font),
@@ -198,8 +198,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     hero_ = party_.front().get();
     // hero_->initIdleFromSheet(
-        // Assets::getFighterIdlePath(),
-        // 100, 100, 6, 24, 24, 6.f, 20.f);
+    // Assets::getFighterIdlePath(),
+    // 100, 100, 6, 24, 24, 6.f, 20.f);
     hero_->setIdleScale(0.9f);
     hud_.setUnit(hero_);
 
@@ -265,8 +265,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      Inventory &inv,
                                      QuestManager &qM_,
                                      std::vector<std::unique_ptr<Character>> &party_,
-                                     std::unique_ptr<Character>& partner_,
-                                     sf::Font& font)
+                                     std::unique_ptr<Character> &partner_,
+                                     sf::Font &font)
     : window_(window),
       dungeon_(),
       dialogue_(font),
@@ -440,9 +440,6 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     // 6) Create hero & place off-center (room for mob/chest)
     //
     hero_ = party_.front().get();
-    // hero_->initIdleFromSheet(
-        // Assets::getFighterIdlePath(),
-        // 100, 100, 6, 24, 24, 6.f, 20.f);
     hero_->setIdleScale(0.9f);
     hud_.setUnit(hero_);
 
@@ -526,6 +523,7 @@ void DungeonController::handleInput()
         // 1) Toggle inventory with I or icon click
         if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::I)
         {
+            // DEBUGGING STATEMENT
             std::cout << "I PRESSED" << std::endl;
             showInventory_ = !showInventory_;
             return;
@@ -609,7 +607,7 @@ void DungeonController::handleInput()
                 }
                 return;
             }
-            continue; // swallow all other events while inventory is open
+            continue;
         }
 
         if (ev.type == sf::Event::Closed)
@@ -670,11 +668,17 @@ void DungeonController::handleInput()
                         << "RIGHT   =" << c->getRight() << "\n";
                 }
 
+                std::cout << "Rank=" << dungeon_.getRank()
+                          << " Floor=" << dungeon_.getFloorNumber() << "\n";
+                std::cout << "Moved to (" << nx << "," << ny << ") Type="
+                          << (c ? c->getType() : '?') << "\n";
+                currentFloor_->printFloorRevealed();
+
                 // MOB chamber?
                 if (c && c->getType() == 'M')
                 {
                     auto *cm = static_cast<EventChamber *>(c);
-                    if(!cm->getIsTriggered())
+                    if (!cm->getIsTriggered())
                     {
                         int eid = cm->getEventID();
                         eventManager_.handleEvent(eid, window_);
@@ -690,12 +694,12 @@ void DungeonController::handleInput()
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
                         }
-                        
+
                         // Combat Logic Here :>
                         currentMobIdx_ = nextMobIdx_;
                         nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
                         std::cout << "[Mob] idx=" << currentMobIdx_
-                                << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
+                                  << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
 
                         eventManager_.handleEvent(eid, window_);
 
@@ -712,7 +716,7 @@ void DungeonController::handleInput()
                         cm->triggerEvent();
                         }
                     }
-                    //currentFloor_->visitChamber(nx, ny);
+                    currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
                     continue;
@@ -721,7 +725,7 @@ void DungeonController::handleInput()
                 if (c && c->getType() == 'B')
                 {
                     auto *cm = static_cast<EventChamber *>(c);
-                    if(!cm->getIsTriggered())
+                    if (!cm->getIsTriggered())
                     {
                         int eid = cm->getEventID();
                         eventManager_.handleEvent(eid, window_);
@@ -737,15 +741,16 @@ void DungeonController::handleInput()
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
                         }
-                        
-                        // Combat Logic Here :>
 
+                        // Combat Logic Here :>
 
                         // Change dialogue logic (only for final battle)
                         if (eid == 5010)
                         {
-                            if (true) eid = 7003;
-                            else eid = 7004;
+                            if (true)
+                                eid = 7003;
+                            else
+                                eid = 7004;
                             eventManager_.partnerJoined(window_);
                         }
 
@@ -775,7 +780,8 @@ void DungeonController::handleInput()
                                 dialogue_.handleInput(e2);
                         }
 
-                        if (eid == 5009) eventManager_.partnerLeft(window_);
+                        if (eid == 5009)
+                            eventManager_.partnerLeft(window_);
 
                         while (dialogue_.isActive())
                         {
@@ -790,6 +796,7 @@ void DungeonController::handleInput()
                         }
                         cm->triggerEvent();
                     }
+                    currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
                     continue;
@@ -884,7 +891,8 @@ void DungeonController::handleInput()
                                 dialogue_.handleInput(e2);
                         }
 
-                        if(eid == 1003) eventManager_.partnerJoined(window_);
+                        if (eid == 1003)
+                            eventManager_.partnerJoined(window_);
 
                         while (dialogue_.isActive())
                         {
@@ -903,12 +911,6 @@ void DungeonController::handleInput()
                     dialogue_.layout(window_);
                     continue;
                 }
-
-                std::cout << "Rank=" << dungeon_.getRank()
-                          << " Floor=" << dungeon_.getFloorNumber() << "\n";
-                std::cout << "Moved to (" << nx << "," << ny << ") Type="
-                          << (c ? c->getType() : '?') << "\n";
-                currentFloor_->printFloorRevealed();
             }
         }
     }

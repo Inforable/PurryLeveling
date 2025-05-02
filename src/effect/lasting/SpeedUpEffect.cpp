@@ -1,4 +1,5 @@
 #include "effect/lasting/SpeedUpEffect.hpp"
+#include "battle/BattleManager.hpp"
 #include "unit/Unit.hpp"
 
 SpeedUpEffect::SpeedUpEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier) 
@@ -38,5 +39,4 @@ void SpeedUpEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(this->getName());
 }

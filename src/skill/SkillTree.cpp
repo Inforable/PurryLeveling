@@ -113,12 +113,23 @@ const std::string& SkillTree::GetCharacterClass() const {
     return characterClass;
 }
 
-std::vector<std::string> SkillTree::GetAvailableSkills() const {
+std::vector<std::string> SkillTree::GetAvailableSkillsName() const {
     std::vector<std::string> availableSkills;
     for (const auto& pair : nodes) {
         const std::string& skillId = pair.first;
         if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId)) {
             availableSkills.push_back(skillId);
+        }
+    }
+    return availableSkills;
+}
+
+std::vector<std::shared_ptr<Skill>> SkillTree::GetAvailableSkills() const {
+    std::vector<std::shared_ptr<Skill>> availableSkills;
+    for (const auto& pair : nodes) {
+        const std::string& skillId = pair.first;
+        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId)) {
+            availableSkills.push_back(pair.second.GetSkillEffect());
         }
     }
     return availableSkills;

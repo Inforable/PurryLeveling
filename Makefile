@@ -95,7 +95,7 @@ all: directories cli sfml
 # CLI build
 cli: $(CLI_BIN)
 $(CLI_BIN): $(CLI_OBJ)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(SFML_LIBS) $(TMX_LDFLAGS)
 
 # SFML GUI build
 sfml: directories $(SFML_BIN)

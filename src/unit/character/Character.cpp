@@ -17,9 +17,11 @@ Character::Character(string name)
     this->tag = Tag::PLAYER;
 }
 
-Character::Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree) : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree)
+Character::Character(std::string name, int level, int exp, int mastery, SkillTree *skillTree)
+    : Unit(name, level), exp(exp), mastery(mastery), skillTree(skillTree)
 {
     this->tag = Tag::PLAYER;
+    this->skillList = skillTree->GetAvailableSkills();
 }
 
 Character::~Character()
@@ -36,7 +38,6 @@ Character::~Character()
     //     delete equipped;
     //     equipped = nullptr;
     // }
-
 }
 
 int Character::getExp() const { return exp; }
@@ -81,7 +82,7 @@ Inventory *Character::getInventory()
 
 void Character::attack(Unit *target)
 {
-    int x = target->onDamageTaken(this, getEffectiveStats().getSTR());
+    int x = target->onDamageTaken(this, getEffectiveStats().getSTR(), true);
 }
 
 void Character::reset()
@@ -124,19 +125,19 @@ void Character::tryLevelUp()
     }
 }
 
-void Character::useSkill(const std::string &skillName, std::vector<Unit *> targets)
+bool Character::useSkill(const std::string &skillName, std::vector<Unit *> targets)
 {
-    Unit::useSkill(skillName, targets);
+    return Unit::useSkill(skillName, targets);
 }
 
-int Character::onDamageTaken(Unit *caster, int damage)
+int Character::onDamageTaken(Unit *caster, int damage, bool isPhysical)
 {
     // damage = equipped->getWeapon()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorBody()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorHead()->onDamageTaken(caster, this, damage);
     // damage = equipped->getArmorFoot()->onDamageTaken(caster, this, damage);
     // damage = equipped->getPendant()->onDamageTaken(caster, this, damage);
-    return this->Unit::onDamageTaken(caster, damage);
+    return this->Unit::onDamageTaken(caster, damage, isPhysical);
 }
 
 bool Character::onEffectTaken(Unit *target, std::shared_ptr<Effect> effect)
@@ -160,15 +161,13 @@ void Character::onTurnEnd()
     Unit::onTurnEnd();
 }
 
-void Character::onTurnStart()
+bool Character::onTurnStart()
 {
     // equipped->getWeapon()->onTurnStart(this);
     // equipped->getArmorBody()->onTurnStart(this);
     // equipped->getArmorHead()->onTurnStart(this);
     // equipped->getArmorFoot()->onTurnStart(this);
     // equipped->getPendant()->onTurnStart(this);
-    Unit::onTurnStart();
-
-    // KONTROL KARAKTER
-    // CLIControl();
+    bool takeTurn = Unit::onTurnStart();
+    return takeTurn;
 }

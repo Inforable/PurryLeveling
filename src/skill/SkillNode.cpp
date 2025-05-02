@@ -72,6 +72,8 @@ void SkillNode::SetMasteryCost(int mastery){
 // Helper methods
 bool SkillNode::CanBeUnlocked(const std::unordered_set<std::string>& unlockedSkills) const {
     // If already active, it can't be unlocked again
+    if (GetId() == "1") return true;
+    
     if (isActive) {
         return false;
     }

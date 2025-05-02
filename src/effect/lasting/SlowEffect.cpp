@@ -1,8 +1,8 @@
 #include "effect/lasting/SlowEffect.hpp"
 #include "unit/Unit.hpp"
 
-SlowEffect::SlowEffect(std::string name, std::string description, int duration, bool isBuff, bool isImmutable, float multiplier) 
-: LastingEffect(name, description, EffectTag::SLOW, duration, true, isBuff, isImmutable), multiplier(multiplier)
+SlowEffect::SlowEffect(std::string name, std::string description, int duration, bool isImmutable, float multiplier) 
+: LastingEffect(name, description, EffectTag::SLOW, duration, true,  false, isImmutable), multiplier(multiplier)
 {
 
 }
@@ -33,5 +33,4 @@ void SlowEffect::remove(Unit* target) {
             -
             target->getBaseStats().getSPD()
         );
-    target->removeEffect(this->getName());
 }

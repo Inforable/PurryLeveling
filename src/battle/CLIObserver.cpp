@@ -8,7 +8,12 @@ void CLIObserver::onSkillUsed(const std::string& skillName, Unit* user, Unit* ta
 }
 
 void CLIObserver::onDamageDealt(int damage, Unit* target) {
-    std::cout << target->getName() << " took " << damage << " damage!" << std::endl;
+    if (damage == 0) {
+        std::cout << target->getName() << " dodged an attack!" << std::endl;
+    }
+    else {
+        std::cout << target->getName() << " took " << damage << " damage!" << std::endl;
+    }
     std::cout << target->getCurrentHP() << " left!" << std::endl;
 }
 
@@ -44,6 +49,12 @@ void CLIObserver::onTurnStart(Unit* unit) {
 
 void CLIObserver::onTurnEnd(Unit* currentTurnCharacter) {
     std::cout << "== Turn End: " << currentTurnCharacter->getName() << " ==" << std::endl;
+    const auto& effects = currentTurnCharacter->getActiveEffects();
+    for (const auto& [effectName, effectPtr] : effects) {
+        std::cout << "- " << effectPtr->getName()
+                    << " (" << effectPtr->getRemainingDuration() << ")"
+                    << std::endl;
+    }
 }
 
 void CLIObserver::onBattleEnded(bool won) {

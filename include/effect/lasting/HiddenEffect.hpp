@@ -14,7 +14,7 @@ public:
 
   std::shared_ptr<Effect> clone() const override;
   bool onTurnStart(Unit* target) override;
-  int onDamageTaken(Unit* caster, Unit* target, int damage) override;
+  int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) override;
   void onEffectDispersed(Unit* target, bool isPurify);
   std::string getTagName() const; // optional display
 };

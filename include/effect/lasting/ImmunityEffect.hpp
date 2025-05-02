@@ -15,7 +15,7 @@ public:
     void remove(Unit* target) override;
     bool onTurnStart(Unit* target) override;
     void onTurnEnd(Unit* target) override;
-    int onDamageTaken(Unit* caster, Unit* target, int damage) override;
+    int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) override;
     bool onEffectTaken(Unit* target, std::shared_ptr<Effect> effect) override;
 };
 

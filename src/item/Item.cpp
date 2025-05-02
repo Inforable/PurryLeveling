@@ -55,7 +55,7 @@ vector<string> Item::getEffects() const
     return effects;
 }
 
-int Item::onDamageTaken(Unit *caster, Unit *target, int damage)
+int Item::onDamageTaken(Unit *caster, Unit *target, int damage, bool isPhysical)
 {
     return damage;
 }

@@ -5,7 +5,4 @@ public:
     SkeletonMob(const std::string& name, int level, int baseExp);
     SkeletonMob();
     ~SkeletonMob();
-
-    void onTurnStart() override;
-    
 };

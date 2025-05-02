@@ -29,6 +29,6 @@ void PoisonEffect::apply(Unit* caster, Unit* target) {
 }
 
 bool PoisonEffect::onTurnStart(Unit* target) {
-    std::cout << target->onDamageTaken(nullptr, damage) << std::endl;
+    std::cout << target->onDamageTaken(nullptr, damage, isPhysical) << std::endl;
     return true;
 }
