@@ -66,7 +66,7 @@ void CharacterChoiceGUI::createCandidates()
     }
     {
         auto necro = std::make_unique<Necromancer>("Weka");
-        necro->initIdleFromSheet("assets/images/unit/character/necromancer/niggamancer_idle.png", 64, 64, 5, 64, 64, 6.f, 32.f);
+        necro->initIdleFromSheet("assets/images/unit/character/necromancer/owomancer_idle.png", 64, 64, 5, 64, 64, 6.f, 32.f);
         addCandidate(std::move(necro));
     }
 }
