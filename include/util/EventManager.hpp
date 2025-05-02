@@ -3,17 +3,19 @@
 
 #include "DialogueManager.hpp"
 #include "QuestManager.hpp"
-#include "unit/Unit.hpp"
+#include "unit/character/Mage.hpp"
 
 class EventManager {
     private:
         DialogueManager& dialogueManager;
         QuestManager& questManager;
-        
+        std::vector<std::unique_ptr<Character>>& party;
+        std::unique_ptr<Character>& partner;
         std::string file, key;
         std::unordered_map<int,int> triggerStage;
+        bool partnerEverCreated = false;
     public:
-        EventManager(DialogueManager& dm, QuestManager& qm);
+        EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_);
         void handleEvent(int eventID, sf::RenderWindow& window);
         /* Event ID
         0 - 999     : Intro
@@ -23,7 +25,9 @@ class EventManager {
         7000 - 7999 : End Mission
         */
         void completeQuest();
-        void partnerJoined();
+        void createPartner();
+        void partnerJoined(sf::RenderWindow& window);
+        void partnerLeft(sf::RenderWindow& window);
 };
 
 #endif

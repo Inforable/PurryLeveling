@@ -41,6 +41,7 @@ public:
                       Inventory &inv,
                       QuestManager &qM_,
                       std::vector<std::unique_ptr<Character>> &party_, 
+                      std::unique_ptr<Character>& partner_,
                       sf::Font& font);
 
     DungeonController(sf::RenderWindow &window,
@@ -50,7 +51,8 @@ public:
                       Inventory &inv,
                       QuestManager &qM_,
                       std::vector<std::unique_ptr<Character>> &party_,
-                    sf::Font& font);
+                      std::unique_ptr<Character>& partner_,
+                      sf::Font& font);
     void run();
 
 private:

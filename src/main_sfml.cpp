@@ -23,9 +23,10 @@ Inventory globalInv;
 
 // Character Party
 std::vector<std::unique_ptr<Character>> party_;
+std::unique_ptr<Character> partner_;
 
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, sf::Font& font);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, std::unique_ptr<Character>& partner_, sf::Font& font);
 void runShop(sf::RenderWindow &win, sf::Font& font);
 void runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font& font, int &qID);
 
@@ -218,7 +219,7 @@ int main()
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv, qID, qm, party_, font);
+            runDungeonChoice(window, globalInv, qID, qm, party_, partner_, font);
             break;
         case 1:
             runShop(window, font);

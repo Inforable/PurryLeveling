@@ -3,8 +3,8 @@
 
 using namespace std;
 
-EventManager::EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p)
-    : dialogueManager(dm), questManager(qm), party(p) {}
+EventManager::EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_)
+    : dialogueManager(dm), questManager(qm), party(p), partner(partner_) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
     int& stage = triggerStage[eventID];
@@ -47,7 +47,7 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
             key = "mission2_investigation";
             break;
         case 1003: //Act 1 - Chapter 3 - Partner Appearance
-            key = "mission3_mira_appearance";
+            key = "mission3_matoi_appearance";
             break;
         case 1004: //Act 1 - Chapter 3 - Relic Interaction
             key = "mission3_relic_interaction";
@@ -177,9 +177,25 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
 
 void EventManager::completeQuest() { questManager.completeQuest(questManager.getLastSelectedQuest()); cout << "Quest Completed: " << questManager.getLastSelectedQuest() << endl; }
 
-void EventManager::partnerJoined() { 
-    auto partner = std::make_unique<Mage>("Matoi");
+void EventManager::createPartner() {
+    partner = std::make_unique<Mage>("Matoi");
     partner->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 75.f);
     partner->setLevel(15);
+    partnerEverCreated = true;
+}
+
+void EventManager::partnerJoined(sf::RenderWindow& window) {
+    if (!partnerEverCreated) createPartner(); //only called once
+
     party.push_back(std::move(partner));
+    dialogueManager.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+    dialogueManager.startDialogue("matoi_joined");
+    dialogueManager.layout(window);
+}
+
+void EventManager::partnerLeft(sf::RenderWindow& window) { 
+    party.pop_back();
+    dialogueManager.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+    dialogueManager.startDialogue("matoi_left");
+    dialogueManager.layout(window);
 }

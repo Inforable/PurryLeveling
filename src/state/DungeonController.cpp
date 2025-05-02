@@ -21,12 +21,13 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      const std::string &tmxFile,
                                      Inventory &inv,
                                      QuestManager &qM_,
-                                     std::vector<std::unique_ptr<Character>> &party_, 
+                                     std::vector<std::unique_ptr<Character>> &party_,
+                                     std::unique_ptr<Character>& partner_, 
                                      sf::Font& font)
     : window_(window),
       dungeon_(startRank),
       dialogue_(font),
-      eventManager_(dialogue_, qM_),
+      eventManager_(dialogue_, qM_, party_, partner_),
       hud_(HUD::Mode::Dungeon, font),
       inventory_(inv),
       inventoryGui_(font)
@@ -195,7 +196,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     // 6) Create hero & place off-center (room for mob/chest)
     //
-    hero_ = party_.back().get();
+    hero_ = party_.front().get();
     // hero_->initIdleFromSheet(
         // Assets::getFighterIdlePath(),
         // 100, 100, 6, 24, 24, 6.f, 20.f);
@@ -264,11 +265,12 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      Inventory &inv,
                                      QuestManager &qM_,
                                      std::vector<std::unique_ptr<Character>> &party_,
+                                     std::unique_ptr<Character>& partner_,
                                      sf::Font& font)
     : window_(window),
       dungeon_(),
       dialogue_(font),
-      eventManager_(dialogue_, qM_),
+      eventManager_(dialogue_, qM_, party_, partner_),
       hud_(HUD::Mode::Dungeon, font),
       inventory_(inv),
       inventoryGui_(font)
@@ -743,6 +745,7 @@ void DungeonController::handleInput()
                         {
                             if (true) eid = 7003;
                             else eid = 7004;
+                            eventManager_.partnerJoined(window_);
                         }
 
                         eventManager_.handleEvent(eid, window_);
@@ -758,6 +761,8 @@ void DungeonController::handleInput()
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
                         }
+
+                        if (eid == 5009) eventManager_.partnerLeft(window_);
                     }
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
@@ -852,6 +857,8 @@ void DungeonController::handleInput()
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
                         }
+
+                        if(eid == 1003) eventManager_.partnerJoined(window_);
                     }
                     currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
