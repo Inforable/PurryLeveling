@@ -43,6 +43,7 @@ Character::~Character() {
 
 int Character::getExp() const { return exp; }
 int Character::getMastery() const { return mastery; }
+SkillTree* Character::getSkillTree() const {return skillTree;}
 
 void Character::addExp(int amount) {
     exp += amount;
@@ -52,7 +53,7 @@ void Character::gainMastery(int amount) {
     mastery += amount;
 }
 
-void Character::gainMastery(int amount) {
+void Character::useMastery(int amount) {
     mastery -= amount;
 }
 

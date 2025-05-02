@@ -15,9 +15,8 @@ protected:
     int mastery;
     static int gold;
 
-    // SkillTree *skillTree;
+    SkillTree *skillTree;
     Inventory *inventory;
-    // Equipment *equipped;
 
 public:
     Character();
@@ -35,6 +34,7 @@ public:
 
     void gainMastery(int amount);
     void useMastery(int amount);
+    SkillTree* getSkillTree() const;
 
     static int getGold();
     static void addGold(int amount);

@@ -187,7 +187,6 @@ void SkillTree::AddBranch(const std::string& id, std::shared_ptr<Skill> root, st
 }
 
 void SkillTree::SaveSkillTree(std::ofstream& out) const {
-    out << "[SkillTree]\n";
     out << "class " << characterClass << "\n";
     out << "unlocked";
     for (const auto& id : unlockedSkills) {
