@@ -49,7 +49,8 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float multiplier)
                         {
                                 if (target->onDamageTaken(caster, caster->getEffectiveStats().getSTR()*multiplier*statMultiplier, isPhysical) > 0) 
                                 {
-                                    applyEffects(caster, target, targetEffect);
+                                        caster->onSuccessfulSkillHit(target);
+                                        applyEffects(caster, target, targetEffect);
                                 }
                         }
                 }
@@ -58,7 +59,7 @@ void Skill::cast(Unit* caster, std::vector<Unit*> targets, float multiplier)
                         {
                                 if (target->onDamageTaken(caster, caster->getEffectiveStats().getINT()*multiplier*statMultiplier, isPhysical) > 0) 
                                 {
-                                    applyEffects(caster, target, targetEffect);
+                                        applyEffects(caster, target, targetEffect);
                                 }
                         }
                 }

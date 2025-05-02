@@ -117,4 +117,12 @@ class LastingEffect : public Effect {
      * @return Modified multiplier
      */
     virtual float modifyOutgoingMultiplier(Unit* caster, float baseMultiplier) const;
+
+    /**
+     * @brief Called on successful skill hit
+     * 
+     * @param caster The attacker
+     * @param target The target
+     */
+    virtual void onSuccessfulSkillHit(Unit* caster, Unit* target);
 };

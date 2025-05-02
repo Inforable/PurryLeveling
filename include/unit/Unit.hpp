@@ -110,6 +110,7 @@ public:
     virtual void onTurnEnd();
     virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect);
     virtual void onEffectDispersed(bool isPurify);
+    virtual void onSuccessfulSkillHit(Unit* target);
     void setBattleManager(BattleManager* battleManager);
     std::vector<Unit*> getPlayerUnits() const;
     std::vector<Unit*> getMobUnits() const;

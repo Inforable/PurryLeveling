@@ -38,6 +38,10 @@ enum class EffectTag {
     IMMORTALITY,
     BURN,
     MP_DAMAGE,
+    SOLAR_ECLIPSE,
+    LUNAR_ECLIPSE,
+    DAYBREAK,
+    NIGHTFALL,
     EXECUTE     //Punya Assassin
 };
 

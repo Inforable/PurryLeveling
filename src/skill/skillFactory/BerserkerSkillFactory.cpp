@@ -6,7 +6,7 @@
 
 #include "skill/skillFactory/BerserkerSkillFactory.hpp"
 
-static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
+static std::vector<std::pair<std::shared_ptr<Effect>, float>> emptyEffects;
 
 std::shared_ptr<Skill> BerserkerSkillFactory::CreatePassive() {
     return std::make_shared<Skill>(
@@ -112,7 +112,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive1B(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2(Character& owner) {
   int manaCost = 50 + owner.getLevel() * 10;
   auto vulnerable = std::make_shared<VulnerableEffect>("Vulnerable", "Takes 30% more damage", 2, false, 1.3f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {{vulnerable, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {{vulnerable, 100}};
 
   return std::make_shared<Skill>(
       "Opening Blow",
@@ -129,7 +129,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive21(Character& owner) {
   int manaCost = 50 + owner.getLevel() * 10;
   auto vulnerable = std::make_shared<VulnerableEffect>("Vulnerable", "Takes 50% more damage", 2, false, 1.5f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {{vulnerable, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {{vulnerable, 100}};
 
   return std::make_shared<Skill>(
       "Opening Blow II",
@@ -146,7 +146,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive21(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2A(Character& owner) {
   int manaCost = 500 + owner.getLevel() * 10;
   auto vulnerable = std::make_shared<VulnerableEffect>("Vulnerable", "Takes double damage", 2, false, 2.0f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {{vulnerable, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {{vulnerable, 100}};
 
   return std::make_shared<Skill>(
       "Opening Blow III",
@@ -178,7 +178,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive2B(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3(Character& owner) {
   int manaCost = 50 + owner.getLevel() * 5;
   auto strengthen = std::make_shared<StrengthenEffect>("Warsong", "Deal 30% more damage", 3, true, false, 1.3f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{strengthen, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {{strengthen, 100}};
 
   return std::make_shared<Skill>(
       "Warsong",
@@ -194,7 +194,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive31(Character& owner) {
   int manaCost = 100 + owner.getLevel() * 10;
   auto strengthen = std::make_shared<StrengthenEffect>("Warsong II", "Deal 50% more damage", 3, true, false, 1.5f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{strengthen, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {{strengthen, 100}};
 
   return std::make_shared<Skill>(
       "Warsong II",
@@ -210,7 +210,7 @@ std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive31(Character& owner) {
 std::shared_ptr<Skill> BerserkerSkillFactory::CreateActive3A(Character& owner) {
   int manaCost = 100 + owner.getLevel() * 10;
   auto speedUp = std::make_shared<SpeedUpEffect>("Inspire", "Speed is doubled", 5, true, false, 2.0f);
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {{speedUp, 100}};
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {{speedUp, 100}};
 
   return std::make_shared<Skill>(
       "Inspire",

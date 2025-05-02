@@ -146,6 +146,8 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
         activeEffects.erase(it);
     }
     activeEffects[name] = effect;
+    std::cout << getName() << std::endl;
+    std::cout << effect->getName() << std::endl;
     battleManager->notifyEffectApplied(this, effect);
 }
 
@@ -324,6 +326,11 @@ int Unit::onHealTaken(Unit* caster, int healAmount) {
     return healAmount;
 }
 
+void Unit::onSuccessfulSkillHit(Unit* target) {
+    for (auto& [name, eff] : activeEffects) {
+        eff->onSuccessfulSkillHit(this, target);
+    }
+}
 
 BattleManager* Unit::getBattleManager() { return battleManager; }
 // void Unit::initIdleFromSheet(const std::string& sheetPath,

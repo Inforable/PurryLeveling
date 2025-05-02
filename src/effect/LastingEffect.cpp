@@ -75,3 +75,6 @@ int LastingEffect::onHealTaken(Unit* caster, Unit* target, int healAmount) {
 float LastingEffect::modifyOutgoingMultiplier(Unit* caster, float mult) const {
     return mult;
 }
+
+void LastingEffect::onSuccessfulSkillHit(Unit* caster, Unit* target) {
+}
