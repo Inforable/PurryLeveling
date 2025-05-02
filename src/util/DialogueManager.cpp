@@ -7,7 +7,7 @@ DialogueManager::DialogueManager(sf::Font& font)
         isDialogueActive(false),
         showingChoices(false),
         selectedChoiceIndex(0),
-        playerName("Player"), partnerName("Partner"), itemName("Item"), itemSlot("Slot"),
+        playerName("Ash"), partnerName("Matoi"), itemName("Item"), itemSlot("Slot"),
         font(font) {
         
         setupTextboxes();

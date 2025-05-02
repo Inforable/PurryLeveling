@@ -3,8 +3,8 @@
 
 using namespace std;
 
-EventManager::EventManager(DialogueManager& dm, QuestManager& qm)
-    : dialogueManager(dm), questManager(qm) {}
+EventManager::EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p)
+    : dialogueManager(dm), questManager(qm), party(p) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
     int& stage = triggerStage[eventID];
@@ -176,3 +176,10 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
 }
 
 void EventManager::completeQuest() { questManager.completeQuest(questManager.getLastSelectedQuest()); cout << "Quest Completed: " << questManager.getLastSelectedQuest() << endl; }
+
+void EventManager::partnerJoined() { 
+    auto partner = std::make_unique<Mage>("Matoi");
+    partner->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 75.f);
+    partner->setLevel(15);
+    party.push_back(std::move(partner));
+}
