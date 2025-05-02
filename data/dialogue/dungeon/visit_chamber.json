@@ -152,5 +152,19 @@
       "line": "Cancelled.",
       "expression": {}
     }
+  ],
+
+  "matoi_joined": [
+    {
+      "speaker": "",
+      "line": "{partner} has joined the party!"
+    }
+  ],
+
+  "matoi_left": [
+    {
+      "speaker": "",
+      "line": "{partner} has left the party."
+    }
   ]
 }
