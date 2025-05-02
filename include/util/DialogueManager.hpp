@@ -90,6 +90,8 @@ class DialogueManager {
         void layoutChoiceBoxes();
         const std::string &getCurrentKey() const { return currentDialogueKey; }
 
+        string getPartnerName() const;
+
         // Speaker Box Resize
         void resizeSpeaker(int size) { speakerBox.resize(size); }
         // Dialogue Box Resize

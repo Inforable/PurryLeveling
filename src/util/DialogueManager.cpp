@@ -255,6 +255,8 @@ void DialogueManager::setItemName(const string& name) { itemName = name; replace
 
 void DialogueManager::setItemSlot(const string& name) { itemSlot = name; replacements["{slot}"] = itemSlot; }
 
+string DialogueManager::getPartnerName() const { return partnerName; }
+
 void DialogueManager::layout(const RenderWindow& win) {
     Vector2f size = win.getDefaultView().getSize();
 
