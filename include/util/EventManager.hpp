@@ -3,15 +3,17 @@
 
 #include "DialogueManager.hpp"
 #include "QuestManager.hpp"
+#include "unit/Unit.hpp"
 
 class EventManager {
     private:
-        DialogueManager* dialogueManager;
-        QuestManager* questManager;
+        DialogueManager& dialogueManager;
+        QuestManager& questManager;
+        
         std::string file, key;
         std::unordered_map<int,int> triggerStage;
     public:
-        EventManager(DialogueManager* dm, QuestManager* qm);
+        EventManager(DialogueManager& dm, QuestManager& qm);
         void handleEvent(int eventID, sf::RenderWindow& window);
         /* Event ID
         0 - 999     : Intro
@@ -21,6 +23,7 @@ class EventManager {
         7000 - 7999 : End Mission
         */
         void completeQuest();
+        void partnerJoined();
 };
 
 #endif

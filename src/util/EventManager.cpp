@@ -3,7 +3,7 @@
 
 using namespace std;
 
-EventManager::EventManager(DialogueManager* dm, QuestManager* qm)
+EventManager::EventManager(DialogueManager& dm, QuestManager& qm)
     : dialogueManager(dm), questManager(qm) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
@@ -149,30 +149,30 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
 
     if (eventID > -1)
     {
-        dialogueManager->loadDialogueFromFile(file);
+        dialogueManager.hasDialogueKey(file);
         cout << file << endl;
 
         std::string playKey;
         if (doPre) {
             // first try the pre-suffix, then fallback to the base
-            if      (dialogueManager->hasDialogueKey(key + "_pre"))
+            if      (dialogueManager.hasDialogueKey(key + "_pre"))
                 playKey = key + "_pre";
-            else if (dialogueManager->hasDialogueKey(key))
+            else if (dialogueManager.hasDialogueKey(key))
                 playKey = key;
         }
         else if (doPost) {
             // only try the post-suffix; no fallback to base here
-            if (dialogueManager->hasDialogueKey(key + "_post"))
+            if (dialogueManager.hasDialogueKey(key + "_post"))
                 playKey = key + "_post";
         }
         // else (stage >= 2) → do nothing
 
         // 5) If we found something, show it
         if (!playKey.empty()) {
-            dialogueManager->startDialogue(playKey);
-            dialogueManager->layout(window);
+            dialogueManager.startDialogue(playKey);
+            dialogueManager.layout(window);
         }
     }
 }
 
-void EventManager::completeQuest() { questManager->completeQuest(questManager->getLastSelectedQuest()); cout << "Quest Completed: " << questManager->getLastSelectedQuest() << endl; }
+void EventManager::completeQuest() { questManager.completeQuest(questManager.getLastSelectedQuest()); cout << "Quest Completed: " << questManager.getLastSelectedQuest() << endl; }
