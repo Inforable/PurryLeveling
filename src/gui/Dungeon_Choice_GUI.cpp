@@ -101,7 +101,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, std::unique_ptr<Character>& partner_, sf::Font& font)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<Unit *> &party_, std::unique_ptr<Character>& partner_, sf::Font& font)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background

@@ -57,7 +57,7 @@ int main()
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
     // // fighter.printStatus();
-    // // assassin.printStatus();
+    // // assassin.printStatus(); 
     // // mage.printStatus();
     // // berserker.printStatus();
     // // necro.printStatus();

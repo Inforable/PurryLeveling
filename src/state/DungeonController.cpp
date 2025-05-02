@@ -21,7 +21,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      const std::string &tmxFile,
                                      Inventory &inv,
                                      QuestManager &qM_,
-                                     std::vector<std::unique_ptr<Character>> &party_,
+                                     std::vector<Unit *> &party_,
                                      std::unique_ptr<Character> &partner_,
                                      sf::Font &font)
     : window_(window),
@@ -196,10 +196,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     // 6) Create hero & place off-center (room for mob/chest)
     //
-    hero_ = party_.front().get();
-    // hero_->initIdleFromSheet(
-    // Assets::getFighterIdlePath(),
-    // 100, 100, 6, 24, 24, 6.f, 20.f);
+    hero_ = party_.front();
     hero_->setIdleScale(0.9f);
     hud_.setUnit(hero_);
 
@@ -264,7 +261,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      const std::string &tmxFile,
                                      Inventory &inv,
                                      QuestManager &qM_,
-                                     std::vector<std::unique_ptr<Character>> &party_,
+                                     std::vector<Unit *> &party_,
                                      std::unique_ptr<Character> &partner_,
                                      sf::Font &font)
     : window_(window),
@@ -439,7 +436,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     //
     // 6) Create hero & place off-center (room for mob/chest)
     //
-    hero_ = party_.front().get();
+    hero_ = party_.front();
     hero_->setIdleScale(0.9f);
     hud_.setUnit(hero_);
 

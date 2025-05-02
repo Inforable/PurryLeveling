@@ -40,9 +40,9 @@ public:
                       const std::string &tmxFile,
                       Inventory &inv,
                       QuestManager &qM_,
-                      std::vector<std::unique_ptr<Character>> &party_, 
-                      std::unique_ptr<Character>& partner_,
-                      sf::Font& font);
+                      std::vector<Unit *> &party_,
+                      std::unique_ptr<Character> &partner_,
+                      sf::Font &font);
 
     DungeonController(sf::RenderWindow &window,
                       Floor &&fixedFloor,
@@ -50,9 +50,9 @@ public:
                       const std::string &tmxFile,
                       Inventory &inv,
                       QuestManager &qM_,
-                      std::vector<std::unique_ptr<Character>> &party_,
-                      std::unique_ptr<Character>& partner_,
-                      sf::Font& font);
+                      std::vector<Unit *> &party_,
+                      std::unique_ptr<Character> &partner_,
+                      sf::Font &font);
     void run();
 
 private:
@@ -82,7 +82,7 @@ private:
 
     // Hero
     std::vector<std::unique_ptr<Character>> party_;
-    Character *hero_ = nullptr;
+    Unit *hero_ = nullptr;
 
     // Mob pool & textures
     sf::Texture mobTex_;

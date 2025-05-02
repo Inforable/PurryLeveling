@@ -13,22 +13,24 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <memory>
 
 // Config Data
 ItemDatabase globalItemDB;
 Shop globalShop;
 Inventory globalInv;
 
-
-
 // Character Party
-std::vector<std::unique_ptr<Character>> party_;
+std::vector<std::unique_ptr<Character>> party;
 std::unique_ptr<Character> partner_;
 
+// PORT KE UNIT
+std::vector<Unit *> party_;
+
 // forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<std::unique_ptr<Character>> &party_, std::unique_ptr<Character>& partner_, sf::Font& font);
-void runShop(sf::RenderWindow &win, sf::Font& font);
-void runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font& font, int &qID);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<Unit *> &party_, std::unique_ptr<Character> &partner_, sf::Font &font);
+void runShop(sf::RenderWindow &win, sf::Font &font);
+void runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font &font, int &qID);
 
 //
 // MAIN MENU GUI HELPER
@@ -110,16 +112,19 @@ int main()
     QuestManager qm(font, qID);
 
     // LOAD QUEST
-    try {
+    try
+    {
         loadQuestsFromFile("data/quests/lists.json", qm);
     }
-    catch (std::exception& e) {
+    catch (std::exception &e)
+    {
         std::cerr << "Error loading quests: " << e.what() << "\n";
     }
 
     // Make 1st Quest Available
-    Quest* q = qm.findQuest(1);
-    if (q->getID() == 1) q->makeAvailable();
+    Quest *q = qm.findQuest(1);
+    if (q->getID() == 1)
+        q->makeAvailable();
 
     //
     // LOAD DEFAULT CONFIG
@@ -187,18 +192,18 @@ int main()
         // PROMPT PILIH CHARACTER DULU
         //
         // Prompt pilih karakter dulu, hanya jika party kosong
-        if (party_.empty())
+        if (party.empty())
         {
             std::string bgImage = "assets/images/background/character_choice.png";
             CharacterChoiceGUI choiceGUI(window, bgImage);
             std::unique_ptr<Character> chosen = choiceGUI.run();
             if (chosen)
             {
-                party_.push_back(std::move(chosen));
+                party.push_back(std::move(chosen));
 
-                if (!party_.empty())
+                if (!party.empty())
                 {
-                    Character *hero = party_[0].get();
+                    Character *hero = party[0].get();
                     std::cout << "Hero selected: " << hero->getName() << "\n";
                 }
             }
@@ -208,6 +213,13 @@ int main()
                 std::cerr << "Character selection cancelled.\n";
                 continue;
             }
+        }
+
+        // PORT KE UNIT
+        party_.reserve(party.size());
+        for (auto &uptr : party)
+        {
+            party_.push_back(uptr.get());
         }
 
         int choice = showMenu(window, bgSpr, font, menu);
