@@ -3,7 +3,7 @@
 
 using namespace std;
 
-EventManager::EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_)
+EventManager::EventManager(DialogueManager* dm, QuestManager* qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_)
     : dialogueManager(dm), questManager(qm), party(p), partner(partner_) {}
 
 void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
@@ -149,33 +149,32 @@ void EventManager::handleEvent(int eventID, sf::RenderWindow& window) {
 
     if (eventID > -1)
     {
-        dialogueManager.hasDialogueKey(file);
-        cout << file << endl;
+        dialogueManager->loadDialogueFromFile(file);
 
         std::string playKey;
         if (doPre) {
             // first try the pre-suffix, then fallback to the base
-            if      (dialogueManager.hasDialogueKey(key + "_pre"))
+            if      (dialogueManager->hasDialogueKey(key + "_pre"))
                 playKey = key + "_pre";
-            else if (dialogueManager.hasDialogueKey(key))
-                playKey = key;
+            else if (dialogueManager->hasDialogueKey(key))
+                playKey = key; 
         }
         else if (doPost) {
             // only try the post-suffix; no fallback to base here
-            if (dialogueManager.hasDialogueKey(key + "_post"))
+            if (dialogueManager->hasDialogueKey(key + "_post"))
                 playKey = key + "_post";
         }
         // else (stage >= 2) → do nothing
 
         // 5) If we found something, show it
         if (!playKey.empty()) {
-            dialogueManager.startDialogue(playKey);
-            dialogueManager.layout(window);
+            dialogueManager->startDialogue(playKey);
+            dialogueManager->layout(window);
         }
     }
 }
 
-void EventManager::completeQuest() { questManager.completeQuest(questManager.getLastSelectedQuest()); cout << "Quest Completed: " << questManager.getLastSelectedQuest() << endl; }
+void EventManager::completeQuest() { questManager->completeQuest(questManager->getLastSelectedQuest()); cout << "Quest Completed: " << questManager->getLastSelectedQuest() << endl; }
 
 void EventManager::createPartner() {
     partner = std::make_unique<Mage>("Matoi");
@@ -188,14 +187,14 @@ void EventManager::partnerJoined(sf::RenderWindow& window) {
     if (!partnerEverCreated) createPartner(); //only called once
 
     party.push_back(std::move(partner));
-    dialogueManager.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
-    dialogueManager.startDialogue("matoi_joined");
-    dialogueManager.layout(window);
+    dialogueManager->loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+    dialogueManager->startDialogue("matoi_joined");
+    dialogueManager->layout(window);
 }
 
 void EventManager::partnerLeft(sf::RenderWindow& window) { 
     party.pop_back();
-    dialogueManager.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
-    dialogueManager.startDialogue("matoi_left");
-    dialogueManager.layout(window);
+    dialogueManager->loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+    dialogueManager->startDialogue("matoi_left");
+    dialogueManager->layout(window);
 }

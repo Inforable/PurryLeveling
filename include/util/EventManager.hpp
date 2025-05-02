@@ -7,15 +7,15 @@
 
 class EventManager {
     private:
-        DialogueManager& dialogueManager;
-        QuestManager& questManager;
+        DialogueManager* dialogueManager;
+        QuestManager* questManager;
         std::vector<std::unique_ptr<Character>>& party;
         std::unique_ptr<Character>& partner;
         std::string file, key;
         std::unordered_map<int,int> triggerStage;
         bool partnerEverCreated = false;
     public:
-        EventManager(DialogueManager& dm, QuestManager& qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_);
+        EventManager(DialogueManager* dm, QuestManager* qm, std::vector<std::unique_ptr<Character>>& p, std::unique_ptr<Character>& partner_);
         void handleEvent(int eventID, sf::RenderWindow& window);
         /* Event ID
         0 - 999     : Intro
