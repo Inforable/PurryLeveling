@@ -1,5 +1,5 @@
 // #include "skill/skillFactory/MageSkillFactory.hpp"
-// #include "effect/lasting/EnlightenedEffect.hpp"
+// // #include "effect/lasting/EnlightenedEffect.hpp"
 // #include "effect/lasting/PoisonEffect.hpp"
 // #include "effect/lasting/WeakenEffect.hpp"
 // #include "effect/lasting/SlowEffect.hpp"
@@ -9,7 +9,7 @@
 // static std::vector<std::pair<std::shared_ptr<Effect>, float>> emptyEffects;
 
 // std::shared_ptr<Skill> MageSkillFactory::CreatePassive() {
-//   auto enlightened = std::make_shared<EnlightenedEffect>("Enlightened", "After 6 turns, gain 15% MP per turn", 6, 15);
+//   auto birdsong = std::make_shared<DaybreakEffect>("", "After 6 turns, gain 15% MP per turn", 6, 15);
 //   std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {{enlightened, 100}};
 //   return std::make_shared<Skill>("Enlightened", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 // }

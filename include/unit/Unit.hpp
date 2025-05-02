@@ -39,7 +39,7 @@ protected:
                     // })
 
     int currentHP, currentMP;
-    BattleManager* battleManager;
+    BattleManager* battleManager = nullptr;
 
 
 public:
@@ -114,7 +114,6 @@ public:
     void setBattleManager(BattleManager* battleManager);
     std::vector<Unit*> getPlayerUnits() const;
     std::vector<Unit*> getMobUnits() const;
-    // Pure virtual (override by character/mob)
     virtual void attack(Unit* target) = 0;
 
     // Animasi idle

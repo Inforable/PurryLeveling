@@ -13,6 +13,7 @@
 #include "unit/mob/BlastwickMob.hpp"
 #include "unit/mob/DeathMob.hpp"
 #include "unit/mob/FlibbertigibbetMob.hpp"
+#include "unit/mob/Minion.hpp"
 #include "battle/BattleManager.hpp"
 #include "battle/CLIObserver.hpp"
 #include "effect/Effect.hpp"
@@ -31,7 +32,7 @@ int main()
     sikil.UnlockSkill("2");
     sikil.UnlockSkill("3");
     sikil.UnlockSkill("5");
-    Assassin    assassin("syafiq", 75, 10, 10, &sikil);
+    Assassin    assassin("syafiq", 100, 10, 10, &sikil);
     // // Mage        mage("Mage");
     // // Berserker   berserker("Berserker");
     // // Necromancer necro("Necromancer");
@@ -45,6 +46,8 @@ int main()
     BlastwickMob blastwick("prabowo", 100, 0);
     DeathMob death("sisop", 100, 0);
     FlibbertigibbetMob filbert("dunkin", 100, 0);
+    Minion minion(&sergio, 3);
+
 
     
 
@@ -62,7 +65,7 @@ int main()
     // std::cout << "Level      : " << skeleton.getLevel() << "\n";
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
-    std::vector<Unit*> players = {&skeleton};
+    std::vector<Unit*> players = {&minion};
     std::vector<Unit*> enemies = {&blastwick};
     BattleManager battleManager(players, enemies);
     CLIObserver cli;

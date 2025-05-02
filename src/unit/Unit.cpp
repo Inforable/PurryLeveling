@@ -147,8 +147,8 @@ void Unit::addEffect(std::shared_ptr<LastingEffect> effect) {
     }
     activeEffects[name] = effect;
     std::cout << getName() << std::endl;
-    std::cout << effect->getName() << std::endl;
-    battleManager->notifyEffectApplied(this, effect);
+    std::cout << effect->getName();
+    if (battleManager != nullptr) battleManager->notifyEffectApplied(this, effect);
 }
 
 
@@ -241,7 +241,7 @@ bool Unit::onTurnStart() {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
         if (it->second->isExpired()) {
             it->second->remove(this);
-            battleManager->notifyEffectExpired(this, it->second);
+            if (battleManager) battleManager->notifyEffectExpired(this, it->second);
             it = activeEffects.erase(it); // erase dan lanjutkan iterasi
         } else {
             ++it;
@@ -295,6 +295,7 @@ int Unit::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
     for (auto& [name, eff] : activeEffects) {
         // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
         // std::cout << "DEBUG BEFORE " << damage << std::endl;
+        std::cout << "DAMAGE: " << damage << std::endl;
         damage = eff->onDamageTaken(caster, this, damage, isPhysical);
         // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
@@ -305,11 +306,9 @@ int Unit::onDamageTaken(Unit* caster, int damage, bool isPhysical) {
 
 int Unit::onDamageGiven(Unit* caster, int damage, bool isPhysical) {
     for (auto& [name, eff] : activeEffects) {
-        // std::cout << eff->getName() << eff->getRemainingDuration() << std::endl;
-        // std::cout << "DEBUG BEFORE " << damage << std::endl;
         damage = eff->onDamageTaken(caster, this, damage, isPhysical);
-        // std::cout << "DEBUG AFTER " << damage << std::endl;
     }
+    return damage;
 }
 
 int Unit::onHealTaken(Unit* caster, int healAmount) {
@@ -368,7 +367,7 @@ void Unit::onEffectDispersed(bool isPurify) {
     for (auto it = activeEffects.begin(); it != activeEffects.end(); ) {
         if (it->second->isExpired()) {
             it->second->remove(this);
-            battleManager->notifyEffectExpired(this, it->second);
+            if (battleManager) battleManager->notifyEffectExpired(this, it->second);
             it = activeEffects.erase(it); // erase dan lanjutkan iterasi
         } else {
             ++it;

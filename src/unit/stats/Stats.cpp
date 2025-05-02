@@ -65,6 +65,65 @@ Stats& Stats::operator+=(const Stats& other) {
     return *this;
 }
 
+Stats Stats::operator/(int divisor) const {
+    return Stats(
+        STR / divisor,
+        INT / divisor,
+        SPD / divisor,
+        ARM / divisor,
+        WRD / divisor,
+        HPM / divisor,
+        HPR / divisor,
+        MPM / divisor,
+        MPR / divisor,
+        DGC / divisor
+    );
+}
+
+Stats& Stats::operator/=(int divisor) {
+    STR /= divisor;
+    INT /= divisor;
+    SPD /= divisor;
+    ARM /= divisor;
+    WRD /= divisor;
+    HPM /= divisor;
+    HPR /= divisor;
+    MPM /= divisor;
+    MPR /= divisor;
+    DGC /= divisor;
+    return *this;
+}
+
+Stats Stats::operator*(float multiplier) const {
+    return Stats(
+        static_cast<int>(STR * multiplier),
+        static_cast<int>(INT * multiplier),
+        static_cast<int>(SPD * multiplier),
+        static_cast<int>(ARM * multiplier),
+        static_cast<int>(WRD * multiplier),
+        static_cast<int>(HPM * multiplier),
+        static_cast<int>(HPR * multiplier),
+        static_cast<int>(MPM * multiplier),
+        static_cast<int>(MPR * multiplier),
+        static_cast<int>(DGC * multiplier)
+    );
+}
+
+Stats& Stats::operator*=(float multiplier) {
+    STR = static_cast<int>(STR * multiplier);
+    INT = static_cast<int>(INT * multiplier);
+    SPD = static_cast<int>(SPD * multiplier);
+    ARM = static_cast<int>(ARM * multiplier);
+    WRD = static_cast<int>(WRD * multiplier);
+    HPM = static_cast<int>(HPM * multiplier);
+    HPR = static_cast<int>(HPR * multiplier);
+    MPM = static_cast<int>(MPM * multiplier);
+    MPR = static_cast<int>(MPR * multiplier);
+    DGC = static_cast<int>(DGC * multiplier);
+    return *this;
+}
+
+
 // Getters
 int Stats::getSTR() const { return STR; }
 int Stats::getINT() const { return INT; }
