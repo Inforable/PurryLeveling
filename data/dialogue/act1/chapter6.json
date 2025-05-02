@@ -164,7 +164,7 @@
           "speaker": "{partner} (Waking Up)",
           "line": "You... you did it. You saved me. I can remember everything now. The Maw's influence is gone... for good. I can finally breathe again.",
           "expression": {
-            "character": "mira",
+            "character": "matoi",
             "pose": "relieved"
           }
         },
@@ -179,7 +179,7 @@
           "speaker": "{partner}",
           "line": "Together. I'll make sure the truth of the Seraphis Order and the Maw's power never fades. We'll ensure it stays sealed. Thank you... for saving me.",
           "expression": {
-            "character": "mira",
+            "character": "matoi",
             "pose": "smiling"
           }
         },
@@ -209,7 +209,7 @@
           "speaker": "The Maw",
           "line": "MORTAL.. YOU'VE FAILED. YOU CAN'T DEFEAT ME. YOU WERE NEVER STRONG ENOUGH.",
           "expression": {
-            "character": "mira",
+            "character": "matoi",
             "pose": "corrupted"
           }
         },
