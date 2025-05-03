@@ -1,6 +1,6 @@
 #include "../../include/gui/ShopGUI.hpp"
 
-ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0), currentPage(0) {
+ShopGUI::ShopGUI(Shop* shop, Inventory* inventory) : shop(shop), selectedIndex(0), currentPage(0), inventory(inventory), inventoryGUI(font) {
     font.loadFromFile("assets/fonts/Silver.ttf");
 
     if (!bgTexture.loadFromFile("assets/shop/shop_bg.png")) {
@@ -59,6 +59,13 @@ ShopGUI::ShopGUI(Shop* shop) : shop(shop), selectedIndex(0), currentPage(0) {
     minusButton.setPosition(670.f, 660.f);
     minusButton.setFillColor(sf::Color::White);
     minusBounds = minusButton.getGlobalBounds();
+
+    sellText.setFont(font);
+    sellText.setCharacterSize(24);
+    sellText.setFillColor(sf::Color::White);
+    sellText.setString("Sell");
+    sellText.setPosition(960.f, 620.f);
+    sellBounds = sellText.getGlobalBounds();
 
     // Group item berdasarkan kategori
     for (auto* item : shop->getAllItems()) {
@@ -238,6 +245,7 @@ void ShopGUI::render(sf::RenderWindow& window) {
     window.draw(quantityText);
     window.draw(plusButton);
     window.draw(minusButton);
+    window.draw(sellText);
 }
 
 void ShopGUI::run(sf::RenderWindow& window) {
@@ -258,8 +266,8 @@ void ShopGUI::run(sf::RenderWindow& window) {
     }
 }
 
-void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop) {
-    ShopGUI gui(&shop);
+void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop, Inventory& inv) {
+    ShopGUI gui(&shop, &inv);
     gui.run(window);
 }
 
@@ -289,6 +297,29 @@ void ShopGUI::Buy() {
         notifText.setFillColor(sf::Color::Green);
         goldText.setString("Gold: " + std::to_string(playerGold));
         updateDisplay();
+    }
+
+    showNotif = true;
+    notifClock.restart();
+}
+
+void ShopGUI::Sell(Item* item, int quantity) {
+    if (!item || quantity <= 0) return;
+
+    int price = shop->getSellPrice(item->getName()) * quantity;
+    if (price <= 0) {
+        notifText.setString("Cannot sell this item!");
+        notifText.setFillColor(sf::Color::Red);
+    } else {
+        if (inventory->removeItemFromBackpack(item, quantity)) {
+            playerGold += price;
+            notifText.setString("Sold x" + std::to_string(quantity) + ": " + item->getName());
+            notifText.setFillColor(sf::Color::Green);
+            goldText.setString("Gold: " + std::to_string(playerGold));
+        } else {
+            notifText.setString("Failed to remove item from inventory.");
+            notifText.setFillColor(sf::Color::Red);
+        }
     }
 
     showNotif = true;

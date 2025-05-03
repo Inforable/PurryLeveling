@@ -5,6 +5,7 @@
 #include <iostream>
 #include "../shop/Shop.hpp"
 #include "ItemCardShop.hpp"
+#include "InventoryGUI.hpp"
 
 using namespace std;
 
@@ -47,18 +48,25 @@ private:
     sf::Text plusButton, minusButton;
     sf::FloatRect plusBounds, minusBounds;
 
+    sf::Text sellText;
+    sf::FloatRect sellBounds;
+
+    Inventory* inventory;
+    gui::InventoryGUI inventoryGUI;
+
     void updateDisplay();
     void updateSidebar();
     void renderSidebar(sf::RenderWindow& window);
 
 public:
-    ShopGUI(Shop* shop);
+    ShopGUI(Shop* shop, Inventory* inventory);
     void Buy();
+    void Sell(Item* item, int quantity);
     void handleInput(const sf::Event& event, sf::RenderWindow& window);
     void render(sf::RenderWindow& window);
     void run(sf::RenderWindow& window);
 };
 
-void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop);
+void runShop(sf::RenderWindow& window, ItemDatabase& itemDB, Shop& shop, Inventory& inv);
 
 #endif

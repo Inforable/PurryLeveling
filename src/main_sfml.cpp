@@ -237,7 +237,7 @@ int main()
         case 1: {
             Shop currentShop;
             currentShop.copyShop(globalShop);
-            runShop(window, globalItemDB, currentShop);
+            runShop(window, globalItemDB, currentShop, globalInv);
             break;
         }
         case 2:
