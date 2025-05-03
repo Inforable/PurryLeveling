@@ -11,7 +11,7 @@ Dungeon::Dungeon() {
 Dungeon::Dungeon(char rank) {
     this->rank = rank;
     this->floorNumber = 1;
-    if (takeChance(DOUBLE_DUNGEON_CHANCE)) {
+    if (RandomUtil::takeChance(DOUBLE_DUNGEON_CHANCE)) {
         this->isDoubleDungeon = true;
     }
     else {

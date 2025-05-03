@@ -8,8 +8,8 @@
     {
       "type": "choice",
       "choices": [
-        { "text": "Yes", "next": "chest_opened" },
-        { "text": "No", "next": "chest_skipped" }
+        { "text": "No", "next": "chest_skipped" },
+        { "text": "Yes", "next": "chest_opened" }
       ]
     }
   ],
@@ -39,8 +39,8 @@
     {
       "type": "choice",
       "choices": [
-        { "text": "Yes", "next": "regen_used" },
-        { "text": "No", "next": "regen_skipped" }
+        { "text": "No", "next": "regen_skipped" },
+        { "text": "Yes", "next": "regen_used" }
       ]
     }
   ],
@@ -86,8 +86,8 @@
     {
       "type": "choice",
       "choices": [
-        { "text": "Yes", "next": "equip_confirm" },
-        { "text": "No", "next": "cancel" }
+        { "text": "No", "next": "cancel" },
+        { "text": "Yes", "next": "equip_confirm" }
       ]
     }
   ],
@@ -109,8 +109,8 @@
     {
       "type": "choice",
       "choices": [
-        { "text": "Yes", "next": "unequip_confirm" },
-        { "text": "No", "next": "cancel" }
+        { "text": "No", "next": "cancel" },
+        { "text": "Yes", "next": "unequip_confirm" }
       ]
     }
   ],
@@ -132,8 +132,8 @@
     {
       "type": "choice",
       "choices": [
-        { "text": "Yes", "next": "consume_confirm" },
-        { "text": "No", "next": "cancel" }
+        { "text": "No", "next": "cancel" },
+        { "text": "Yes", "next": "consume_confirm" }
       ]
     }
   ],
@@ -151,6 +151,20 @@
       "speaker": "",
       "line": "Cancelled.",
       "expression": {}
+    }
+  ],
+
+  "matoi_joined": [
+    {
+      "speaker": "",
+      "line": "{partner} has joined the party!"
+    }
+  ],
+
+  "matoi_left": [
+    {
+      "speaker": "",
+      "line": "{partner} has left the party."
     }
   ]
 }

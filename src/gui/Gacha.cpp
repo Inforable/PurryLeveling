@@ -6,10 +6,9 @@
 #include <limits>
 #include <SFML/Audio.hpp>
 
-GachaAnimation::GachaAnimation(sf::RenderWindow &window)
-    : window_(window), rng_(std::random_device{}()), running_(false), idleSpeed_(50.f), fastSpeed_(400.f), currentSpeed_(idleSpeed_)
+GachaAnimation::GachaAnimation(sf::RenderWindow &window, sf::Font& font_)
+    : window_(window), rng_(std::random_device{}()), running_(false), idleSpeed_(50.f), fastSpeed_(400.f), currentSpeed_(idleSpeed_), font_(font_)
 {
-    font_.loadFromFile("assets/fonts/Silver.ttf");
     loadAssets();
     initUI();
 

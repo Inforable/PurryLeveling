@@ -44,18 +44,37 @@
       }
     ],
   
-    "mission3_mira_appearance": [
+    "mission3_matoi_appearance": [
       {
-        "speaker": "{partner} (weakly, waking up)",
+        "speaker": "???",
         "line": "Where... where am I? I remember... whispers... darkness... I saw you."
       },
       {
         "type": "choice",
         "choices": [
           { "text": "Stay down, you're safe now." },
-          { "text": "What do you remember? What did you see?" },
-          { "text": "We need to get out of here, {partner}. The corruption is spreading." }
+          { "text": "What do you remember? What did you see?" }
         ]
+      },
+      {
+        "speaker": "{partner}",
+        "line": "My name is {partner}. I--"
+      },
+      {
+        "speaker": "{player}",
+        "line": "How weird.. despite the corruption level here, you're not affected."
+      },
+      {
+        "speaker": "{player}",
+        "line": "It's as seem like you're absorbing it and purifying it."
+      },
+      {
+        "speaker": "{partner}",
+        "line": "..."
+      },
+      {
+        "speaker": "{player}",
+        "line": "But save that for later.. {partner} we need to get you out of here."
       }
     ],
   
@@ -78,7 +97,7 @@
       }
     ],
   
-    "mission3_combat": [
+    "mission3_combat_post": [
       {
         "speaker": "{player}",
         "line": "The guardians were part of the Seraphis Order, but this corruption... it's twisted their purpose. They weren't here to protect; they were trying to stop something-maybe even the tree itself.",
@@ -122,7 +141,7 @@
       }
     ],
   
-    "mission3_boss_fight": [
+    "mission3_boss_fight_pre": [
       {
         "speaker": "The Root's Warden",
         "line": "You should not have come. The Maw stirs. I will stop you from disturbing what should remain sealed!",
@@ -130,18 +149,10 @@
           "character": "warden",
           "pose": "angry"
         }
-      },
-      {
-        "speaker": "{player}",
-        "line": "The Warden was right. The Maw is stirring. Whatever's sealed inside the tree... it's trying to break free. I need to report back before it's too late.",
-        "expression": {
-          "character": "player",
-          "pose": "serious"
-        }
       }
     ],
   
-    "mission3_end_monologue": [
+    "mission3_boss_fight_post": [
       {
         "speaker": "{player}",
         "line": "The Warden was right. The Maw is stirring. Whatever's sealed inside the tree... it's trying to awaken. Time is running out.",

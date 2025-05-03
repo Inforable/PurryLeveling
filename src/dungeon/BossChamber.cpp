@@ -7,8 +7,8 @@ BossChamber::BossChamber()
         this->setIsRevealed(false);
 }
 
-BossChamber::BossChamber(bool up, bool down, bool right, bool left)
-    : MobChamber(up, down, right, left), isCleared(false) {
+BossChamber::BossChamber(bool up, bool down, bool right, bool left, int branchID, int eventID, bool isExit)
+    : MobChamber(up, down, right, left, branchID, eventID, isExit), isCleared(false) {
         this->setType('B');
         this->setIsRevealed(false);
 }

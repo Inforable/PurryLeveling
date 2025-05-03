@@ -4,9 +4,16 @@
 #include "util/QuestManager.hpp"
 
 // Called from main_sfml.cpp when user picks "TAVERN"
-void runTavern(sf::RenderWindow &window)
+void runTavern(sf::RenderWindow &window, QuestManager& qm, sf::Font& font, int &qID)
 {
     window.setTitle("Tavern");
+
+    qID = qm.getLastSelectedQuest();
+    qm.setOnQuestSelected([&](int qid){
+        qID = qid;
+        // force exit immediately
+        // window.close();
+        });
 
     // 1) Load placeholder image
     sf::Texture bgTex;
@@ -29,41 +36,9 @@ void runTavern(sf::RenderWindow &window)
     bg.setPosition(px, py);
 
     // 3) Back button
-    sf::Font font;
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-    {
-        std::cerr << "Failed to load font, using default\n";
-    }
     sf::Text back("< Back", font, 24);
     back.setFillColor(sf::Color::White);
-    back.setPosition(10.f, 10.f);
-
-    // 4) Setup Quest Manager
-    QuestManager qm;
-    qm.addQuest( Quest(1, "Chapter 1 - Dropzone Alpha",       "Forest", 1,
-        "Investigate the landing site and locate the missing Warden recon squad.",
-        {"Investigate Drone", "Defeat the Enemies", "Find Signal Beacon"},
-        {"500 XP", "Rusty Sword"}) );
-    qm.addQuest( Quest(2, "Chapter 2 - Whispers in the Roots",        "Forest",    5,
-        "Follow anomalous readings deeper into the forest.",
-        {"Investigate the Relic", "Defeat the Guardians", "Investigate Signal Source", "Defeat Selene"},
-        {"750 XP", "80 Gold"}) );
-    qm.addQuest( Quest(3, "Chapter 3 - The Dreaming Tree",        "Forest",    10,
-        "Explore the overgrown ruin emitting a strange pulse.",
-        {"Interact with the Relic", "Defeat the Guardians", "Investigate the Anomaly", "Defeat Root's Warden"},
-        {"1000 XP", "120 Gold"}) );
-    qm.addQuest( Quest(4, "Chapter 4 - The Warden's Fall",        "Tundra",    15,
-        "Track the beacon from Commander Elan's last transmission.",
-        {"Find the Distress Signal", "Defeat Elan"},
-        {"1500 XP", "160 Gold"}) );
-    qm.addQuest( Quest(5, "Chapter 5 - Root of Contagion",        "Ruins",    20,
-        "Enter the sealed sector guarded by ancient energy.",
-        {"Reach the Nexus Vault", "Defeat the Guardians", "???"},
-        {"2250 XP", "250 Gold"}) );   
-    qm.addQuest( Quest(6, "Chapter 6 - Shattered Light",        "Ruins",    30,
-        "Confront the source of the corruption signal.",
-        {"Reach The Maw and Seal It", "Defeat Lars", "Seal the Maw"},
-        {"3000 XP", "1000 Gold"}) );     
+    back.setPosition(10.f, 10.f);   
 
     // 5) Event loop
     while (window.isOpen())

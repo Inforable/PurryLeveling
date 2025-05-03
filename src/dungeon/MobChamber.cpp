@@ -3,16 +3,22 @@
 
 // Constructor
 MobChamber::MobChamber()
-    : Chamber('M', false, false, false, false, -1) {
-        this->setIsRevealed(false);
-}
-MobChamber::MobChamber(int branchID)
-    : Chamber('M', false, false, false, false, branchID) {
-        this->setIsRevealed(false);
+    : EventChamber(-1, -1) {
+        this->setType('M');
 }
 
-MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID)
-    : Chamber('M', up, down, right, left, branchID) {
+MobChamber::MobChamber(int branchID, int eventID, bool isExit)
+    : EventChamber(eventID, branchID, isExit) {
+        this->setType('M');
+}
+
+MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID, int eventID, bool isExit)
+    : EventChamber(eventID, branchID, isExit) {
+        this->up = up;
+        this->down = down;
+        this->right = right;
+        this->left = left;
+        type = 'M';
 }
 // Destructor
 MobChamber::~MobChamber() {}
@@ -21,5 +27,5 @@ MobChamber::~MobChamber() {}
 void MobChamber::visitChamber() {
     if (!isVisited) setIsVisited(true);
     std::cout << "You have entered a Mob Chamber!" << std::endl;
-    std::cout << "Placeholder: Triggering battle scene..." << std::endl;
+    std::cout << "Please check << endl";
 }

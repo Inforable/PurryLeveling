@@ -1,24 +1,51 @@
 #ifndef _SKILL_TREE_HPP
 #define _SKILL_TREE_HPP
 
-#include "skill/SkillTreeNode.hpp"
-#include <map>
+#include "skill/SkillNode.hpp"
+#include <unordered_map>
+#include <unordered_set>
 #include <string>
-#include <vector>
+#include <memory>
 
-class SkillTree {
+class SkillTree {   
 private:
-  std::map<std::string, SkillTreeNode*> nodes;
+    std::string characterClass;
+    std::unordered_map<std::string, SkillNode> nodes;
+    std::unordered_set<std::string> unlockedSkills;
+    int availablePoints;
 
 public:
-  ~SkillTree();
+    // Constructor takes character class to load appropriate skill data
+    SkillTree(const std::string& characterClass, int initialPoints = 0);
+    
+    // Load skills from data files for the specific class
+    void LoadSkills();
+    
+    // Skill tree operations
+    bool UnlockSkill(const std::string& skillId);
+    bool IsSkillUnlocked(const std::string& skillId) const;
+    bool CanUnlockSkill(const std::string& skillId) const;
+    
+    // Node management
+    void AddSkillNode(const SkillNode& node);
+    SkillNode* GetSkillNode(const std::string& skillId);
+    const SkillNode* GetSkillNode(const std::string& skillId) const;
+    
+    // Points management
+    int GetAvailablePoints() const;
+    void AddPoints(int points);
+    bool HasEnoughPoints(const std::string& skillId) const;
+    
+    // Character class
+    const std::string& GetCharacterClass() const;
+    
+    // Utility methods
+    std::vector<std::string> GetAvailableSkillsName() const;
+    std::vector<std::shared_ptr<Skill>> GetAvailableSkills() const;
+    void Reset(); // Reset all unlocked skills
 
-  void addSkill(Skill* skill);
-  void addDependency(const std::string& parentName, const std::string& childName);
-  bool unlockSkill(const std::string& name);
-  bool isUnlocked(const std::string& name) const;
-  Skill* getSkill(const std::string& name) const;
-  std::vector<Skill*> getUnlockableSkills() const;
+    void AddBranch(const std::string& id, std::shared_ptr<Skill> root, std::shared_ptr<Skill> upRoot, 
+        std::shared_ptr<Skill> childA, std::shared_ptr<Skill> childB);
 };
 
 #endif

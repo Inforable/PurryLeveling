@@ -3,18 +3,18 @@
 #include <vector>
 // #include "Mob.hpp" 
 
-#include "Chamber.hpp"
+#include "EventChamber.hpp"
 
-class MobChamber : public Chamber {
+class MobChamber : public EventChamber {
     protected:
     // std::vector<Mob> mobs;
     
     public:
     // Constructor
     MobChamber();
-    MobChamber(int branchID);
+    MobChamber(int branchID, int eventID = -1, bool isExit = false);
 
-    MobChamber(bool up, bool down, bool right, bool left, int branchID = -1);
+    MobChamber(bool up, bool down, bool right, bool left, int branchID = -1, int eventID = -1, bool isExit = false);
 
     // Destructor
     ~MobChamber();

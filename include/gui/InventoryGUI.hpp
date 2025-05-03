@@ -11,7 +11,7 @@ namespace gui
     class InventoryGUI
     {
     public:
-        InventoryGUI();
+        InventoryGUI(sf::Font& font_);
         // draw overlay on top of the existing scene
         void draw(sf::RenderTarget &window, const Inventory &inv);
 
@@ -33,7 +33,7 @@ namespace gui
 
         sf::Texture slotsTex_;
         sf::Sprite slotsSpr_;
-        sf::Font font_;
+        sf::Font& font_;
         std::map<std::string, sf::Texture> iconCache_;
 
         // lazy‐load icon for itemID → assets/item/{itemID}.png
