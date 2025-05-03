@@ -30,6 +30,7 @@ public:
     // Equip and Unequip Items
     bool equipItem(const string &slot, Item *item);
     bool unequipItem(const string &slot);
+    bool isItemEquipped(Item* item) const;
 
     // Print Inventory
     void printInventory() const;

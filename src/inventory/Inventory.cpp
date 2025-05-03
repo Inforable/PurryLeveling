@@ -98,6 +98,13 @@ bool Inventory::unequipItem(const string &slot)
     return false;
 }
 
+bool Inventory::isItemEquipped(Item* item) const {
+    for (const auto& [slot, eq] : equippedItems) {
+        if (eq == item) return true;
+    }
+    return false;
+}
+
 void Inventory::printInventory() const
 {
     cout << "===== Backpack =====\n";

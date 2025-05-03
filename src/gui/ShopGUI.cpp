@@ -192,13 +192,18 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
         if (isSellingMode) {
             for (const auto& clickable : inventoryGUI.clickables_) {
                 if (clickable.bounds.contains(mousePos)) {
-                    Sell(clickable.item, buyQuantity);
-                    notifText.setString("Sold x" + std::to_string(buyQuantity) + ": " + clickable.item->getName());
-                    notifText.setFillColor(sf::Color::Green);
+                    if (inventory->isItemEquipped(clickable.item)) {
+                        notifText.setString("Cannot sell equipped item!");
+                        notifText.setFillColor(sf::Color::Red);
+                    } else {
+                        Sell(clickable.item, buyQuantity);
+                        notifText.setString("Sold: " + clickable.item->getName());
+                        notifText.setFillColor(sf::Color::Green);
+                        isSellingMode = false;
+                        updateDisplay();
+                    }
                     showNotif = true;
                     notifClock.restart();
-                    isSellingMode = false;
-                    updateDisplay();
                     return;
                 }
             }
@@ -333,6 +338,14 @@ void ShopGUI::Buy() {
 
 void ShopGUI::Sell(Item* item, int quantity) {
     if (!item || quantity <= 0) return;
+
+    if (inventory->isItemEquipped(item)) {
+        notifText.setString("Cannot sell equipped item!");
+        notifText.setFillColor(sf::Color::Red);
+        showNotif = true;
+        notifClock.restart();
+        return;
+    }
 
     int price = shop->getSellPrice(item->getName()) * quantity;
     if (price <= 0) {
