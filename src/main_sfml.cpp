@@ -239,6 +239,7 @@ int main()
             currentShop.copyShop(globalShop);
             runShop(window, globalItemDB, currentShop);
             break;
+        }
         case 2:
             runTavern(window, qm, font, qID);
             break;

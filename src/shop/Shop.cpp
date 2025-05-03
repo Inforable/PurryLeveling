@@ -101,6 +101,13 @@ Item* Shop::getItem(const string& name) const {
     return stockMap.at(name)->item;
 }
 
+int Shop::getSellPrice(const string& name) const {
+    auto it = stockMap.find(name);
+    if (it != stockMap.end()) {
+        return static_cast<int>(it->second->price * 0.7);
+    }
+}
+
 vector<Item*> Shop::getAllItems() const {
     vector<Item*> result;
     for (const auto& [name, entry] : stockMap) {

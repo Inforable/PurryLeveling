@@ -30,6 +30,7 @@ public:
     bool buyItem(const string& name, int quantity = 1);
     int getPrice(const string& name) const;
     int getStock(const string& name) const;
+    int getSellPrice(const string& name) const;
     Item* getItem(const string& name) const;
     vector<Item*> getAllItems() const;
     void copyShop(const Shop& other);
