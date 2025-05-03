@@ -161,6 +161,16 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
             return;
         }
 
+        if (sellBounds.contains(mousePos)) {
+            isSellingMode = !isSellingMode;
+            selectedIndex = 0;
+            notifText.setString(isSellingMode ? "Select an item to sell" : "Sell mode cancelled");
+            notifText.setFillColor(sf::Color::Cyan);
+            showNotif = true;
+            notifClock.restart();
+            return;
+        }
+
         if (plusBounds.contains(mousePos)) {
             const std::string& cat = categories[selectedCategoryIndex];
             auto& items = groupedItems[cat];
@@ -177,6 +187,21 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
             if (buyQuantity > 1)
                 buyQuantity--;
             return;
+        }
+
+        if (isSellingMode) {
+            for (const auto& clickable : inventoryGUI.clickables_) {
+                if (clickable.bounds.contains(mousePos)) {
+                    Sell(clickable.item, buyQuantity);
+                    notifText.setString("Sold x" + std::to_string(buyQuantity) + ": " + clickable.item->getName());
+                    notifText.setFillColor(sf::Color::Green);
+                    showNotif = true;
+                    notifClock.restart();
+                    isSellingMode = false;
+                    updateDisplay();
+                    return;
+                }
+            }
         }
 
         // Klik pada item card
@@ -246,6 +271,9 @@ void ShopGUI::render(sf::RenderWindow& window) {
     window.draw(plusButton);
     window.draw(minusButton);
     window.draw(sellText);
+    if (isSellingMode) {
+        inventoryGUI.draw(window, *inventory);
+    }
 }
 
 void ShopGUI::run(sf::RenderWindow& window) {

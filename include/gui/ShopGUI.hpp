@@ -50,6 +50,7 @@ private:
 
     sf::Text sellText;
     sf::FloatRect sellBounds;
+    bool isSellingMode = false;
 
     Inventory* inventory;
     gui::InventoryGUI inventoryGUI;
