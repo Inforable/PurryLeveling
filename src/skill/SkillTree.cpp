@@ -24,14 +24,14 @@ SkillTree::SkillTree(const std::string& characterClass, Character& owner)
 void SkillTree::LoadSkills(Character& owner){
     if (characterClass == "Assassin") {
         BuildTree<SkillFactory<Assassin>>(owner);
-    } else if (characterClass == "Mage") {
-        BuildTree<SkillFactory<Mage>>(owner);
+    // } else if (characterClass == "Mage") {
+    //     BuildTree<SkillFactory<Mage>>(owner);
     } else if (characterClass == "Fighter") {
         BuildTree<SkillFactory<Fighter>>(owner);
     } else if (characterClass == "Berserker") {
         BuildTree<SkillFactory<Berserker>>(owner);
-    } else if (characterClass == "Necromancer") {
-        BuildTree<SkillFactory<Necromancer>>(owner);
+    // } else if (characterClass == "Necromancer") {
+    //     BuildTree<SkillFactory<Necromancer>>(owner);
     } else {
         throw std::invalid_argument("Unknown character class: " + characterClass);
     }

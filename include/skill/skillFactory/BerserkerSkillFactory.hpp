@@ -5,6 +5,8 @@
 #include "unit/character/Character.hpp"
 #include "skill/skillFactory/SkillFactory.hpp"
 #include <memory>
+#include <stdexcept> 
+
 
 class Berserker;
 class BerserkerSkillFactory {

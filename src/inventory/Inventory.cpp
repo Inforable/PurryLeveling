@@ -13,10 +13,28 @@ const std::vector<std::string> Inventory::EQUIP_SLOTS = {
     "ARMOR_FOOT",
     "PENDANT"};
 
+std::vector<std::vector<Item*>> Inventory::backpackSlots(ROWS, std::vector<Item*>(COLS, nullptr));
+
 Inventory::Inventory()
 {
     backpackSlots.resize(ROWS, vector<Item *>(COLS, nullptr)); // Initialize empty slots
     backpackStackCounts.resize(ROWS, vector<int>(COLS, 0));    // Initialize stack counts to 0
+}
+
+Item *Inventory::getBackpackSlot(int row, int col) const
+{
+    return backpackSlots[row][col];
+}
+int Inventory::getBackpackCount(int row, int col) const
+{
+    return backpackStackCounts[row][col];
+}
+
+// read‐only access to equipped items by slot name
+Item *Inventory::getEquipped(const std::string &slot) const
+{
+    auto it = equippedItems.find(slot);
+    return (it != equippedItems.end()) ? it->second : nullptr;
 }
 
 bool Inventory::addItemToBackpack(Item *item, int count)

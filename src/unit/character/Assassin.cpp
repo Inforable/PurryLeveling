@@ -146,14 +146,10 @@ void Assassin::levelUp()
 //     Unit::clampHP();
 // }
 
-<<<<<<< HEAD
-void Assassin::setSkillTree() {
-=======
 void Assassin::setSkillTree()
 {
     std::cout << name << "'s skill tree is initialized.\n";
     // Future implementation
->>>>>>> 84fc3c678a171d97e95fee221bcba5403e55439b
 }
 
 float Assassin::computeMultiplier(std::shared_ptr<Skill> skill)

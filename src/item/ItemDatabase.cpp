@@ -56,24 +56,25 @@ void ItemDatabase::loadItem(const string& path) {
         if (eff3 != "-") effects.push_back(eff3);
 
         Item* item = nullptr;
+        std::vector<std::shared_ptr<Effect>> effects_;
 
         if (type == "Weapon") {
-            item = new Weapon(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new Weapon(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects_);
         }
         else if (type == "Potion") {
-            item = new Potion(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new Potion(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical,  effects_);
         }
         else if (type == "Pendant") {
-            item = new Pendant(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new Pendant(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical,  effects_);
         }
         else if (type == "Armor_Head") {
-            item = new HeadArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new HeadArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical,  effects_);
         }
         else if (type == "Armor_Body") {
-            item = new BodyArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new BodyArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical,  effects_);
         }
         else if (type == "Armor_Foot") {
-            item = new FootArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical, effects);
+            item = new FootArmor(id, name, rarity, basePhysical, baseMagical, valuePhysical, valueMagical,  effects_);
         }
 
         if (item != nullptr) {

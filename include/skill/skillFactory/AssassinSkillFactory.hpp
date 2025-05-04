@@ -5,6 +5,8 @@
 #include "effect/lasting/CritChanceEffect.hpp"
 #include "skill/skillFactory/SkillFactory.hpp"
 #include <memory>
+#include <exception>
+#include <stdexcept> 
 
 class Character;
 class Assassin;

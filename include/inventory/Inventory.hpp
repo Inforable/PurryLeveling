@@ -46,21 +46,11 @@ public:
     void saveEquipment(std::ofstream &outFile) const;
     void loadEquipment(std::ifstream &inFile, ItemDatabase &db);
 
-    Item *getBackpackSlot(int row, int col) const
-    {
-        return backpackSlots[row][col];
-    }
-    int getBackpackCount(int row, int col) const
-    {
-        return backpackStackCounts[row][col];
-    }
+    Item *getBackpackSlot(int row, int col) const;
+    int getBackpackCount(int row, int col) const;
 
     // read‐only access to equipped items by slot name
-    Item *getEquipped(const std::string &slot) const
-    {
-        auto it = equippedItems.find(slot);
-        return (it != equippedItems.end()) ? it->second : nullptr;
-    }
+    Item *getEquipped(const std::string &slot) const;
 };
 
 #endif // INVENTORY_HPP
