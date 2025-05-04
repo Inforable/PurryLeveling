@@ -11,8 +11,10 @@
 class Inventory
 {
 private:
+    /*Backpack dibikin static biar shared antar 2 karakter*/
     static std::vector<std::vector<Item *>> backpackSlots;    // 2D vector for backpack slots
     std::vector<std::vector<int>> backpackStackCounts; // 2D vector for stack counts
+    /*Equipment tetep unik per karakter*/
     std::map<std::string, Item *> equippedItems;       // Map for equipped items
     static const std::vector<std::string> EQUIP_SLOTS;
 
