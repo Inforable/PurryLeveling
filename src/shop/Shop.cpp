@@ -27,6 +27,7 @@ void Shop::clear() {
 
 // Load dari shop.txt
 void Shop::loadShop(const string& path) {
+    clear();
     ifstream file(path);
     if (!file.is_open()) {
         cerr << "Gagal membuka file: " << path << endl;
@@ -74,15 +75,12 @@ bool Shop::hasItem(const string& name) const {
 }
 
 // Beli item
-bool Shop::buyItem(const string& name) {
+bool Shop::buyItem(const string& name, int quantity) {
     if (!hasItem(name)) return false;
-
-    ShopEntry* entry = stockMap.at(name);
-    if (entry->stock > 0) {
-        entry->stock--;
-        return true;
-    }
-    return false;
+    ShopEntry* entry = stockMap[name];
+    if (entry->stock < quantity) return false;
+    entry->stock -= quantity;
+    return true;
 }
 
 // Get harga item
@@ -101,4 +99,26 @@ int Shop::getStock(const string& name) const {
 Item* Shop::getItem(const string& name) const {
     if (!hasItem(name)) return nullptr;
     return stockMap.at(name)->item;
+}
+
+int Shop::getSellPrice(const string& name) const {
+    auto it = stockMap.find(name);
+    if (it != stockMap.end()) {
+        return static_cast<int>(it->second->price * 0.7);
+    }
+}
+
+vector<Item*> Shop::getAllItems() const {
+    vector<Item*> result;
+    for (const auto& [name, entry] : stockMap) {
+        result.push_back(entry->item);
+    }
+    return result;
+}
+
+void Shop::copyShop(const Shop& other) {
+    clear();
+    for (const auto& [name, entry] : other.stockMap) {
+        stockMap[name] = new ShopEntry(entry->item, entry->price, entry->stock);
+    }
 }

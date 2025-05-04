@@ -41,6 +41,7 @@ class Textbox {
         void setLimit(bool ToF, int lim);
         void setSelected(bool sel);
         string getText();
+        void resize(int nSize) { textbox.setCharacterSize(nSize); }
         void drawTo(RenderWindow &window);
         void typedOn(Event input);
         void clear();

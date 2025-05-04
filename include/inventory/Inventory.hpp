@@ -3,8 +3,8 @@
 
 #include <vector>
 #include <string>
-#include "../item/Item.hpp"
-#include "../item/ItemDatabase.hpp"
+#include "item/Item.hpp"
+#include "item/ItemDatabase.hpp"
 #include <map>
 #include <fstream> // Untuk file handling
 
@@ -30,8 +30,9 @@ public:
     bool removeItemFromBackpack(Item *item, int count = 1);
 
     // Equip and Unequip Items
-    bool equipItem(const std::string &slot, Item *item);
-    bool unequipItem(const std::string &slot);
+    bool equipItem(const string &slot, Item *item);
+    bool unequipItem(const string &slot);
+    bool isItemEquipped(Item* item) const;
 
     // Print Inventory
     void printInventory() const;

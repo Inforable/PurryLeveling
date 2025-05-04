@@ -16,7 +16,7 @@ bool BlindEffect::onTurnStart(Unit* target) {
   return true;
 }
 
-int BlindEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int BlindEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
   // Blind modifies the chance of caster missing their attack
   int roll = rand() % 100;
   if (roll < missChanceIncrease) {
@@ -24,8 +24,4 @@ int BlindEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
       return 0; // No damage applied
   }
   return damage;
-}
-
-float BlindEffect::modifyOutgoingMultiplier(Unit* caster, float baseMultiplier) const {
-  return baseMultiplier * 1.2;
 }

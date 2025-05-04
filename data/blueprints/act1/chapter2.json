@@ -1,0 +1,29 @@
+{
+    "mission": 2,
+    "rank": "C",
+    "rooms": [
+      { "x": -1, "y":  0, "type": "M", "eID": -1,    "branchID": 0, "up": false, "down": true, "left": false, "right": true },
+      { "x":  0, "y": -1, "type": "S", "eID": -1,    "branchID": 0, "up": false, "down": true,  "left": false, "right": false },
+      { "x":  1, "y": -1, "type": "S", "eID": -1,    "branchID": 0, "up": false, "down": true,  "left": false, "right": false },
+      { "x":  2, "y": -1, "type": "R", "eID": -1,    "branchID": 0, "up": false, "down": true,  "left": false, "right": true },
+      { "x":  1, "y":  1, "type": "S", "eID": -1,    "branchID": 0, "up": true,  "down": false, "left": true, "right": true },
+      { "x":  0, "y":  1, "type": "S", "eID": -1,    "branchID": 0, "up": true,  "down": false, "left": false, "right": false },
+      { "x": -1, "y":  1, "type": "R", "eID": -1,    "branchID": 0, "up": true, "down": false, "left": false, "right": false },
+      { "x":  3, "y":  -1, "type": "S", "eID": -1,    "branchID": 0, "up": false,  "down": true, "left": true, "right": true  },
+  
+      { "x":  0, "y":  0, "type": "S", "eID": -1,    "branchID": 0, "up": true, "down": true, "left": true,  "right": true, "isExit": true  },
+
+      { "x":  1, "y":  0, "type": "E", "eID": 1, "branchID": 0, "up": true, "down": true, "left": true,  "right": false  },
+
+      { "x":  2, "y":  0, "type": "M", "eID": 5001,    "branchID": 0, "up": true, "down": true, "left": false,  "right": false },
+
+      { "x":  2, "y":  1, "type": "E", "eID": 1001,    "branchID": 0, "up": true,  "down": false, "left": true,  "right": false },
+
+      { "x":  3, "y":  0, "type": "E", "eID": 1002, "branchID": 0, "up": true, "down": true, "left": false,  "right": false },
+      
+      { "x":  4, "y": -1, "type": "E", "eID": 3001, "branchID": 0, "up": false, "down": false,  "left": true, "right": false },
+
+      { "x":  3, "y":  1, "type": "B", "eID": 5002, "branchID": 0, "up": true,  "down": false, "left": false, "right": false, "isExit": true}
+    ]
+  }
+  

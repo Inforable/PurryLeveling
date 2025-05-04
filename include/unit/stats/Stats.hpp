@@ -34,6 +34,12 @@ public:
     Stats operator+(const Stats& other) const;
     Stats& operator+=(const Stats& other);
 
+    Stats operator/(int divisor) const;
+    Stats& operator/=(int divisor);
+
+    Stats operator*(float multiplier) const;
+    Stats& operator*=(float multiplier);
+
     // Getters
     int getSTR() const;
     int getINT() const;

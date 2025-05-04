@@ -31,27 +31,28 @@ protected:
   std::string name;
   int manaCost;
   int cooldown;
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect; // Effect and probability (1-100)
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect; // Effect and probability (1-100)
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect;
   TargetType targetType;
   SkillType skillType;
   bool isPhysical = true;
+  float statMultiplier = 1;
 
 public:
   /*
     Constructor for Skill
   */
   Skill(const std::string &name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
-        std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffect,
-        std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffect, bool isPhysical = true);
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect,
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, bool isPhysical = true, float statMultiplier = 1);
   ~Skill();
 
   // Getters
   std::string getName() const;
   int getManaCost() const;
   int getCooldown() const;
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> getTargetEffect() const;
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> getCasterEffect() const;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> getTargetEffect() const;
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> getCasterEffect() const;
   SkillType getSkillType() const;
   TargetType getTargetType() const;
 
@@ -64,7 +65,8 @@ public:
 
   void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
 
-  virtual void cast(Unit *caster, std::vector<Unit *> targets, float damageMultiplier);
+  virtual void cast(Unit *caster, std::vector<Unit *> targets, float multiplier);
+  void applyEffects(Unit *caster, Unit* target, std::vector<std::pair<std::shared_ptr<Effect>, float>> effects);
 };
 
 #endif

@@ -3,8 +3,6 @@
 #include "unit/mob/Mob.hpp"
 #include "unit/mob/BossMob.hpp"
 
-#define BOSS_MAX_SKILLS 2
-
 class SergioMob : public BossMob {
 protected:
   float action_number = 100;

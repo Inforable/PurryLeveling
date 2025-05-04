@@ -1,22 +1,24 @@
 #include "unit/character/Assassin.hpp"
 #include "skill/skillFactory/AssassinSkillFactory.hpp"
 #include "skill/skillNode.hpp"
+#include "skill/SkillTree.hpp"
 #include <iostream>
 #include "util/RandomHelper.hpp"
-
-Assassin::Assassin(const std::string& name)
-    : Character(name) {
-    crit_chance = 0.01f;       // 1%
-    crit_multiplier = 1.0f;    // 1x
+Assassin::Assassin(const std::string &name)
+    : Character(name)
+{
+    crit_chance = 0.01f;    // 1%
+    crit_multiplier = 1.0f; // 1x
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
 Assassin::Assassin()
-    : Character() {
-    crit_chance = 0.01f;       // 1%
-    crit_multiplier = 1.0f;    // 1x
+    : Character()
+{
+    crit_chance = 0.01f;    // 1%
+    crit_multiplier = 1.0f; // 1x
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
@@ -24,6 +26,15 @@ Assassin::Assassin()
 
 Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree, Inventory *equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
+        float scale = Stats::getScale(level);
+    baseStats.setBonusStats("SPD", static_cast<int>(20.0f * scale * scale));
+
+    crit_chance = (1.0f + 49.0f * scale) / 100.0f;
+    crit_multiplier = 1.0f + 3.0f * scale;
+    }
+    
+Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree *skillTree) : Character(name, level, exp, mastery, skillTree)
+{
 
     float scale = Stats::getScale(level);
     baseStats.setBonusStats("SPD", static_cast<int>(20.0f * scale * scale));
@@ -31,63 +42,73 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
 
-    for (const auto& skill : skillList) {
-        if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
-            applyPassiveSkillEffect(skill->getName());
-            break;
-        }
-    }
+    // for (const auto& skill : skillList) {
+    //     if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+    //         std::cout << skill->getName() << std::endl;
+    //         applyPassiveSkillEffect(skill->getName());
+    //         break;
+    //     }
+    // }
+
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
 }
 
-float Assassin::getCritChance() const {
+float Assassin::getCritChance() const
+{
     return crit_chance;
 }
 
-void Assassin::setCritChance(float chance){
+void Assassin::setCritChance(float chance)
+{
     crit_chance = chance;
 }
 
-float Assassin::getCritMult() const {
+float Assassin::getCritMult() const
+{
     return crit_multiplier;
 }
 
-void Assassin::setCritMult(float mult){
+void Assassin::setCritMult(float mult)
+{
     crit_multiplier = mult;
 }
 
-void Assassin::attack(Unit* target) {
+void Assassin::attack(Unit *target)
+{
     int baseDamage = getEffectiveStats().getSTR();
     float roll = static_cast<float>(rand()) / RAND_MAX;
     int damage = baseDamage;
 
-    if (roll < crit_chance) {
+    if (roll < crit_chance)
+    {
         damage = static_cast<int>(baseDamage * crit_multiplier);
         std::cout << name << " lands a critical hit!" << std::endl;
     }
 
     std::cout << name << " attacks " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, true);
 }
 
-void Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+bool Assassin::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     float roll = static_cast<float>(rand()) / RAND_MAX;
-    if (roll < crit_chance) {
+    if (roll < crit_chance)
+    {
         // useSkill(skillName, target, crit_multiplier);
         std::cout << name << " lands a critical hit!" << std::endl;
-        return;
+        return false;
     }
-    Unit::useSkill(skillName, target);
+    return Unit::useSkill(skillName, target);
 }
 
-void Assassin::levelUp() {
+void Assassin::levelUp()
+{
     // Hitung bonus SPD lama dari level sebelumnya
     float scaleBefore = Stats::getScale(level);
     int oldBonusSPD = static_cast<int>(20.0f * scaleBefore * scaleBefore);
-    baseStats.setBonusStats("SPD", (-1)*oldBonusSPD);
+    baseStats.setBonusStats("SPD", (-1) * oldBonusSPD);
 
     // Naik level
     Character::levelUp();
@@ -110,7 +131,7 @@ void Assassin::levelUp() {
 }
 
 // void Assassin::takeDamage(int amount) {
-//     // float dodgeChance = getEffectiveStats().getDGC();       
+//     // float dodgeChance = getEffectiveStats().getDGC();
 //     // float agilityFactor = getEffectiveStats().getSPD() / 200.0f;
 //     // float totalMissChance = dodgeChance + agilityFactor;
 
@@ -125,14 +146,24 @@ void Assassin::levelUp() {
 //     Unit::clampHP();
 // }
 
+<<<<<<< HEAD
 void Assassin::setSkillTree() {
+=======
+void Assassin::setSkillTree()
+{
+    std::cout << name << "'s skill tree is initialized.\n";
+    // Future implementation
+>>>>>>> 84fc3c678a171d97e95fee221bcba5403e55439b
 }
 
-float Assassin::computeMultiplier(std::shared_ptr<Skill> skill) {
-    if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0;
-    if (RandomUtil::takeChance(crit_chance*100)) {
+float Assassin::computeMultiplier(std::shared_ptr<Skill> skill)
+{
+    if (skill->getSkillType() != SkillType::DAMAGE_SKILL)
+        return 0;
+    if (RandomUtil::takeChance(crit_chance * 100))
+    {
         // di sini remove apa buat reset stack?
-        
+
         return crit_multiplier;
     }
     return 1;

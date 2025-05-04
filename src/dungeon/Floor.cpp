@@ -113,6 +113,31 @@ Floor::Floor(char rank, int mainChamberCount, int branchCount, int maxBranchLeng
     generateChambers(rank, mainChamberCount, branchCount, maxBranchLength, minBranchLength);
 }
 
+Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp) 
+    : rank(rank), floorNumber(floorNumber), isCleared(false)
+{
+    for (auto const& b : bp) {
+        Chamber* c = nullptr;
+        switch (b.type) {
+            case 'S': c = new Chamber('S', b.up, b.down, b.left, b.right, b.branchID); break;
+            case 'M': c = new MobChamber(b.branchID, b.eID);   break;
+            case 'C': c = new ChestChamber(b.branchID); break;
+            case 'R': c = new RegenChamber(b.branchID); break;
+            case 'B': c = new BossChamber(b.up, b.down, b.left, b.right, b.branchID, b.eID);       break;
+            case 'E': c = new EventChamber(b.eID, b.branchID); break;
+            default:  c = new MobChamber(b.branchID);   break;
+        }
+        placeChamber(b.x, b.y, c);
+
+        if (b.up)    c->setUp(true);
+        if (b.down)  c->setDown(true);
+        if (b.left)  c->setLeft(true);
+        if (b.right) c->setRight(true);
+        if (b.isExit) c->setExit(true);
+        else c->setExit(false);
+    }
+}
+
 Floor::~Floor()
 {
     for (auto &x_entry : chambers)
@@ -218,6 +243,10 @@ bool Floor::hasChamber(int x, int y) const
 
 void Floor::placeChamber(int x, int y, Chamber *chamber)
 {
+    if (chamber->getType() == 'B') {
+        chamber->setExit(true);
+    }
+    if (x != 0 && y != 0) chamber->setIsRevealed(false);
     chambers[x][y] = chamber;
 }
 
@@ -304,7 +333,7 @@ void Floor::generateChambers(char rank, int mainChamberCount, int branchCount, i
 
 void Floor::placeEntrance()
 {
-    placeChamber(0, 0, new Chamber('S', false, false, false, false, -1));
+    placeChamber(0, 0, new Chamber('S', false, false, false, false, -1, true));
 }
 
 int Floor::generateRandomDirection(int prevDir)
@@ -398,11 +427,9 @@ bool Floor::generateCriticalPath(int x, int y, int chambersLeft, int prevDir, ch
                 removeChamber(newX, newY);
                 return generateCriticalPath(x, y, chambersLeft, prevDir, type);
             }
-        }
-        else
-        {
-            newX = x;
-            newY = y;
+        } 
+        else {
+            newX = x; newY = y;
         }
     }
     return false;
@@ -464,9 +491,7 @@ bool Floor::generateBranchPath(int x, int y, int chambersLeft, int prevDir, char
                 removeChamber(newX, newY);
                 return generateBranchPath(x, y, chambersLeft, prevDir, type, branchID, branchLength);
             }
-        }
-        else
-        {
+        } else {
             newX = x, newY = y;
         }
     }

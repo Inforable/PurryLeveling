@@ -26,6 +26,7 @@ float ItemDatabase::getMultiplier(const string& rarity) {
 }
 
 void ItemDatabase::loadItem(const string& path) {
+    clear();
     ifstream file(path);
     if (!file.is_open()) {
         cerr << "Gagal membuka file: " << path << endl;

@@ -3,24 +3,39 @@
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
+#include "util/BlueprintManager.hpp"
+#include "util/QuestManager.hpp"
 #include "gui/LoadandSave_GUI.hpp"
 #include "gui/Gacha.hpp"
+#include "unit/character/Character.hpp"
+#include "gui/CharacterChoiceGUI.hpp"
+#include "util/QuestLoader.hpp"
+#include "gui/ShopGUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
+#include <memory>
 
-// data
+// Config Data
 ItemDatabase globalItemDB;
 Shop globalShop;
 Inventory globalInv;
 
-// forward declarations
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
-void runShop(sf::RenderWindow &win);
-void runTavern(sf::RenderWindow &win);
-void runLoadandSave(sf::RenderWindow &win);
+// Character Party
+std::vector<std::unique_ptr<Character>> party;
+std::unique_ptr<Character> partner_;
 
-// show vertical menu, return index or ‑1
+// PORT KE UNIT
+std::vector<Unit *> party_;
+
+// forward declarations
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<Unit *> &party_, std::unique_ptr<Character> &partner_, sf::Font &font);
+void runShop(sf::RenderWindow &win, sf::Font &font);
+void runTavern(sf::RenderWindow &win, QuestManager &qm, sf::Font &font, int &qID);
+
+//
+// MAIN MENU GUI HELPER
+//
 int showMenu(sf::RenderWindow &win,
              sf::Sprite &bg,
              sf::Font &font,
@@ -84,10 +99,60 @@ int main()
     sf::RenderWindow window({W, H}, "ZZZ");
     window.setFramerateLimit(60);
 
-    // CONFIG PATH
-    std::string configPath;
+    //
+    // LOAD FONT
+    //
+    sf::Font font;
+    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
+        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
 
-    // load background (cover‑fit)
+    // QUEST ID
+    int qID = 0;
+
+    // Quest Manager
+    QuestManager qm(font, qID);
+
+    // LOAD QUEST
+    try
+    {
+        loadQuestsFromFile("data/quests/lists.json", qm);
+    }
+    catch (std::exception &e)
+    {
+        std::cerr << "Error loading quests: " << e.what() << "\n";
+    }
+
+    // Make 1st Quest Available
+    Quest *q = qm.findQuest(1);
+    if (q->getID() == 1)
+        q->makeAvailable();
+
+    //
+    // LOAD DEFAULT CONFIG
+    //
+    std::string configPath;
+    configPath = "assets/default_config";
+
+    globalItemDB.loadItem(configPath + "/item.txt");
+    globalShop.loadShop(configPath + "/shop.txt");
+
+    {
+        std::ifstream in1(configPath + "/backpack.txt");
+        globalInv.loadBackpack(in1, globalItemDB);
+    }
+    {
+        std::ifstream in2(configPath + "/equipment.txt");
+        globalInv.loadEquipment(in2, globalItemDB);
+    }
+
+    // DEBUG DEFAULT CONFIG
+    globalItemDB.printItem();
+    globalShop.printShop();
+    globalInv.printInventory();
+
+    //
+    // LOAD BACKGROUND
+    //
     sf::Texture bgTex;
     if (!bgTex.loadFromFile("assets/images/background/main-menu-bg.png"))
         return -1;
@@ -98,11 +163,8 @@ int main()
     bgSpr.setPosition((W - imgSz.x * scale) * .5f,
                       (H - imgSz.y * scale) * .5f);
 
-    // load font
-    sf::Font font;
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-        font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf");
-
+    // Instantiate BP
+    BlueprintManager::instance().loadAll();
 
     while (window.isOpen())
     {
@@ -118,39 +180,81 @@ int main()
         break;
     }
 
-    // 2) Main menu
+    //
+    // MAIN MENU
+    //
     std::vector<std::string> menu = {
         "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
     while (window.isOpen())
     {
         window.setTitle("ZZZ");
+
+        //
+        // PROMPT PILIH CHARACTER DULU
+        //
+        // Prompt pilih karakter dulu, hanya jika party kosong
+        if (party.empty())
+        {
+            std::string bgImage = "assets/images/background/character_choice.png";
+            CharacterChoiceGUI choiceGUI(window, bgImage);
+            std::unique_ptr<Character> chosen = choiceGUI.run();
+            if (chosen)
+            {
+                party.push_back(std::move(chosen));
+
+                if (!party.empty())
+                {
+                    Character *hero = party[0].get();
+                    std::cout << "Hero selected: " << hero->getName() << "\n";
+                }
+            }
+            else
+            {
+                // prevent segfault by checking nullptr
+                std::cerr << "Character selection cancelled.\n";
+                continue;
+            }
+        }
+
+        // PORT KE UNIT
+        party_.reserve(party.size());
+        for (auto &uptr : party)
+        {
+            party_.push_back(uptr.get());
+        }
+
         int choice = showMenu(window, bgSpr, font, menu);
         if (choice < 0 || choice == 5)
+        {
+            party_.clear();
             break;
-
+        }
         switch (choice)
         {
         case 0:
-            runDungeonChoice(window, globalInv);
+            runDungeonChoice(window, globalInv, qID, qm, party_, partner_, font);
             break;
-        case 1:
-            runShop(window);
+        case 1: {
+            Shop currentShop;
+            currentShop.copyShop(globalShop);
+            runShop(window, globalItemDB, currentShop, globalInv);
             break;
+        }
         case 2:
-            runTavern(window);
+            runTavern(window, qm, font, qID);
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window, font);
             gui.run(window);
-            globalInv.printInventory();
+            // globalInv.printInventory();
             // globalShop.printShop();
             // globalItemDB.printItem();
         }
         break;
         case 4:
         {
-            GachaAnimation gacha(window);
+            GachaAnimation gacha(window, font);
             gacha.run();
         }
         break;

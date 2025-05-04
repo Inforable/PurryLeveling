@@ -1,5 +1,5 @@
 #include "unit/mob/Mob.hpp"
-#include "battle/battleManager.hpp"
+#include "battle/BattleManager.hpp"
 #include <iostream>
 
 Mob::Mob(std::string name, int level, int baseExp)
@@ -36,8 +36,8 @@ bool Mob::onTurnStart() {
                     if (!enemies.empty()) {
                         int idx = RandomUtil::getInt(0, enemies.size() - 1);
                         
-                        this->useSkill(skill->getName(), { enemies[idx] });
-                        return true;
+                        return this->useSkill(skill->getName(), { enemies[idx] });
+                        // return true;
                     }
                     break;
                 }
@@ -46,8 +46,8 @@ bool Mob::onTurnStart() {
                 case TargetType::ALL_ENEMY: {
                     auto enemies = this->getPlayerUnits();
                     if (!enemies.empty()) {
-                        this->useSkill(skill->getName(), enemies);
-                        return true;
+                        if (this->useSkill(skill->getName(), enemies));
+                        // return true;
                     }
                     break;
                 }
@@ -57,8 +57,8 @@ bool Mob::onTurnStart() {
                     auto allies = this->battleManager->getMobUnits();
                     if (!allies.empty()) {
                         int idx = RandomUtil::getInt(0, allies.size() - 1);
-                        this->useSkill(skill->getName(), { allies[idx] });
-                        return true;
+                        if (this->useSkill(skill->getName(), { allies[idx] })) return true;
+                        // return true;
                     }
                     break;
                 }
@@ -68,16 +68,16 @@ bool Mob::onTurnStart() {
                     auto allies = this->battleManager->getMobUnits();
                     if (!allies.empty()) {
                         int idx = RandomUtil::getInt(0, allies.size() - 1);
-                        this->useSkill(skill->getName(), { allies[idx] });
-                        return true;
+                        if (this->useSkill(skill->getName(), { allies[idx] })) return true;
+                        // return true;
                     }
                     break;
                 }
 
 
                 case TargetType::SELF: {
-                    this->useSkill(skill->getName(), { this });
-                    return true;
+                    if (this->useSkill(skill->getName(), { this })) return true;
+                    // return true;
                 }
 
 
@@ -99,5 +99,5 @@ bool Mob::onTurnStart() {
 void Mob::attack(Unit* target) {
     battleManager->notifyBasicAttack(this, target);
     int damage = getEffectiveStats().getSTR();
-    damage = target->onDamageTaken(this, damage);
+    damage = target->onDamageTaken(this, damage, true);
 }

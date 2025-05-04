@@ -25,6 +25,19 @@ Necromancer::Necromancer() : Character() {
 Necromancer::Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
     
+        float scale = Stats::getScale(level);
+    
+        summon = 0;
+        summonChance = 0.2f + 0.1f * scale; // Scaling summon chance
+        baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
+    
+        // initIdleFromSheet(
+        //     "assets/images/unit/character/mage/Mage-Idle.png",
+        //     21, 21, 4, 19, 19, 6.f, 125.f);
+    }
+    
+Necromancer::Necromancer(std::string name, int level, int exp, int mastery, SkillTree* skillTree) : Character(name, level, exp, mastery, skillTree) {
+    
     float scale = Stats::getScale(level);
 
     summon = 0;
@@ -42,7 +55,7 @@ void Necromancer::attack(Unit* target) {
     // Normal attack
     std::cout << name << " casts dark magic at " << target->getName()
               << " for " << baseDamage << " damage!" << std::endl;
-    target->onDamageTaken(this, baseDamage);
+    target->onDamageTaken(this, baseDamage, true);
 
     // Try to summon a minion
     float roll = static_cast<float>(rand()) / RAND_MAX;
@@ -55,11 +68,11 @@ void Necromancer::attack(Unit* target) {
     if (summon > 0) {
         int minionDamage = static_cast<int>(getEffectiveStats().getINT() * 0.3f * summon);
         std::cout << name << "'s minions deal " << minionDamage << " extra damage!" << std::endl;
-        target->onDamageTaken(this, minionDamage);
+        target->onDamageTaken(this, minionDamage, true);
     }
 }
 
-void Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+bool Necromancer::useSkill(const std::string& skillName, std::vector<Unit*> target) {
     std::cout << name << " uses forbidden magic: " << skillName << "!" << std::endl;
 
     int INT = getEffectiveStats().getINT();

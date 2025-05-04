@@ -23,6 +23,18 @@ Mage::Mage() : Character() {
 Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
     : Character(name, level, exp, mastery, skillTree, equipped) {
     
+        float scale = Stats::getScale(level);
+    
+        extraMana = 5.0f + (scale * 10.0f);
+        baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
+    
+        // initIdleFromSheet(
+        //     "assets/images/unit/character/mage/Mage-Idle.png",
+        //     100, 100, 6, 24, 24, 6.f, 125.f);
+    }
+    
+Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTree) : Character(name, level, exp, mastery, skillTree) {
+    
     float scale = Stats::getScale(level);
 
     extraMana = 5.0f + (scale * 10.0f);
@@ -47,9 +59,7 @@ void Mage::attack(Unit* target) {
 //     Character::takeDamage(amount); // Mage pakai default damage dulu
 // }
 
-void Mage::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    //useSkill(skillName, target, getEffectiveStats().getINT());
-    restoreMana(static_cast<int>(extraMana * 0.5f));
+bool Mage::useSkill(const std::string& skillName, std::vector<Unit*> target) {
 }
 
 void Mage::levelUp() {

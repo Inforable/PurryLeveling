@@ -12,6 +12,6 @@ class SleepEffect : public LastingEffect {
             int duration, bool isBuff, bool isImmutable);
         ~SleepEffect() override;
         std::shared_ptr<Effect> clone() const;
-        int onDamageTaken(Unit* caster, Unit* target, int damage) override;
+        int onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) override;
         bool onTurnStart(Unit* target) override;
 };

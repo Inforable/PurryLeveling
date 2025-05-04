@@ -59,7 +59,7 @@
         }
     ],
 
-    "mission1_post_combat": [
+    "mission1_combat_post": [
         {
             "speaker": "{player}",
             "line": "Those weren't just mutated. Their cells were... reorganizing mid-combat. Like something was rewriting them.",

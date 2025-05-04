@@ -21,7 +21,7 @@ bool SleepEffect::onTurnStart(Unit* target) {
     return false;
 }
 
-int SleepEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int SleepEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     if (caster != nullptr) {
         // remove(target);
         remainingDuration = 0;

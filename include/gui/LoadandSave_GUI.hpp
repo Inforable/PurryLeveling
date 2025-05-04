@@ -14,7 +14,8 @@ public:
     LoadandSaveGUI(std::string &sharedConfigPath, ItemDatabase &db_,
                    Shop &shop_,
                    /*Inventory &inv_,*/ std::vector<Character> &chara,
-                   sf::RenderWindow &win);
+                   sf::RenderWindow &win, 
+                   sf::Font& font);
     // Run the load/save screen; returns when user hits Back
     void run(sf::RenderWindow &window);
 
@@ -37,7 +38,7 @@ private:
     std::vector<Character> &char_;
 
     // SFML UI
-    sf::Font font_;
+    sf::Font& font_;
     sf::Text title_;
     sf::Text info_;
     std::vector<sf::Text> buttons_;

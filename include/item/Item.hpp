@@ -3,10 +3,10 @@
 
 #include <string>
 #include <vector>
-#include <memory>
 #include "effect/Effect.hpp"
 
-class Item {
+class Item
+{
 protected:
     std::string id;
     std::string name;
@@ -32,9 +32,14 @@ public:
     int getBaseValueMagical() const;
     int getFinalValuePyhsical() const;
     int getFinalValueMagical() const;
-    std::vector<std::shared_ptr<Effect>>  getEffects() const;
+    // std::vector<std::shared_ptr<Effect>> getEffects() const;
+    std::vector<std::string> getEffects() const;
+    virtual int onDamageTaken(Unit *caster, Unit *target, int damage, bool isPhysical);
+    // virtual bool onEffectTaken(Unit *caster, Unit *target, std::shared_ptr<Effect> effect);
+    virtual void onTurnStart(Unit *target);
+    virtual void onTurnEnd(Unit *target);
 
-    virtual std::string getType() const = 0; 
+    virtual std::string getType() const = 0;
     // virtual void applyEffect() = 0;
 };
 

@@ -4,15 +4,19 @@
 
 #include "effect/lasting/BlockBoostEffect.hpp"
 
+#include "effect/lasting/BlockBoostEffect.hpp"
+
 Fighter::Fighter(const std::string& name)
     : Character(name) {
+    blockChance = 0.1f; // 10% block by default
     blockChance = 0.1f; // 10% block by default
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
 }
 
-Fighter::Fighter() : Character() {
+Fighter::Fighter() : Character()
+{
     blockChance = 0.1f;
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
@@ -20,7 +24,26 @@ Fighter::Fighter() : Character() {
 }
 
 Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* skillTree, Inventory* equipped)
-    : Character(name, level, exp, mastery, skillTree, equipped) {
+    : Character(name, level, exp, mastery, skillTree, equipped) 
+    {
+
+        float scale = Stats::getScale(level);
+        for (const auto& skill : skillList) {
+            if (skill->getSkillType() == SkillType::PASSIVE_SKILL) {
+                applyPassiveSkillEffect(skill->getName());
+            }
+        }
+    
+        // blockChance = 0.1f + 0.2f * pow(scale, 1.2f);
+        baseStats.setBonusStats("STR", static_cast<int>(45.0f * pow(scale, 1.4f)));
+    
+        // initIdleFromSheet(
+        //     "assets/images/unit/character/fighter/Soldier-Idle.png",
+        //     100, 100, 6, 24, 24, 6.f, 125.f);
+    }
+    
+Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree *skillTree) : Character(name, level, exp, mastery, skillTree)
+{
 
     float scale = Stats::getScale(level);
     for (const auto& skill : skillList) {
@@ -31,7 +54,7 @@ Fighter::Fighter(std::string name, int level, int exp, int mastery, SkillTree* s
 
     // blockChance = 0.1f + 0.2f * pow(scale, 1.2f);
     baseStats.setBonusStats("STR", static_cast<int>(45.0f * pow(scale, 1.4f)));
-    
+
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
@@ -49,11 +72,12 @@ void Fighter::applyPassiveSkillEffect(const std::string& name) {
     }
 }
 
-void Fighter::attack(Unit* target) {
+void Fighter::attack(Unit *target)
+{
     int damage = getEffectiveStats().getSTR();
     std::cout << name << " punches " << target->getName()
               << " for " << damage << " damage!" << std::endl;
-    target->onDamageTaken(this, damage);
+    target->onDamageTaken(this, damage, true);
 }
 
 // void Fighter::takeDamage(int amount) {
@@ -68,19 +92,21 @@ void Fighter::attack(Unit* target) {
 //     clampHP();
 // }
 
-void Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
-    Unit::useSkill(skillName, target);
+bool Fighter::useSkill(const std::string& skillName, std::vector<Unit*> target) {
+    if (!Unit::useSkill(skillName, target)) return false;
     int str = getEffectiveStats().getSTR();
     heal(static_cast<int>(str * 0.25f));
     clampHP();
+    return true;
     // std::cout << name << " recovers " << healAmount << " HP from inner strength!" << std::endl;
 }
 
-void Fighter::levelUp() {
+void Fighter::levelUp()
+{
     // Hitung bonus STR lama dari level sebelumnya
     float scaleBefore = static_cast<float>(level) / 100.0f;
     int oldBonusSTR = static_cast<int>(45.0f * pow(scaleBefore, 1.4f));
-    baseStats.setBonusStats("STR", (-1)*oldBonusSTR);
+    baseStats.setBonusStats("STR", (-1) * oldBonusSTR);
 
     // Naik level
     Character::levelUp();
@@ -91,7 +117,8 @@ void Fighter::levelUp() {
     baseStats.setSTR(baseStats.getSTR() + newBonusSTR);
 }
 
-void Fighter::setSkillTree() {
+void Fighter::setSkillTree()
+{
     std::cout << name << "'s Fighter skill tree is initialized." << std::endl;
     // Future implementation
 }
@@ -106,16 +133,16 @@ bool Fighter::onTurnStart() {
     return Character::onTurnStart();
 }
 
-int Fighter::onDamageTaken(Unit* caster, int damage){
+int Fighter::onDamageTaken(Unit* caster, int damage, bool isPhysical){
     if (static_cast<float>(rand()) / RAND_MAX <= getTotalBlockChance()) {
         std::cout << name << " blocks the attack!\n";
         if (passiveIVActive) {
             blockStack = 0;
             blockChance = 0;
         }
-        return Character::onDamageTaken(caster, damage * 0.5f); // block = reduce 50%
+        return Character::onDamageTaken(caster, damage * 0.5f, isPhysical); // block = reduce 50%
     }
-    return Character::onDamageTaken(caster, damage);
+    return Character::onDamageTaken(caster, damage, isPhysical);
 }
 float Fighter::computeMultiplier(std::shared_ptr<Skill> skill) {
     if (skill->getSkillType() != SkillType::DAMAGE_SKILL) return 0.0f;

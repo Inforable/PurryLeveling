@@ -1,9 +1,8 @@
 #include "gui/HUD.hpp"
 
-HUD::HUD(Mode m)
-    : mode_(m)
+HUD::HUD(Mode m, sf::Font& font_)
+    : mode_(m), font_(font_)
 {
-    font_.loadFromFile("assets/fonts/Silver.ttf");
     nameTxt_.setFont(font_);
     nameTxt_.setCharacterSize(32);
     lvlTxt_.setFont(font_);

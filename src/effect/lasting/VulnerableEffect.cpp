@@ -16,7 +16,7 @@ std::shared_ptr<Effect> VulnerableEffect::clone() const {
 VulnerableEffect::~VulnerableEffect() {
 }
 
-int VulnerableEffect::onDamageTaken(Unit* caster, Unit* target, int damage) {
+int VulnerableEffect::onDamageTaken(Unit* caster, Unit* target, int damage, bool isPhysical) {
     target->getBattleManager()->notifyEffectActivated(target, clone());
     std::cout << "DEBUG VULNERABLE" << multiplier << std::endl;
     return damage * (1+multiplier);

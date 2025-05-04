@@ -2,10 +2,8 @@
 #include "util/ConfirmationDialog.hpp"
 #include <iostream>
 
-QuestManager::QuestManager()
-    : hoveredIndex(-1), listOffsetY(0.f) {
-    if (!font.loadFromFile("assets/fonts/Silver.ttf"))
-        std::cerr << "Error loading font" << std::endl;
+QuestManager::QuestManager(sf::Font& font, int& qID)
+    : hoveredIndex(-1), listOffsetY(0.f), font(font), lastSelectedQuest_(qID) {
     dialog = std::make_unique<ConfirmationDialog>(font);
 }
 
@@ -14,25 +12,40 @@ void QuestManager::addQuest(const Quest& q) {
     setupEntries();
 }
 
-Quest* QuestManager::findQuest(int questID) {
+Quest* QuestManager::findQuest(const int& questID) {
     for (auto& q : questList)
         if (q.getID() == questID)
             return &q;
     return nullptr;
 }
 
-void QuestManager::acceptQuest(int questID) {
+void QuestManager::acceptQuest(int& questID) {
+    for (auto& q : questList) {
+        if (q.getStatus() == QuestStatus::Taken && q.getID() != questID) {
+          if (q.hasEverCompleted())
+            q.setStatus(QuestStatus::Completed);
+          else
+            q.setStatus(QuestStatus::NotTaken);
+        }
+    }
+    
+
     if (auto* q = findQuest(questID)) {
         q->setStatus(QuestStatus::Taken);
-        cout << "Quest: " << q->getName() << " accepted!" << endl;
+        std::cout << "Quest: " << q->getName() << " accepted!" << std::endl;
+        if (onSelect_) onSelect_(questID);
+        lastSelectedQuest_ = questID;
     }
 }
 
-void QuestManager::completeQuest(int questID) {
+void QuestManager::completeQuest(int& questID) {
     if (auto* q = findQuest(questID)) {
-        if (q->isAllObjectivesComplete())
-            q->setStatus(QuestStatus::Completed);
-    }
+        q->setStatus(QuestStatus::Completed);
+        q->markEverCompleted();
+        std::cout << "Quest: " << q->getName() << " completed!" << std::endl;
+        if(auto* nQ = findQuest(questID + 1)) nQ->makeAvailable(); //make next quest available
+        questID = 0; //reset
+      }
 }
 
 void QuestManager::setupEntries() {
@@ -41,7 +54,7 @@ void QuestManager::setupEntries() {
     float x = 160.f;
     for (size_t i = 0; i < questList.size(); ++i) {
         entryBounds.emplace_back(x, y + listOffsetY, 200.f, 30.f);
-        y += 60.f;
+        y += 70.f;
     }
 }
 
@@ -59,14 +72,28 @@ void QuestManager::update(sf::RenderWindow& window) {
 void QuestManager::handleInput(const sf::Event& event, sf::RenderWindow& window) {
     if (dialog->isVisible()) {
         dialog->handleInput(event);
+        if (dialog->isAccepted())
+            acceptQuest(dialog->pendingQuestID);
         return;
     }
 
-    if (event.type == sf::Event::MouseButtonPressed && hoveredIndex >= 0) {
-        int qid = questList[hoveredIndex].getID();
-        dialog->show("Accept quest '" + questList[hoveredIndex].getName() + "'?", qid);
-        if (dialog->pendingQuestID != -1) acceptQuest(qid);
-    }
+    if (event.type == sf::Event::MouseButtonPressed
+        && hoveredIndex >= 0)
+       {
+            Quest& q = questList[hoveredIndex];
+
+            if (q.getStatus() == QuestStatus::Taken)
+                return;
+
+            std::string prompt;
+            if (q.getStatus() == QuestStatus::Completed)
+                prompt = "Retake quest '" + q.getName() + "'?";
+            else  // NotTaken
+                prompt = "Accept quest '" + q.getName() + "'?";
+    
+            dialog->show(prompt, q.getID());
+        }
+
 }
 
 void QuestManager::draw(sf::RenderWindow& window) {
@@ -79,6 +106,8 @@ void QuestManager::draw(sf::RenderWindow& window) {
 
 void QuestManager::drawList(sf::RenderWindow& window) {
     for (size_t i = 0; i < questList.size(); ++i) {
+        if (questList[i].isAvailable())
+        {
         Textbox txt(28, Color::White, false);
         RectangleShape bg({300.f, 60.f});
         bg.setFillColor(sf::Color(0, 0, 0, 180));
@@ -94,6 +123,7 @@ void QuestManager::drawList(sf::RenderWindow& window) {
         if (questList[i].getStatus() == QuestStatus::Completed) txt.setColor(Color::Green);
         window.draw(bg);
         txt.drawTo(window);
+        }
     }
 }
 
@@ -121,4 +151,12 @@ void QuestManager::drawDetails(sf::RenderWindow& window, const Quest& q, float x
     drawLine("Level: " + std::to_string(q.getLevel()));
     drawLine("Dungeon: " + q.getKey());
     drawLine("Desc: " + q.getDescription());
+}
+
+void QuestManager::setOnQuestSelected(QuestSelectCallback cb) {
+    onSelect_ = std::move(cb);
+}
+
+int& QuestManager::getLastSelectedQuest() {
+    return lastSelectedQuest_;
 }

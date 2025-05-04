@@ -44,21 +44,21 @@
       }
     ],
   
-    "mission4_combat": [
+    "mission4_combat_pre": [
       {
-        "speaker": "Elan's Phantom (Corrupted)",
+        "speaker": "Warden (Corrupted)",
         "line": "Elan... he... broke... We're... all lost... It was too late..."
       }
     ],
     
-    "mission4_boss_fight": [
+    "mission4_boss_fight_pre": [
       {
         "speaker": "Corrupted Elan",
         "line": "You... you're too late. The Maw... it has me now. No one can stop it. Not even you."
       }
     ],
     
-    "mission4_end": [
+    "mission4_boss_fight_post": [
       {
         "speaker": "Commander Noir (Comms)",
         "line": "{player}, what did you find? Report."

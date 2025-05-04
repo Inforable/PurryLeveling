@@ -3,7 +3,7 @@
 #include <iostream>
 
 // Called from main menu when user selects SHOP
-void runShop(sf::RenderWindow &window)
+void runShop(sf::RenderWindow &window, sf::Font& font)
 {
     window.setTitle("Shop");
 
@@ -28,9 +28,6 @@ void runShop(sf::RenderWindow &window)
     bg.setPosition(px, py);
 
     // 3) Back button
-    sf::Font font;
-    if (!font.loadFromFile("/usr/share/fonts/truetype/msttcorefonts/arial.ttf"))
-        font = sf::Font(); // fallback default
     sf::Text back("< Back", font, 24);
     back.setFillColor(sf::Color::White);
     back.setPosition(10.f, 10.f);

@@ -3,7 +3,9 @@
 
 #include <SFML/Graphics.hpp>
 #include "inventory/Inventory.hpp"
+#include "util/QuestManager.hpp"
+#include "unit/character/Character.hpp"
 
 // Show a menu to pick one of the 3 dungeon themes (Ruins, Forests, Tundra)
 // or go Back to the main menu.  Calls runRuins / runForests / runTundra.
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv);
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<Unit *> &party_, sf::Font& font);

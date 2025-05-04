@@ -13,39 +13,39 @@
 #include "unit/character/Assassin.hpp"
 #include <vector>
 
-static std::vector<std::pair<std::shared_ptr<Effect>, int>> emptyEffects;
+static std::vector<std::pair<std::shared_ptr<Effect>, float>> emptyEffects;
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight Effect", "+10% Crit Chance", -1, 10, false);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive1() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight II Effect", "+15% Crit Chance", -1, 15, false);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight II", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveA() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight III Effect", "+20% Crit Chance", -1, 20, false);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critEffect, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
     return std::make_shared<Skill>("Athena's Insight III", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveB() {
     std::shared_ptr<CritChanceEffect> stackCrit = std::make_shared<CritChanceEffect>("Athena's Insight IV Effect", "+6% Crit Chance per turn", -1, 6, true);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {stackCrit, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {stackCrit, 100} };
 
     return std::make_shared<Skill>("Athena's Insight IV", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1(Character& owner) {
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Viper's Kiss", "Poison 25% STR", 3, false, false, 25);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {poison, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = { {poison, 100} };
     int manaCost = dynamic_cast<Assassin*>(&owner) 
     ? 10 + owner.getLevel() * 5
     : 0;
@@ -55,7 +55,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive11(Character& owner) {
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Viper's Kiss II", "Poison 40% STR", 3, false, false, 40);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {poison, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = { {poison, 100} };
     int manaCost = dynamic_cast<Assassin*>(&owner) 
     ? 50 + owner.getLevel() * 5
     : 0;
@@ -68,7 +68,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1A(Character& owner) {
     std::shared_ptr<VulnerableEffect> vulnerable = std::make_shared<VulnerableEffect>("Slumberfang Vulnerable", "+25% damage received", 3, false, 0.25);
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Slumberfang Poison", "Poison 40% STR", 3, false, false, 40);
 
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {
         {sleep, 100},
         {vulnerable, 100},
         {poison, 15}
@@ -86,7 +86,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B(Character& owner) {
     std::shared_ptr<PoisonEffect> poison = std::make_shared<PoisonEffect>("Slumberfang Poison", "Poison 40% STR", 3, false, false, 40);
     std::shared_ptr<VulnerableEffect> vulnerable = std::make_shared<VulnerableEffect>("Slumberfang Vulnerable", "+25% damage received", 3, false, 0.25);
 
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {
         {sleep, 100},
         {poison, 100},
         {vulnerable, 15}
@@ -110,7 +110,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
 //   );
 
   auto hidden = std::make_shared<HiddenEffect>(3, 0.2f); // 20% mana drain
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {
     {hidden, 100},
   };
 
@@ -123,7 +123,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
   auto hidden = std::make_shared<HiddenEffect>(3, 0.1f); // 10% mana drain
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {
     {hidden, 100},
   };
 
@@ -144,7 +144,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A(Character& owner) {
   auto hidden = std::make_shared<HiddenEffect>(3, 0.0f); // No mana drain
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {
     {hidden, 100},
   };
 
@@ -166,9 +166,9 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B(Character& owner) {
   auto speedUp = std::make_shared<SpeedUpEffect>(3, 3.0f);    // 3x speed
-  auto dodgeUp = std::make_shared<DodgeUpEffect>(3, 0.20f);   // +20% dodge
+  auto dodgeUp = std::make_shared<DodgeUpEffect>(3, 20.0f);   // +20% dodge
 
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {
     {speedUp, 100},
     {dodgeUp, 100},
   };
@@ -191,7 +191,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3(Character& owner) {
     std::shared_ptr<CritChanceEffect> critBuff = std::make_shared<CritChanceEffect>("Tyche's Blessing Buff", "+20% Crit Chance", 3, 20, false);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critBuff, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critBuff, 100} };
 
     int manaCost = dynamic_cast<Assassin*>(&owner) 
     ? 100 + owner.getLevel() * 10
@@ -202,7 +202,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31(Character& owner) {
     std::shared_ptr<CritChanceEffect> critBuff = std::make_shared<CritChanceEffect>("Tyche's Blessing II Buff", "+40% Crit Chance", 3, 40, false);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = { {critBuff, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critBuff, 100} };
 
     int manaCost = dynamic_cast<Assassin*>(&owner) 
     ? 100 + owner.getLevel() * 10
@@ -213,7 +213,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31(Character& owner) {
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3A(Character& owner) {
     std::shared_ptr<BlindEffect> blind = std::make_shared<BlindEffect>("Nox Aeterna Blind", "Blind -20% hit chance", 2, 20);
-    std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = { {blind, 100} };
+    std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = { {blind, 100} };
     int manaCost = dynamic_cast<Assassin*>(&owner) 
     ? 150 + owner.getLevel() * 10
     : 0;
@@ -228,7 +228,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B(Character& owner) {
       10 // 10% max HP damage
   );
 
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> targetEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffects = {
       {execute, 100}
   };
 
@@ -262,7 +262,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike() {
       EffectTag::SLEEP
   );
 
-  std::vector<std::pair<std::shared_ptr<Effect>, int>> casterEffects = {
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = {
       {stunImmune, 100},
       {sleepImmune, 100}
   };

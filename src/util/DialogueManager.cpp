@@ -2,16 +2,13 @@
 #include <fstream>
 #include <iostream>
 
-DialogueManager::DialogueManager()
+DialogueManager::DialogueManager(sf::Font& font)
     :   currentLineIndex(0),
         isDialogueActive(false),
         showingChoices(false),
         selectedChoiceIndex(0),
-        playerName("Player"), partnerName("Partner"), itemName("Item") {
-
-        if(!font.loadFromFile("assets/fonts/Silver.ttf")) {
-            cerr << "Error loading font" << endl;
-        }
+        playerName("Ash"), partnerName("Matoi"), itemName("Item"), itemSlot("Slot"),
+        font(font) {
         
         setupTextboxes();
 }
@@ -73,12 +70,21 @@ bool DialogueManager::loadDialogueFromFile(const string& filePath) {
 string DialogueManager::processText(const string& text, const unordered_map<string, string>& replacements) const {
     string result = text;
     for (const auto& [placeholder, replacement] : replacements) {
+
+        string rep = replacement;
         //cout << "replacement: " << replacement << endl;
         //cout << "placeholder: " << placeholder << endl;
-        size_t pos = result.find(placeholder);
-        while (pos != string::npos) {
-            result.replace(pos, placeholder.length(), replacement);
-            pos = result.find(placeholder, pos + replacement.length());
+        if (placeholder == "{itemName}" || placeholder == "{slot}") {
+            size_t pos = rep.find('_');
+            while (pos != string::npos) {
+                rep.replace(pos, 1, " ");
+                pos = rep.find('_', pos + 1);
+            }
+        }
+        size_t start = result.find(placeholder);
+        while (start != string::npos) {
+            result.replace(start, placeholder.length(), rep);
+            start = result.find(placeholder, start + rep.length());
         }
     }
     //cout << "result: " << result << endl;
@@ -245,7 +251,11 @@ void DialogueManager::setPlayerName(const string& name) { playerName = name; rep
 
 void DialogueManager::setPartnerName(const string& name) { partnerName = name; replacements["{partner}"] = partnerName; }
 
-void DialogueManager::setItemName(const string& name) { itemName = name; replacements["{item}"] = itemName; }
+void DialogueManager::setItemName(const string& name) { itemName = name; replacements["{itemName}"] = itemName; }
+
+void DialogueManager::setItemSlot(const string& name) { itemSlot = name; replacements["{slot}"] = itemSlot; }
+
+string DialogueManager::getPartnerName() const { return partnerName; }
 
 void DialogueManager::layout(const RenderWindow& win) {
     Vector2f size = win.getDefaultView().getSize();

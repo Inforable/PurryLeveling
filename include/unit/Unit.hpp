@@ -4,8 +4,8 @@
 #include <vector>
 #include <map>
 #include <algorithm>
-// #include <SFML/Graphics.hpp>
-// #include "gui/Animation.hpp"
+#include <SFML/Graphics.hpp>
+#include "gui/Animation.hpp"
 #include <math.h>
 #include <utility>
 #include "effect/Effect.hpp"
@@ -16,37 +16,40 @@
 // #include <queue>
 #include "UnitHelper.hpp"
 
-enum class Tag {
-    PLAYER,  // The unit is part of the player's team
-    MINION,  // The unit is a minion
-    ENEMY,    // The unit is part of the enemy team
+enum class Tag
+{
+    PLAYER, // The unit is part of the player's team
+    MINION, // The unit is a minion
+    ENEMY,  // The unit is part of the enemy team
 };
 
 class BattleManager;
-class Unit {
+class Unit
+{
 protected:
     std::string name;
     int level;
     int turnCount = 0;
     Tag tag = Tag::MINION;
     std::vector<std::shared_ptr<Skill>> skillList;
-    
 
     Stats baseStats;
     Stats extraStats;
-    std::map<std::string, std::shared_ptr<LastingEffect>> activeEffects;// pada setiap constructor, tambahkan : activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) {
-                    //return a->getPriority() > b->getPriority(); 
-                    // })
+    std::map<std::string, std::shared_ptr<LastingEffect>> activeEffects; // pada setiap constructor, tambahkan : activeEffects([](std::shared_ptr<Effect> a, std::shared_ptr<Effect> b) {
+                                                                         // return a->getPriority() > b->getPriority();
+                                                                         // })
 
     int currentHP, currentMP;
-    BattleManager* battleManager;
+    BattleManager *battleManager = nullptr;
+    bool targetable = true;
 
+    Animation idleAnim;
 
 public:
     Unit();
     Unit(std::string name, int level);
     Unit(std::string name, int level, Tag tag);
-    Unit(std::string name, int level, const Stats& baseStats);
+    Unit(std::string name, int level, const Stats &baseStats);
     virtual ~Unit();
 
     // Info dasar
@@ -70,8 +73,10 @@ public:
     void setLevel(int lvl);
     void setName(const std::string& n);
     void setTag(const Tag& t);
+    void setTargetable(bool targetable);
     void setTurnCount(int turnCount);
     void modifyUnitINT(int val) { this->extraStats.setINT(val - this->getBaseStats().getINT()); }
+    void modifyUnitDGC(int val) { this->extraStats.setDGC(val - this->getBaseStats().getDGC()); }
     void modifyUnitSTR(int val) { this->extraStats.setSTR(val - this->getBaseStats().getSTR()); }
 
     void fullHeal();
@@ -90,41 +95,52 @@ public:
     void heal(int amount);
     void restoreMana(int amount);
     void addEffect(std::shared_ptr<LastingEffect> effect);
-    void removeEffect(const std::string& name);
+    void removeEffect(const std::string &name);
+    int dodgeAttempt(int damage);
 
-    virtual void useSkill(const std::string& skillName, std::vector<Unit*> target);
+    virtual bool useSkill(const std::string &skillName, std::vector<Unit *> target);
     void addSkill(std::shared_ptr<Skill> skill);
-    void removeSkill(const std::string& skillName);
+    void removeSkill(const std::string &skillName);
     virtual float computeMultiplier(std::shared_ptr<Skill> skill);
 
     void resetTurnCount();
     void advanceTurnCount(int add);
-    
-    //Battle
+
+    // Battle
     virtual bool onTurnStart();
-    virtual int onDamageTaken(Unit* caster, int damage);
+    virtual int onDamageTaken(Unit *caster, int damage, bool isPhysical);
+    virtual int onDamageGiven(Unit* target, int damage, bool isPhysical);
     virtual int onHealTaken(Unit* caster, int healAmount);
     virtual void onTurnEnd();
-    virtual bool onEffectTaken(Unit* caster, std::shared_ptr<Effect> effect);
+    virtual bool onEffectTaken(Unit *caster, std::shared_ptr<Effect> effect);
     virtual void onEffectDispersed(bool isPurify);
-    void setBattleManager(BattleManager* battleManager);
-    std::vector<Unit*> getPlayerUnits() const;
-    std::vector<Unit*> getMobUnits() const;
-    // Pure virtual (override by character/mob)
-    virtual void attack(Unit* target) = 0;
+    virtual void onSuccessfulSkillHit(Unit* target);
+    void setBattleManager(BattleManager *battleManager);
+    std::vector<Unit *> getPlayerUnits() const;
+    std::vector<Unit *> getMobUnits() const;
+    virtual void attack(Unit *target) = 0;
 
-    // Animasi idle
-//     void initIdleFromSheet(const std::string& sheetPath, int frameW, int frameH, int count,
-//                            int subW, int subH, float fps, float displaySize);
+    // Idle animation
+    // slice a sheet: sheetPath, full frame size, frame count, sub-region size, fps, display size
+    void initIdleFromSheet(const std::string &sheetPath,
+                           int frameW, int frameH, int count,
+                           int subW, int subH,
+                           float fps, float displaySize);
 
-//     void initIdleFromFiles(const std::string& folder, const std::string& baseName,
-//                            int count, float fps, float displaySize);
+    // load individual files: folder, baseName, count, fps, displaySize
+    void initIdleFromFiles(const std::string &folder,
+                           const std::string &baseName,
+                           int count,
+                           float fps,
+                           float displaySize);
 
-//     void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
-//     void setIdleScale(float s) { idleAnim.setScale(s); }
-//     void updateIdle(float dt) { idleAnim.update(dt); }
-//     void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
-//     sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
-//     void setIdleOrigin(float ox, float oy);
-//     sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
+    void setIdlePosition(float x, float y) { idleAnim.setPosition(x, y); }
+    void setIdleScale(float s) { idleAnim.setScale(s); }
+    void updateIdle(float dt) { idleAnim.update(dt); }
+    void drawIdle(sf::RenderTarget &w) { idleAnim.draw(w); }
+    sf::Vector2f getIdlePosition() const { return idleAnim.getPosition(); }
+    void setIdleOrigin(float ox, float oy);
+    sf::Sprite &getIdleSprite() { return idleAnim.sprite; }
+
+    sf::Vector2f getIdleScale() const { return idleAnim.getScale(); }
 };
