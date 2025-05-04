@@ -6,12 +6,12 @@
 class Pendant : public Item {
 public:
     // ctor
-    Pendant(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& getEffects);
+    Pendant(std::string id, std::string name, std::string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const std::vector<std::shared_ptr<Effect>>& getEffects);
 
     // dtor
     ~Pendant();
 
-    string getType() const override;
+    std::string getType() const override;
 };
 
 #endif

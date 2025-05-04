@@ -245,7 +245,7 @@ int main()
             break;
         case 3:
         {
-            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, globalInv, window, font);
+            LoadandSaveGUI gui(configPath, globalItemDB, globalShop, party, /*globalInv,*/ window, font);
             gui.run(window);
             // globalInv.printInventory();
             // globalShop.printShop();

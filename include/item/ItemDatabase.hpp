@@ -6,20 +6,20 @@
 
 class ItemDatabase {
 private:
-    static map<string, Item*> itemMap;
-    static map<string, Item*> itemNameMap;
-    static vector<string> itemOrderbyLine;
+    static std::map<std::string, Item*> itemMap;
+    static std::map<std::string, Item*> itemNameMap;
+    static std::vector<std::string> itemOrderbyLine;
 
-    static float getMultiplier(const string& rarity);
+    static float getMultiplier(const std::string& rarity);
 public:
     // Load item
-    static void loadItem(const string& path);
+    static void loadItem(const std::string& path);
 
     // Getter
-    static Item* getItem(const string& id);
-    static Item* getItemByName(const string& name);
-    static const map<string, Item*>& getAllItems(); // Return all items order by ID
-    static const vector<string>& getItemOrderbyLine(); // Return all items order by line
+    static Item* getItem(const std::string& id);
+    static Item* getItemByName(const std::string& name);
+    static const std::map<std::string, Item*>& getAllItems(); // Return all items order by ID
+    static const std::vector<std::string>& getItemOrderbyLine(); // Return all items order by line
 
     // Print
     static void printItem();

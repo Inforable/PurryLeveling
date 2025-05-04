@@ -30,8 +30,8 @@ public:
     bool removeItemFromBackpack(Item *item, int count = 1);
 
     // Equip and Unequip Items
-    bool equipItem(const string &slot, Item *item);
-    bool unequipItem(const string &slot);
+    bool equipItem(const std::string &slot, Item *item);
+    bool unequipItem(const std::string &slot);
     bool isItemEquipped(Item* item) const;
 
     // Print Inventory

@@ -1,6 +1,8 @@
-#include "../../include/item/FootArmor.hpp"
+#include "item/FootArmor.hpp"
 
-FootArmor::FootArmor(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& effects)
+using namespace std;
+
+FootArmor::FootArmor(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<std::shared_ptr<Effect>>& effects)
 : Item(id, name, rarity, baseValuePhysical, baseValueMagical, finalValuePhysical, finalValueMagical, effects) {
 }
 

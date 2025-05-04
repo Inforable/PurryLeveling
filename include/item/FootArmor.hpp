@@ -2,13 +2,14 @@
 #define FOOT_ARMOR_HPP
 
 #include "Item.hpp"
+#include "effect/Effect.hpp"
 
 class FootArmor : public Item {
 public:
-    FootArmor(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& getEffects);
+    FootArmor(std::string id, std::string name, std::string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const std::vector<std::shared_ptr<Effect>>& getEffects);
     ~FootArmor();
 
-    string getType() const override;
+    std::string getType() const override;
 };
 
 #endif

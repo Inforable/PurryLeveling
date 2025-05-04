@@ -1,6 +1,8 @@
-#include "../../include/item/Pendant.hpp"
+#include "item/Pendant.hpp"
 
-Pendant::Pendant(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& effects)
+using namespace std;
+
+Pendant::Pendant(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<shared_ptr<Effect>>& effects)
     : Item(id, name, rarity, baseValuePhysical, baseValueMagical, finalValuePhysical, finalValueMagical, effects) {
 }
 

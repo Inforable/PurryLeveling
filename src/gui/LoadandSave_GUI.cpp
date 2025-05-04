@@ -11,7 +11,7 @@ LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
                                ItemDatabase &db,
                                Shop &shop,
                                /*Inventory &inv,*/
-                               std::vector<Character> &chara,
+                               std::vector<unique_ptr<Character>> &chara,
                                sf::RenderWindow &win,
                                sf::Font& font_)
     : configPath_(sharedConfigPath), db_(db), shop_(shop), /*inv_(inv),*/ win(win), char_(chara), selected_(LoadConfig), font_(font_) // initialize your selection
@@ -90,17 +90,17 @@ void LoadandSaveGUI::actionSave()
     if (configPath_.empty())
         return;
     std::ofstream out1(configPath_ + "/backpack.txt");
-    (char_[0].getInventory())->saveBackpack(out1);
+    (char_[0]->getInventory())->saveBackpack(out1);
     std::ofstream out2(configPath_ + "/equipment1.txt");
-    (char_[0].getInventory())->saveEquipment(out2);
+    (char_[0]->getInventory())->saveEquipment(out2);
     std::ofstream out3(configPath_ + "/equipment2.txt");
-    (char_[1].getInventory())->saveEquipment(out3);
+    (char_[1]->getInventory())->saveEquipment(out3);
     std::ofstream out4(configPath_ + "/item.txt");
 
     std::ofstream st1(configPath_ + "/skilltree1.txt");
-    (char_[0].GetSkillTree())->SaveSkillTree(st1);
+    (char_[0]->getSkillTree())->SaveSkillTree(st1);
     std::ofstream st2(configPath_ + "/skilltree2.txt");
-    (char_[1].GetSkillTree())->SaveSkillTree(st2);
+    (char_[1]->getSkillTree())->SaveSkillTree(st2);
 
     updateInfo();
 }
@@ -155,23 +155,23 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         shop_.loadShop(configPath_ + "/shop.txt");
                         {
                             std::ifstream in1(configPath_ + "/backpack.txt");
-                            (char_[0].getInventory())->loadBackpack(in1, db_);
+                            (char_[0]->getInventory())->loadBackpack(in1, db_);
                         }
                         {
                             std::ifstream in2(configPath_ + "/equipment1.txt");
-                            (char_[0].getInventory())->loadEquipment(in2, db_);
+                            (char_[0]->getInventory())->loadEquipment(in2, db_);
                         }
                         {
                             std::ifstream in3(configPath_ + "/equipment2.txt");
-                            (char_[1].getInventory())->loadEquipment(in, db_);
+                            (char_[1]->getInventory())->loadEquipment(in3, db_);
                         }
                         {
-                            std::ofstream inst1(configPath_ + "/skilltree1.txt");
-                            (char_[0].GetSkillTree())->LoadSkillTree(inst1);
+                            std::ifstream inst1(configPath_ + "/skilltree1.txt");
+                            (char_[0]->getSkillTree())->LoadSkillTree(inst1);
                         }
                         {
-                            std::ofstream inst2(configPath_ + "/skilltree2.txt");
-                            (char_[1].GetSkillTree())->LoadSkillTree(inst2);
+                            std::ifstream inst2(configPath_ + "/skilltree2.txt");
+                            (char_[1]->getSkillTree())->LoadSkillTree(inst2);
                         }
                         
                         updateInfo();
@@ -183,23 +183,23 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         std::filesystem::create_directories(saveFolder);
                         {
                             std::ofstream out1(saveFolder + "/backpack.txt");
-                            (char_[0].getInventory())->saveBackpack(out1);
+                            (char_[0]->getInventory())->saveBackpack(out1);
                         }
                         {
                             std::ofstream out2(saveFolder + "/equipment1.txt");
-                            (char_[0].getInventory())->saveEquipment(out2);
+                            (char_[0]->getInventory())->saveEquipment(out2);
                         }
                         {
                             std::ofstream out3(saveFolder + "/equipment2.txt");
-                            (char_[1].getInventory())->saveEquipment(out3);
+                            (char_[1]->getInventory())->saveEquipment(out3);
                         }
                         {
                             std::ofstream st1(configPath_ + "/skilltree1.txt");
-                            (char_[0].GetSkillTree())->SaveSkillTree(st1);
+                            (char_[0]->getSkillTree())->SaveSkillTree(st1);
                         }
                         {
                             std::ofstream st2(configPath_ + "/skilltree2.txt");
-                            (char_[1].GetSkillTree())->SaveSkillTree(st2);
+                            (char_[1]->getSkillTree())->SaveSkillTree(st2);
                         }
                         info_.setString("Saved to: " + saveFolder);
                     }

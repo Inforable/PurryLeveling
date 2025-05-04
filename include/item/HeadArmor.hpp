@@ -5,10 +5,10 @@
 
 class HeadArmor : public Item {
 public:
-    HeadArmor(string id, string name, string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const vector<string>& getEffects);
+    HeadArmor(std::string id, std::string name, std::string rarity, int baseValuePhysical, int baseValueMagical, int finalValuePhysical, int finalValueMagical, const std::vector<std::shared_ptr<Effect>>& getEffects);
     ~HeadArmor();
 
-    string getType() const override;
+    std::string getType() const override;
 };
 
 #endif

@@ -11,6 +11,8 @@
 #include <sstream>
 #include <iomanip>
 
+using namespace std;
+
 map<string, Item*> ItemDatabase::itemMap;
 vector<string> ItemDatabase::itemOrderbyLine;
 map<string, Item*> ItemDatabase::itemNameMap;
