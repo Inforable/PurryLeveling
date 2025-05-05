@@ -1,2 +1,4 @@
-Slime WCS 0.1
-Dark_Knight WES 0.25
+GhoulMob WCS 0.1
+SkeletonMob WES 0.25
+SkeletonMob PBS 0.5
+UndeadMob PAM 0.75

@@ -13,6 +13,8 @@
 #include "util/QuestLoader.hpp"
 #include "gui/ShopGUI.hpp"
 #include "gui/SkillTreeGUI.hpp"
+#include "mob/MobLoot.hpp"
+#include "mob/MobLootManager.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -24,6 +26,7 @@ sf::Music menuMusic;
 ItemDatabase globalItemDB;
 Shop globalShop;
 Inventory globalInv;
+MobLootManager globalMobLootManager;
 
 // Character Party
 std::vector<std::unique_ptr<Character>> party;
@@ -148,6 +151,8 @@ int main()
         std::ifstream in2(configPath + "/equipment.txt");
         globalInv.loadEquipment(in2, globalItemDB);
     }
+    
+    globalMobLootManager.loadMobLoots(configPath + "/mobloot.txt");
 
     // DEBUG DEFAULT CONFIG
     globalItemDB.printItem();
@@ -158,6 +163,8 @@ int main()
         menuMusic.setVolume(40);  // Set to 40% volume (not too loud)
         menuMusic.play();
     }
+
+    globalMobLootManager.printMobLoot();
 
     //
     // LOAD BACKGROUND

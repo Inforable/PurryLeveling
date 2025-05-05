@@ -87,7 +87,7 @@ public:
     void notifyUnitRevived(Unit* unit);
 
     // Start the battle and initialize turn order
-    void startBattle();
+    bool startBattle();
 
     // Check if the battle has ended (all enemies defeated, or all players defeated)
     bool isBattleOver();
