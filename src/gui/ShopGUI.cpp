@@ -325,9 +325,19 @@ void ShopGUI::Buy() {
     } else {
         playerGold -= price;
         shop->buyItem(itemName, buyQuantity);
-        notifText.setString("Bought x" + std::to_string(buyQuantity) + ": " + itemName);
-        notifText.setFillColor(sf::Color::Green);
-        goldText.setString("Gold: " + std::to_string(playerGold));
+
+        bool added = inventory->addItemToBackpack(card.getItem(), buyQuantity);
+        if (!added) {
+            notifText.setString("Failed to add item to inventory.");
+            notifText.setFillColor(sf::Color::Red);
+            playerGold += price;
+            shop->buyItem(itemName, -buyQuantity);
+        } else {
+            notifText.setString("Bought x" + std::to_string(buyQuantity) + ": " + itemName);
+            notifText.setFillColor(sf::Color::Green);
+            goldText.setString("Gold: " + std::to_string(playerGold));
+        }
+
         updateDisplay();
     }
 
