@@ -103,7 +103,7 @@ int showMenu(sf::RenderWindow &win,
 int main()
 {
     const unsigned W = 1080, H = 720;
-    sf::RenderWindow window({W, H}, "ZZZ");
+    sf::RenderWindow window({W, H}, "Phinal Phantasy LXIX");
     window.setFramerateLimit(60);
 
     //
@@ -203,7 +203,7 @@ int main()
         "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "SKILL TREE","EXIT"};
     while (window.isOpen())
     {
-        window.setTitle("ZZZ");
+        window.setTitle("Phinal Phantasy LXIX");
 
         //
         // PROMPT PILIH CHARACTER DULU
