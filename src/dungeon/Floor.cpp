@@ -91,6 +91,17 @@ Floor::Floor(char rank)
             chestChamberCount++;
         }
         break;
+    case 'X':
+        mainChamberCount = 99;
+        branchCount = 6;
+        maxBranchLength = 2;
+        minBranchLength = 1;
+        regenChamberCount = 8;
+        chestChamberCount = 3;
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE)) chestChamberCount++;
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE)) chestChamberCount++;
+        if (RandomUtil::takeChance(CHEST_SPAWN_CHANCE)) chestChamberCount++;
+        break;
     default:
         mainChamberCount = 1;
         branchCount = 0;

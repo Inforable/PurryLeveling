@@ -25,7 +25,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
                    (winSz.y - imgSz.y * scale) * .5f);
 
     // ranks
-    std::vector<std::string> ranks = {"E", "D", "C", "B", "A", "S"};
+    std::vector<std::string> ranks = {"Special", "E", "D", "C", "B", "A", "S"};
     std::vector<sf::Text> texts;
     for (auto &s : ranks)
     {
@@ -88,6 +88,14 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
         {
             texts[i].setFillColor(
                 i == sel ? (ranks[i] == "S" ? sf::Color::Red : sf::Color::Yellow)
+                         : sf::Color::White);
+            window.draw(texts[i]);
+        }
+
+        for (int i = 0; i < (int)texts.size(); ++i)
+        {
+            texts[i].setFillColor(
+                i == sel ? (ranks[i] == "Special" ? sf::Color::Black : sf::Color::Yellow)
                          : sf::Color::White);
             window.draw(texts[i]);
         }
@@ -186,7 +194,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestM
                         std::string rankStr = runRankChoice(window, inv, font);
                         if (rankStr.empty())
                             break;                   // user backed out
-                        char startRank = rankStr[0]; // take first character
+                        char startRank = (rankStr == "Special") ? 'X' : rankStr[0]; // take first character
                         std::cout << "Theme=" << themes[sel] << "  Rank=" << startRank << "\n";
                         // dispatch
                         std::string mapFile;
