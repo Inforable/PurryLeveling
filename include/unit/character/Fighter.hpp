@@ -24,6 +24,8 @@ class Fighter : public Character {
     int onDamageTaken(Unit* caster, int damage, bool isPhysical) override;
     float computeMultiplier(std::shared_ptr<Skill> skill) override;
     float getTotalBlockChance() const;
+
+    std::string getClassName() const override;
 };
 
 #endif

@@ -28,6 +28,8 @@ public:
 
     float computeMultiplier(std::shared_ptr<Skill> skill) override;
     void applyPassiveSkillEffect(const std::string &name);
+
+    std::string getClassName() const override;
 };
 
 #endif

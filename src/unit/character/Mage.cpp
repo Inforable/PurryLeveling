@@ -87,3 +87,7 @@ void Mage::levelUp() {
 void Mage::setSkillTree() {
     std::cout << name << "'s Mage skill tree is initialized." << std::endl;
 }
+
+std::string Mage::getClassName() const {
+    return "Mage";
+}

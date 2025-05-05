@@ -172,3 +172,7 @@ float Berserker::computeMultiplier(std::shared_ptr<Skill> skill) {
 
     return baseMult * extMult * Unit::computeMultiplier(skill); // fallback
 }
+
+std::string Berserker::getClassName() const {
+    return "Berserker";
+}

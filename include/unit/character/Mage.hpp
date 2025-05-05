@@ -19,6 +19,8 @@ public:
     void levelUp() override;
     void setSkillTree() override;
     //virtual float computeMultiplier(std::shared_ptr<Skill> skill) override;
+
+    std::string getClassName() const override;
 };
 
 #endif

@@ -66,6 +66,8 @@ Stats& Stats::operator+=(const Stats& other) {
 }
 
 Stats Stats::operator/(int divisor) const {
+    if (divisor == 0)
+        throw std::runtime_error("Division by zero in Stats::operator/");
     return Stats(
         STR / divisor,
         INT / divisor,
@@ -81,6 +83,8 @@ Stats Stats::operator/(int divisor) const {
 }
 
 Stats& Stats::operator/=(int divisor) {
+    if (divisor == 0)
+        throw std::runtime_error("Division by zero in Stats::operator/=");
     STR /= divisor;
     INT /= divisor;
     SPD /= divisor;
@@ -165,5 +169,8 @@ void Stats::setBonusStats(const std::string& atr, float bonus) {
 }
 
 float Stats::getScale(int level){
+    if (level <= 0) {
+        throw std::runtime_error("Invalid level passed to Stats::getScale()");
+    }
     return static_cast<float>(level) / 100.0f;
 }

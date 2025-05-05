@@ -171,6 +171,13 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                                 char_[1]->getSkillTree()->LoadSkillTree(inst2);
                         }
 
+                        {
+                            std::ifstream charIn(configPath_ + "/character.txt");
+                            if (charIn.is_open()) {
+                                Character::loadCharacters(char_, configPath_ + "/character.txt");
+                            }
+                        }
+
                         updateInfo();
                     }
                     else if (selected_ == SaveConfig)
@@ -202,6 +209,13 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         {
                             std::ofstream st2(saveFolder + "/skilltree2.txt");
                             char_[1]->getSkillTree()->SaveSkillTree(st2);
+                        }
+
+                        {
+                            std::ofstream charOut(saveFolder + "/character.txt");
+                            if (charOut.is_open()) {
+                                Character::saveCharacters(char_, configPath_ + "/character.txt");
+                            }
                         }
                         info_.setString("Saved to: " + saveFolder);
                     }

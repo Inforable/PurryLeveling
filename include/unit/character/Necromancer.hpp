@@ -20,6 +20,8 @@ public:
     void levelUp() override;
     void reset() override;
     void setSkillTree() override;
+
+    std::string getClassName() const override;
 };
 
 #endif

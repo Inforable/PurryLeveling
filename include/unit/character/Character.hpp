@@ -32,6 +32,8 @@ public:
 
     virtual void levelUp();
     void tryLevelUp();
+    void setLevel(int lvl);
+
 
     int getMastery() const;
     void gainMastery(int amount);
@@ -41,6 +43,10 @@ public:
     static int getGold();
     static void addGold(int amount);
     static void spendGold(int amount);
+
+    // void loadAnimations(const std::string& folder, const std::string& baseName, int frameCount);
+    // void updateAnimations(float dt);
+    // void drawAnimations(sf::RenderWindow& window);
 
     Inventory *getInventory();
     void setInventory(Inventory* inv);
@@ -57,6 +63,11 @@ public:
     virtual void onTurnEnd() override;
 
     virtual void reset();
+
+    virtual std::string getClassName() const = 0;
+
+    static void saveCharacters(const std::vector<std::unique_ptr<Character>> &characters, const std::string &path);
+    static void loadCharacters(std::vector<std::unique_ptr<Character>>& characters, const std::string& path);
 };
 
 #endif

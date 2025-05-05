@@ -111,3 +111,7 @@ void Necromancer::reset() {
 void Necromancer::setSkillTree() {
     std::cout << name << "'s Necromancer skill tree is initialized." << std::endl;
 }
+
+std::string Necromancer::getClassName() const {
+    return "Necromancer";
+}

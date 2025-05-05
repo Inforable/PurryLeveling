@@ -1,3 +1,2 @@
-<name> <mastery> <exp> <level> <gold>
-weka 40 3000 40 1000
-shafiq 20 1500 20 2000
+#<name> <mastery> <exp> <level> <gold> <role>
+weka 40 3000 40 1000 Fighter

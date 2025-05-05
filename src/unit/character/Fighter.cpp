@@ -188,3 +188,7 @@ float Fighter::getTotalBlockChance() const {
     }
     return std::min(total, 1.0f); // Clamp ke 100%
 }
+
+std::string Fighter::getClassName() const {
+    return "Fighter";
+}

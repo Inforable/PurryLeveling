@@ -59,10 +59,11 @@ public:
 
     sf::Vector2f getScale() const { return baseScale; }
 
-    void update(float dt)
-    {
+    void update(float dt) {
+        if (frames.empty()) return; 
+    
         elapsed += dt;
-        int idx = int(elapsed * fps) % frames.size();
+        int idx = int(elapsed * fps) % frames.size(); 
         sprite.setTexture(frames[idx], true);
     }
 

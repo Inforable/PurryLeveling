@@ -1,5 +1,11 @@
 #include "unit/character/Character.hpp"
+#include "unit/character/Fighter.hpp"
+#include "unit/character/Assassin.hpp"
+#include "unit/character/Mage.hpp"
+#include "unit/character/Berserker.hpp"
+#include "unit/character/Necromancer.hpp"
 #include <iostream>
+#include <sstream>
 
 using namespace std;
 
@@ -99,6 +105,13 @@ void Character::attack(Unit *target)
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR(), true);
 }
 
+void Character::setLevel(int lvl) {
+    if (lvl <= 0) {
+        lvl = 1;
+    }
+    level = lvl;
+}
+
 void Character::reset()
 {
     fullHeal();
@@ -184,4 +197,70 @@ bool Character::onTurnStart()
     // equipped->getPendant()->onTurnStart(this);
     bool takeTurn = Unit::onTurnStart();
     return takeTurn;
+}
+
+void Character::saveCharacters(const std::vector<std::unique_ptr<Character>> &characters, const std::string &path) {
+    std::ofstream out(path);
+    if (!out.is_open()) {
+        std::cerr << "Gagal membuka file: " << path << std::endl;
+        return;
+    }
+
+    for (const auto& ch : characters) {
+        out << ch->getName() << " "
+            << ch->getMastery() << " "
+            << ch->getExp() << " "
+            << ch->getLevel() << " "
+            << Character::getGold() << " "
+            << ch->getClassName() << "\n";
+    }
+
+    out.close();
+}
+
+void Character::loadCharacters(std::vector<std::unique_ptr<Character>>& characters, const std::string& path) {
+    std::ifstream in(path);
+    if (!in.is_open()) {
+        std::cerr << "Gagal membuka file karakter: " << path << "\n";
+        return;
+    }
+
+    characters.clear();
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.empty() || line[0] == '#') continue;
+
+        std::istringstream iss(line);
+        std::string name, role;
+        int mastery, exp, level, gold;
+
+        if (!(iss >> name >> mastery >> exp >> level >> gold >> role)) {
+            std::cerr << "Format invalid di line: " << line << "\n";
+            continue;
+        }
+
+        std::unique_ptr<Character> c;
+        if (role == "Fighter")       c = std::make_unique<Fighter>(name);
+        else if (role == "Assassin") c = std::make_unique<Assassin>(name);
+        else if (role == "Mage")     c = std::make_unique<Mage>(name);
+        else if (role == "Berserker")c = std::make_unique<Berserker>(name);
+        else if (role == "Necromancer") c = std::make_unique<Necromancer>(name);
+        else {
+            std::cerr << "Role tidak dikenal: " << role << "\n";
+            continue;
+        }
+
+        if (level <= 0) {
+            level = 1;
+        }
+        c->setLevel(level);
+
+        c->addExp(exp);
+        c->gainMastery(mastery);
+        Character::addGold(gold);
+        c->setSkillTree();
+        characters.push_back(std::move(c));
+    }
+
+    in.close();
 }

@@ -183,3 +183,7 @@ void Assassin::applyPassiveSkillEffect(const std::string& name){
         (AssassinSkillFactory::CreatePassiveB())->cast(this, {}, 0);
     }
 }
+
+std::string Assassin::getClassName() const {
+    return "Assassin";
+}
