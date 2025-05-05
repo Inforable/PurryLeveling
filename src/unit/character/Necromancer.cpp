@@ -7,6 +7,7 @@ Necromancer::Necromancer(const std::string& name)
     : Character(name) {
     summon = 0;
     summonChance = 0.2f; // 20% summon chance by default
+    this->skillTree = new SkillTree("Necromancer");
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/mage/Mage-Idle.png",
@@ -16,6 +17,7 @@ Necromancer::Necromancer(const std::string& name)
 Necromancer::Necromancer() : Character() {
     summon = 0;
     summonChance = 0.2f;
+    this->skillTree = new SkillTree("Necromancer");
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/mage/Mage-Idle.png",
@@ -30,6 +32,10 @@ Necromancer::Necromancer(std::string name, int level, int exp, int mastery, Skil
         summon = 0;
         summonChance = 0.2f + 0.1f * scale; // Scaling summon chance
         baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
+
+        if (skillTree == nullptr) {
+            this->skillTree = new SkillTree("Necromancer");
+        }
     
         // initIdleFromSheet(
         //     "assets/images/unit/character/mage/Mage-Idle.png",

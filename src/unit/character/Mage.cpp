@@ -6,6 +6,7 @@
 Mage::Mage(const std::string& name)
     : Character(name) {
     extraMana = 5.0f; // Tambahan mana setiap basic attack
+    this->skillTree = new SkillTree("Mage");
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/mage/Mage-Idle.png",
@@ -14,6 +15,7 @@ Mage::Mage(const std::string& name)
 
 Mage::Mage() : Character() {
     extraMana = 5.0f;
+    this->skillTree = new SkillTree("Mage");
 
     // initIdleFromSheet(
     //     "assets/images/unit/character/mage/Mage-Idle.png",
@@ -27,6 +29,10 @@ Mage::Mage(std::string name, int level, int exp, int mastery, SkillTree* skillTr
     
         extraMana = 5.0f + (scale * 10.0f);
         baseStats.setBonusStats("INT", static_cast<int>(50.0f * pow(scale, 1.4f)));
+
+        if (skillTree == nullptr) {
+            this->skillTree = new SkillTree("Mage");
+        }
     
         // initIdleFromSheet(
         //     "assets/images/unit/character/mage/Mage-Idle.png",

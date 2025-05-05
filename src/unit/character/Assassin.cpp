@@ -12,6 +12,7 @@ Assassin::Assassin(const std::string &name)
     // initIdleFromSheet(
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
+    this->skillTree = new SkillTree("Assassin");
 }
 
 Assassin::Assassin()
@@ -28,6 +29,10 @@ Assassin::Assassin(std::string name, int level, int exp, int mastery, SkillTree 
     : Character(name, level, exp, mastery, skillTree, equipped) {
         float scale = Stats::getScale(level);
     baseStats.setBonusStats("SPD", static_cast<int>(20.0f * scale * scale));
+
+    if (skillTree == nullptr) {
+        this->skillTree = new SkillTree("Assassin");
+    }
 
     crit_chance = (1.0f + 49.0f * scale) / 100.0f;
     crit_multiplier = 1.0f + 3.0f * scale;
