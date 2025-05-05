@@ -16,6 +16,7 @@
 #include "unit/character/Fighter.hpp"
 #include "unit/character/Character.hpp"
 #include "unit/mob/Mob.hpp"
+#include "mob/MobLootManager.hpp"
 #include "gui/HUD.hpp"
 #include "gui/Animation.hpp"
 #include "gui/DungeonDecorationsManager.hpp"
@@ -42,6 +43,7 @@ public:
                       QuestManager &qM_,
                       std::vector<Unit *> &party_,
                       std::unique_ptr<Character> &partner_,
+                      MobLootManager &glbLoot_,
                       sf::Font &font);
 
     DungeonController(sf::RenderWindow &window,
@@ -52,6 +54,7 @@ public:
                       QuestManager &qM_,
                       std::vector<Unit *> &party_,
                       std::unique_ptr<Character> &partner_,
+                      MobLootManager &glbLoot_,
                       sf::Font &font);
     void run();
 
@@ -135,4 +138,10 @@ private:
     gui::InventoryGUI inventoryGui_;
     sf::Texture invIconTex_;
     sf::Sprite invIcon_;
+
+    // temp inventory
+    std::vector<Item* > temp_;
+
+    // mobloot manager
+    MobLootManager &glbLoot;
 };

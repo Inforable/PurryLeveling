@@ -35,3 +35,12 @@ void MobLootManager::printMobLoot() const {
                   << "Probability: " << loot.getProbability() << "\n";
     }
 }
+
+std::string MobLootManager::getLootItem(const string& mobName) const {
+    for (const auto& loot : mobLoots) {
+        if (loot.getMobName() == mobName) {
+            if (RandomUtil::takeChance(loot.getProbability() * 100.f)) return loot.getItemId();
+        }
+    }
+    return "";
+}
