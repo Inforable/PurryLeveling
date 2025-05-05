@@ -5,11 +5,13 @@
 MobChamber::MobChamber()
     : EventChamber(-1, -1) {
         this->setType('M');
+        isCleared = false;
 }
 
 MobChamber::MobChamber(int branchID, int eventID, bool isExit)
     : EventChamber(eventID, branchID, isExit) {
         this->setType('M');
+        isCleared = false;
 }
 
 MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID, int eventID, bool isExit)
@@ -19,6 +21,7 @@ MobChamber::MobChamber(bool up, bool down, bool right, bool left, int branchID, 
         this->right = right;
         this->left = left;
         type = 'M';
+        isCleared = false;
 }
 // Destructor
 MobChamber::~MobChamber() {}

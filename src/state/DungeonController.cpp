@@ -211,7 +211,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     // 7) Instantiate mobPool_ by counting 'M'-chambers
     //
     int mobCount = currentFloor_->getMobChamberCount();
-    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "UndeadMob"};
+    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "UndeadMob", "SpiritMob"};
     mobPool_.reserve(mobCount);
     for (int i = 0; i < mobCount; ++i)
     {
@@ -673,10 +673,31 @@ void DungeonController::handleInput()
                           << (c ? c->getType() : '?') << "\n";
                 currentFloor_->printFloorRevealed();
 
-                // MOB chamber?
+                // MOB chamber handling block
                 if (c && c->getType() == 'M')
                 {
                     auto *cm = static_cast<EventChamber *>(c);
+                    auto *chamber = static_cast<MobChamber *>(c);
+
+                    // If chamber is already cleared, change mob sprite to skull and skip battle
+                    if (chamber->isCleared)
+                    {
+                        static sf::Texture skullTex;
+                        if (skullTex.getSize().x == 0)
+                        {
+                            if (!skullTex.loadFromFile("assets/images/objects/skull.png"))
+                                throw std::runtime_error("Failed to load skull texture");
+                        }
+                        // Update the mob sprite before returning:
+                        mobPool_[currentMobIdx_]->getIdleSprite().setTexture(skullTex, true);
+                        mobPool_[currentMobIdx_]->getIdleSprite().setTextureRect(
+                            sf::IntRect(0, 0, skullTex.getSize().x, skullTex.getSize().y));
+                        currentFloor_->visitChamber(nx, ny);
+                        dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
+                        dialogue_.layout(window_);
+                        continue;
+                    }
+
                     if (!cm->getIsTriggered())
                     {
                         int eid = cm->getEventID();
@@ -694,8 +715,7 @@ void DungeonController::handleInput()
                                 dialogue_.handleInput(e2);
                         }
 
-                        // Combat Logic Here :>
-
+                        // Combat Logic Here:
                         currentMobIdx_ = nextMobIdx_;
                         nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
                         std::cout << "[Mob] idx=" << currentMobIdx_
@@ -704,10 +724,16 @@ void DungeonController::handleInput()
                         std::vector<Unit *> currentMob;
                         currentMob.push_back(mobPool_[currentMobIdx_]);
                         std::cout << "Size: " << party_.size() << std::endl;
+
                         BattleManager battleManager(party_, currentMob);
                         CLIObserver cli;
                         battleManager.addObserver(&cli);
-                        battleManager.startBattle();
+                        bool won = battleManager.startBattle();
+
+                        if (won)
+                        {
+                            chamber->isCleared = true;
+                        }
 
                         eventManager_.handleEvent(eid, window_);
 
@@ -724,6 +750,7 @@ void DungeonController::handleInput()
                             cm->triggerEvent();
                         }
                     }
+
                     currentFloor_->visitChamber(nx, ny);
                     dialogue_.loadDialogueFromFile("data/dialogue/dungeon/visit_chamber.json");
                     dialogue_.layout(window_);
@@ -971,6 +998,24 @@ void DungeonController::drawBackground()
         char t = r->getType();
         if (t == 'M' && !mobPool_.empty())
         {
+            auto *chamber = static_cast<MobChamber *>(r);
+            if (chamber->isCleared)
+            {
+                // If the chamber is cleared, change the mob sprite to a skull.
+                static sf::Texture skullTex;
+                if (skullTex.getSize().x == 0)
+                {
+                    if (!skullTex.loadFromFile("assets/images/objects/skull.png"))
+                        throw std::runtime_error("Failed to load skull texture");
+                }
+
+                // Update the mob sprite to the skull texture.
+                auto &m = mobPool_[currentMobIdx_];
+                m->getIdleSprite().setTexture(skullTex, true);
+                m->getIdleSprite().setTextureRect(sf::IntRect(0, 0, skullTex.getSize().x, skullTex.getSize().y));
+            }
+
+            // Continue to draw the mob, now using the skull texture if the chamber is cleared.
             auto &m = mobPool_[currentMobIdx_];
             constexpr float MOB_SCALE = 1.0f;
             m->setIdleScale(MOB_SCALE);
@@ -979,6 +1024,7 @@ void DungeonController::drawBackground()
                 hero_->getIdlePosition().y - tileSize_.y * 0.5f);
             m->drawIdle(sceneRT_);
         }
+
         else if (t == 'C')
         {
             constexpr float CHEST_SCALE = 1.0f;
