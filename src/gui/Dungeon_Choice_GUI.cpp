@@ -227,6 +227,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestM
                         {
                             // Show insufficient gold warning
                             sf::Text warning("Insufficient Gold!", font, 48);
+                            std::cout << "Initial Gold: " << static_cast<Character *>(party_.front())->getGold() << std::endl;
                             warning.setFillColor(sf::Color::Red);
                             warning.setPosition((winSz.x - warning.getGlobalBounds().width) / 2.f,
                                                 (winSz.y - warning.getGlobalBounds().height) / 2.f);
@@ -252,6 +253,9 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestM
                         }
                         else
                         {
+                            std::cout << "Initial Gold: " << static_cast<Character *>(party_.front())->getGold() << std::endl;
+                            static_cast<Character *>(party_.front())->spendGold(cost);
+                            std::cout << "Remaining Gold: "<< static_cast<Character *>(party_.front())->getGold() << std::endl;
                             DungeonController dc(window, startRank,
                                                  "assets/map/ruins/template_21x15.tmx",
                                                  inv, qm, party_, partner_, font);
