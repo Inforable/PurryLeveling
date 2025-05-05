@@ -81,7 +81,8 @@ private:
     bool exitRequested_ = false;
 
     // Hero
-    std::vector<std::unique_ptr<Character>> party_;
+    // std::vector<std::unique_ptr<Character>> party_;
+    std::vector<Unit *> party_;
     Unit *hero_ = nullptr;
 
     // Mob pool & textures
@@ -89,7 +90,8 @@ private:
     sf::Texture chestTex_, regenTex_;
     sf::Texture chestOpenTex_;
     sf::Sprite chestOpenSpr_;
-    std::vector<std::unique_ptr<Mob>> mobPool_;
+    // std::vector<std::unique_ptr<Mob>> mobPool_;
+    std::vector<Unit *> mobPool_;
     size_t nextMobIdx_ = 0;
     size_t currentMobIdx_ = 0;
 

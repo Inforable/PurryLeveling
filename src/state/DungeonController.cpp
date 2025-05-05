@@ -236,7 +236,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
         auto mb = m->getIdleSprite().getLocalBounds();
         float scale = hb.height / mb.height;
         m->setIdleScale(scale);
-        mobPool_.push_back(std::move(m));
+        mobPool_.push_back(m.release());
     }
 
     //
@@ -476,7 +476,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
         auto mb = m->getIdleSprite().getLocalBounds();
         float scale = hb.height / mb.height;
         m->setIdleScale(scale);
-        mobPool_.push_back(std::move(m));
+        mobPool_.push_back(m.release());
     }
 
     //
@@ -1035,3 +1035,4 @@ void DungeonController::renderScene()
 }
 
 void DungeonController::renderMinimap() {}
+
