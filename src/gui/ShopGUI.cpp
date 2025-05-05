@@ -124,11 +124,12 @@ void ShopGUI::updateDisplay() {
     int columns = 3;
 
     for (int i = startIndex; i < endIndex; ++i) {
-        float x = startX + ((i - startIndex) % columns) * (cardWidth + spacingX);
-        float y = startY + ((i - startIndex) / columns) * (cardHeight + spacingY);
-        auto& card = groupedItems[selectedCategory][i];
+        int localIdx = i - startIndex;
+        float x = startX + (localIdx % columns) * (cardWidth + spacingX);
+        float y = startY + (localIdx / columns) * (cardHeight + spacingY);
+        auto& card = items[i];
         card.setPosition(x, y);
-        card.setSelected(i == selectedIndex);
+        card.setSelected(localIdx == selectedLocalIndex);
         card.updateStock(shop->getStock(card.getItemName()));
         itemCards.push_back(card);
     }
@@ -140,7 +141,6 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
     if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
         sf::Vector2f mousePos = window.mapPixelToCoords({event.mouseButton.x, event.mouseButton.y});
 
-        // Klik pada sidebar
         for (size_t i = 0; i < categoryRects.size(); ++i) {
             if (categoryRects[i].contains(mousePos)) {
                 selectedCategoryIndex = i;
@@ -209,10 +209,9 @@ void ShopGUI::handleInput(const sf::Event& event, sf::RenderWindow& window) {
             }
         }
 
-        // Klik pada item card
         for (size_t i = 0; i < itemCards.size(); ++i) {
             if (itemCards[i].getBounds().contains(mousePos)) {
-                selectedIndex = i + currentPage * itemsPerPage;
+                selectedLocalIndex = i;
                 updateDisplay();
                 return;
             }
@@ -308,10 +307,10 @@ void ShopGUI::Buy() {
     const std::string& selectedCategory = categories[selectedCategoryIndex];
     auto& items = groupedItems[selectedCategory];
 
-    int localIndex = selectedIndex - currentPage * itemsPerPage;
-    if (localIndex < 0 || localIndex >= (int)items.size()) return;
+    int index = currentPage * itemsPerPage + selectedLocalIndex;
+    if (index < 0 || index >= (int)items.size()) return;
 
-    ItemCardShop& card = items[localIndex];
+    ItemCardShop& card = items[index];
     std::string itemName = card.getItem()->getName();
 
     int price = shop->getPrice(itemName) * buyQuantity;

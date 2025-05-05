@@ -20,6 +20,7 @@ private:
     vector<string> categories = {"All", "Armor_Head", "Armor_Body", "Armor_Foot", "Weapon", "Potion", "Pendant"};
     int selectedCategoryIndex = 0;
     int selectedIndex = 0;
+    int selectedLocalIndex = 0;
     int currentPage = 0;
     const int itemsPerPage = 6;
 
