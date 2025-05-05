@@ -1,6 +1,6 @@
 #include "unit/character/Assassin.hpp"
 #include "skill/skillFactory/AssassinSkillFactory.hpp"
-#include "skill/skillNode.hpp"
+#include "skill/SkillNode.hpp"
 #include "skill/SkillTree.hpp"
 #include <iostream>
 #include "util/RandomHelper.hpp"
@@ -13,7 +13,7 @@ Assassin::Assassin(const std::string &name)
     //     "assets/images/unit/character/assassin/Assassin-Idle.png",
     //     32, 32, 10, 32, 32, 8.f, 125.f);
     this->skillTree = new SkillTree("Assassin", *this);
-    
+
 }
 
 Assassin::Assassin()
