@@ -202,6 +202,7 @@ int main()
             if (chosen)
             {
                 party.push_back(std::move(chosen));
+                party.back()->setInventory(&globalInv);
 
                 if (!party.empty())
                 {

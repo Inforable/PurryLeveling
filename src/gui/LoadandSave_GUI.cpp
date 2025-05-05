@@ -10,17 +10,15 @@
 LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
                                ItemDatabase &db,
                                Shop &shop,
-                               /*Inventory &inv,*/
-                               std::vector<unique_ptr<Character>> &chara,
+                               std::vector<std::unique_ptr<Character>> &chara,
                                sf::RenderWindow &win,
-                               sf::Font& font_)
-    : configPath_(sharedConfigPath), db_(db), shop_(shop), /*inv_(inv),*/ win(win), char_(chara), selected_(LoadConfig), font_(font_) // initialize your selection
+                               sf::Font &font_)
+    : configPath_(sharedConfigPath), db_(db), shop_(shop), win(win), char_(chara), selected_(LoadConfig), font_(font_)
 {
     const unsigned W = win.getSize().x;
     const unsigned H = win.getSize().y;
     const float centerY = H * 0.5f;
 
-    // 1) BUILD your buttons_ vector
     buttons_.clear();
     const std::vector<std::string> labels = {"LOAD", "SAVE", "BACK"};
     buttons_.reserve(labels.size());
@@ -31,7 +29,6 @@ LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
         buttons_.push_back(t);
     }
 
-    // 2) TITLE
     title_.setFont(font_);
     title_.setString("LOAD / SAVE");
     title_.setCharacterSize(64);
@@ -42,7 +39,6 @@ LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
         title_.setPosition(x, y);
     }
 
-    // 3) INFO
     info_.setFont(font_);
     info_.setCharacterSize(24);
     updateInfo();
@@ -53,12 +49,10 @@ LoadandSaveGUI::LoadandSaveGUI(std::string &sharedConfigPath,
         info_.setPosition(x, y);
     }
 
-    // 4) TEXTBOX (manual tweak)
     pathInput_.setFont(font_);
     pathInput_.setText(configPath_);
     pathInput_.setPosition({W * 0.5f - 175.f, centerY});
 
-    // 5) POSITION the buttons you just created
     const float spacing = 40.f;
     for (size_t i = 0; i < buttons_.size(); ++i)
     {
@@ -89,25 +83,29 @@ void LoadandSaveGUI::actionSave()
 {
     if (configPath_.empty())
         return;
+
     std::ofstream out1(configPath_ + "/backpack.txt");
-    (char_[0]->getInventory())->saveBackpack(out1);
+    char_[0]->getInventory()->saveBackpack(out1);
+
     std::ofstream out2(configPath_ + "/equipment1.txt");
-    (char_[0]->getInventory())->saveEquipment(out2);
-    std::ofstream out3(configPath_ + "/equipment2.txt");
-    (char_[1]->getInventory())->saveEquipment(out3);
-    std::ofstream out4(configPath_ + "/item.txt");
+    char_[0]->getInventory()->saveEquipment(out2);
+
+    if (char_.size() > 1) {
+        std::ofstream out3(configPath_ + "/equipment2.txt");
+        char_[1]->getInventory()->saveEquipment(out3);
+
+        std::ofstream st2(configPath_ + "/skilltree2.txt");
+        char_[1]->getSkillTree()->SaveSkillTree(st2);
+    }
 
     std::ofstream st1(configPath_ + "/skilltree1.txt");
-    (char_[0]->getSkillTree())->SaveSkillTree(st1);
-    std::ofstream st2(configPath_ + "/skilltree2.txt");
-    (char_[1]->getSkillTree())->SaveSkillTree(st2);
+    char_[0]->getSkillTree()->SaveSkillTree(st1);
 
     updateInfo();
 }
 
 void LoadandSaveGUI::run(sf::RenderWindow &window)
 {
-    // load background as before…
     auto ws = window.getSize();
     float W = float(ws.x), H = float(ws.y);
     if (bgTex_.loadFromFile("assets/images/background/main-menu-bg.png"))
@@ -125,81 +123,77 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
         sf::Event ev;
         while (window.pollEvent(ev))
         {
-            // If we’re editing the path, only feed the textbox:
             if (editingPath_)
             {
-                // Paste on Ctrl+V
                 if (ev.type == sf::Event::KeyPressed && ev.key.control && ev.key.code == sf::Keyboard::V)
                 {
                     auto clip = sf::Clipboard::getString().toAnsiString();
                     pathInput_.setText(clip);
                     continue;
                 }
-                // Backspace / regular characters:
                 if (ev.type == sf::Event::TextEntered)
                     pathInput_.typedOn(ev);
 
-                // Enter to finish:
                 if (ev.type == sf::Event::KeyPressed && ev.key.code == sf::Keyboard::Enter)
                 {
-                    // stop editing
                     editingPath_ = false;
                     pathInput_.setSelected(false);
 
+                    configPath_ = pathInput_.getText();
+
                     if (selected_ == LoadConfig)
                     {
-                        // apply new config path
-                        configPath_ = pathInput_.getText();
-                        // perform load
                         db_.loadItem(configPath_ + "/item.txt");
                         shop_.loadShop(configPath_ + "/shop.txt");
+
                         {
                             std::ifstream in1(configPath_ + "/backpack.txt");
-                            (char_[0]->getInventory())->loadBackpack(in1, db_);
+                            if (in1.is_open())
+                                char_[0]->getInventory()->loadBackpack(in1, db_);
                         }
+
                         {
-                            std::ifstream in2(configPath_ + "/equipment1.txt");
-                            (char_[0]->getInventory())->loadEquipment(in2, db_);
+                            std::ifstream in2(configPath_ + "/equipment.txt");
+                            if (in2.is_open())
+                                char_[0]->getInventory()->loadEquipment(in2, db_);
                         }
-                        {
-                            std::ifstream in3(configPath_ + "/equipment2.txt");
-                            (char_[1]->getInventory())->loadEquipment(in3, db_);
-                        }
+
                         {
                             std::ifstream inst1(configPath_ + "/skilltree1.txt");
-                            (char_[0]->getSkillTree())->LoadSkillTree(inst1);
+                            if (inst1.is_open())
+                                char_[0]->getSkillTree()->LoadSkillTree(inst1);
                         }
+
+                        if (char_.size() > 1)
                         {
                             std::ifstream inst2(configPath_ + "/skilltree2.txt");
-                            (char_[1]->getSkillTree())->LoadSkillTree(inst2);
+                            if (inst2.is_open())
+                                char_[1]->getSkillTree()->LoadSkillTree(inst2);
                         }
-                        
+
                         updateInfo();
                     }
                     else if (selected_ == SaveConfig)
                     {
-                        // get a separate folder to save into
-                        std::string saveFolder = pathInput_.getText();
+                        std::string saveFolder = configPath_;
                         std::filesystem::create_directories(saveFolder);
+
                         {
                             std::ofstream out1(saveFolder + "/backpack.txt");
-                            (char_[0]->getInventory())->saveBackpack(out1);
+                            char_[0]->getInventory()->saveBackpack(out1);
                         }
                         {
-                            std::ofstream out2(saveFolder + "/equipment1.txt");
-                            (char_[0]->getInventory())->saveEquipment(out2);
+                            std::ofstream out2(saveFolder + "/equipment.txt");
+                            char_[0]->getInventory()->saveEquipment(out2);
                         }
                         {
-                            std::ofstream out3(saveFolder + "/equipment2.txt");
-                            (char_[1]->getInventory())->saveEquipment(out3);
+                            std::ofstream st1(saveFolder + "/skilltree1.txt");
+                            char_[0]->getSkillTree()->SaveSkillTree(st1);
                         }
+                        if (char_.size() > 1)
                         {
-                            std::ofstream st1(configPath_ + "/skilltree1.txt");
-                            (char_[0]->getSkillTree())->SaveSkillTree(st1);
-                        }
-                        {
-                            std::ofstream st2(configPath_ + "/skilltree2.txt");
-                            (char_[1]->getSkillTree())->SaveSkillTree(st2);
+                            std::ofstream st2(saveFolder + "/skilltree2.txt");
+                            char_[1]->getSkillTree()->SaveSkillTree(st2);
                         }
                         info_.setString("Saved to: " + saveFolder);
                     }
@@ -207,7 +201,6 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                 continue;
             }
 
-            // Normal menu navigation:
             if (ev.type == sf::Event::Closed)
             {
                 window.close();
@@ -230,10 +223,9 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                         break;
 
                     case SaveConfig:
-                        // always prompt for target folder (relative to your exe root)
                         editingPath_ = true;
                         pathInput_.clear();
-                        pathInput_.setText("./"); // start in root
+                        pathInput_.setText("./");
                         pathInput_.setSelected(true);
                         break;
 
@@ -245,23 +237,19 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
             }
         }
 
-        // DRAW:
         window.clear();
         window.draw(bgSpr_);
         window.draw(title_);
         window.draw(info_);
         if (editingPath_)
         {
-            // draw the flashing cursor textbox
             pathInput_.drawTo(window);
         }
         else
         {
             for (int i = 0; i < 3; ++i)
             {
-                buttons_[i].setFillColor(i == selected_
-                                             ? sf::Color::Yellow
-                                             : sf::Color::White);
+                buttons_[i].setFillColor(i == selected_ ? sf::Color::Yellow : sf::Color::White);
                 window.draw(buttons_[i]);
             }
         }

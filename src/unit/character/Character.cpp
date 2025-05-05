@@ -90,6 +90,10 @@ Inventory *Character::getInventory()
     return backpack;
 }
 
+void Character::setInventory(Inventory* inv) {
+    this->backpack = inv;
+}
+
 void Character::attack(Unit *target)
 {
     int x = target->onDamageTaken(this, getEffectiveStats().getSTR(), true);

@@ -191,11 +191,13 @@ void Inventory::loadBackpack(std::ifstream &inFile, ItemDatabase &db)
     while (inFile >> row >> col >> itemID >> stackCount)
     {
         Item *item = db.getItem(itemID);
-        std::cout << item->getName() << std::endl;
-        if (item)
-        {
-            addItemToBackpack(item, stackCount);
+        if (!item) {
+            std::cerr << "[WARNING] Item ID not found: " << itemID << std::endl;
+            continue;
         }
+
+        backpackSlots[row][col] = item;
+        backpackStackCounts[row][col] = stackCount;
     }
 }
 

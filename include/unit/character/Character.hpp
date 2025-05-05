@@ -43,6 +43,7 @@ public:
     static void spendGold(int amount);
 
     Inventory *getInventory();
+    void setInventory(Inventory* inv);
 
     virtual void setSkillTree() = 0;
 

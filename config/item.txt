@@ -1,4 +1,4 @@
-#<Item ID> <Item Name> <Item Type> <Rarity> <Base Value Physical/HP> <Base Value Magical> <Effect 1> <Effect 2> <Effect 3>
+#<Item ID> <Item Name> <Item Type> <Rarity> <Base Value Physical/HP> <Base Value Magical> <Effect 1> <Multiplier 1> <Turn 1> <Chance 1> <Effect 2> < <Effect 3>
 WES Novice_Sword Weapon E 10 0 - - -
 WET Novice_Staff Weapon E 0 10 - - -
 WEG Novice_Gauntlet Weapon E 5 5 - - -
