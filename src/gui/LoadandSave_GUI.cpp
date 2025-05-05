@@ -190,6 +190,14 @@ void LoadandSaveGUI::run(sf::RenderWindow &window)
                             std::ofstream st1(saveFolder + "/skilltree1.txt");
                             char_[0]->getSkillTree()->SaveSkillTree(st1);
                         }
+                        {
+                            std::ofstream itemOut(saveFolder + "/item.txt");
+                            ItemDatabase::saveItem(itemOut);
+                        }
+                        {
+                            std::ofstream shopOut(saveFolder + "/shop.txt");
+                            shop_.saveShop(shopOut);
+                        }
                         if (char_.size() > 1)
                         {
                             std::ofstream st2(saveFolder + "/skilltree2.txt");

@@ -105,6 +105,24 @@ const vector<string>& ItemDatabase::getItemOrderbyLine() {
     return itemOrderbyLine;
 }
 
+void ItemDatabase::saveItem(std::ostream& out) {
+    for (const auto& id : itemOrderbyLine) {
+        const Item* item = getItem(id);
+        if (!item) continue;
+        out << item->getId() << " "
+            << item->getName() << " "
+            << item->getType() << " "
+            << item->getRarity() << " "
+            << item->getBaseValuePhysical() << " "
+            << item->getBaseValueMagical() << " ";
+        const auto& effects = item->getEffects();
+        for (int i = 0; i < 3; ++i) {
+            out << (i < effects.size() ? effects[i]->getName() : "-") << " ";
+        }
+        out << "\n";
+    }
+}
+
 void ItemDatabase::printItem() {
     for (const auto& id : itemOrderbyLine) {
         Item* item = getItem(id);

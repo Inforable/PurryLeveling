@@ -21,6 +21,8 @@ public:
     static const std::map<std::string, Item*>& getAllItems(); // Return all items order by ID
     static const std::vector<std::string>& getItemOrderbyLine(); // Return all items order by line
 
+    static void saveItem(std::ostream& out);
+
     // Print
     static void printItem();
 

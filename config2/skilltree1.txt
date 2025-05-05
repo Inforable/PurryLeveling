@@ -1,0 +1,2 @@
+class Fighter
+unlocked 1

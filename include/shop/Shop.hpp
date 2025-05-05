@@ -34,6 +34,7 @@ public:
     Item* getItem(const string& name) const;
     vector<Item*> getAllItems() const;
     void copyShop(const Shop& other);
+    void saveShop(std::ostream& out) const;
 
     void clear();
 };

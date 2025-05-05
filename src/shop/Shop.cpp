@@ -122,3 +122,12 @@ void Shop::copyShop(const Shop& other) {
         stockMap[name] = new ShopEntry(entry->item, entry->price, entry->stock);
     }
 }
+
+void Shop::saveShop(std::ostream& out) const {
+    for (const auto& [name, entry] : stockMap) {
+        out << entry->item->getName() << " "
+            << entry->item->getRarity() << " "
+            << entry->price << " "
+            << entry->stock << "\n";
+    }
+}
