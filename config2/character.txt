@@ -1,1 +1,1 @@
-weka 40 3000 40 1000 Fighter
+weka 40 3000 40 2000 Fighter
