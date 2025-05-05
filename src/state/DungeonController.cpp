@@ -25,6 +25,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      QuestManager &qM_,
                                      std::vector<Unit *> &party_,
                                      std::unique_ptr<Character> &partner_,
+                                     MobLootManager &glbLoot_,
                                      sf::Font &font)
     : window_(window),
       dungeon_(startRank),
@@ -33,7 +34,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
       hud_(HUD::Mode::Dungeon, font),
       party_(party_),
       inventory_(inv),
-      inventoryGui_(font)
+      inventoryGui_(font),
+      glbLoot(glbLoot_)
 {
     std::srand(unsigned(std::time(nullptr)));
 
@@ -266,6 +268,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
                                      QuestManager &qM_,
                                      std::vector<Unit *> &party_,
                                      std::unique_ptr<Character> &partner_,
+                                     MobLootManager &glbLoot_,
                                      sf::Font &font)
     : window_(window),
       dungeon_(),
@@ -274,7 +277,8 @@ DungeonController::DungeonController(sf::RenderWindow &window,
       hud_(HUD::Mode::Dungeon, font),
       party_(party_),
       inventory_(inv),
-      inventoryGui_(font)
+      inventoryGui_(font),
+      glbLoot(glbLoot_)
 {
     std::srand(unsigned(std::time(nullptr)));
 
@@ -634,6 +638,12 @@ void DungeonController::handleInput()
             {
                 if (ev.key.code == sf::Keyboard::Enter)
                 {
+                    if (ox != 0 && oy != 0)
+                    for (size_t i = 0; i < temp_.size(); ++i)
+                    {
+                        inventory_.addItemToBackpack(temp_[i]);
+                        std::cout << "You've got an item: " << temp_[i]->getName() << std::endl;
+                    }
                     exitRequested_ = true;
                     return;
                 }
@@ -724,6 +734,11 @@ void DungeonController::handleInput()
                         std::vector<Unit *> currentMob;
                         currentMob.push_back(mobPool_[currentMobIdx_]);
                         std::cout << "Size: " << party_.size() << std::endl;
+                        std::vector<std::string> itemLoots;
+                        for (size_t i = 0; i < currentMob.size(); ++i)
+                            {
+                                itemLoots.push_back(glbLoot.getLootItem(currentMob[i]->getName()));
+                            }
 
                         BattleManager battleManager(party_, currentMob);
                         CLIObserver cli;
@@ -733,6 +748,16 @@ void DungeonController::handleInput()
                         if (won)
                         {
                             chamber->isCleared = true;
+                            for (size_t i = 0; i < itemLoots.size(); ++i)
+                            {
+                                cout << itemLoots[i] << endl;
+                                if (itemLoots[i] != "")
+                                    temp_.push_back(ItemDatabase::getItem(itemLoots[i]));
+                            }
+                        }
+                        else {
+                            exitRequested_ = true;
+                            break;
                         }
 
                         eventManager_.handleEvent(eid, window_);

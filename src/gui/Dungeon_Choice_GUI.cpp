@@ -109,7 +109,7 @@ static std::string runRankChoice(sf::RenderWindow &window, Inventory &inv, sf::F
     return "";
 }
 
-void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestManager &qm, std::vector<Unit *> &party_, std::unique_ptr<Character>& partner_, sf::Font& font)
+void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, MobLootManager &glbMl, int &qID, QuestManager &qm, std::vector<Unit *> &party_, std::unique_ptr<Character>& partner_, sf::Font& font)
 {
     window.setTitle("Select a Dungeon Theme");
     // load & cover‑fit background
@@ -185,7 +185,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestM
                                              std::move(fixedFloor),
                                              m1Bp,
                                              "assets/map/ruins/template_21x15.tmx",
-                                             inv, qm, party_, partner_, font);
+                                             inv, qm, party_, partner_, glbMl, font);
                         dc.run();
                     }
                     else
@@ -202,7 +202,7 @@ void runDungeonChoice(sf::RenderWindow &window, Inventory &inv, int &qID, QuestM
                         {
                             DungeonController dc(window, startRank,
                                                  "assets/map/ruins/template_21x15.tmx",
-                                                 inv, qm, party_, partner_, font);
+                                                 inv, qm, party_, partner_, glbMl, font);
                             dc.run();
                         }
                         // else if (sel == 2)
