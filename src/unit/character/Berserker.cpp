@@ -7,7 +7,7 @@ Berserker::Berserker(const std::string& name)
     rageMultiplier = 0.0f;
     rageStack = 0;
     maxStack = 20;
-    this->skillTree = new SkillTree("Berserker");
+    this->skillTree = new SkillTree("Berserker", *this);
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
@@ -17,7 +17,7 @@ Berserker::Berserker() : Character() {
     rageMultiplier = 0.0f;
     rageStack = 0;
     maxStack = 20;
-    this->skillTree = new SkillTree("Berserker");
+    this->skillTree = new SkillTree("Berserker", *this);
     // initIdleFromSheet(
     //     "assets/images/unit/character/fighter/Soldier-Idle.png",
     //     100, 100, 6, 24, 24, 6.f, 125.f);
@@ -32,7 +32,7 @@ Berserker::Berserker(std::string name, int level, int exp, int mastery, SkillTre
         } rageStack = 0;
 
         if (skillTree == nullptr) {
-            this->skillTree = new SkillTree("Berserker");
+            this->skillTree = new SkillTree("Berserker", *this);
         }
     
         float scale = Stats::getScale(level);

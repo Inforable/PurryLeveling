@@ -261,19 +261,19 @@ void SkillTreeGUI::createNodeLayout() {
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("2"),
-                  std::forward_as_tuple("2", sf::Vector2f(centerX, startY + verticalSpacing)));
+                  std::forward_as_tuple("2", sf::Vector2f(centerX, startY + 2*verticalSpacing)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("3"),
-                  std::forward_as_tuple("3", sf::Vector2f(centerX, startY + 2 * verticalSpacing)));
+                  std::forward_as_tuple("3", sf::Vector2f(centerX, startY + 4 * verticalSpacing)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("4"),
-                  std::forward_as_tuple("4", sf::Vector2f(centerX, startY + 3 * verticalSpacing)));
+                  std::forward_as_tuple("4", sf::Vector2f(centerX, startY + 6 * verticalSpacing)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("5"),
-                  std::forward_as_tuple("5", sf::Vector2f(centerX, startY + 4 * verticalSpacing), 35.f));
+                  std::forward_as_tuple("5", sf::Vector2f(centerX, startY + 7 * verticalSpacing), 35.f));
   
   // Left branch for x.1 nodes
   nodeGUIs.emplace(std::piecewise_construct,
@@ -282,15 +282,15 @@ void SkillTreeGUI::createNodeLayout() {
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("2.1"),
-                  std::forward_as_tuple("2.1", sf::Vector2f(centerX - horizontalSpacing, startY + verticalSpacing)));
+                  std::forward_as_tuple("2.1", sf::Vector2f(centerX - horizontalSpacing, startY + 2*verticalSpacing)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("3.1"),
-                  std::forward_as_tuple("3.1", sf::Vector2f(centerX - horizontalSpacing, startY + 2 * verticalSpacing)));
+                  std::forward_as_tuple("3.1", sf::Vector2f(centerX - horizontalSpacing, startY + 4 * verticalSpacing)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("4.1"),
-                  std::forward_as_tuple("4.1", sf::Vector2f(centerX - horizontalSpacing, startY + 3 * verticalSpacing)));
+                  std::forward_as_tuple("4.1", sf::Vector2f(centerX - horizontalSpacing, startY + 6 * verticalSpacing)));
   
   // A/B specializations for tier 1
   nodeGUIs.emplace(std::piecewise_construct,
@@ -304,29 +304,29 @@ void SkillTreeGUI::createNodeLayout() {
   // A/B specializations for tier 2
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("2A"),
-                  std::forward_as_tuple("2A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + verticalSpacing - 40.f)));
+                  std::forward_as_tuple("2A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 2*verticalSpacing - 40.f)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("2B"),
-                  std::forward_as_tuple("2B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + verticalSpacing + 40.f)));
+                  std::forward_as_tuple("2B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 2*verticalSpacing + 40.f)));
   
   // A/B specializations for tier 3
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("3A"),
-                  std::forward_as_tuple("3A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 2 * verticalSpacing - 40.f)));
+                  std::forward_as_tuple("3A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 4 * verticalSpacing - 40.f)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("3B"),
-                  std::forward_as_tuple("3B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 2 * verticalSpacing + 40.f)));
+                  std::forward_as_tuple("3B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 4 * verticalSpacing + 40.f)));
   
   // A/B specializations for tier 4
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("4A"),
-                  std::forward_as_tuple("4A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 3 * verticalSpacing - 40.f)));
+                  std::forward_as_tuple("4A", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 6 * verticalSpacing - 40.f)));
   
   nodeGUIs.emplace(std::piecewise_construct,
                   std::forward_as_tuple("4B"),
-                  std::forward_as_tuple("4B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 3 * verticalSpacing + 40.f)));
+                  std::forward_as_tuple("4B", sf::Vector2f(centerX - horizontalSpacing - 70.f, startY + 6 * verticalSpacing + 40.f)));
   
   // Set up font and load textures for all nodes
   for (auto& pair : nodeGUIs) {
@@ -466,12 +466,10 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
           {sf::Keyboard::Down, "1B"}
       }},
       {"1A", {
-          {sf::Keyboard::Down, "1.1"},
-          {sf::Keyboard::Right, "1"}
+          {sf::Keyboard::Right, "1.1"},
       }},
       {"1B", {
-          {sf::Keyboard::Up, "1.1"},
-          {sf::Keyboard::Right, "1"}
+          {sf::Keyboard::Right, "1.1"},
       }},
       
       // Tier 2 navigation
@@ -484,17 +482,12 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
           {sf::Keyboard::Right, "2"},
           {sf::Keyboard::Up, "2A"},
           {sf::Keyboard::Down, "2B"},
-          {sf::Keyboard::Left, "1.1"}
       }},
       {"2A", {
-          {sf::Keyboard::Down, "2.1"},
-          {sf::Keyboard::Right, "2"},
-          {sf::Keyboard::Up, "1A"}
+          {sf::Keyboard::Right, "2.1"},
       }},
       {"2B", {
-          {sf::Keyboard::Up, "2.1"},
-          {sf::Keyboard::Right, "2"},
-          {sf::Keyboard::Down, "3A"}
+          {sf::Keyboard::Right, "2.1"},
       }},
       
       // Tier 3 navigation
@@ -507,17 +500,12 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
           {sf::Keyboard::Right, "3"},
           {sf::Keyboard::Up, "3A"},
           {sf::Keyboard::Down, "3B"},
-          {sf::Keyboard::Left, "2.1"}
       }},
       {"3A", {
-          {sf::Keyboard::Down, "3.1"},
-          {sf::Keyboard::Right, "3"},
-          {sf::Keyboard::Up, "2B"}
+          {sf::Keyboard::Right, "3.1"},
       }},
       {"3B", {
-          {sf::Keyboard::Up, "3.1"},
-          {sf::Keyboard::Right, "3"},
-          {sf::Keyboard::Down, "4A"}
+          {sf::Keyboard::Right, "3.1"},
       }},
       
       // Tier 4 navigation
@@ -530,16 +518,12 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
           {sf::Keyboard::Right, "4"},
           {sf::Keyboard::Up, "4A"},
           {sf::Keyboard::Down, "4B"},
-          {sf::Keyboard::Left, "3.1"}
       }},
       {"4A", {
-          {sf::Keyboard::Down, "4.1"},
-          {sf::Keyboard::Right, "4"},
-          {sf::Keyboard::Up, "3B"}
+          {sf::Keyboard::Right, "4.1"},
       }},
       {"4B", {
-          {sf::Keyboard::Up, "4.1"},
-          {sf::Keyboard::Right, "4"}
+          {sf::Keyboard::Right, "4.1"},
       }},
       
       // Tier 5 (godlike) navigation
