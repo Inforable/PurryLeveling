@@ -45,32 +45,27 @@ void CharacterChoiceGUI::createCandidates()
     };
 
     {
-        auto fighter = std::make_unique<Fighter>("Syafiq");
+        auto fighter = std::make_unique<Fighter>("Fighter");
         fighter->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 24.f);
-        for (int i = 0; i < 20; ++i) {
-            fighter->levelUp();
-            std::cout << "Level up" << std::endl;
-        }
-        std::cout << fighter->getLevel() << std::endl;
         addCandidate(std::move(fighter));
     }
     {
-        auto assassin = std::make_unique<Assassin>("Riko");
+        auto assassin = std::make_unique<Assassin>("Assassin");
         assassin->initIdleFromSheet("assets/images/unit/character/assassin/2assin_idle.png", 64, 64, 3, 64, 64, 8.f, 32.f);
         addCandidate(std::move(assassin));
     }
     {
-        auto mage = std::make_unique<Mage>("Nau");
+        auto mage = std::make_unique<Mage>("Mage");
         mage->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 24.f);
         addCandidate(std::move(mage));
     }
     {
-        auto berserker = std::make_unique<Berserker>("Fayadh");
+        auto berserker = std::make_unique<Berserker>("Berserker");
         berserker->initIdleFromSheet("assets/images/unit/character/berserker/berserker_idle.png", 102, 102, 5, 102, 102, 6.f, 32.f);
         addCandidate(std::move(berserker));
     }
     {
-        auto necro = std::make_unique<Necromancer>("Weka");
+        auto necro = std::make_unique<Necromancer>("Necromancer");
         necro->initIdleFromSheet("assets/images/unit/character/necromancer/owomancer_idle.png", 64, 64, 5, 64, 64, 6.f, 32.f);
         addCandidate(std::move(necro));
     }

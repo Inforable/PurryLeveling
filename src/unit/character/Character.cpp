@@ -240,11 +240,11 @@ void Character::loadCharacters(std::vector<std::unique_ptr<Character>>& characte
         }
 
         std::unique_ptr<Character> c;
-        if (role == "Fighter")       c = std::make_unique<Fighter>(name);
-        else if (role == "Assassin") c = std::make_unique<Assassin>(name);
-        else if (role == "Mage")     c = std::make_unique<Mage>(name);
-        else if (role == "Berserker")c = std::make_unique<Berserker>(name);
-        else if (role == "Necromancer") c = std::make_unique<Necromancer>(name);
+        if (role == "Fighter")       {c = std::make_unique<Fighter>(name); c->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 24.f);}
+        else if (role == "Assassin") {c = std::make_unique<Assassin>(name); c->initIdleFromSheet("assets/images/unit/character/assassin/2assin_idle.png", 64, 64, 3, 64, 64, 8.f, 32.f);}
+        else if (role == "Mage")     {c = std::make_unique<Mage>(name); c->initIdleFromSheet("assets/images/unit/character/mage/Mage-Idle.png", 21, 21, 4, 21, 21, 6.f, 24.f);}
+        else if (role == "Berserker"){c = std::make_unique<Berserker>(name); c->initIdleFromSheet("assets/images/unit/character/berserker/berserker_idle.png", 102, 102, 5, 102, 102, 6.f, 32.f);}
+        else if (role == "Necromancer") {c = std::make_unique<Necromancer>(name); c->initIdleFromSheet("assets/images/unit/character/necromancer/owomancer_idle.png", 64, 64, 5, 64, 64, 6.f, 32.f);}
         else {
             std::cerr << "Role tidak dikenal: " << role << "\n";
             continue;
