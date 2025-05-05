@@ -83,21 +83,21 @@ void SkillNode::SetMasteryCost(int mastery){
 }
 
 // Helper methods
-bool SkillNode::CanBeUnlocked(const std::unordered_set<std::string>& unlockedSkills) const {
+int SkillNode::CanBeUnlocked(const std::unordered_set<std::string>& unlockedSkills) const {
     // If already active, it can't be unlocked again
-    if (GetId() == "1") return true;
+    if (GetId() == "1") return 1; // 1 auto keunlock
     
-    if (isActive) {
-        return false;
+    if (isActive) { // emang udah kebuka
+        return 2;
     }
     
     // Check if all prerequisites are met
     for (const std::string& prereq : prerequisites) {
         if (unlockedSkills.find(prereq) == unlockedSkills.end()) {
-            return false;
+            return 3; // Parent belum dibuka
         }
     }
     
     // All prerequisites are met
-    return true;
+    return 1;
 }

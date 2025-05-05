@@ -46,7 +46,7 @@ class SkillNode {
     void SetMasteryCost(int mastery);
 
     // Helper methods
-    bool CanBeUnlocked(const std::unordered_set<std::string>& unlockedSkills) const;
+    int CanBeUnlocked(const std::unordered_set<std::string>& unlockedSkills) const;
 };
 
 #endif

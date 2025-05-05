@@ -19,21 +19,22 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight Effect", "+10% Crit Chance", -1, 10, false);
     std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
-    return std::make_shared<Skill>("Athena's Insight", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight", "Permanently increases critical hit chance by 10%.", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassive1() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight II Effect", "+15% Crit Chance", -1, 15, false);
     std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
-    return std::make_shared<Skill>("Athena's Insight II", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight II", "Permanently increases critical hit chance by 15%.", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveA() {
     std::shared_ptr<CritChanceEffect> critEffect = std::make_shared<CritChanceEffect>("Athena's Insight III Effect", "+20% Crit Chance", -1, 20, false);
     std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffects = { {critEffect, 100} };
 
-    return std::make_shared<Skill>("Athena's Insight III", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Athena's Insight III", "Permanently increases critical hit chance by 20%.", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreatePassiveB() {
@@ -50,7 +51,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1(Character& owner) {
     ? 10 + owner.getLevel() * 5
     : 0;
 
-    return std::make_shared<Skill>("Viper's Kiss", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Viper's Kiss", "Poisons target for 3 turns, dealing 25% of STR as damage each turn.", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive11(Character& owner) {
@@ -60,7 +62,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive11(Character& owner) {
     ? 50 + owner.getLevel() * 5
     : 0;
 
-    return std::make_shared<Skill>("Viper's Kiss II", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Viper's Kiss II", "Poisons target for 3 turns, dealing 40% of STR as damage each turn.", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1A(Character& owner) {
@@ -78,7 +81,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1A(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-    return std::make_shared<Skill>("Slumberfang A", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Slumberfang A", "Puts target to sleep for 3 turns, applies vulnerability, and has a 15% chance to poison.", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B(Character& owner) {
@@ -96,7 +100,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive1B(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-    return std::make_shared<Skill>("Slumberfang B", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Slumberfang B", "Puts target to sleep for 3 turns, applies poison, and has a 15% chance to make target vulnerable.", manaCost, 2, TargetType::SINGLE_ENEMY, SkillType::EFFECT_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
@@ -118,7 +123,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2(Character& owner) {
     ? 50 + owner.getLevel() * 10
     : 0;
 
-  return std::make_shared<Skill>("Phantom Veil", manaCost, 2, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Phantom Veil", "Become hidden for 3 turns. Drains 20% of maximum mana each turn while active.", manaCost, 2, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
@@ -131,15 +137,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive21(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-  return std::make_shared<Skill>(
-      "Phantom Veil II",
-      manaCost,
-      0,
-      TargetType::SELF,
-      SkillType::DAMAGE_SKILL,
-      emptyEffects, // empty targetEffects
-      casterEffects
-  );
+    return std::make_shared<Skill>("Phantom Veil II", "Become hidden for 3 turns. Drains only 10% of maximum mana each turn while active.", manaCost, 0, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A(Character& owner) {
@@ -152,15 +151,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2A(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-  return std::make_shared<Skill>(
-      "Phantom Veil III",
-      manaCost,
-      0,
-      TargetType::SELF,
-      SkillType::DAMAGE_SKILL,
-      emptyEffects,
-      casterEffects
-  );
+    return std::make_shared<Skill>("Phantom Veil III", "Become hidden for 3 turns with no mana drain.", manaCost, 0, TargetType::SELF, SkillType::DAMAGE_SKILL, emptyEffects, casterEffects);
+
 }
 
 
@@ -177,15 +169,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive2B(Character& owner) {
   ? 500 + owner.getLevel() * 10
   : 0;
 
-  return std::make_shared<Skill>(
-      "Zephyrus' Wind",
-      manaCost,
-      2,
-      TargetType::SELF,
-      SkillType::EFFECT_SKILL,
-      emptyEffects,
-      casterEffects
-  );
+  return std::make_shared<Skill>("Zephyrus' Wind", "Triple your speed and increase dodge chance by 20% for 3 turns.", manaCost, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+
 }
 
 
@@ -197,7 +182,7 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-    return std::make_shared<Skill>("Tyche's Blessing", manaCost, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Tyche's Blessing", "Increases critical hit chance by 20% for 3 turns.", manaCost, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31(Character& owner) {
@@ -208,7 +193,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive31(Character& owner) {
     ? 100 + owner.getLevel() * 10
     : 0;
 
-    return std::make_shared<Skill>("Tyche's Blessing II", manaCost, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+    return std::make_shared<Skill>("Tyche's Blessing II", "Increases critical hit chance by 40% for 3 turns.", manaCost, 2, TargetType::SELF, SkillType::EFFECT_SKILL, emptyEffects, casterEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3A(Character& owner) {
@@ -218,7 +204,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3A(Character& owner) {
     ? 150 + owner.getLevel() * 10
     : 0;
 
-    return std::make_shared<Skill>("Nox Aeterna", manaCost, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
+    return std::make_shared<Skill>("Nox Aeterna", "Blinds the target, reducing their hit chance by 20% for 2 turns.", manaCost, 6, TargetType::SINGLE_TARGET, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B(Character& owner) {
@@ -236,15 +223,8 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateActive3B(Character& owner) {
   ? owner.getMaxMana()
   : 0;
 
-  return std::make_shared<Skill>(
-      "Coup de Grace",
-      manaCost,   // 0 Mana (special finisher skill)
-      8,   // 8 turn cooldown
-      TargetType::SINGLE_ENEMY,
-      SkillType::DAMAGE_SKILL,
-      targetEffects,
-      emptyEffects
-  );
+  return std::make_shared<Skill>("Coup de Grace", "Execute attack that deals 10% of target's max HP if they are poisoned, asleep, and vulnerable.", manaCost, 8, TargetType::SINGLE_ENEMY, SkillType::DAMAGE_SKILL, targetEffects, emptyEffects);
+
 }
 
 std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike() {
@@ -267,13 +247,5 @@ std::shared_ptr<Skill> AssassinSkillFactory::CreateGodlike() {
       {sleepImmune, 100}
   };
 
-  return std::make_shared<Skill>(
-      "Aegis Orta",
-      0,
-      0,
-      TargetType::SELF,
-      SkillType::PASSIVE_SKILL,
-      emptyEffects,
-      casterEffects
-  );
+  return std::make_shared<Skill>("Aegis Orta", "Grants permanent immunity to stun and sleep effects.", 0, 0, TargetType::SELF, SkillType::PASSIVE_SKILL, emptyEffects, casterEffects);
 }

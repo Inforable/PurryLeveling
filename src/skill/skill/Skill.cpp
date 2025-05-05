@@ -8,6 +8,13 @@ Skill::Skill(const std::string& name, int manaCost, int cooldown, TargetType tar
                std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, bool isPhysical, float statMultiplier)
     : name(name), manaCost(manaCost), cooldown(cooldown), targetType(targetType), skillType(skillType),
       targetEffect(targetEffect), casterEffect(casterEffect), isPhysical(isPhysical), statMultiplier(statMultiplier) {}
+
+Skill::Skill(const std::string& name, const std::string& desc, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect,
+        std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, bool isPhysical, float statMultiplier)
+        : name(name), description(desc), manaCost(manaCost), cooldown(cooldown), targetType(targetType), skillType(skillType),
+        targetEffect(targetEffect), casterEffect(casterEffect), isPhysical(isPhysical), statMultiplier(statMultiplier) {}
+
 Skill::~Skill() {
 }
 std::string Skill::getName() const { return name; }
@@ -17,11 +24,13 @@ std::vector<std::pair<std::shared_ptr<Effect>, float>> Skill::getTargetEffect() 
 std::vector<std::pair<std::shared_ptr<Effect>, float>> Skill::getCasterEffect() const { return casterEffect; }
 SkillType Skill::getSkillType() const { return skillType; }
 TargetType Skill::getTargetType() const { return targetType; }
+std::string Skill::getDescription() const {return description; }
 void Skill::setName(std::string name) { this->name = name; }
 void Skill::setManaCost(int manaCost) { this->manaCost = manaCost; }
 void Skill::setCooldown(int cooldown) { this->cooldown = cooldown; }
 void Skill::setTargetType(TargetType target) { this->targetType = target; }
 void Skill::setSkillType(SkillType skill) { this->skillType = skill; }
+void Skill::setDescription(std::string desc) { description = desc; }
 
 void Skill::addCasterEffect(std::shared_ptr<Effect> effect, float prob){
     casterEffect.push_back({effect, prob});

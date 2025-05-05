@@ -11,6 +11,7 @@
 #include "gui/CharacterChoiceGUI.hpp"
 #include "util/QuestLoader.hpp"
 #include "gui/ShopGUI.hpp"
+#include "gui/SkillTreeGUI.hpp"
 #include <iostream>
 #include <vector>
 #include <string>
@@ -184,7 +185,7 @@ int main()
     // MAIN MENU
     //
     std::vector<std::string> menu = {
-        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "EXIT"};
+        "ENTER DUNGEON", "SHOP", "TAVERN", "LOAD/SAVE", "GACHA", "SKILL TREE","EXIT"};
     while (window.isOpen())
     {
         window.setTitle("ZZZ");
@@ -258,6 +259,33 @@ int main()
             gacha.run();
         }
         break;
+        case 5: // SKILL TREE
+        {
+            if (!party.empty()) {
+                Character* character = party[0].get();
+            if (character->getSkillTree()) {
+                SkillTreeGUI skillTreeGUI(character->getSkillTree(), character);
+                skillTreeGUI.run(window);
+                }
+            } else {
+                // Show an error message if no character is selected
+                sf::Text errorText("No character in party!", font, 24);
+                errorText.setFillColor(sf::Color::Red);
+                errorText.setPosition(
+                    (window.getSize().x - errorText.getGlobalBounds().width) / 2.f,
+                    window.getSize().y / 2.f
+                );
+            
+                window.clear();
+                window.draw(bgSpr);
+                window.draw(errorText);
+                window.display();
+            
+                // Wait for a moment
+                sf::sleep(sf::milliseconds(1000));
+            }
+            break;
+        }
         default:
             break;
         }

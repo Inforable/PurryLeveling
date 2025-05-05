@@ -60,7 +60,7 @@ public:
     // Skill tree operations
     bool UnlockSkill(const std::string& skillId, Character& owner);
     bool IsSkillUnlocked(const std::string& skillId) const;
-    bool CanUnlockSkill(const std::string& skillId, const Character& owner) const;
+    int CanUnlockSkill(const std::string& skillId, const Character& owner) const;
     
     // Node management
     void AddSkillNode(const SkillNode& node);

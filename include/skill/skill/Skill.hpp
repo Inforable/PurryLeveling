@@ -29,6 +29,7 @@ class Skill
 {
 protected:
   std::string name;
+  std::string description;
   int manaCost;
   int cooldown;
   std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect; // Effect and probability (1-100)
@@ -45,12 +46,17 @@ public:
   Skill(const std::string &name, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
         std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect,
         std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, bool isPhysical = true, float statMultiplier = 1);
+  Skill(const std::string &name, const std::string &desc, int manaCost, int cooldown, TargetType targetType, SkillType skillType,
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> targetEffect,
+  std::vector<std::pair<std::shared_ptr<Effect>, float>> casterEffect, 
+  bool isPhysical = true, float statMultiplier = 1);
   ~Skill();
 
   // Getters
   std::string getName() const;
   int getManaCost() const;
   int getCooldown() const;
+  std::string getDescription() const;
   std::vector<std::pair<std::shared_ptr<Effect>, float>> getTargetEffect() const;
   std::vector<std::pair<std::shared_ptr<Effect>, float>> getCasterEffect() const;
   SkillType getSkillType() const;
@@ -62,6 +68,7 @@ public:
   void setCooldown(int cooldown);
   void setSkillType(SkillType);
   void setTargetType(TargetType);
+  void setDescription(std::string description);
 
   void addCasterEffect(std::shared_ptr<Effect>, float prob = 100.0f);
 

@@ -39,7 +39,7 @@ void SkillTree::LoadSkills(Character& owner){
 
 bool SkillTree::UnlockSkill(const std::string& skillId, Character& owner) {
     // Check if skill can be unlocked
-    if (!CanUnlockSkill(skillId, owner)) {
+    if (CanUnlockSkill(skillId, owner) != 1) {
         return false;
     }
     
@@ -81,20 +81,20 @@ bool SkillTree::IsSkillUnlocked(const std::string& skillId) const {
     return unlockedSkills.find(skillId) != unlockedSkills.end();
 }
 
-bool SkillTree::CanUnlockSkill(const std::string& skillId, const Character& owner) const {
+int SkillTree::CanUnlockSkill(const std::string& skillId, const Character& owner) const {
     const auto* node = GetSkillNode(skillId);
     if (!node) {
-        return false;
+        return 0; //node gaada
     }
     
     // Check if already unlocked
     if (IsSkillUnlocked(skillId)) {
-        return false;
+        return 2; // udah dibuka
     }
     
     // Check if player has enough points
     if (!HasEnoughPoints(skillId, owner)) {
-        return false;
+        return 4; // ga cukup
     }
     
     // Check prerequisites
@@ -128,7 +128,7 @@ std::vector<std::string> SkillTree::GetAvailableSkillsName(Character& owner) con
     std::vector<std::string> availableSkills;
     for (const auto& pair : nodes) {
         const std::string& skillId = pair.first;
-        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId, owner)) {
+        if (!IsSkillUnlocked(skillId) && (CanUnlockSkill(skillId, owner) == 1)) {
             availableSkills.push_back(skillId);
         }
     }
@@ -139,7 +139,7 @@ std::vector<std::shared_ptr<Skill>> SkillTree::GetAvailableSkills(const Characte
     std::vector<std::shared_ptr<Skill>> availableSkills;
     for (const auto& pair : nodes) {
         const std::string& skillId = pair.first;
-        if (!IsSkillUnlocked(skillId) && CanUnlockSkill(skillId, owner)) {
+        if (!IsSkillUnlocked(skillId) && (CanUnlockSkill(skillId, owner) == 1)) {
             availableSkills.push_back(pair.second.GetSkillEffect());
         }
     }
