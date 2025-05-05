@@ -27,8 +27,8 @@ std::shared_ptr<Skill> FighterSkillFactory::CreatePassive() {
 
 std::shared_ptr<Skill> FighterSkillFactory::CreatePassive1() {
   return std::make_shared<Skill>(
-    "Signature III",
-    "Passively increases your maximum HP by 20% and block chance by 5%.",
+    "Signature II",
+    "Passively increases your maximum HP by 15%.",
     0,
     0,
     TargetType::SELF,
@@ -41,8 +41,8 @@ std::shared_ptr<Skill> FighterSkillFactory::CreatePassive1() {
 
 std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveA() {
   return std::make_shared<Skill>(
-    "Signature IV",
-    "Passively increases your maximum HP by 15% and strength by 10%.",
+    "Signature III",
+    "Passively increases your maximum HP by 20% and block chance by 5%.",
     0,
     0,
     TargetType::SELF,
@@ -54,13 +54,13 @@ std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveA() {
 
 std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveB() {
   return std::make_shared<Skill>(
-    "Strike", 
-    "Deal 120% of your strength as damage to a single enemy.",
-    manaCost, 
-    2, 
-    TargetType::SINGLE_ENEMY, 
-    SkillType::DAMAGE_SKILL, 
-    emptyEffects, 
+    "Signature IV",
+    "Passively increases your maximum HP by 15% and strength by 10%.",
+    0,
+    0,
+    TargetType::SELF,
+    SkillType::PASSIVE_SKILL,
+    emptyEffects,
     emptyEffects
 );
 }
@@ -69,8 +69,8 @@ std::shared_ptr<Skill> FighterSkillFactory::CreatePassiveB() {
 std::shared_ptr<Skill> FighterSkillFactory::CreateActive1(Character& owner) {
   int manaCost = 10 + owner.getLevel() * 5;
   return std::make_shared<Skill>(
-    "Strike II", 
-    "Deal 150% of your strength as damage to a single enemy.",
+    "Strike", 
+    "Deal 120% of your strength as damage to a single enemy.",
     manaCost, 
     2, 
     TargetType::SINGLE_ENEMY, 

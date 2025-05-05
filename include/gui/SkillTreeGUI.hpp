@@ -16,9 +16,6 @@ private:
     sf::Vector2f position;
     float radius;
 
-// Add this new method
-void handleEventWithWindow(const sf::Event& event, sf::RenderWindow& window);
-
     // Visual states
     enum class NodeState {
         LOCKED,         // Not available yet (gray)
@@ -36,6 +33,10 @@ public:
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     bool contains(const sf::Vector2f& point) const;
+
+    sf::Text& getNameText() { return nameText; }
+    sf::CircleShape& getShape() { return shape; }
+    sf::Sprite& getIconSprite() { return iconSprite; }
     
     void setState(NodeState state);
     void setLocked() { setState(NodeState::LOCKED); }
@@ -75,6 +76,7 @@ private:
     void updatePointsText();
     void updateSkillInfoText();
     void navigateSkillTree(const sf::Event& event);
+    void drawToWindow();
 
 public:
     SkillTreeGUI(SkillTree* skillTree, Character* character);

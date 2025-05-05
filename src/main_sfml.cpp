@@ -225,7 +225,7 @@ int main()
         }
 
         int choice = showMenu(window, bgSpr, font, menu);
-        if (choice < 0 || choice == 5)
+        if (choice < 0 || choice == 6)
         {
             party_.clear();
             break;
@@ -261,13 +261,43 @@ int main()
         break;
         case 5: // SKILL TREE
         {
+            std::cout << "============= SKILL TREE DEBUG =============" << std::endl;
+            
             if (!party.empty()) {
+                std::cout << "Party has " << party.size() << " members" << std::endl;
+                
                 Character* character = party[0].get();
-            if (character->getSkillTree()) {
-                SkillTreeGUI skillTreeGUI(character->getSkillTree(), character);
-                skillTreeGUI.run(window);
+                std::cout << "Character: " << character->getName() << std::endl;
+                
+                std::cout << "Checking skill tree..." << std::endl;
+                SkillTree* skillTree = character->getSkillTree();
+                std::cout << "Skill tree pointer: " << (skillTree ? "Valid" : "NULL") << std::endl;
+                
+                if (skillTree) {
+                    try {
+                        std::cout << "Creating SkillTreeGUI..." << std::endl;
+                        SkillTreeGUI skillTreeGUI(skillTree, character);
+                        
+                        std::cout << "Running SkillTreeGUI..." << std::endl;
+                        skillTreeGUI.run(window);
+                        
+                        std::cout << "SkillTreeGUI closed normally" << std::endl;
+                    }
+                    catch (const std::exception& e) {
+                        std::cerr << "EXCEPTION in SkillTreeGUI: " << e.what() << std::endl;
+                    }
+                    catch (...) {
+                        std::cerr << "UNKNOWN EXCEPTION in SkillTreeGUI" << std::endl;
+                    }
                 }
-            } else {
+                else {
+                    std::cout << "Character has no skill tree, creating default..." << std::endl;
+                    // You might want to create a default skill tree here if needed
+                }
+            }
+            else {
+                std::cout << "No character in party!" << std::endl;
+                
                 // Show an error message if no character is selected
                 sf::Text errorText("No character in party!", font, 24);
                 errorText.setFillColor(sf::Color::Red);
@@ -275,15 +305,17 @@ int main()
                     (window.getSize().x - errorText.getGlobalBounds().width) / 2.f,
                     window.getSize().y / 2.f
                 );
-            
+                
                 window.clear();
                 window.draw(bgSpr);
                 window.draw(errorText);
                 window.display();
-            
+                
                 // Wait for a moment
                 sf::sleep(sf::milliseconds(1000));
             }
+            
+            std::cout << "=========== END SKILL TREE DEBUG ===========" << std::endl;
             break;
         }
         default:

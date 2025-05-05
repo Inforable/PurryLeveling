@@ -8,9 +8,9 @@ SkillNodeGUI::SkillNodeGUI(const std::string& skillId, const sf::Vector2f& posit
     : skillId(skillId), position(position), radius(radius), state(NodeState::LOCKED) {
     
     // Setup circle shape
-    shape.setRadius(radius);
-    shape.setOrigin(radius, radius);
-    shape.setPosition(position);
+    getShape().setRadius(radius);
+    getShape().setOrigin(radius, radius);
+    getShape().setPosition(position);
     
     // Setup text
     nameText.setString(skillId);
@@ -97,49 +97,56 @@ void SkillTreeGUI::handleEventWithWindow(const sf::Event& event, sf::RenderWindo
     }
 }
 
+void SkillTreeGUI::drawToWindow() {
+    if (window) {
+        sf::RenderStates states = sf::RenderStates::Default;
+        window->draw(*this, states);
+    }
+}
+
 void SkillNodeGUI::updateVisuals() {
     // Set the base shape to be mostly transparent
-    shape.setFillColor(sf::Color(50, 50, 50, 100));
+    getShape().setFillColor(sf::Color(50, 50, 50, 100));
     
     switch (state) {
         case NodeState::LOCKED:
             // Make both the shape and icon semi-transparent
-            shape.setOutlineColor(sf::Color(100, 100, 100));
+            getShape().setOutlineColor(sf::Color(100, 100, 100));
             if (iconSprite.getTexture() != nullptr) {
                 iconSprite.setColor(sf::Color(255, 255, 255, 100)); // Faded icon
             }
             break;
             
         case NodeState::AVAILABLE:
-            shape.setOutlineColor(sf::Color(200, 200, 0));
+            getShape().setOutlineColor(sf::Color(200, 200, 0));
             if (iconSprite.getTexture() != nullptr) {
                 iconSprite.setColor(sf::Color(255, 255, 200, 200)); // Slightly yellow tint
             }
             break;
             
         case NodeState::UNLOCKED:
-            shape.setOutlineColor(sf::Color(0, 255, 0));
+            getShape().setOutlineColor(sf::Color(0, 255, 0));
             if (iconSprite.getTexture() != nullptr) {
                 iconSprite.setColor(sf::Color(255, 255, 255, 255)); // Full brightness
             }
             break;
             
         case NodeState::PATH_A:
-            shape.setOutlineColor(sf::Color(50, 50, 255));
+            getShape().setOutlineColor(sf::Color(50, 50, 255));
             if (iconSprite.getTexture() != nullptr) {
                 iconSprite.setColor(sf::Color(200, 200, 255, 255)); // Blue tint
             }
             break;
             
         case NodeState::PATH_B:
-            shape.setOutlineColor(sf::Color(255, 50, 255));
+            getShape().setOutlineColor(sf::Color(255, 50, 255));
             if (iconSprite.getTexture() != nullptr) {
                 iconSprite.setColor(sf::Color(255, 200, 255, 255)); // Purple tint
             }
             break;
     }
     
-    shape.setOutlineThickness(2.f);
+    getShape().setOutlineThickness(2.f);
 }
 
 void SkillNodeGUI::setState(NodeState state) {
@@ -324,12 +331,12 @@ void SkillTreeGUI::createNodeLayout() {
   // Set up font and load textures for all nodes
   for (auto& pair : nodeGUIs) {
       auto& nodeGUI = pair.second;
-      nodeGUI.nameText.setFont(font);
+      nodeGUI.getNameText().setFont(font);
       
       // Center text
-      sf::FloatRect textBounds = nodeGUI.nameText.getLocalBounds();
-      nodeGUI.nameText.setOrigin(textBounds.width / 2.f, textBounds.height / 2.f);
-      nodeGUI.nameText.setPosition(nodeGUI.getPosition());
+      sf::FloatRect textBounds = nodeGUI.getNameText().getLocalBounds();
+      nodeGUI.getNameText().setOrigin(textBounds.width / 2.f, textBounds.height / 2.f);
+      nodeGUI.getNameText().setPosition(nodeGUI.getPosition());
       
       // Load the skill icon
       nodeGUI.loadTexture(skillTree->GetCharacterClass());
@@ -432,7 +439,12 @@ void SkillTreeGUI::updateConnections() {
 
 void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
   if (event.type != sf::Event::KeyPressed) return;
+
+  if (!window) return;
   
+  float centerX = window->getSize().x / 2.f;
+  float centerY = window->getSize().y / 2.f;
+
   if (selectedSkillId.empty() && !nodeGUIs.empty()) {
       // If nothing is selected, select the first node
       selectedSkillId = "1";
@@ -561,6 +573,7 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
     bool showingDialog = true;
     bool isConfirmation = false;
     sf::Clock dialogTimer;
+    sf::FloatRect textBounds;
     
     switch (unlockStatus) {
         case 1: // Can be unlocked
@@ -578,7 +591,7 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
             dialogText.setFillColor(sf::Color::White);
             
             // Center the text in the dialog box
-            sf::FloatRect textBounds = dialogText.getLocalBounds();
+            textBounds = dialogText.getLocalBounds();
             dialogText.setOrigin(textBounds.width / 2.f, textBounds.height / 2.f);
             dialogText.setPosition(centerX, centerY - 30.f);
             
@@ -591,7 +604,7 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
             // Start confirmation dialog loop
             while (showingDialog) {
                 sf::Event dialogEvent;
-                while (window.pollEvent(dialogEvent)) {
+                while (window->pollEvent(dialogEvent)) {
                     if (dialogEvent.type == sf::Event::KeyPressed) {
                         if (dialogEvent.key.code == sf::Keyboard::Return) {
                             // Confirmed - try to unlock
@@ -610,11 +623,11 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
                                 dialogTimer.restart();
                                 
                                 // Redraw everything with success message
-                                window.clear();
-                                draw(); // Draw normal GUI
-                                window.draw(dialogBox);
-                                window.draw(dialogText);
-                                window.display();
+                                window->clear();
+                                drawToWindow(); // Draw normal GUI
+                                window->draw(dialogBox);
+                                window->draw(dialogText);
+                                window->display();
                                 
                                 // Wait for 1.5 seconds
                                 sf::sleep(sf::seconds(1.5f));
@@ -636,18 +649,18 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
                                 confirmText.setString("Press any key to continue");
                                 
                                 // Redraw
-                                window.clear();
-                                draw(); // Draw normal GUI
-                                window.draw(dialogBox);
-                                window.draw(dialogText);
-                                window.draw(confirmText);
-                                window.display();
+                                window->clear();
+                                drawToWindow(); // Draw normal GUI
+                                window->draw(dialogBox);
+                                window->draw(dialogText);
+                                window->draw(confirmText);
+                                window->display();
                                 
                                 // Wait for key press
                                 bool waiting = true;
                                 while (waiting) {
                                     sf::Event waitEvent;
-                                    while (window.pollEvent(waitEvent)) {
+                                    while (window->pollEvent(waitEvent)) {
                                         if (waitEvent.type == sf::Event::KeyPressed) {
                                             waiting = false;
                                             showingDialog = false;
@@ -662,19 +675,19 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
                         }
                     }
                     else if (dialogEvent.type == sf::Event::Closed) {
-                        window.close();
+                        window->close();
                         return;
                     }
                 }
                 
                 // Draw dialog while waiting for input
                 if (showingDialog && isConfirmation) {
-                    window.clear();
-                    draw(); // Draw normal GUI
-                    window.draw(dialogBox);
-                    window.draw(dialogText);
-                    window.draw(confirmText);
-                    window.display();
+                    window->clear();
+                    drawToWindow(); // Draw normal GUI
+                    window->draw(dialogBox);
+                    window->draw(dialogText);
+                    window->draw(confirmText);
+                    window->display();
                 }
             }
             break;
@@ -708,24 +721,24 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
             confirmText.setPosition(centerX - 90.f, centerY + 20.f);
             
             // Draw error dialog
-            window.clear();
-            draw(); // Draw normal GUI
-            window.draw(dialogBox);
-            window.draw(dialogText);
-            window.draw(confirmText);
-            window.display();
+            window->clear();
+            drawToWindow(); // Draw normal GUI
+            window->draw(dialogBox);
+            window->draw(dialogText);
+            window->draw(confirmText);
+            window->display();
             
             // Wait for key press
             {
                 bool waiting = true;
                 while (waiting) {
                     sf::Event waitEvent;
-                    while (window.pollEvent(waitEvent)) {
+                    while (window->pollEvent(waitEvent)) {
                         if (waitEvent.type == sf::Event::KeyPressed) {
                             waiting = false;
                         }
                         else if (waitEvent.type == sf::Event::Closed) {
-                            window.close();
+                            window->close();
                             return;
                         }
                     }
@@ -758,24 +771,24 @@ void SkillTreeGUI::navigateSkillTree(const sf::Event& event) {
             confirmText.setPosition(centerX - 90.f, centerY + 20.f);
             
             // Draw error dialog
-            window.clear();
-            draw(); // Draw normal GUI
-            window.draw(dialogBox);
-            window.draw(dialogText);
-            window.draw(confirmText);
-            window.display();
+            window->clear();
+            drawToWindow(); // Draw normal GUI
+            window->draw(dialogBox);
+            window->draw(dialogText);
+            window->draw(confirmText);
+            window->display();
             
             // Wait for key press
             {
                 bool waiting = true;
                 while (waiting) {
                     sf::Event waitEvent;
-                    while (window.pollEvent(waitEvent)) {
+                    while (window->pollEvent(waitEvent)) {
                         if (waitEvent.type == sf::Event::KeyPressed) {
                             waiting = false;
                         }
                         else if (waitEvent.type == sf::Event::Closed) {
-                            window.close();
+                            window->close();
                             return;
                         }
                     }
@@ -805,10 +818,10 @@ void SkillTreeGUI::updateNodeStates() {
         
         // Highlight the selected node
         if (id == selectedSkillId) {
-            nodeGUI.shape.setOutlineThickness(4.f);
-            nodeGUI.shape.setOutlineColor(sf::Color::White);
+            nodeGUI.getShape().setOutlineThickness(4.f);
+            nodeGUI.getShape().setOutlineColor(sf::Color::White);
         } else {
-            nodeGUI.shape.setOutlineThickness(2.f);
+            nodeGUI.getShape().setOutlineThickness(2.f);
         }
     }
     
