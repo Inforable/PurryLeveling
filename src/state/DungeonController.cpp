@@ -10,6 +10,8 @@
 #include "assets/Assets.hpp"
 #include "util/DialogueManager.hpp"
 #include "util/QuestManager.hpp"
+#include "battle/BattleManager.hpp"
+#include "battle/CLIObserver.hpp"
 
 #include <cstdlib>
 #include <ctime>
@@ -29,6 +31,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
       dialogue_(font),
       eventManager_(&dialogue_, &qM_, party_, partner_),
       hud_(HUD::Mode::Dungeon, font),
+      party_(party_),
       inventory_(inv),
       inventoryGui_(font)
 {
@@ -208,7 +211,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     // 7) Instantiate mobPool_ by counting 'M'-chambers
     //
     int mobCount = currentFloor_->getMobChamberCount();
-    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "SpiritMob", "UndeadMob"};
+    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "UndeadMob"};
     mobPool_.reserve(mobCount);
     for (int i = 0; i < mobCount; ++i)
     {
@@ -269,6 +272,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
       dialogue_(font),
       eventManager_(&dialogue_, &qM_, party_, partner_),
       hud_(HUD::Mode::Dungeon, font),
+      party_(party_),
       inventory_(inv),
       inventoryGui_(font)
 {
@@ -448,7 +452,7 @@ DungeonController::DungeonController(sf::RenderWindow &window,
     // 7) Instantiate mobPool_ by counting 'M'-chambers
     //
     int mobCount = currentFloor_->getMobChamberCount();
-    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "SpiritMob", "UndeadMob"};
+    std::vector<std::string> types = {"GhoulMob", "SkeletonMob", "UndeadMob"};
     mobPool_.reserve(mobCount);
     for (int i = 0; i < mobCount; ++i)
     {
@@ -459,8 +463,6 @@ DungeonController::DungeonController(sf::RenderWindow &window,
             m = std::make_unique<GhoulMob>(nm, 1, 0);
         else if (nm == "SkeletonMob")
             m = std::make_unique<SkeletonMob>(nm, 1, 0);
-        else if (nm == "SpiritMob")
-            m = std::make_unique<SpiritMob>(nm, 1, 0);
         else if (nm == "UndeadMob")
             m = std::make_unique<UndeadMob>(nm, 1, 0);
         else
@@ -693,10 +695,19 @@ void DungeonController::handleInput()
                         }
 
                         // Combat Logic Here :>
+
                         currentMobIdx_ = nextMobIdx_;
                         nextMobIdx_ = (nextMobIdx_ + 1) % mobPool_.size();
                         std::cout << "[Mob] idx=" << currentMobIdx_
                                   << " type=" << mobPool_[currentMobIdx_]->getName() << "\n";
+
+                        std::vector<Unit *> currentMob;
+                        currentMob.push_back(mobPool_[currentMobIdx_]);
+                        std::cout << "Size: " << party_.size() << std::endl;
+                        BattleManager battleManager(party_, currentMob);
+                        CLIObserver cli;
+                        battleManager.addObserver(&cli);
+                        battleManager.startBattle();
 
                         eventManager_.handleEvent(eid, window_);
 
@@ -710,7 +721,7 @@ void DungeonController::handleInput()
                             sf::Event e2;
                             if (window_.pollEvent(e2))
                                 dialogue_.handleInput(e2);
-                        cm->triggerEvent();
+                            cm->triggerEvent();
                         }
                     }
                     currentFloor_->visitChamber(nx, ny);
@@ -1035,4 +1046,3 @@ void DungeonController::renderScene()
 }
 
 void DungeonController::renderMinimap() {}
-

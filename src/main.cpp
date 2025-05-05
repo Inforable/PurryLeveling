@@ -30,14 +30,14 @@ int main()
 {
     // // Instantiate characters
     // // Fighter     fighter("Fighter");
-    Assassin    assassin("syafiq", 75, 10, 10, nullptr, nullptr);
-    SkillTree sikil("Assassin", 100);
-    sikil.UnlockSkill("1");
-    sikil.UnlockSkill("1.1");
-    sikil.UnlockSkill("2");
-    sikil.UnlockSkill("3");
-    sikil.UnlockSkill("5");
-    Assassin    assassin("syafiq", 100, 10, 10, &sikil);
+    // Assassin    assassin("syafiq", 75, 10, 10, nullptr, nullptr);
+    // SkillTree sikil("Assassin", 100);
+    // sikil.UnlockSkill("1");
+    // sikil.UnlockSkill("1.1");
+    // sikil.UnlockSkill("2");
+    // sikil.UnlockSkill("3");
+    // sikil.UnlockSkill("5");
+    Assassin    assassin("syafiq");
     // // Mage        mage("Mage");
     // // Berserker   berserker("Berserker");
     // // Necromancer necro("Necromancer");
@@ -72,14 +72,6 @@ int main()
     CLIObserver cli;
     battleManager.addObserver(&cli);
     battleManager.startBattle();
-    SergioMob sergio("jokowi", 100, 0);
-    BlastwickMob blastwick("prabowo", 100, 0);
-    DeathMob death("sisop", 100, 0);
-    FlibbertigibbetMob filbert("dunkin", 100, 0);
-    Minion minion(&sergio, 3);
-
-
-    
 
     // // Verify Character status
     // // std::cout << "\n-- Character Statuses --\n";
@@ -95,15 +87,5 @@ int main()
     // std::cout << "Level      : " << skeleton.getLevel() << "\n";
     // std::cout << "EXP Reward : " << skeleton.getExpReward() << "\n";
     
-    std::vector<Unit*> players = {&assassin};
-    std::vector<Unit*> enemies = {&blastwick};
-    BattleManager battleManager(players, enemies);
-    CLIObserver cli;
-    battleManager.addObserver(&cli);
-    blastwick.setBattleManager(&battleManager);
-    filbert.setBattleManager(&battleManager);
-    DaybreakEffect().apply(&blastwick, &blastwick);
-    battleManager.startBattle();
-
     return 0;
 }

@@ -47,6 +47,11 @@ void CharacterChoiceGUI::createCandidates()
     {
         auto fighter = std::make_unique<Fighter>("Syafiq");
         fighter->initIdleFromSheet("assets/images/unit/character/fighter/Soldier-Idle.png", 100, 100, 6, 24, 24, 6.f, 24.f);
+        for (int i = 0; i < 20; ++i) {
+            fighter->levelUp();
+            std::cout << "Level up" << std::endl;
+        }
+        std::cout << fighter->getLevel() << std::endl;
         addCandidate(std::move(fighter));
     }
     {
