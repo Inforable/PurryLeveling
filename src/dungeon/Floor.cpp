@@ -118,22 +118,22 @@ Floor::Floor(int floorNumber, char rank, std::vector<ChamberBlueprint> const& bp
 {
     for (auto const& b : bp) {
         Chamber* c = nullptr;
-        switch (b.type) {
-            case 'S': c = new Chamber('S', b.up, b.down, b.left, b.right, b.branchID); break;
-            case 'M': c = new MobChamber(b.branchID, b.eID);   break;
-            case 'C': c = new ChestChamber(b.branchID); break;
-            case 'R': c = new RegenChamber(b.branchID); break;
-            case 'B': c = new BossChamber(b.up, b.down, b.left, b.right, b.branchID, b.eID);       break;
-            case 'E': c = new EventChamber(b.eID, b.branchID); break;
-            default:  c = new MobChamber(b.branchID);   break;
+        switch (b.getType()) {
+            case 'S': c = new Chamber('S', b.getUp(), b.getDown(), b.getLeft(), b.getRight(), b.getBranch()); break;
+            case 'M': c = new MobChamber(b.getBranch(), b.getEvent());   break;
+            case 'C': c = new ChestChamber(b.getBranch()); break;
+            case 'R': c = new RegenChamber(b.getBranch()); break;
+            case 'B': c = new BossChamber(b.getUp(), b.getDown(), b.getLeft(), b.getRight(), b.getBranch(), b.getEvent());       break;
+            case 'E': c = new EventChamber(b.getEvent(), b.getBranch()); break;
+            default:  c = new MobChamber(b.getBranch());   break;
         }
-        placeChamber(b.x, b.y, c);
+        placeChamber(b.getX(), b.getY(), c);
 
-        if (b.up)    c->setUp(true);
-        if (b.down)  c->setDown(true);
-        if (b.left)  c->setLeft(true);
-        if (b.right) c->setRight(true);
-        if (b.isExit) c->setExit(true);
+        if (b.getUp())    c->setUp(true);
+        if (b.getDown())  c->setDown(true);
+        if (b.getLeft())  c->setLeft(true);
+        if (b.getRight()) c->setRight(true);
+        if (b.getExit()) c->setExit(true);
         else c->setExit(false);
     }
 }
