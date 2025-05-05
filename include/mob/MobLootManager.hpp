@@ -3,6 +3,7 @@
 
 #include <vector>
 #include "MobLoot.hpp"
+#include "util/RandomHelper.hpp"
 
 class MobLootManager {
 private:
@@ -10,6 +11,7 @@ private:
 public:
     void loadMobLoots(const string& path);
     void printMobLoot() const;
+    std::string getLootItem(const string& mobName) const;
 };
 
 #endif
