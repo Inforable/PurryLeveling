@@ -24,17 +24,17 @@ SkillNodeGUI::SkillNodeGUI(const std::string& skillId, const sf::Vector2f& posit
 void SkillTreeGUI::run(sf::RenderWindow& window) {
     // Set up background
     sf::Texture bgTexture;
-    if (!bgTexture.loadFromFile("assets/images/background/skill_tree_bg.png")) {
+    if (!bgTexture.loadFromFile("assets/images/background/skilltree-bg.jpg")) {
         // Fallback if specific background not found
         bgTexture.loadFromFile("assets/images/background/main-menu-bg.png");
     }
     
     sf::Sprite bgSprite(bgTexture);
     auto imgSize = bgTexture.getSize();
-    float scale = std::max(window.getSize().x / (float)imgSize.x, window.getSize().y / (float)imgSize.y);
-    bgSprite.setScale(scale, scale);
-    bgSprite.setPosition((window.getSize().x - imgSize.x * scale) * .5f,
-                         (window.getSize().y - imgSize.y * scale) * .5f);
+    float scaleX = window.getSize().x / (float)bgTexture.getSize().x;
+    float scaleY = window.getSize().y / (float)bgTexture.getSize().y;
+    bgSprite.setScale(scaleX, scaleY);
+    bgSprite.setPosition(0, 0);
     
     // Show the skill tree
     show();
@@ -205,7 +205,7 @@ SkillTreeGUI::SkillTreeGUI(SkillTree* skillTree, Character* character)
     : skillTree(skillTree), character(character), isVisible(false), selectedSkillId("") {
     
     // Load font
-    if (!font.loadFromFile("assets/fonts/DejaVuSans.ttf")) {
+    if (!font.loadFromFile("assets/fonts/Silver.ttf")) {
         std::cerr << "Failed to load font for SkillTreeGUI" << std::endl;
     }
     
@@ -227,7 +227,7 @@ SkillTreeGUI::SkillTreeGUI(SkillTree* skillTree, Character* character)
     skillInfoText.setPosition(520.f, 120.f);
     
     // Setup panels
-    background.setSize(sf::Vector2f(800.f, 600.f));
+    background.setSize(sf::Vector2f(1080.f, 720.f));
     background.setFillColor(sf::Color(20, 20, 50, 240));
     
     infoPanel.setSize(sf::Vector2f(280.f, 400.f));
@@ -237,9 +237,9 @@ SkillTreeGUI::SkillTreeGUI(SkillTree* skillTree, Character* character)
     infoPanel.setOutlineThickness(2.f);
     
     // Try to load background texture
-    if (backgroundTexture.loadFromFile("assets/images/skilltree_background.png")) {
-        background.setTexture(&backgroundTexture);
-    }
+    // if (backgroundTexture.loadFromFile("assets/images/skilltree-bg.png")) {
+    //     background.setTexture(&backgroundTexture);
+    // }
     
     // Create nodes based on skill tree data
     createNodeLayout();

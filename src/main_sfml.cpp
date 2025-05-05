@@ -1,5 +1,6 @@
 // src/main_sfml.cpp
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include "textbox/Textbox.hpp"
 #include "util/DialogueManager.hpp"
 #include "gui/Dungeon_Choice_GUI.hpp"
@@ -16,6 +17,8 @@
 #include <vector>
 #include <string>
 #include <memory>
+
+sf::Music menuMusic;
 
 // Config Data
 ItemDatabase globalItemDB;
@@ -150,6 +153,11 @@ int main()
     globalItemDB.printItem();
     globalShop.printShop();
     globalInv.printInventory();
+    if (menuMusic.openFromFile("assets/audios/menu_theme.ogg")) {
+        menuMusic.setLoop(true);  // Loop continuously
+        menuMusic.setVolume(40);  // Set to 40% volume (not too loud)
+        menuMusic.play();
+    }
 
     //
     // LOAD BACKGROUND
